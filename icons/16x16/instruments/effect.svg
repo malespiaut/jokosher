@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://web.resource.org/cc/"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="16"
+   height="16"
+   id="svg4345"
+   sodipodi:version="0.32"
+   inkscape:version="0.43+devel"
+   version="1.0"
+   sodipodi:docbase="/home/andreas/projekt/tango/jokosher/16x16"
+   sodipodi:docname="effect.svg"
+   inkscape:export-filename="/home/andreas/projekt/tango/jokosher/16x16/effect.png"
+   inkscape:export-xdpi="90"
+   inkscape:export-ydpi="90">
+  <defs
+     id="defs4347">
+    <linearGradient
+       inkscape:collect="always"
+       id="linearGradient5227">
+      <stop
+         style="stop-color:white;stop-opacity:1"
+         offset="0"
+         id="stop5229" />
+      <stop
+         style="stop-color:#edd400;stop-opacity:1"
+         offset="1"
+         id="stop5231" />
+    </linearGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient5227"
+       id="radialGradient5233"
+       cx="17.107285"
+       cy="36.793289"
+       fx="17.107285"
+       fy="36.793289"
+       r="18.614298"
+       gradientTransform="matrix(0.573551,-1.292631e-3,8.247737e-4,0.554415,-3.303077,-8.093652)"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1.9795104"
+     inkscape:cx="12.762007"
+     inkscape:cy="9.8844595"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:grid-bbox="true"
+     inkscape:document-units="px"
+     width="16px"
+     height="16px"
+     inkscape:window-width="1280"
+     inkscape:window-height="949"
+     inkscape:window-x="0"
+     inkscape:window-y="25" />
+  <metadata
+     id="metadata4350">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     id="layer1"
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer">
+    <path
+       style="fill:url(#radialGradient5233);fill-opacity:1;fill-rule:evenodd;stroke:#9c7e00;stroke-width:0.99999857;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="M 12.499997,0.52323019 L 9.4397076,4.4944732 L 12.064273,6.9586776 L 5.6439317,14.500002 L 6.377867,7.8787767 L 3.4999997,5.5863072 L 6.1865905,0.49999965 L 12.499997,0.52323019 z "
+       id="path4046"
+       sodipodi:nodetypes="cccccccc" />
+    <path
+       style="opacity:0.43956042;fill:none;fill-opacity:1;fill-rule:evenodd;stroke:white;stroke-width:0.99999827;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="M 10.462527,1.5225448 L 8.0291815,4.6475067 L 10.656407,7.1265667 L 7.1056198,11.319196 L 7.579757,7.5301832 L 4.7320822,5.3225164 L 6.7746401,1.4999991 L 10.462527,1.5225448 z "
+       id="path5235"
+       sodipodi:nodetypes="cccccccc" />
+  </g>
+</svg>
