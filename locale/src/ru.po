@@ -6,10 +6,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Jokosher HEAD\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2006-08-04 01:31-0400\n"
-"PO-Revision-Date: 2006-08-02 08:51+0600\n"
-"Last-Translator: Artem Popov <artfwo@gmail.com>\n"
+"Report-Msgid-Bugs-To:\n"
+"POT-Creation-Date: 2006-08-04 01:40-0400\n"
+"PO-Revision-Date: 2006-08-16 02:16+0000\n"
+"Last-Translator: Артём Попов <artfwo@gmail.com>\n"
 "Language-Team: Russian <ru@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -37,6 +37,15 @@ msgid ""
 "11025\n"
 "8000"
 msgstr ""
+"96000\n"
+"48000\n"
+"44100\n"
+"32000\n"
+"24000\n"
+"22050\n"
+"16000\n"
+"11025\n"
+"8000"
 
 #: ../../Jokosher.glade.h:13
 msgid "<b>Application Start-up</b>"
@@ -285,8 +294,7 @@ msgstr "Отменить"
 msgid ""
 "Use the combo boxes below to select which input is used with which instrument"
 msgstr ""
-"Используйте поля внизу для указания, какие входы платы использованы для "
-"инструментов"
+"Используйте поля внизу для указания, какие входы используются инструментами"
 
 #: ../../Jokosher.glade.h:73
 msgid ""
@@ -294,6 +302,9 @@ msgid ""
 "FLAC\n"
 "Ogg Vorbis"
 msgstr ""
+"Wave\n"
+"FLAC\n"
+"Ogg Vorbis"
 
 #: ../../Jokosher.glade.h:76
 msgid "Welcome to Jokosher!"
@@ -337,7 +348,7 @@ msgstr "Артём Попов <artfwo@gmail.com>"
 
 #: ../../CompactMixView.py:130
 msgid "<b>Instruments Not Shown:</b>"
-msgstr "<b>Скрытые инструменты:</b>"
+msgstr "Скрытые инструменты:"
 
 #: ../../EventLaneViewer.py:133
 msgid "Import Audio File..."
@@ -377,7 +388,7 @@ msgid ""
 "To <b>Split, Double-Click</b> the wave - To <b>Select, Shift-Click</b> and "
 "drag the mouse"
 msgstr ""
-"Чтобы <b>разделить, дважды кликните<b> по дорожке, чтобы <b>выбрать, "
+"Чтобы <b>разделить, дважды кликните<b> по дорожке, чтобы <b>выбрать,  "
 "кликните мышью, удерживая Shift</b> и перетащите курсор"
 
 #: ../../EventViewer.py:355
@@ -440,7 +451,7 @@ msgid ""
 "No channels capable of recording have found, please attach a device and try "
 "again."
 msgstr ""
-"Не найдено каналов, пригодных для записи. Присоедините устройство и "
+"Не найдено каналов, пригодных для записи, присоедините устройство и "
 "попробуйте ещё раз."
 
 #: ../../Jokosher.py:340
@@ -487,7 +498,7 @@ msgstr "Файлы проектов Jokosher (*.jokosher)"
 
 #: ../../Jokosher.py:571
 msgid "Choose a location to save the project"
-msgstr "Выберите местоположение сохранения проекта"
+msgstr "Выберите местоположение для сохранения проекта"
 
 #: ../../Jokosher.py:606
 #, python-format
@@ -497,8 +508,8 @@ msgid ""
 "\n"
 "Your changes will be lost if you don't save them."
 msgstr ""
-"<span size='large' weight='bold'>Сохранить изменения в проект \"%s\" перед "
-"закрытием?</span>\n"
+"<span size='large' weight='bold'>Сохранить изменения в проект \\\"%s\\\" "
+"перед закрытием?</span>\n"
 "\n"
 "Несохранённые изменения будут утеряны."
 
@@ -509,16 +520,16 @@ msgstr "Закрыть _без сохранения"
 #: ../../Jokosher.py:660
 #, python-format
 msgid "*%s - Jokosher"
-msgstr ""
+msgstr "*%s - Jokosher"
 
 #: ../../Jokosher.py:662
 #, python-format
 msgid "%s - Jokosher"
-msgstr ""
+msgstr "%s - Jokosher"
 
 #: ../../Jokosher.py:868
 msgid "Jokosher"
-msgstr ""
+msgstr "Jokosher"
 
 #: ../../Jokosher.py:957
 msgid "The project references non-existant files:\n"
@@ -569,8 +580,8 @@ msgid ""
 "\n"
 "%s"
 msgstr ""
-"<big>Некоторые функции будут работать неправильно или будут отключены.</"
-"big>\n"
+"<big>Некоторые функции будут работать неправильно или будут "
+"недоступны.</big>\n"
 "\n"
 "%s"
 
@@ -601,12 +612,12 @@ msgstr "Невозможно распаковать файл проекта %s"
 #: ../../Jokosher.py:1060
 #, python-format
 msgid "The project file was created with version \"%s\" of Jokosher.\n"
-msgstr "Файл проекта был создан в Jokosher версии \"%s\".\n"
+msgstr "Файл проекта был создан в Jokosher версии \\\"%s\\\".\n"
 
 #: ../../Jokosher.py:1061
 #, python-format
 msgid "Projects from version \"%s\" are incompatible with this release.\n"
-msgstr "Проекты версии \"%s\" несовместимы с данным релизом.\n"
+msgstr "Проекты версии \\\"%s\\\" несовместимы с данным релизом.\n"
 
 #: ../../Jokosher.py:1063
 #, python-format
@@ -631,7 +642,7 @@ msgstr "Общий уровень"
 
 #: ../../NewProjectDialog.py:66
 msgid "Unknown Author"
-msgstr "Неизвестный Автор"
+msgstr "Неизвестный автор"
 
 #: ../../NewProjectDialog.py:76
 msgid "Could not initialize project."
@@ -651,7 +662,7 @@ msgstr "Местоположение файла или папки защищен
 
 #: ../../NewProjectDialog.py:82
 msgid "Invalid name or author."
-msgstr "Неверное название или автор."
+msgstr "Неверное название или имя автора."
 
 #: ../../NewProjectDialog.py:84
 msgid "The uri scheme given is either invalid or not supported"
@@ -679,52 +690,52 @@ msgstr "Уровень: %.2f"
 
 #: i18n.instr.h:1
 msgid "Audio File"
-msgstr ""
+msgstr "Аудио-файл"
 
 #: i18n.instr.h:2
 msgid "Bass Drum"
-msgstr ""
+msgstr "Большой барабан"
 
 #: i18n.instr.h:3
 msgid "Bass Guitar"
-msgstr ""
+msgstr "Бас-гитара"
 
 #: i18n.instr.h:4
 msgid "Cello"
-msgstr ""
+msgstr "Виолончель"
 
 #: i18n.instr.h:5
 msgid "Cymbal"
-msgstr ""
+msgstr "Тарелка"
 
 #: i18n.instr.h:6
 msgid "Drum Kit"
-msgstr ""
+msgstr "Ударные"
 
 #: i18n.instr.h:7
 msgid "Effect"
-msgstr ""
+msgstr "Эффект"
 
 #: i18n.instr.h:8
 msgid "Electric Guitar"
-msgstr ""
+msgstr "Электрогитара"
 
 #: i18n.instr.h:9
 msgid "Keyboard"
-msgstr ""
+msgstr "Клавишные"
 
 #: i18n.instr.h:10
 msgid "Other"
-msgstr ""
+msgstr "Другое"
 
 #: i18n.instr.h:11
 msgid "Snare"
-msgstr ""
+msgstr "Малый барабан"
 
 #: i18n.instr.h:12
 msgid "Tom Tom"
-msgstr ""
+msgstr "Том-том"
 
 #: i18n.instr.h:13
 msgid "Vocal"
-msgstr ""
+msgstr "Вокал"
