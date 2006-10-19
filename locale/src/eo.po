@@ -1,0 +1,860 @@
+# Esperanto translation for jokosher
+# Copyright (c) (c) 2006 Canonical Ltd, and Rosetta Contributors 2006
+# This file is distributed under the same license as the jokosher package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2006.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: jokosher\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2006-10-18 20:59-0400\n"
+"PO-Revision-Date: 2006-08-24 22:47+0000\n"
+"Last-Translator: Laszlo Pandy <laszlok2@gmail.com>\n"
+"Language-Team: Esperanto <eo@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../Jokosher/Jokosher.glade.h:1
+msgid ""
+"16 bit\n"
+"24 bit\n"
+"32 bit"
+msgstr ""
+"16 bito\n"
+"24 bito\n"
+"32 bito"
+
+#: ../../Jokosher/Jokosher.glade.h:4
+msgid ""
+"96000\n"
+"48000\n"
+"44100\n"
+"32000\n"
+"24000\n"
+"22050\n"
+"16000\n"
+"11025\n"
+"8000"
+msgstr ""
+"96000\n"
+"48000\n"
+"44100\n"
+"32000\n"
+"24000\n"
+"22050\n"
+"16000\n"
+"11025\n"
+"8000"
+
+#: ../../Jokosher/Jokosher.glade.h:13
+msgid "<b>Application Start-up</b>"
+msgstr "<b>Programa Ekado</b>"
+
+#: ../../Jokosher/Jokosher.glade.h:14
+msgid "<b>Art</b>"
+msgstr "<b>Arto</b>"
+
+#: ../../Jokosher/Jokosher.glade.h:15
+msgid "<b>Audio Mixdown</b>"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:16
+msgid "<b>Audio Quality</b>"
+msgstr "<b>Sondeco</b>"
+
+#: ../../Jokosher/Jokosher.glade.h:17
+msgid "<b>Coding</b>"
+msgstr "<b>Kodado</b>"
+
+#: ../../Jokosher/Jokosher.glade.h:18
+msgid "<b>Documentation</b>"
+msgstr "<b>Dokumentado</b>"
+
+#: ../../Jokosher/Jokosher.glade.h:19
+msgid ""
+"<b>Jokosher is an Open Source project that is driven by a community of "
+"contributors. To make Jokosher rock, we need your help!</b>"
+msgstr ""
+"<b>Jokosher estas projekto de libera programaro kiu estas verkado per "
+"comunado. Por superfantazias Jokosher, ni bezonas vian helpo!</b>"
+
+#: ../../Jokosher/Jokosher.glade.h:20
+msgid "<b>Quality</b>"
+msgstr "<b>Eco</b>"
+
+#: ../../Jokosher/Jokosher.glade.h:21
+msgid "<b>Recent Projects</b>"
+msgstr "<b>Freŝprojektoj</b>"
+
+#: ../../Jokosher/Jokosher.glade.h:22
+msgid "<b>Testing</b>"
+msgstr "<b>Testado</b>"
+
+#: ../../Jokosher/Jokosher.glade.h:23
+msgid ""
+"<b>To find out more, visit:</b>\n"
+"http://www.jokosher.org/contribute"
+msgstr ""
+"<b>Por trovas pli, vizitu:</b>\n"
+"http://www.jokosher.org/contribute"
+
+#: ../../Jokosher/Jokosher.glade.h:25
+msgid "Add Instrument"
+msgstr "Aldoni instrumento"
+
+#: ../../Jokosher/Jokosher.glade.h:26
+msgid "Add an extension"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:27
+msgid "Add an instrument"
+msgstr "Aldoni instrumento"
+
+#: ../../Jokosher/Jokosher.glade.h:28
+msgid "Audio production made simple."
+msgstr "Muzikproduktado simpligas."
+
+#: ../../Jokosher/Jokosher.glade.h:29
+msgid "Author"
+msgstr "Aŭtoro"
+
+#: ../../Jokosher/Jokosher.glade.h:30
+msgid "Browse for an Existing Project"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:31
+msgid "Change Instrument Type"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:32
+msgid "Choose one or more instruments to add to your project."
+msgstr "Elektu instrumentojn por aldoni je via projekto."
+
+#: ../../Jokosher/Jokosher.glade.h:33
+msgid "Configure Instrument Effects"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:34
+msgid "Contributing to Jokosher"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:35
+msgid "Create a New Project"
+msgstr "Kreu Novan Projekton"
+
+#: ../../Jokosher/Jokosher.glade.h:36
+msgid "Device"
+msgstr "Aparato"
+
+#: ../../Jokosher/Jokosher.glade.h:37
+msgid "Don't open anything"
+msgstr "Malfermu nenion"
+
+#: ../../Jokosher/Jokosher.glade.h:38
+msgid "Don't show this on start-up"
+msgstr "Ne vidigu ĉi tion dum ekado"
+
+#: ../../Jokosher/Jokosher.glade.h:39
+msgid "Drawing icons, images and other art."
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:40
+msgid ""
+"Enter a name for your project and select a folder to store the project in:"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:41
+msgid "Folder"
+msgstr "Dosierujo"
+
+#: ../../Jokosher/Jokosher.glade.h:42
+msgid "General"
+msgstr "Ĝenerala"
+
+#: ../../Jokosher/Jokosher.glade.h:43
+msgid "Instrument Connections"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:44
+msgid ""
+"Jokosher must be restarted in\n"
+"order for changes to take effect."
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:46
+msgid "Mixing"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:47
+msgid "Mixing Project"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:48 ../../Jokosher/NewProjectDialog.py:72
+msgid "New Project"
+msgstr "Nova projekto"
+
+#: ../../Jokosher/Jokosher.glade.h:49
+msgid "Open Selected Project"
+msgstr "Malfermu elektan projekton"
+
+#: ../../Jokosher/Jokosher.glade.h:50
+msgid "Open most recent project"
+msgstr "Malfermu la plej freŝan projekton"
+
+#: ../../Jokosher/Jokosher.glade.h:51
+msgid "Output Format"
+msgstr "Eliga formato"
+
+#: ../../Jokosher/Jokosher.glade.h:52
+msgid "Playback"
+msgstr "Ludado"
+
+#: ../../Jokosher/Jokosher.glade.h:53
+msgid "Pre-release Notes"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:54
+msgid "Preferences"
+msgstr "Preferoj"
+
+#: ../../Jokosher/Jokosher.glade.h:55
+msgid "Presets"
+msgstr "Antaŭsetaĵoj"
+
+#: ../../Jokosher/Jokosher.glade.h:56
+msgid "Preview"
+msgstr "Antaŭrigardo"
+
+#: ../../Jokosher/Jokosher.glade.h:57
+msgid "Project Name"
+msgstr "Projekta Nomo"
+
+#: ../../Jokosher/Jokosher.glade.h:58
+msgid "Recent Projects"
+msgstr "Freŝprojektoj"
+
+#: ../../Jokosher/Jokosher.glade.h:59
+msgid "Recording"
+msgstr "Rekordado"
+
+#: ../../Jokosher/Jokosher.glade.h:60
+msgid "Redo"
+msgstr "Refaru"
+
+#: ../../Jokosher/Jokosher.glade.h:61
+msgid "Remove curently selected extension"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:62
+msgid "Sample Format"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:63
+msgid "Sample Rate (Hz)"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:64
+msgid "Save Files As"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:65
+msgid "Search:"
+msgstr "Serĉu:"
+
+#: ../../Jokosher/Jokosher.glade.h:66
+msgid "Select A Folder"
+msgstr "Elektu dosieron"
+
+#: ../../Jokosher/Jokosher.glade.h:67
+msgid "Select an effect"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:68
+msgid "Select an effect to add to the instrument"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:69
+msgid "Select an instrument, then click here to begin recording"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:70
+msgid "Settings"
+msgstr "Agordo"
+
+#: ../../Jokosher/Jokosher.glade.h:71
+msgid "Show as Bars, Beats, Ticks"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:72
+msgid "Show as Hours, Minutes, Seconds"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:73
+msgid "Show welcome dialog"
+msgstr "Vidigu ekadan dialogon"
+
+#: ../../Jokosher/Jokosher.glade.h:74
+msgid "Testing Jokosher, and submitting bugs."
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:75
+msgid "Time Format"
+msgstr "Hora Formato"
+
+#: ../../Jokosher/Jokosher.glade.h:76
+msgid "Undo"
+msgstr "Malfari"
+
+#: ../../Jokosher/Jokosher.glade.h:77
+msgid ""
+"Use the combo boxes below to select which input is used with which instrument"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:78
+msgid ""
+"Wave\n"
+"FLAC\n"
+"Ogg Vorbis"
+msgstr ""
+"Wave\n"
+"FLAC\n"
+"Ogg Vorbis"
+
+#: ../../Jokosher/Jokosher.glade.h:81
+msgid "Welcome to Jokosher!"
+msgstr "Bonvenon al Jokosher!"
+
+#: ../../Jokosher/Jokosher.glade.h:82
+msgid "Workspaces"
+msgstr "Laborspacoj"
+
+#: ../../Jokosher/Jokosher.glade.h:83
+msgid "Writing code and features in Python."
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:84
+msgid "Writing simple to read documentation."
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:85
+msgid "_Edit"
+msgstr "_Redaktu"
+
+#: ../../Jokosher/Jokosher.glade.h:86
+msgid "_Extensions"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:87
+msgid "_File"
+msgstr "_Dosiero"
+
+#: ../../Jokosher/Jokosher.glade.h:88
+msgid "_Help"
+msgstr "_Helpo"
+
+#: ../../Jokosher/Jokosher.glade.h:89
+msgid "_Manage Extensions"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:90
+msgid "_Mixdown Project"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:91
+msgid "_Project"
+msgstr "_Projekto"
+
+#: ../../Jokosher/Jokosher.glade.h:92
+msgid "foo"
+msgstr ""
+
+#: ../../Jokosher/Jokosher.glade.h:93
+msgid "gtk-clear"
+msgstr ""
+
+#: ../../Jokosher/AddInstrumentDialog.py:48
+msgid "Change Instrument type"
+msgstr ""
+
+#: ../../Jokosher/AddInstrumentDialog.py:50
+#, python-format
+msgid "Choose the new instrument type for %s"
+msgstr ""
+
+#: ../../Jokosher/CompactMixView.py:105
+msgid "<b>Instruments Not Shown:</b>"
+msgstr "<b>Malvida Instrumentoj:</b>"
+
+#: ../../Jokosher/EventLaneViewer.py:182
+msgid "Import Audio File..."
+msgstr ""
+
+#: ../../Jokosher/EventLaneViewer.py:184
+msgid "Paste"
+msgstr "Enmetu"
+
+#: ../../Jokosher/EventLaneViewer.py:185 ../../Jokosher/EventViewer.py:523
+msgid "Delete"
+msgstr "Forĵetu"
+
+#: ../../Jokosher/EventLaneViewer.py:222
+msgid "<b>Right-click</b> for more options."
+msgstr ""
+
+#: ../../Jokosher/EventLaneViewer.py:249
+msgid "Copy file to project"
+msgstr ""
+
+#: ../../Jokosher/EventLaneViewer.py:254
+msgid "Import file..."
+msgstr ""
+
+#: ../../Jokosher/EventViewer.py:105
+msgid "Trim"
+msgstr "Stuci"
+
+#: ../../Jokosher/EventViewer.py:109
+msgid "Delete Fade Points"
+msgstr ""
+
+#: ../../Jokosher/EventViewer.py:113
+msgid "Snap To Fade Points"
+msgstr ""
+
+#: ../../Jokosher/EventViewer.py:265
+#, python-format
+msgid "Loading (%d%%)..."
+msgstr "Alŝutado (%d%%)..."
+
+#: ../../Jokosher/EventViewer.py:371
+msgid ""
+"To <b>Split, Double-Click</b> the wave - To <b>Select, Shift-Click</b> and "
+"drag the mouse"
+msgstr ""
+
+#: ../../Jokosher/EventViewer.py:385
+msgid ""
+"<b>NOTE</b>: The volume sliders in this pre-release version of Jokosher do "
+"not affect the audio."
+msgstr ""
+
+#: ../../Jokosher/EventViewer.py:479
+msgid ""
+"<b>Click</b> the buttons below the selection to do something to that portion "
+"of audio."
+msgstr ""
+
+#: ../../Jokosher/EventViewer.py:519
+msgid "Split"
+msgstr "Dividi"
+
+#: ../../Jokosher/EventViewer.py:521
+msgid "Cut"
+msgstr "Eltondu"
+
+#: ../../Jokosher/EventViewer.py:522
+msgid "Copy"
+msgstr "Kopiu"
+
+#: ../../Jokosher/EventViewer.py:678
+#, python-format
+msgid ""
+"%s\n"
+"\n"
+"File is corrupt, not an audio file, or the associated plugin is not installed"
+msgstr ""
+
+#: ../../Jokosher/ExtensionManagerDialog.py:56
+msgid "Choose a Jokosher Extension file"
+msgstr ""
+
+#: ../../Jokosher/ExtensionManagerDialog.py:61
+msgid "Jokosher Extension Files (*.py *.egg)"
+msgstr ""
+
+#: ../../Jokosher/Extension.py:44
+msgid "This is a Jokosher extension; it is not meant to be run directly."
+msgstr ""
+
+#: ../../Jokosher/Extension.py:45
+#, python-format
+msgid ""
+"To install it, move it to the directory %s\n"
+"and run Jokosher."
+msgstr ""
+
+#: ../../Jokosher/Extension.py:48
+msgid ""
+"This is a Jokosher extension, which needs to be installed. Would you like to "
+"install it?"
+msgstr ""
+
+#: ../../Jokosher/Extension.py:50
+msgid "Install"
+msgstr ""
+
+#: ../../Jokosher/Extension.py:59
+#, python-format
+msgid ""
+"You already have a extension with the name %s installed; would you like to "
+"replace it?"
+msgstr ""
+
+#: ../../Jokosher/Extension.py:62
+msgid "Replace"
+msgstr ""
+
+#: ../../Jokosher/Extension.py:75
+msgid "Your new extension is now available in Jokosher!"
+msgstr ""
+
+#: ../../Jokosher/InstrumentConnectionsDialog.py:41
+msgid "There are no instruments to connect"
+msgstr ""
+
+#: ../../Jokosher/InstrumentViewer.py:127 ../../Jokosher/MixerStrip.py:72
+msgid "Enable this instrument for recording"
+msgstr ""
+
+#: ../../Jokosher/InstrumentViewer.py:133
+msgid "Mute - silence this instrument"
+msgstr ""
+
+#: ../../Jokosher/InstrumentViewer.py:140 ../../Jokosher/MixerStrip.py:84
+msgid "Solo - silence all other instruments"
+msgstr ""
+
+#: ../../Jokosher/InstrumentViewer.py:147
+msgid "Instrument Effects"
+msgstr ""
+
+#: ../../Jokosher/InstrumentViewer.py:282 ../../Jokosher/MixerStrip.py:146
+msgid "Muted"
+msgstr ""
+
+#: ../../Jokosher/InstrumentViewer.py:285 ../../Jokosher/MixerStrip.py:149
+msgid "Unmuted"
+msgstr ""
+
+#: ../../Jokosher/InstrumentViewer.py:354
+msgid "Instrument Effects..."
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:295
+#, python-format
+msgid ""
+"The instruments '%s' and '%s' both have the same input selected (%s). Please "
+"either disarm one, or connect it to a different input through 'Project -> "
+"Instrument Connections'"
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:319
+msgid ""
+"No instruments are armed for recording. You need to arm an instrument before "
+"you can begin recording."
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:351
+msgid ""
+"No channels capable of recording have been found, please attach a device and "
+"try again."
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:353
+msgid ""
+"Your sound card isn't capable of recording from multiple sources at the same "
+"time. Please disarm all but one instrument."
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:431
+msgid "Mixdown Project"
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:434
+msgid "Save as file type:"
+msgstr "Surdiskigi la dosiero kiel:"
+
+#: ../../Jokosher/JokosherApp.py:469
+#, python-format
+msgid "Mixing project to file: %s"
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:484
+msgid "Preparing to mixdown project"
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:490
+#, python-format
+msgid "%d of %d seconds completed"
+msgstr "%d de %d sekundo kompleta"
+
+#: ../../Jokosher/JokosherApp.py:546
+msgid "Choose a Jokosher project file"
+msgstr "Elektu projektan dosieron de Jokosher"
+
+#: ../../Jokosher/JokosherApp.py:552
+msgid "All Files"
+msgstr "Ĉiom dosieroj"
+
+#: ../../Jokosher/JokosherApp.py:556
+msgid "Jokosher Project File (*.jokosher)"
+msgstr "Projecta Dosiero de Jokosher (*.jokosher)"
+
+#: ../../Jokosher/JokosherApp.py:593
+msgid "Choose a location to save the project"
+msgstr "Electu surdiskigan lokon por la projekta"
+
+#: ../../Jokosher/JokosherApp.py:629
+#, python-format
+msgid ""
+"<span size='large' weight='bold'>Save changes to project \"%s\" before "
+"closing?</span>\n"
+"\n"
+"Your changes will be lost if you don't save them."
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:638
+#, fuzzy
+msgid "Close _Without Saving"
+msgstr "Fermu _Sen Surdiskigado"
+
+#: ../../Jokosher/JokosherApp.py:683
+#, python-format
+msgid "*%s - Jokosher"
+msgstr "*%s - Jokosher"
+
+#: ../../Jokosher/JokosherApp.py:685
+#, python-format
+msgid "%s - Jokosher"
+msgstr "%s - Jokosher"
+
+#: ../../Jokosher/JokosherApp.py:891
+msgid "Jokosher"
+msgstr "Jokosher"
+
+#: ../../Jokosher/JokosherApp.py:996
+msgid "The project references non-existant files:\n"
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:1000
+msgid ""
+"\n"
+"The project references non-existant images:\n"
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:1008
+#, python-format
+msgid ""
+"%s\n"
+" Invalid or corrupt project file, will not open."
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:1034
+msgid "You must have Gstreamer version 0.10.9 or higher.\n"
+msgstr "Jokosher bezonas versio 0.10.9 aŭ pli bona de Gstreamer.\n"
+
+#: ../../Jokosher/JokosherApp.py:1042
+msgid "You must have Gstreamer plugin gnonlin version 0.10.4.2 or later.\n"
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:1044
+msgid "Gstreamer plugin gnonlin is not installed."
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:1045
+msgid ""
+"\n"
+"See http://jokosher.org/trac/wiki/GettingJokosher for more details.\n"
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:1048
+msgid ""
+"You must have the Gstreamer plugin packs gst-plugins-base and gst-plugins-"
+"good installed.\n"
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:1054
+#, python-format
+msgid ""
+"<big>Some functionality will not work correctly or at all.</big>\n"
+"\n"
+"%s"
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:1075
+msgid ""
+"<big>Notes about this release</big>\n"
+"\n"
+"This version of Jokosher (0.1) is a pre-release version, and is infact, our "
+"very first release. As such, you may encounter some bugs and functionality "
+"that is not present."
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:1099
+#, python-format
+msgid "The URI scheme '%s' is either invalid or not supported."
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:1101
+#, python-format
+msgid "Unable to unzip the project file %s"
+msgstr "Ne povu malkunpreni la projektan dosieron %s"
+
+#: ../../Jokosher/JokosherApp.py:1103
+#, python-format
+msgid "The project file was created with version \"%s\" of Jokosher.\n"
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:1104
+#, python-format
+msgid "Projects from version \"%s\" are incompatible with this release.\n"
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:1106
+#, python-format
+msgid ""
+"The project:\n"
+"%s\n"
+"\n"
+"does not exist.\n"
+msgstr ""
+
+#: ../../Jokosher/JokosherApp.py:1108
+msgid "The project file could not be opened.\n"
+msgstr ""
+
+#: ../../Jokosher/MasterMixerStrip.py:28
+msgid "Master Volume"
+msgstr "Mastra laŭteco"
+
+#: ../../Jokosher/MixerStrip.py:36
+msgid "Minimize instrument"
+msgstr ""
+
+#: ../../Jokosher/MixerStrip.py:43
+msgid "L"
+msgstr ""
+
+#: ../../Jokosher/MixerStrip.py:44
+msgid "R"
+msgstr ""
+
+#: ../../Jokosher/NewProjectDialog.py:76
+msgid "Unknown Author"
+msgstr "Nekonatan Aŭtoron"
+
+#: ../../Jokosher/NewProjectDialog.py:89
+msgid "Could not initialize project."
+msgstr "Ne povu komencigi la projekton."
+
+#: ../../Jokosher/NewProjectDialog.py:91
+msgid ""
+"A file or folder with this name already exists. Please choose a different "
+"project name and try again."
+msgstr ""
+
+#: ../../Jokosher/NewProjectDialog.py:93
+msgid "The file or folder location is write-protected."
+msgstr ""
+
+#: ../../Jokosher/NewProjectDialog.py:95
+msgid "Invalid name or author."
+msgstr ""
+
+#: ../../Jokosher/NewProjectDialog.py:97
+msgid "The URI scheme given is either invalid or not supported"
+msgstr ""
+
+#: ../../Jokosher/NewProjectDialog.py:104
+#, python-format
+msgid ""
+"Unable to create project.\n"
+"\n"
+"%s"
+msgstr ""
+"Ne povu krei la projekton.\n"
+"\n"
+"%s"
+
+#: ../../Jokosher/VUWidget.py:66
+msgid "<b>Drag</b> the <b>slider</b> to alter volume levels"
+msgstr ""
+
+#: ../../Jokosher/VUWidget.py:174
+#, python-format
+msgid "Volume: %.2f"
+msgstr "Volumeno: %.2f"
+
+#: i18n.instr.h:1
+msgid "Acoustic Guitar"
+msgstr ""
+
+#: i18n.instr.h:2
+msgid "Audio File"
+msgstr "Sondosiero"
+
+#: i18n.instr.h:3
+msgid "Bass Drum"
+msgstr "Bastamburo"
+
+#: i18n.instr.h:4
+msgid "Bass Guitar"
+msgstr "Basgitaro"
+
+#: i18n.instr.h:5
+msgid "Cello"
+msgstr "Violonĉelo"
+
+#: i18n.instr.h:6
+msgid "Cymbal"
+msgstr "Cimbalo"
+
+#: i18n.instr.h:7
+msgid "Drum Kit"
+msgstr "Drumo"
+
+#: i18n.instr.h:8
+msgid "Effect"
+msgstr "Efekto"
+
+#: i18n.instr.h:9
+msgid "Electric Guitar"
+msgstr "Elektra Gitaro"
+
+#: i18n.instr.h:10
+msgid "Harmonica"
+msgstr ""
+
+#: i18n.instr.h:11
+msgid "Keyboard"
+msgstr "Klavaro"
+
+#: i18n.instr.h:12
+msgid "Other"
+msgstr "Alia"
+
+#: i18n.instr.h:13
+msgid "Saxophone"
+msgstr ""
+
+#: i18n.instr.h:14
+msgid "Snare"
+msgstr ""
+
+#: i18n.instr.h:15
+msgid "Tom Tom"
+msgstr ""
+
+#: i18n.instr.h:16
+msgid "Trumpet"
+msgstr ""
+
+#: i18n.instr.h:17
+msgid "Violin"
+msgstr ""
+
+#: i18n.instr.h:18
+msgid "Vocal"
+msgstr "Kantado"
