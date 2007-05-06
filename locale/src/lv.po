@@ -8,13 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jokosher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2007-02-09 12:41-0500\n"
+"POT-Creation-Date: 2007-05-06 09:37-0400\n"
 "PO-Revision-Date: 2006-11-14 14:38+0000\n"
 "Last-Translator: Pecisk <pecisk@gmail.com>\n"
 "Language-Team: Latvian <lv@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"X-Rosetta-Export-Date: 2007-02-12 21:28+0000\n"
 
 #: ../../Jokosher/Jokosher.glade.h:1
 msgid "<b>Active effects for: </b>"
@@ -413,7 +414,7 @@ msgstr "Klausīties šos efektus"
 msgid "Manage instrument recording inputs"
 msgstr "Pārvaldīt instrumentu ierakstīšanas ievadus"
 
-#: ../../Jokosher/Jokosher.glade.h:145 ../../Jokosher/JokosherApp.py:615
+#: ../../Jokosher/Jokosher.glade.h:145 ../../Jokosher/JokosherApp.py:659
 msgid "Mixdown Project"
 msgstr "Miksēt projektu"
 
@@ -706,7 +707,7 @@ msgstr ""
 msgid "_Manage Extensions"
 msgstr "_Pārvaldīt paplašinājumus"
 
-#: ../../Jokosher/Jokosher.glade.h:218 ../../Jokosher/JokosherApp.py:1867
+#: ../../Jokosher/Jokosher.glade.h:218 ../../Jokosher/JokosherApp.py:1917
 msgid "_Mixdown Project"
 msgstr "_Projekta miksēšana"
 
@@ -755,67 +756,67 @@ msgstr ""
 msgid "Choose the new instrument type for %s"
 msgstr "Izvēlieties jaunu instrumenta tipu %s"
 
-#: ../../Jokosher/CompactMixView.py:120
+#: ../../Jokosher/CompactMixView.py:69
 msgid "<b>Instruments Not Shown:</b>"
 msgstr "<b>Neparādītie instrumenti:</b>"
 
-#: ../../Jokosher/Event.py:625
+#: ../../Jokosher/Event.py:617
 #, python-format
 msgid "%(title)s by %(artist)s"
 msgstr ""
 
-#: ../../Jokosher/EventLaneViewer.py:226
+#: ../../Jokosher/EventLaneViewer.py:229
 msgid "_Add Audio File..."
 msgstr ""
 
-#: ../../Jokosher/EventLaneViewer.py:228
+#: ../../Jokosher/EventLaneViewer.py:231
 msgid "_Paste"
 msgstr ""
 
-#: ../../Jokosher/EventLaneViewer.py:229 ../../Jokosher/EventViewer.py:813
-#: ../../Jokosher/InstrumentEffectsDialog.py:413
+#: ../../Jokosher/EventLaneViewer.py:232 ../../Jokosher/EventViewer.py:862
+#: ../../Jokosher/InstrumentEffectsDialog.py:410
 msgid "_Delete"
 msgstr ""
 
-#: ../../Jokosher/EventLaneViewer.py:289
+#: ../../Jokosher/EventLaneViewer.py:292
 msgid "<b>Right-click</b> for more options."
 msgstr "<b>Labais klikšķis</b>, lai iegūtu vairāk opcijas"
 
-#: ../../Jokosher/EventViewer.py:139
+#: ../../Jokosher/EventViewer.py:143
 msgid "Trim"
 msgstr "Apgriezt"
 
-#: ../../Jokosher/EventViewer.py:150
+#: ../../Jokosher/EventViewer.py:154
 msgid "Delete Fade Points"
 msgstr "Dzēst skaļuma punktus"
 
-#: ../../Jokosher/EventViewer.py:158
+#: ../../Jokosher/EventViewer.py:162
 msgid "Snap To Fade Points"
 msgstr "Aizsniegt līdz skaļuma punktiem"
 
-#: ../../Jokosher/EventViewer.py:393
+#: ../../Jokosher/EventViewer.py:402
 msgid "Downloading..."
 msgstr ""
 
-#: ../../Jokosher/EventViewer.py:395
+#: ../../Jokosher/EventViewer.py:404
 msgid "Loading..."
 msgstr ""
 
-#: ../../Jokosher/EventViewer.py:399
+#: ../../Jokosher/EventViewer.py:408
 #, python-format
 msgid "Downloading (%d%%)..."
 msgstr ""
 
-#: ../../Jokosher/EventViewer.py:401
+#: ../../Jokosher/EventViewer.py:410
 #, python-format
 msgid "Loading (%d%%)..."
 msgstr "Ielādējam (%d%%)..."
 
-#: ../../Jokosher/EventViewer.py:404
+#: ../../Jokosher/EventViewer.py:421
 msgid "Recording..."
 msgstr ""
 
-#: ../../Jokosher/EventViewer.py:446
+#: ../../Jokosher/EventViewer.py:465
 msgid ""
 "To <b>Split, Double-Click</b> the wave - To <b>Select, Shift-Click</b> and "
 "drag the mouse"
@@ -823,7 +824,11 @@ msgstr ""
 "Lai <b>Dalītu, dubultklikšķis</b> uz vilni - lai <b>izvēlētos, klikšķis kopā "
 "ar Shift</b> un vilkt ar peli"
 
-#: ../../Jokosher/EventViewer.py:568
+#: ../../Jokosher/EventViewer.py:479
+msgid "<b>Drag</b> the red sliders to modify the volume fade."
+msgstr ""
+
+#: ../../Jokosher/EventViewer.py:593
 msgid ""
 "<b>Click</b> the buttons below the selection to do something to that portion "
 "of audio."
@@ -831,38 +836,38 @@ msgstr ""
 "<b>Klikšķiniet</b> uz pogām zem izvēlnes, lai kaut ko paveiktu ar šo audio "
 "daļu."
 
-#: ../../Jokosher/EventViewer.py:809
+#: ../../Jokosher/EventViewer.py:858
 msgid "_Split"
 msgstr ""
 
-#: ../../Jokosher/EventViewer.py:811
+#: ../../Jokosher/EventViewer.py:860
 msgid "Cu_t"
 msgstr ""
 
-#: ../../Jokosher/EventViewer.py:812
+#: ../../Jokosher/EventViewer.py:861
 msgid "_Copy"
 msgstr ""
 
-#: ../../Jokosher/EventViewer.py:1051
+#: ../../Jokosher/EventViewer.py:1107
 msgid "Error loading file:"
 msgstr ""
 
-#: ../../Jokosher/EventViewer.py:1052
+#: ../../Jokosher/EventViewer.py:1108
 msgid ""
 "Please make sure the file exists, and the appropriate plugin is installed."
 msgstr ""
 
-#: ../../Jokosher/EventViewer.py:1269
+#: ../../Jokosher/EventViewer.py:1325
 #, python-format
 msgid ""
 "Event, %(name)s, %(dur)0.2f seconds long, starting at %(start)0.2f seconds."
 msgstr ""
 
-#: ../../Jokosher/Extension.py:49
+#: ../../Jokosher/Extension.py:50
 msgid "This is a Jokosher extension; it is not meant to be run directly."
 msgstr "Šis ir Jokosher paplašinājums; to nav domāts palaist pa tiešo."
 
-#: ../../Jokosher/Extension.py:50
+#: ../../Jokosher/Extension.py:51
 #, python-format
 msgid ""
 "To install it, move it to the directory %s\n"
@@ -871,7 +876,7 @@ msgstr ""
 "Lai uzstādītu to, pārvietojiet to uz direktoriju %s\n"
 "un palaižiet Jokosher."
 
-#: ../../Jokosher/Extension.py:53
+#: ../../Jokosher/Extension.py:54
 msgid ""
 "This is a Jokosher extension, which needs to be installed. Would you like to "
 "install it?"
@@ -879,11 +884,11 @@ msgstr ""
 "Šis ir Jokosher paplašinājums, kuru vajag uzstādīt. Vai jūs vēlaties to "
 "uzstādīt?"
 
-#: ../../Jokosher/Extension.py:55
+#: ../../Jokosher/Extension.py:56
 msgid "Install"
 msgstr "Uzstādīt"
 
-#: ../../Jokosher/Extension.py:65
+#: ../../Jokosher/Extension.py:66
 #, python-format
 msgid ""
 "You already have a extension with the name %s installed; would you like to "
@@ -892,11 +897,11 @@ msgstr ""
 "Jums jau ir uzstādīts paplašinājums ar nosaukumu '%s'; vai jūs vēlaties to "
 "aizvietot?"
 
-#: ../../Jokosher/Extension.py:68
+#: ../../Jokosher/Extension.py:69
 msgid "Replace"
 msgstr "Aizvietot"
 
-#: ../../Jokosher/Extension.py:81
+#: ../../Jokosher/Extension.py:82
 msgid "Your new extension is now available in Jokosher!"
 msgstr "Jūsu jaunais paplašinājums ir tagad pieejams Jokosher!"
 
@@ -921,71 +926,71 @@ msgid ""
 "An error occurred when trying to launch the preferences for the extension"
 msgstr "Parādījās kļūda mēģinot atvērt paplašinājuma preferences"
 
-#: ../../Jokosher/Globals.py:434
+#: ../../Jokosher/Globals.py:435
 msgid "Broken"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:435
+#: ../../Jokosher/Globals.py:436
 msgid "Unclassified"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:436
+#: ../../Jokosher/Globals.py:437
 msgid "Amplifiers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:437
+#: ../../Jokosher/Globals.py:438
 msgid "Chorus"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:438
+#: ../../Jokosher/Globals.py:439
 msgid "Compressors"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:439
+#: ../../Jokosher/Globals.py:440
 msgid "Delays"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:440
+#: ../../Jokosher/Globals.py:441
 msgid "Distortions"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:441
+#: ../../Jokosher/Globals.py:442
 msgid "Equalizers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:442
+#: ../../Jokosher/Globals.py:443
 msgid "Filters"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:443
+#: ../../Jokosher/Globals.py:444
 msgid "Flangers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:444
+#: ../../Jokosher/Globals.py:445
 msgid "Miscellaneous"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:445
+#: ../../Jokosher/Globals.py:446
 msgid "Modulators"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:446
+#: ../../Jokosher/Globals.py:447
 msgid "Oscillators"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:447
+#: ../../Jokosher/Globals.py:448
 msgid "Phasers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:448
+#: ../../Jokosher/Globals.py:449
 msgid "Reverbs"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:449
+#: ../../Jokosher/Globals.py:450
 msgid "Simulators"
 msgstr ""
 
-#: ../../Jokosher/Instrument.py:534
+#: ../../Jokosher/Instrument.py:463
 msgid "Recorded audio"
 msgstr ""
 
@@ -1016,27 +1021,27 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:410
+#: ../../Jokosher/InstrumentEffectsDialog.py:407
 msgid "_Move up..."
 msgstr ""
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:411
+#: ../../Jokosher/InstrumentEffectsDialog.py:408
 msgid "M_ove down..."
 msgstr ""
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:414
+#: ../../Jokosher/InstrumentEffectsDialog.py:411
 msgid "_Settings"
 msgstr ""
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:455
+#: ../../Jokosher/InstrumentEffectsDialog.py:452
 msgid "_Activate effect"
 msgstr ""
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:637
+#: ../../Jokosher/InstrumentEffectsDialog.py:634
 msgid "Effect Settings"
 msgstr "Efekta uzstādījumi"
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:673
+#: ../../Jokosher/InstrumentEffectsDialog.py:668
 msgid "-parameter not readable-"
 msgstr ""
 
@@ -1076,7 +1081,7 @@ msgstr "Pašreiz strādājam ierakstīšanas darba laukā"
 msgid "Currently working in the Mixing workspace"
 msgstr "Pašreiz strādājat miksēšanas darba virsmā"
 
-#: ../../Jokosher/JokosherApp.py:416
+#: ../../Jokosher/JokosherApp.py:445
 #, python-format
 msgid ""
 "<big>Couldn't launch the jokosher website automatically.</big>\n"
@@ -1084,7 +1089,7 @@ msgid ""
 "Please visit %s to access it."
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:427
+#: ../../Jokosher/JokosherApp.py:456
 #, python-format
 msgid ""
 "<big>Couldn't launch the launchpad website automatically.</big>\n"
@@ -1092,7 +1097,7 @@ msgid ""
 "Please visit %s to access it."
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:459
+#: ../../Jokosher/JokosherApp.py:488
 #, python-format
 msgid ""
 "The instruments '%(name1)s' and '%(name2)s' both have the same input "
@@ -1100,7 +1105,7 @@ msgid ""
 "input through 'Project -> Recording Inputs'"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:500
+#: ../../Jokosher/JokosherApp.py:529
 msgid ""
 "No channels capable of recording have been found, please attach a device and "
 "try again."
@@ -1108,7 +1113,7 @@ msgstr ""
 "Netika atrasti kanāli, caur kuriem varētu veikt ierakstu. Lūdzu pievienojiet "
 "iekārtu un provējiet vēlreiz."
 
-#: ../../Jokosher/JokosherApp.py:502
+#: ../../Jokosher/JokosherApp.py:531
 msgid ""
 "Your sound card isn't capable of recording from multiple sources at the same "
 "time. Please disarm all but one instrument."
@@ -1116,7 +1121,7 @@ msgstr ""
 "Jūsu skaņas karte nav spējīga ierakstīt no vairākiem avotiem vienlaicīgi. "
 "Lūdzu atstājiet sagatavotu tikai vienu instrumentu."
 
-#: ../../Jokosher/JokosherApp.py:504
+#: ../../Jokosher/JokosherApp.py:533
 msgid ""
 "You require the GStreamer channel splitting element to be able to record "
 "from multiple input devices. This can be downloaded from http://www.jokosher."
@@ -1126,36 +1131,36 @@ msgstr ""
 "GStreamer kanālu dalītāja elements. Tas var tikt lejupielādēts no http://www."
 "jokosher.org/download"
 
-#: ../../Jokosher/JokosherApp.py:621 ../../Jokosher/MixdownProfiles.py:285
+#: ../../Jokosher/JokosherApp.py:665 ../../Jokosher/MixdownProfiles.py:287
 msgid "Save as file type:"
 msgstr "Saglabāt kā faila tipu:"
 
-#: ../../Jokosher/JokosherApp.py:660
+#: ../../Jokosher/JokosherApp.py:704
 msgid "Preparing to mixdown project"
 msgstr "Sagatavoties miksēt projektu"
 
-#: ../../Jokosher/JokosherApp.py:666
+#: ../../Jokosher/JokosherApp.py:710
 #, python-format
 msgid "%(progress)d of %(total)d seconds completed"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:765
+#: ../../Jokosher/JokosherApp.py:809
 msgid "Choose a Jokosher project file"
 msgstr "Izvēlieties Jokosher projekta failu"
 
-#: ../../Jokosher/JokosherApp.py:771
+#: ../../Jokosher/JokosherApp.py:815
 msgid "All Files"
 msgstr "Visi faili"
 
-#: ../../Jokosher/JokosherApp.py:775
+#: ../../Jokosher/JokosherApp.py:819
 msgid "Jokosher Project File (*.jokosher)"
 msgstr "Jokosher projekta fails (*.jokosher)"
 
-#: ../../Jokosher/JokosherApp.py:825
+#: ../../Jokosher/JokosherApp.py:869
 msgid "Choose a location to save the project"
 msgstr "Izvēlieties lokāciju projekta saglabāšanai"
 
-#: ../../Jokosher/JokosherApp.py:883
+#: ../../Jokosher/JokosherApp.py:927
 #, python-format
 msgid ""
 "<span size='large' weight='bold'>Save changes to project \"%s\" before "
@@ -1168,48 +1173,48 @@ msgstr ""
 "\n"
 "Jūsu izmaiņas tiks zaudētas, ja jūs to nesaglabāsiet."
 
-#: ../../Jokosher/JokosherApp.py:892
+#: ../../Jokosher/JokosherApp.py:936
 msgid "Close _Without Saving"
 msgstr "Aizvērt _bez saglabāšanas"
 
-#: ../../Jokosher/JokosherApp.py:995
+#: ../../Jokosher/JokosherApp.py:1038
 #, python-format
 msgid "Mixing project to file: %s"
 msgstr "Miksēt projektu uz failu: %s"
 
-#: ../../Jokosher/JokosherApp.py:1009
+#: ../../Jokosher/JokosherApp.py:1052
 #, python-format
 msgid "*%s - Jokosher"
 msgstr "*%s - Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:1011
+#: ../../Jokosher/JokosherApp.py:1054
 #, python-format
 msgid "%s - Jokosher"
 msgstr "%s - Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:1014
+#: ../../Jokosher/JokosherApp.py:1057
 msgid "Argh! Something went wrong and a serious error occurred:"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1015
+#: ../../Jokosher/JokosherApp.py:1058 ../../Jokosher/JokosherApp.py:1748
 msgid ""
 "It is recommended that you report this to the Jokosher developers or get "
 "help at http://www.jokosher.org/forums/"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1096
+#: ../../Jokosher/JokosherApp.py:1139
 msgid "Clear the list of recent projects"
 msgstr "Attīrīt jaunāko projektu sarakstu"
 
-#: ../../Jokosher/JokosherApp.py:1340
+#: ../../Jokosher/JokosherApp.py:1383
 msgid "Jokosher"
 msgstr "Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:1501
+#: ../../Jokosher/JokosherApp.py:1548
 msgid "The project references non-existant files:\n"
 msgstr "Projekts norāda uz neeksistējošiem failiem:\n"
 
-#: ../../Jokosher/JokosherApp.py:1505
+#: ../../Jokosher/JokosherApp.py:1552
 msgid ""
 "\n"
 "The project references non-existant images:\n"
@@ -1217,7 +1222,7 @@ msgstr ""
 "\n"
 "Projekts norāda uz neeksistējošiem attēliem:\n"
 
-#: ../../Jokosher/JokosherApp.py:1513
+#: ../../Jokosher/JokosherApp.py:1560
 #, python-format
 msgid ""
 "%s\n"
@@ -1226,26 +1231,26 @@ msgstr ""
 "%s\n"
 " Nepareizs vai sabojāts projekta fails, tas netiks atvērts."
 
-#: ../../Jokosher/JokosherApp.py:1545
+#: ../../Jokosher/JokosherApp.py:1590
 msgid "You must have Gstreamer version 0.10.9 or higher.\n"
 msgstr "Jums jābūt Gstreamer versijai 0.10.9 un augstākai.\n"
 
-#: ../../Jokosher/JokosherApp.py:1553
+#: ../../Jokosher/JokosherApp.py:1598
 msgid "You must have Gstreamer plugin gnonlin version 0.10.4.2 or later.\n"
 msgstr ""
 "Jums jābūt Gstreamer spraudnim gnonlin versijai 0.10.4.2 vai vēlākai.\n"
 
-#: ../../Jokosher/JokosherApp.py:1555
+#: ../../Jokosher/JokosherApp.py:1600
 msgid "Gstreamer plugin gnonlin is not installed."
 msgstr "Gstreamer spraudnis gnonlin nav uzinstalēts."
 
-#: ../../Jokosher/JokosherApp.py:1556
+#: ../../Jokosher/JokosherApp.py:1601
 msgid ""
 "\n"
 "See http://doc.jokosher.org/Installation for more details.\n"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1559
+#: ../../Jokosher/JokosherApp.py:1604
 msgid ""
 "You must have the Gstreamer plugin packs gst-plugins-base and gst-plugins-"
 "good installed.\n"
@@ -1253,7 +1258,7 @@ msgstr ""
 "Jums jābūt uzstādītām Gstreamer spraudņu pakām gst-plugins-base un gst-"
 "plugins-good.\n"
 
-#: ../../Jokosher/JokosherApp.py:1565
+#: ../../Jokosher/JokosherApp.py:1610
 #, python-format
 msgid ""
 "<big>Some functionality will not work correctly or at all.</big>\n"
@@ -1264,11 +1269,11 @@ msgstr ""
 "\n"
 "%s"
 
-#: ../../Jokosher/JokosherApp.py:1615
+#: ../../Jokosher/JokosherApp.py:1660
 msgid "<big>Couldn't launch the Yelp help browser.</big>"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1628
+#: ../../Jokosher/JokosherApp.py:1673
 #, python-format
 msgid ""
 "<big>Couldn't launch the forums website automatically.</big>\n"
@@ -1276,11 +1281,11 @@ msgid ""
 "Please visit %s to access them."
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1656
+#: ../../Jokosher/JokosherApp.py:1701
 msgid "<b>To find out more, visit:</b>"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1677
+#: ../../Jokosher/JokosherApp.py:1722
 #, python-format
 msgid ""
 "<big>Couldn't launch the contributing website automatically.</big>\n"
@@ -1288,27 +1293,27 @@ msgid ""
 "Please visit %s to access it."
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1693
+#: ../../Jokosher/JokosherApp.py:1738
 #, python-format
 msgid "The URI scheme '%s' is either invalid or not supported."
 msgstr "URI shēma '%s' ir vai nu nepareiza, vai neatbalstīta."
 
-#: ../../Jokosher/JokosherApp.py:1695
+#: ../../Jokosher/JokosherApp.py:1740
 #, python-format
 msgid "Unable to unzip the project file %s"
 msgstr "Nevar atspiest projekta failu %s"
 
-#: ../../Jokosher/JokosherApp.py:1697
+#: ../../Jokosher/JokosherApp.py:1742
 #, python-format
 msgid "The project file was created with version \"%s\" of Jokosher.\n"
 msgstr "Šis projekta fails tika izveidots ar Jokosher versiju \"%s\".\n"
 
-#: ../../Jokosher/JokosherApp.py:1698
+#: ../../Jokosher/JokosherApp.py:1743
 #, python-format
 msgid "Projects from version \"%s\" are incompatible with this release.\n"
 msgstr "Projekti no versijas \"%s\" ir nesavietojami ar šo izlaidumu.\n"
 
-#: ../../Jokosher/JokosherApp.py:1700
+#: ../../Jokosher/JokosherApp.py:1745
 #, python-format
 msgid ""
 "The project:\n"
@@ -1321,23 +1326,23 @@ msgstr ""
 "\n"
 "neekistē.\n"
 
-#: ../../Jokosher/JokosherApp.py:1702
+#: ../../Jokosher/JokosherApp.py:1747 ../../Jokosher/JokosherApp.py:1751
 msgid "The project file could not be opened.\n"
 msgstr "Projekta fails nevarēja tikt atvērts.\n"
 
-#: ../../Jokosher/JokosherApp.py:1781
+#: ../../Jokosher/JokosherApp.py:1830
 msgid "Copy file to project"
 msgstr "Kopēt failu projektā"
 
-#: ../../Jokosher/JokosherApp.py:1786
+#: ../../Jokosher/JokosherApp.py:1835
 msgid "Add Audio File..."
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1850
+#: ../../Jokosher/JokosherApp.py:1900
 msgid "_Mixdown as"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1855
+#: ../../Jokosher/JokosherApp.py:1905
 msgid "Mixdown as"
 msgstr ""
 
@@ -1366,7 +1371,7 @@ msgstr ""
 msgid "Choose a name for this profile"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:156 ../../Jokosher/MixdownProfiles.py:260
+#: ../../Jokosher/MixdownProfiles.py:156 ../../Jokosher/MixdownProfiles.py:262
 msgid "Export file"
 msgstr ""
 
@@ -1374,32 +1379,37 @@ msgstr ""
 msgid "An unspecified MixdownAction"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:249
+#: ../../Jokosher/MixdownProfiles.py:251
 #, python-format
 msgid "Export to %(file)s as %(desc)s"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:279
+#: ../../Jokosher/MixdownProfiles.py:281
 msgid "Export as"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:342
+#: ../../Jokosher/MixdownProfiles.py:369
 #, python-format
 msgid "Run script %s"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:351
+#: ../../Jokosher/MixdownProfiles.py:378
 msgid "Run external script"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:371
+#: ../../Jokosher/MixdownProfiles.py:403
 #, python-format
-msgid "No such script %s"
+msgid "An error occured with the script %s"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:373
+#: ../../Jokosher/MixdownProfiles.py:405
 #, python-format
 msgid "Error in script %s"
+msgstr ""
+
+#: ../../Jokosher/MixdownProfiles.py:408
+#, python-format
+msgid "The script %s does not exist."
 msgstr ""
 
 #: ../../Jokosher/MixerStrip.py:63
@@ -1490,23 +1500,23 @@ msgstr ""
 msgid "Hz"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:132
+#: ../../Jokosher/RecordingView.py:116
 msgid "Zoom the timeline"
 msgstr "Mērogot laika joslu"
 
-#: ../../Jokosher/TimeLine.py:423
+#: ../../Jokosher/TimeLine.py:495
 #, python-format
 msgid "Timeline, %(bars)d bars, %(beats)d beats and %(ticks)d ticks in"
 msgstr ""
 
-#: ../../Jokosher/TimeLine.py:427
+#: ../../Jokosher/TimeLine.py:499
 #, python-format
 msgid ""
 "Timeline, %(hours)d hours, %(mins)d minutes, %(secs)d seconds and %(millis)d "
 "milliseconds in"
 msgstr ""
 
-#: ../../Jokosher/TimeLineBar.py:58 ../../Jokosher/TimeLineBar.py:367
+#: ../../Jokosher/TimeLineBar.py:58 ../../Jokosher/TimeLineBar.py:373
 msgid "Turn click track on"
 msgstr "Ieslēgt ritma celiņu"
 
@@ -1518,7 +1528,7 @@ msgstr "Sitieni minūtē"
 msgid "Time signature"
 msgstr ""
 
-#: ../../Jokosher/TimeLineBar.py:364
+#: ../../Jokosher/TimeLineBar.py:370
 msgid "Turn click track off"
 msgstr "Izslēgt ritma celiņu"
 
@@ -1529,6 +1539,23 @@ msgstr ""
 #: ../../Jokosher/VUWidget.py:140
 msgid "<b>Drag</b> the <b>slider</b> to alter volume levels"
 msgstr "<b>Velciet slīdi</b>, lai izmainītu skaļuma līmeņus"
+
+#: ../../Jokosher/gtkexcepthook.py:13
+msgid ""
+"<big><b>A programming error has been detected during the execution of this "
+"program.</b></big>\n"
+"\n"
+"It probably isn't fatal, but should be reported to the developers "
+"nonetheless."
+msgstr ""
+
+#: ../../Jokosher/gtkexcepthook.py:15
+msgid "Bug Detected"
+msgstr ""
+
+#: ../../Jokosher/gtkexcepthook.py:19
+msgid "Show Details"
+msgstr ""
 
 #: ../../Jokosher/Jokosher:66
 msgid "Print debug output to stdout"
@@ -1627,188 +1654,6 @@ msgid "Vocal"
 msgstr "Vokāls"
 
 #~ msgid ""
-#~ "%s\n"
-#~ "\n"
-#~ "File is corrupt, not an audio file, or the associated plugin is not "
-#~ "installed"
-#~ msgstr ""
-#~ "%s\n"
-#~ "\n"
-#~ "Fails ir bojāts, tas nav audio fails, vai arī asociētais spraudnis nav "
-#~ "instalēts"
-
-#~ msgid "Adjust instrument balance"
-#~ msgstr "Pieskaņot instrumenta balansu"
-
-#~ msgid "Solo - silence all other instruments"
-#~ msgstr "Solo - apklusināt visus citus instrumentus"
-
-#~ msgid "Muted"
-#~ msgstr "Apklusināts"
-
-#~ msgid "Unmuted"
-#~ msgstr "Neapklusināts"
-
-#~ msgid ""
-#~ "The instruments '%s' and '%s' both have the same input selected (%s). "
-#~ "Please either disarm one, or connect it to a different input through "
-#~ "'Project -> Instrument Connections'"
-#~ msgstr ""
-#~ "Instrumentiem '%s' un '%s' ir izvēlēts viens ievads (%s). Lūdzu vai nu "
-#~ "kādu no tiem atslēdziet, vai arī savienojiet ar citu ievadu, izmantojot "
-#~ "'Projekts -> Instrumentu savienojumi'"
-
-#~ msgid "%d of %d seconds completed"
-#~ msgstr "%d no %d sekundēm izpildītas"
-
-#~ msgid ""
-#~ "\n"
-#~ "See http://jokosher.org/trac/wiki/GettingJokosher for more details.\n"
-#~ msgstr ""
-#~ "\n"
-#~ "Skatieties http://jokosher.org/trac/wiki/GettingJokosher pēc vairāk "
-#~ "detaļām.\n"
-
-#~ msgid "<b>Audio Playback Device</b>"
-#~ msgstr "<b>Audio atskaņošanas iekārta</b>"
-
-#~ msgid ""
-#~ "<b>To find out more, visit:</b>\n"
-#~ "http://www.jokosher.org/contribute"
-#~ msgstr ""
-#~ "<b>Lai uzzinātu ko vairāk, skaties:</b>\n"
-#~ "http://www.jokosher.org/contribute"
-
-#~ msgid "Add the selected effect"
-#~ msgstr "Pievienot izvēlēto efektu"
-
-#~ msgid "Change the selected instrument type"
-#~ msgstr "Mainīt izvēlētā instrumenta tipu"
-
-#~ msgid "Contributing to Jokosher"
-#~ msgstr "Dot ieguldījumu Jokosher"
-
-#~ msgid "Don't use these effects"
-#~ msgstr "Nepielietot šos efektus"
-
-#~ msgid "Instrument Connections"
-#~ msgstr "Instrumentu konekcijas"
-
-#~ msgid "Notes about this release"
-#~ msgstr "Piezīmes par šo izlaidumu"
-
-#~ msgid "Pre-release Notes"
-#~ msgstr "Pirmsizlaiduma piezīmes"
-
-#~ msgid "Presets"
-#~ msgstr "Gatavie regulējumi"
-
-#~ msgid "Recent Projects"
-#~ msgstr "Nesenie projekti"
-
-#~ msgid "Remove curently selected extension"
-#~ msgstr "Izņemt pašreiz izvēlēto paplašinājumu"
-
-#~ msgid "Save the current effects configuration"
-#~ msgstr "Saglabāt pašreizējo efektu konfigurāciju"
-
-#~ msgid "Save your connections and close this window"
-#~ msgstr "Saglabāt jūsu konekcijas un aizvērt šo logu"
-
-#~ msgid "Select an effect"
-#~ msgstr "Izvēlieties efektu"
-
-#~ msgid "Select an effect to add to the instrument"
-#~ msgstr "Izvēlieties efektu, ko pievienot instrumentam"
-
-#~ msgid "Select an instrument, then click here to begin recording"
-#~ msgstr "Izvēlieties instrumentu, tad kliksķiniet šeit, lai sāktu ierakstu"
-
-#~ msgid "Show as Bars, Beats, Ticks"
-#~ msgstr "Parādīt kā taktis, sitienus, tikšķus"
-
-#~ msgid "Show as Hours, Minutes, Seconds"
-#~ msgstr "Parādīt kā stundas, minūtes, sekundes"
-
-#~ msgid "Switch to Mixing workspace"
-#~ msgstr "Pārslēgties uz miksēšanas darba lauku"
-
-#~ msgid "Switch to Recording workspace"
-#~ msgstr "Pārslēgties uz ierakstīšanas darba lauku"
-
-#~ msgid "Time Format"
-#~ msgstr "Laika formāts"
-
-#~ msgid "Type the preset's name"
-#~ msgstr "Ievadiet sākumuzstādījuma nosaukumu"
-
-#~ msgid ""
-#~ "Use the combo boxes below to select which input is used with which "
-#~ "instrument"
-#~ msgstr ""
-#~ "Izmantojiet kombo izvēlnes zemāk, lai izvēlētos, kurš ievads tiks "
-#~ "izmantots kuram instrumentam"
-
-#~ msgid "_Extensions"
-#~ msgstr "_Paplašinājumi"
-
-#~ msgid "translator-credits"
-#~ msgstr "Pēteris Krišjānis <pecisk@gmail.com>"
-
-#~ msgid "Import Audio File..."
-#~ msgstr "Importēt audio failu..."
-
-#~ msgid "Paste"
-#~ msgstr "Ievietot"
-
-#~ msgid "Delete"
-#~ msgstr "Dzēst"
-
-#~ msgid "Import file..."
-#~ msgstr "Importēt failu..."
-
-#~ msgid ""
-#~ "<b>NOTE</b>: The volume sliders in this pre-release version of Jokosher "
-#~ "do not affect the audio."
-#~ msgstr ""
-#~ "<b>PIEZĪME</b>: Skaļuma regulētāji šajā Jokosher pirmsizlaiduma versijā "
-#~ "neietekmē audio skaņu."
-
-#~ msgid "Split"
-#~ msgstr "Dalīt"
-
-#~ msgid "Cut"
-#~ msgstr "Izgriezt"
-
-#~ msgid "Copy"
-#~ msgstr "Kopēt"
-
-#~ msgid ""
-#~ "No instruments are armed for recording. You need to arm an instrument "
-#~ "before you can begin recording."
-#~ msgstr ""
-#~ "Ierakstam nav sagatavots neviens instruments. Jums nepieciešams sagatavot "
-#~ "instrumentu(s), pirms jūs varat sākt ierakstu."
-
-#~ msgid ""
-#~ "<big>Notes about this release</big>\n"
-#~ "\n"
-#~ "This version of Jokosher (0.2) is a pre-release version. As such, you may "
-#~ "encounter some bugs and functionality that is not present."
-#~ msgstr ""
-#~ "<big>Piezīmes par šo izlaidumu</big>\n"
-#~ "\n"
-#~ "Šī Jokosher versija (0.2) ir pirmsizlaiduma versija. Tādējādi, tajā jūs "
-#~ "varat saskarties ar kļūdām un funkcionalitāti, kas nav līdz galam "
-#~ "izstrādāta."
-
-#~ msgid "Master Volume"
-#~ msgstr "Galvenais skaļums"
-
-#~ msgid "Volume: %.2f"
-#~ msgstr "Skaļums: %.2f"
-
-#~ msgid ""
 #~ "16 bit\n"
 #~ "24 bit\n"
 #~ "32 bit"
@@ -1847,11 +1692,24 @@ msgstr "Vokāls"
 #~ msgid "<b>Quality</b>"
 #~ msgstr "<b>Kvalitāte</b>"
 
+#~ msgid ""
+#~ "<b>To find out more, visit:</b>\n"
+#~ "http://www.jokosher.org/contribute"
+#~ msgstr ""
+#~ "<b>Lai uzzinātu ko vairāk, skaties:</b>\n"
+#~ "http://www.jokosher.org/contribute"
+
+#~ msgid "Contributing to Jokosher"
+#~ msgstr "Dot ieguldījumu Jokosher"
+
 #~ msgid "Device"
 #~ msgstr "Iekārta"
 
 #~ msgid "General"
 #~ msgstr "Vispārēji"
+
+#~ msgid "Instrument Connections"
+#~ msgstr "Instrumentu konekcijas"
 
 #~ msgid "Output Format"
 #~ msgstr "Izvades formāts"
@@ -1859,8 +1717,20 @@ msgstr "Vokāls"
 #~ msgid "Playback"
 #~ msgstr "Atskaņot"
 
+#~ msgid "Pre-release Notes"
+#~ msgstr "Pirmsizlaiduma piezīmes"
+
+#~ msgid "Presets"
+#~ msgstr "Gatavie regulējumi"
+
 #~ msgid "Preview"
 #~ msgstr "Pirmsapskate"
+
+#~ msgid "Recent Projects"
+#~ msgstr "Nesenie projekti"
+
+#~ msgid "Remove curently selected extension"
+#~ msgstr "Izņemt pašreiz izvēlēto paplašinājumu"
 
 #~ msgid "Sample Format"
 #~ msgstr "Paraugformāts"
@@ -1871,6 +1741,31 @@ msgstr "Vokāls"
 #~ msgid "Save Files As"
 #~ msgstr "Saglabāt failus kā"
 
+#~ msgid "Select an effect"
+#~ msgstr "Izvēlieties efektu"
+
+#~ msgid "Select an effect to add to the instrument"
+#~ msgstr "Izvēlieties efektu, ko pievienot instrumentam"
+
+#~ msgid "Select an instrument, then click here to begin recording"
+#~ msgstr "Izvēlieties instrumentu, tad kliksķiniet šeit, lai sāktu ierakstu"
+
+#~ msgid "Show as Bars, Beats, Ticks"
+#~ msgstr "Parādīt kā taktis, sitienus, tikšķus"
+
+#~ msgid "Show as Hours, Minutes, Seconds"
+#~ msgstr "Parādīt kā stundas, minūtes, sekundes"
+
+#~ msgid "Time Format"
+#~ msgstr "Laika formāts"
+
+#~ msgid ""
+#~ "Use the combo boxes below to select which input is used with which "
+#~ "instrument"
+#~ msgstr ""
+#~ "Izmantojiet kombo izvēlnes zemāk, lai izvēlētos, kurš ievads tiks "
+#~ "izmantots kuram instrumentam"
+
 #~ msgid ""
 #~ "Wave\n"
 #~ "FLAC\n"
@@ -1880,11 +1775,89 @@ msgstr "Vokāls"
 #~ "FLAC\n"
 #~ "Ogg Vorbis"
 
+#~ msgid "_Extensions"
+#~ msgstr "_Paplašinājumi"
+
 #~ msgid "foo"
 #~ msgstr "foo"
 
+#~ msgid "Import Audio File..."
+#~ msgstr "Importēt audio failu..."
+
+#~ msgid "Paste"
+#~ msgstr "Ievietot"
+
+#~ msgid "Delete"
+#~ msgstr "Dzēst"
+
+#~ msgid "Import file..."
+#~ msgstr "Importēt failu..."
+
+#~ msgid ""
+#~ "<b>NOTE</b>: The volume sliders in this pre-release version of Jokosher "
+#~ "do not affect the audio."
+#~ msgstr ""
+#~ "<b>PIEZĪME</b>: Skaļuma regulētāji šajā Jokosher pirmsizlaiduma versijā "
+#~ "neietekmē audio skaņu."
+
+#~ msgid "Split"
+#~ msgstr "Dalīt"
+
+#~ msgid "Cut"
+#~ msgstr "Izgriezt"
+
+#~ msgid "Copy"
+#~ msgstr "Kopēt"
+
+#~ msgid ""
+#~ "%s\n"
+#~ "\n"
+#~ "File is corrupt, not an audio file, or the associated plugin is not "
+#~ "installed"
+#~ msgstr ""
+#~ "%s\n"
+#~ "\n"
+#~ "Fails ir bojāts, tas nav audio fails, vai arī asociētais spraudnis nav "
+#~ "instalēts"
+
+#~ msgid "Solo - silence all other instruments"
+#~ msgstr "Solo - apklusināt visus citus instrumentus"
+
+#~ msgid "Muted"
+#~ msgstr "Apklusināts"
+
+#~ msgid "Unmuted"
+#~ msgstr "Neapklusināts"
+
 #~ msgid "Instrument Effects..."
 #~ msgstr "Instrumentu efekti..."
+
+#~ msgid ""
+#~ "The instruments '%s' and '%s' both have the same input selected (%s). "
+#~ "Please either disarm one, or connect it to a different input through "
+#~ "'Project -> Instrument Connections'"
+#~ msgstr ""
+#~ "Instrumentiem '%s' un '%s' ir izvēlēts viens ievads (%s). Lūdzu vai nu "
+#~ "kādu no tiem atslēdziet, vai arī savienojiet ar citu ievadu, izmantojot "
+#~ "'Projekts -> Instrumentu savienojumi'"
+
+#~ msgid ""
+#~ "No instruments are armed for recording. You need to arm an instrument "
+#~ "before you can begin recording."
+#~ msgstr ""
+#~ "Ierakstam nav sagatavots neviens instruments. Jums nepieciešams sagatavot "
+#~ "instrumentu(s), pirms jūs varat sākt ierakstu."
+
+#~ msgid "%d of %d seconds completed"
+#~ msgstr "%d no %d sekundēm izpildītas"
+
+#~ msgid ""
+#~ "\n"
+#~ "See http://jokosher.org/trac/wiki/GettingJokosher for more details.\n"
+#~ msgstr ""
+#~ "\n"
+#~ "Skatieties http://jokosher.org/trac/wiki/GettingJokosher pēc vairāk "
+#~ "detaļām.\n"
 
 #~ msgid ""
 #~ "<big>Notes about this release</big>\n"
@@ -1898,3 +1871,12 @@ msgstr "Vokāls"
 #~ "Šī Jokosher versija (0.1) ir pirmsizlaiduma versija, un faktiski arī pati "
 #~ "pirmā šīs programmas versija. Attiecīgi jūs varat saskarties ar dažām "
 #~ "kļūdām un funkcionalitāti, kas vēl nedarbojas."
+
+#~ msgid "Master Volume"
+#~ msgstr "Galvenais skaļums"
+
+#~ msgid "Volume: %.2f"
+#~ msgstr "Skaļums: %.2f"
+
+#~ msgid "translator-credits"
+#~ msgstr "Pēteris Krišjānis <pecisk@gmail.com>"

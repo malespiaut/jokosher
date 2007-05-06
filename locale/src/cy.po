@@ -8,17 +8,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jokosher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2007-02-09 12:41-0500\n"
-"PO-Revision-Date: 2006-11-02 19:13+0000\n"
+"POT-Creation-Date: 2007-05-06 09:37-0400\n"
+"PO-Revision-Date: 2007-03-10 16:19+0000\n"
 "Last-Translator: Iestyn Pryce <dylunio@gmail.com>\n"
 "Language-Team: Welsh <cy@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"X-Rosetta-Export-Date: 2007-04-27 17:18:21+0000\n"
 
 #: ../../Jokosher/Jokosher.glade.h:1
 msgid "<b>Active effects for: </b>"
-msgstr ""
+msgstr "<b>Effeithiau gweithredol ar gyfer:</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:2
 msgid "<b>Application Start-up</b>"
@@ -30,7 +31,7 @@ msgstr "<b>Celf</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:4
 msgid "<b>Audio Output Plugin</b>"
-msgstr ""
+msgstr "<b>Ategyn Allbwn Sain</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:5
 msgid "<b>Coding</b>"
@@ -42,11 +43,11 @@ msgstr "<b>Dogfennaeth</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:7
 msgid "<b>Effect Name</b>"
-msgstr ""
+msgstr "<b>Enw'r Effaith</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:8
 msgid "<b>Effects</b>"
-msgstr ""
+msgstr "<b>Effeithiau</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:9
 msgid ""
@@ -58,7 +59,7 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:10
 msgid "<b>Presets for:</b>"
-msgstr ""
+msgstr "<b>Rhagosodiadau ar gyfer:</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:11
 msgid "<b>Recent Projects</b>"
@@ -70,7 +71,7 @@ msgstr "<b>Fformat Awdio Wedi'i Recordio</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:13
 msgid "<b>Recording Sample Rate</b>"
-msgstr ""
+msgstr "<b>Graddfa Samplo Y Recordiad</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:14
 msgid "<b>Testing</b>"
@@ -78,15 +79,15 @@ msgstr "<b>Ymbrofi</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:15
 msgid "<b>Time Signature</b>"
-msgstr ""
+msgstr "<b>Llofnod Amser</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:16
 msgid "Activate the selected effect"
-msgstr ""
+msgstr "Gweithredu'r effaith benodol"
 
 #: ../../Jokosher/Jokosher.glade.h:17
 msgid "Add Audio File"
-msgstr ""
+msgstr "Ychwanegu Feil Sain"
 
 #: ../../Jokosher/Jokosher.glade.h:18
 msgid "Add Instrument"
@@ -98,15 +99,15 @@ msgstr "Ychwanegu offenyn newydd"
 
 #: ../../Jokosher/Jokosher.glade.h:20
 msgid "Add a new step:"
-msgstr ""
+msgstr "Ychwanegu cam newydd:"
 
 #: ../../Jokosher/Jokosher.glade.h:21
 msgid "Add an audio file to the project"
-msgstr ""
+msgstr "Ychwanegu feil sain at y project"
 
 #: ../../Jokosher/Jokosher.glade.h:22
 msgid "Add an audio file to the selected instrument"
-msgstr ""
+msgstr "Ychwanegu ffeil sain i'r offeryn benodol"
 
 #: ../../Jokosher/Jokosher.glade.h:23
 msgid "Add an extension"
@@ -126,19 +127,19 @@ msgstr "Ychwanegu'r offeryn benodol"
 
 #: ../../Jokosher/Jokosher.glade.h:27
 msgid "Add this step to the current mixdown"
-msgstr ""
+msgstr "Ychwanegu'r cam yma i'r lawrgymysg presennol"
 
 #: ../../Jokosher/Jokosher.glade.h:28
 msgid "Adjust the amount of beats per measure"
-msgstr ""
+msgstr "Newid nifer o curiadau pob mesur"
 
 #: ../../Jokosher/Jokosher.glade.h:29
 msgid "Adjust the settings for the currently selected active effect"
-msgstr ""
+msgstr "Newid y gosodiadau ar gyfer y effaith gweithredol penodol presennol"
 
 #: ../../Jokosher/Jokosher.glade.h:30 ../../Jokosher/JokosherApp.py:62
 msgid "Arm an instrument, then click here to begin recording"
-msgstr ""
+msgstr "Arfogi offeryn, yna cliciwch yma i ddechrau recordio"
 
 #: ../../Jokosher/Jokosher.glade.h:31
 msgid "Audio production made simple."
@@ -154,14 +155,17 @@ msgid ""
 "ALSA\n"
 "Custom"
 msgstr ""
+"Hunan-ganfod\n"
+"ALSA\n"
+"Addasiedig"
 
 #: ../../Jokosher/Jokosher.glade.h:36
 msgid "Beat value"
-msgstr ""
+msgstr "Gwerth curiad"
 
 #: ../../Jokosher/Jokosher.glade.h:37
 msgid "Beats per measure"
-msgstr ""
+msgstr "Curiadau pob mesur"
 
 #: ../../Jokosher/Jokosher.glade.h:38
 msgid "Browse for an Existing Project"
@@ -169,7 +173,7 @@ msgstr "Pori am Brosiect Presennol"
 
 #: ../../Jokosher/Jokosher.glade.h:39
 msgid "Cancel the mixdown"
-msgstr ""
+msgstr "Diddymu'r lawrgymysg"
 
 #: ../../Jokosher/Jokosher.glade.h:40 ../../Jokosher/AddInstrumentDialog.py:61
 msgid "Change Instrument Type"
@@ -185,7 +189,7 @@ msgstr "Newid y llinell amser"
 
 #: ../../Jokosher/Jokosher.glade.h:43
 msgid "Change the timeline to show bars, beats and ticks"
-msgstr "Newid y llinell amsor i ddangos bariau, curiadau a ticiau"
+msgstr "Newid y llinell amser i ddangos bariau, curiadau a ticiau"
 
 #: ../../Jokosher/Jokosher.glade.h:44
 msgid "Change the timeline to show hours, minutes and seconds"
@@ -193,15 +197,15 @@ msgstr "Newid y llinell amser i ddangos oriau, munudau ac eiliadau"
 
 #: ../../Jokosher/Jokosher.glade.h:45
 msgid "Change type of the selected instrument"
-msgstr ""
+msgstr "Newid fath yr offeryn a ddewiswyd"
 
 #: ../../Jokosher/Jokosher.glade.h:46
 msgid "Choose a chain effects preset."
-msgstr ""
+msgstr "Dewis rhagosod effaith cadwyn."
 
 #: ../../Jokosher/Jokosher.glade.h:47
 msgid "Choose an effect preset."
-msgstr ""
+msgstr "Dewis rhagosod effaith"
 
 #: ../../Jokosher/Jokosher.glade.h:48
 msgid "Choose one or more instruments to add to your project."
@@ -249,7 +253,7 @@ msgstr "Torri'r dewis presennol"
 
 #: ../../Jokosher/Jokosher.glade.h:59
 msgid "Deactivate the currently selected active effect"
-msgstr ""
+msgstr "Dad-weithredu'r effaith gweithredol benodol presennol"
 
 #: ../../Jokosher/Jokosher.glade.h:60
 msgid "Delete the current selection"
@@ -257,15 +261,15 @@ msgstr "Dileu'r dewis presennol"
 
 #: ../../Jokosher/Jokosher.glade.h:61
 msgid "Delete the currently active effects preset"
-msgstr ""
+msgstr "Dileu'r rhagosod effeithiau gweithredol presennol"
 
 #: ../../Jokosher/Jokosher.glade.h:62
 msgid "Delete the currently active preset"
-msgstr ""
+msgstr "Dileu'r rhagosod gweithredol presennol"
 
 #: ../../Jokosher/Jokosher.glade.h:63
 msgid "Device:"
-msgstr ""
+msgstr "Dyfais:"
 
 #: ../../Jokosher/Jokosher.glade.h:64
 msgid "Don't add an instrument"
@@ -285,11 +289,11 @@ msgstr "Peidio a dangos hyn wrth gychwyn"
 
 #: ../../Jokosher/Jokosher.glade.h:68
 msgid "Double-click an active effect to adjust its settings"
-msgstr ""
+msgstr "Clic-dwbl ar effaith gweithredol i newid ei osodiadau"
 
 #: ../../Jokosher/Jokosher.glade.h:69
 msgid "Double-click an effect to activate it"
-msgstr ""
+msgstr "Click-dwbwl ar effaith i'w weithredu"
 
 #: ../../Jokosher/Jokosher.glade.h:70
 msgid "Double-click on a recent project to open"
@@ -319,7 +323,7 @@ msgstr "Rhowch enw'r project"
 
 #: ../../Jokosher/Jokosher.glade.h:76
 msgid "Ex_tensions"
-msgstr ""
+msgstr "Es_tyniadau"
 
 #: ../../Jokosher/Jokosher.glade.h:77
 msgid "Export current project to an audio file"
@@ -327,7 +331,7 @@ msgstr "Allforiwch y project presennol i ffeil awdio"
 
 #: ../../Jokosher/Jokosher.glade.h:78
 msgid "FastForward"
-msgstr ""
+msgstr "BrysYmlaen"
 
 #: ../../Jokosher/Jokosher.glade.h:79
 msgid "Find and open an existing project"
@@ -403,6 +407,65 @@ msgid ""
 "David Nielsen <david@lovesunix.net>\n"
 "daave <fan.d.liu@gmail.com>\n"
 msgstr ""
+"Iestyn Pryce <dylunio@gmail.com>\n"
+"Jerome S. Gotangco <jgotangco@ubuntu.com>\n"
+"torb <torrb@musiker.nu>\n"
+"Robert Renling Berencreuz <berencreuz@gmail.com>\n"
+"Ola Jeppsson <ola.jeppsson@gmail.com>\n"
+"Daniel Nylander <po@danielnylander.se>\n"
+"aruiz <aruiz@synaptia.net>\n"
+"Manuel Duran Moyano <mduran@ubiobio.cl>\n"
+"Laszlo Pandy <laszlok2@gmail.com>\n"
+"Iván Edgardo Vázquez Santos\n"
+"David Corrales <corrales.david@gmail.com>\n"
+"Benjamin A'Lee <bma@bmalee.eu>\n"
+"Peter Baričič <pbaricic@gmail.com>\n"
+"Артём Попов <artfwo@gmail.com>\n"
+"deepred <psalmos@swissinfo.org>\n"
+"KeepYourMind <keepyourmind@gmail.com>\n"
+"Georgy Faradzhev <georgy.faradzhev@gmail.com>\n"
+"Gendolf <pr-baukalo@rambler.ru>\n"
+"Rodrigo NSH <rodrigo.nsh@gmail.com>\n"
+"Christian Reis <kiko@async.com.br>\n"
+"Lourabe Multimédia\n"
+"Tomasz Dominikowski <dominikowski@gmail.com>\n"
+"Konrad Adamczyk <konrad@svx.pl>\n"
+"Hender <simsalabimladen@gmail.com>\n"
+"sklp\n"
+"Bård Aase <base@kvarteret.no>\n"
+"Pecisk <pecisk@gmail.com>\n"
+"Luca Ferretti <elle.uca@libero.it>\n"
+"Daniele Medri <daniele@medri.org>\n"
+"Igor Khanin\n"
+"Tobias Frederick <me@tbfr.org>\n"
+"Tim Fuchs <tim.fuchs@gmail.com>\n"
+"Ramona Barte\n"
+"Marcus Hochstadt\n"
+"Lebowski\n"
+"Julian Turner\n"
+"Dennis Lichtenthäler <dennis.lichtenthaeler@episode-iv.de>\n"
+"dyphil <dyphil@wanadoo.fr>\n"
+"XioNoX\n"
+"Stemp <StempUbuntu@gmail.com>\n"
+"Signez\n"
+"Pierre Slamich <pierre.slamich@gmail.com>\n"
+"Nicolas Velin <nsv@fr.st>\n"
+"Jean-Francois Arseneau <jf.arseneau@gmail.com>\n"
+"Guillaume Hoffmann\n"
+"Gabriel de Perthuis <gabriel.de-perthuis@laposte.net>\n"
+"Bruno Bord <bruno@jehaisleprintemps.net>\n"
+"Mikko Virkkilä <mvirkkil@cc.hut.fi>\n"
+"Boyd Timothy\n"
+"William Anderson<neuro@well.com>\n"
+"Sridhar Dhanapalan <sridhar@dhanapalan.com>\n"
+"Roger Light <roger@atchoo.org>\n"
+"Malcolm Parsons\n"
+"Peturrr <peterdekraker@planet.nl>\n"
+"jerven Bolleman <ik@jerven.eu>\n"
+"Mathias-K <mathias@computergeil.dk>\n"
+"Niels Kjøller Hansen <niels.k.h@gmail.com>\n"
+"David Nielsen <david@lovesunix.net>\n"
+"daave <fan.d.liu@gmail.com>\n"
 
 #: ../../Jokosher/Jokosher.glade.h:143
 msgid "Listen to these effects"
@@ -412,13 +475,13 @@ msgstr "Gwradau ar yr effeithiau yma"
 msgid "Manage instrument recording inputs"
 msgstr "Rhoeli'r mewnbynnau recordio offerynnau"
 
-#: ../../Jokosher/Jokosher.glade.h:145 ../../Jokosher/JokosherApp.py:615
+#: ../../Jokosher/Jokosher.glade.h:145 ../../Jokosher/JokosherApp.py:659
 msgid "Mixdown Project"
 msgstr "Lawrgymysgu Prosiect"
 
 #: ../../Jokosher/Jokosher.glade.h:146
 msgid "Mixdown the project using these settings"
-msgstr ""
+msgstr "Lawrgymysgu'r project gan ddefnyddio'r gosodiadau hyn"
 
 #: ../../Jokosher/Jokosher.glade.h:147
 msgid "Mixing"
@@ -430,15 +493,15 @@ msgstr "Prosiect Cymysgu"
 
 #: ../../Jokosher/Jokosher.glade.h:149
 msgid "Mixing Workspace"
-msgstr ""
+msgstr "Gweithfan Cymysgu"
 
 #: ../../Jokosher/Jokosher.glade.h:150
 msgid "Move the selected active effect down on the effects chain"
-msgstr ""
+msgstr "Symud yr effaith gweithredol i lawr y gadwyn effeithiau"
 
 #: ../../Jokosher/Jokosher.glade.h:151
 msgid "Move the selected active effect up on the effects chain"
-msgstr ""
+msgstr "Symud yr effaith gweithredol i fyny y gadwyn effeithiau"
 
 #: ../../Jokosher/Jokosher.glade.h:152 ../../Jokosher/NewProjectDialog.py:92
 msgid "New Project"
@@ -466,7 +529,7 @@ msgstr "Agor rheolwr estynidau"
 
 #: ../../Jokosher/Jokosher.glade.h:158
 msgid "Output:"
-msgstr ""
+msgstr "Allbwn:"
 
 #: ../../Jokosher/Jokosher.glade.h:159
 msgid "Paste the contents of the clipboard"
@@ -474,7 +537,7 @@ msgstr "Gludo'r cynwys o'r clipfwrdd"
 
 #: ../../Jokosher/Jokosher.glade.h:160
 msgid "Pipeline:"
-msgstr ""
+msgstr "Pibell:"
 
 #: ../../Jokosher/Jokosher.glade.h:161
 msgid "Preferences"
@@ -482,7 +545,7 @@ msgstr "Hoffterau"
 
 #: ../../Jokosher/Jokosher.glade.h:162
 msgid "Project Name"
-msgstr "Enw Prosiect"
+msgstr "Enw Project"
 
 #: ../../Jokosher/Jokosher.glade.h:163
 msgid "Quit Jokosher"
@@ -490,7 +553,7 @@ msgstr "Gadael Jokosher"
 
 #: ../../Jokosher/Jokosher.glade.h:164
 msgid "Record"
-msgstr ""
+msgstr "Recordio"
 
 #: ../../Jokosher/Jokosher.glade.h:165
 msgid "Recording"
@@ -498,7 +561,7 @@ msgstr "Recordio"
 
 #: ../../Jokosher/Jokosher.glade.h:166
 msgid "Recording Workspace"
-msgstr ""
+msgstr "Gweithfan Recordio"
 
 #: ../../Jokosher/Jokosher.glade.h:167
 msgid "Redo"
@@ -510,23 +573,23 @@ msgstr "Ailwneud y golygiad diwethaf"
 
 #: ../../Jokosher/Jokosher.glade.h:169
 msgid "Remove Selected Instrument"
-msgstr ""
+msgstr "Gwaredu Offeryn Benodol"
 
 #: ../../Jokosher/Jokosher.glade.h:170
 msgid "Remove the currently selected extension"
-msgstr ""
+msgstr "Gwaredu yr estyniad benodol presennol"
 
 #: ../../Jokosher/Jokosher.glade.h:171
 msgid "Remove the selected instrument"
-msgstr ""
+msgstr "Gwaredu'r offenyn benodol"
 
 #: ../../Jokosher/Jokosher.glade.h:172
 msgid "Report a bug in Jokosher"
-msgstr ""
+msgstr "Adroddwch nam yn Jokosher"
 
 #: ../../Jokosher/Jokosher.glade.h:173
 msgid "Rewind"
-msgstr ""
+msgstr "Ail-ddirwyn"
 
 #: ../../Jokosher/Jokosher.glade.h:174
 msgid "Save a copy of the current project"
@@ -542,20 +605,20 @@ msgstr "Arbed y project presennol"
 
 #: ../../Jokosher/Jokosher.glade.h:177
 msgid "Save the current settings as a preset"
-msgstr ""
+msgstr "Arbed y gosodiadau presonnol fel rhagosodiad"
 
 #: ../../Jokosher/Jokosher.glade.h:178
 msgid "Save the currently active effects as a preset"
-msgstr ""
+msgstr "Arbed y effeithiau gweithredol presennol fel rhagosodiad"
 
 #: ../../Jokosher/Jokosher.glade.h:179
 #: ../../Jokosher/MixdownProfileDialog.py:279
 msgid "Save these mixdown settings"
-msgstr ""
+msgstr "Arbed y gosodiadau lawrgymysgu hyn"
 
 #: ../../Jokosher/Jokosher.glade.h:180
 msgid "Save your selections and close this window"
-msgstr ""
+msgstr "Arbed eich dewisiadau a chau'r ffenest hon"
 
 #: ../../Jokosher/Jokosher.glade.h:181
 msgid "Search:"
@@ -571,11 +634,11 @@ msgstr "Dewis project i'w agor o'r rhestr"
 
 #: ../../Jokosher/Jokosher.glade.h:184
 msgid "Select the audio input to use with each instrument."
-msgstr ""
+msgstr "Dewis y mewnbwn sain i ddefnyddio gyda phob offeryn"
 
 #: ../../Jokosher/Jokosher.glade.h:185
 msgid "Set Time Signature"
-msgstr ""
+msgstr "Gosod Llofnod Amser"
 
 #: ../../Jokosher/Jokosher.glade.h:186
 msgid "Settings"
@@ -583,11 +646,11 @@ msgstr "Gosodiadau"
 
 #: ../../Jokosher/Jokosher.glade.h:187
 msgid "Show as _Bars, Beats, Ticks"
-msgstr ""
+msgstr "Dangos fer _Bariau, Curiadau, Ticiau"
 
 #: ../../Jokosher/Jokosher.glade.h:188
 msgid "Show as _Hours, Minutes, Seconds"
-msgstr ""
+msgstr "Dangos fel _Oriau, Munudau, Eiliadau"
 
 #: ../../Jokosher/Jokosher.glade.h:189
 msgid "Show welcome dialog"
@@ -603,7 +666,7 @@ msgstr "Dechrau ailchwarae"
 
 #: ../../Jokosher/Jokosher.glade.h:192
 msgid "Stop"
-msgstr ""
+msgstr "Atal"
 
 #: ../../Jokosher/Jokosher.glade.h:193
 msgid "Stop mixing the project"
@@ -639,7 +702,7 @@ msgstr "Dadwneud y golygiad diwethaf"
 
 #: ../../Jokosher/Jokosher.glade.h:201
 msgid "Use these effect settings"
-msgstr ""
+msgstr "Defnyddio'r gosodiadau effaith hyn"
 
 #: ../../Jokosher/Jokosher.glade.h:202
 msgid "Use these effects"
@@ -647,11 +710,11 @@ msgstr "Defnyddio'r effeithiau hyn"
 
 #: ../../Jokosher/Jokosher.glade.h:203
 msgid "Use these settings"
-msgstr ""
+msgstr "Defnyddio'r gosodiadau hyn"
 
 #: ../../Jokosher/Jokosher.glade.h:204
 msgid "User manual contents"
-msgstr ""
+msgstr "Cynwys llawlyfr y defnyddiwr"
 
 #: ../../Jokosher/Jokosher.glade.h:205
 msgid "Version information, credits and licence"
@@ -659,7 +722,7 @@ msgstr "Gwybodaeth fersiwn, clodau a trwydded"
 
 #: ../../Jokosher/Jokosher.glade.h:206
 msgid "Visit Jokosher's online forums"
-msgstr ""
+msgstr "Ymwelwch â forymau ar-lein Jokosher"
 
 #: ../../Jokosher/Jokosher.glade.h:207
 msgid "Welcome to Jokosher!"
@@ -679,11 +742,11 @@ msgstr "Ysgrifennu dogfennau sy'n hawdd i ddarllen."
 
 #: ../../Jokosher/Jokosher.glade.h:211
 msgid "_Add Instrument"
-msgstr ""
+msgstr "_Ychwanegu Offenyn"
 
 #: ../../Jokosher/Jokosher.glade.h:212
 msgid "_Contributing to Jokosher"
-msgstr ""
+msgstr "_Cyfrannu i Jokosher"
 
 #: ../../Jokosher/Jokosher.glade.h:213
 msgid "_Edit"
@@ -699,47 +762,47 @@ msgstr "_Help"
 
 #: ../../Jokosher/Jokosher.glade.h:216
 msgid "_Instrument"
-msgstr ""
+msgstr "_Offeryn"
 
 #: ../../Jokosher/Jokosher.glade.h:217
 msgid "_Manage Extensions"
 msgstr "_Rheoli Estyniadau"
 
-#: ../../Jokosher/Jokosher.glade.h:218 ../../Jokosher/JokosherApp.py:1867
+#: ../../Jokosher/Jokosher.glade.h:218 ../../Jokosher/JokosherApp.py:1917
 msgid "_Mixdown Project"
-msgstr "_Lawrgymysgu Prosiect"
+msgstr "_Lawrgymysgu Project"
 
 #: ../../Jokosher/Jokosher.glade.h:219
 msgid "_Mixdown the project"
-msgstr ""
+msgstr "_Lawrgymysgu'r broject"
 
 #: ../../Jokosher/Jokosher.glade.h:220
 msgid "_Online Forums"
-msgstr ""
+msgstr "Fforymau _Ar-lein"
 
 #: ../../Jokosher/Jokosher.glade.h:221
 msgid "_Project"
-msgstr "_Prosiect"
+msgstr "_Project"
 
 #: ../../Jokosher/Jokosher.glade.h:222
 msgid "_Recent Projects"
-msgstr ""
+msgstr "Projectau _Diweddar"
 
 #: ../../Jokosher/Jokosher.glade.h:223
 msgid "_Recording Inputs"
-msgstr ""
+msgstr "Mewnbynnau _Recordio"
 
 #: ../../Jokosher/Jokosher.glade.h:224
 msgid "_Report Bug..."
-msgstr ""
+msgstr "_Adrodd Nam..."
 
 #: ../../Jokosher/Jokosher.glade.h:225
 msgid "_Save these settings"
-msgstr ""
+msgstr "_Arbed y gosodiadau hyn"
 
 #: ../../Jokosher/Jokosher.glade.h:226
 msgid "_Time Format"
-msgstr ""
+msgstr "Format _Amser"
 
 #: ../../Jokosher/Jokosher.glade.h:227
 msgid "autoaudiosink"
@@ -747,74 +810,74 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:228
 msgid "version 0.9"
-msgstr ""
+msgstr "fersiwn 0.9"
 
 #: ../../Jokosher/AddInstrumentDialog.py:63
 #, python-format
 msgid "Choose the new instrument type for %s"
 msgstr "Dewis y fath newydd o offeryn ar gyfer %s"
 
-#: ../../Jokosher/CompactMixView.py:120
+#: ../../Jokosher/CompactMixView.py:69
 msgid "<b>Instruments Not Shown:</b>"
 msgstr "<b>Offenynau Heb Ei Dangos:</b>"
 
-#: ../../Jokosher/Event.py:625
+#: ../../Jokosher/Event.py:617
 #, python-format
 msgid "%(title)s by %(artist)s"
-msgstr ""
+msgstr "%(title)s gan %(artist)s"
 
-#: ../../Jokosher/EventLaneViewer.py:226
+#: ../../Jokosher/EventLaneViewer.py:229
 msgid "_Add Audio File..."
-msgstr ""
+msgstr "_Ychwanegu Feil Sain..."
 
-#: ../../Jokosher/EventLaneViewer.py:228
+#: ../../Jokosher/EventLaneViewer.py:231
 msgid "_Paste"
-msgstr ""
+msgstr "_Gludo"
 
-#: ../../Jokosher/EventLaneViewer.py:229 ../../Jokosher/EventViewer.py:813
-#: ../../Jokosher/InstrumentEffectsDialog.py:413
+#: ../../Jokosher/EventLaneViewer.py:232 ../../Jokosher/EventViewer.py:862
+#: ../../Jokosher/InstrumentEffectsDialog.py:410
 msgid "_Delete"
-msgstr ""
+msgstr "_Dileu"
 
-#: ../../Jokosher/EventLaneViewer.py:289
+#: ../../Jokosher/EventLaneViewer.py:292
 msgid "<b>Right-click</b> for more options."
 msgstr "<b>Clic-dde</b> am fwy o dewisiadau."
 
-#: ../../Jokosher/EventViewer.py:139
+#: ../../Jokosher/EventViewer.py:143
 msgid "Trim"
 msgstr "Trimio"
 
-#: ../../Jokosher/EventViewer.py:150
+#: ../../Jokosher/EventViewer.py:154
 msgid "Delete Fade Points"
 msgstr "Dileu Pwyntiau Pylu"
 
-#: ../../Jokosher/EventViewer.py:158
+#: ../../Jokosher/EventViewer.py:162
 msgid "Snap To Fade Points"
 msgstr "Snapio I'r Pwyntiau Pylu"
 
-#: ../../Jokosher/EventViewer.py:393
+#: ../../Jokosher/EventViewer.py:402
 msgid "Downloading..."
-msgstr ""
+msgstr "Lawrlwytho..."
 
-#: ../../Jokosher/EventViewer.py:395
+#: ../../Jokosher/EventViewer.py:404
 msgid "Loading..."
-msgstr ""
+msgstr "Llwytho..."
 
-#: ../../Jokosher/EventViewer.py:399
+#: ../../Jokosher/EventViewer.py:408
 #, python-format
 msgid "Downloading (%d%%)..."
-msgstr ""
+msgstr "Lawrlwytho (%d%%)..."
 
-#: ../../Jokosher/EventViewer.py:401
+#: ../../Jokosher/EventViewer.py:410
 #, python-format
 msgid "Loading (%d%%)..."
 msgstr "Llwytho (%d%%)..."
 
-#: ../../Jokosher/EventViewer.py:404
+#: ../../Jokosher/EventViewer.py:421
 msgid "Recording..."
-msgstr ""
+msgstr "Recordio..."
 
-#: ../../Jokosher/EventViewer.py:446
+#: ../../Jokosher/EventViewer.py:465
 msgid ""
 "To <b>Split, Double-Click</b> the wave - To <b>Select, Shift-Click</b> and "
 "drag the mouse"
@@ -822,7 +885,11 @@ msgstr ""
 "I <b>Hollti, Glic-Dwbwl</b> ar y don - I <b>Ddewis, Shift-Glicio</b> a "
 "llusgo'r llygoden."
 
-#: ../../Jokosher/EventViewer.py:568
+#: ../../Jokosher/EventViewer.py:479
+msgid "<b>Drag</b> the red sliders to modify the volume fade."
+msgstr ""
+
+#: ../../Jokosher/EventViewer.py:593
 msgid ""
 "<b>Click</b> the buttons below the selection to do something to that portion "
 "of audio."
@@ -830,38 +897,41 @@ msgstr ""
 "<b>Cliciwch</b> y bytymau islaw'r dewisiad i gwneud rywbeth i'r darn yna o'r "
 "sain."
 
-#: ../../Jokosher/EventViewer.py:809
+#: ../../Jokosher/EventViewer.py:858
 msgid "_Split"
-msgstr ""
+msgstr "_Hollti"
 
-#: ../../Jokosher/EventViewer.py:811
+#: ../../Jokosher/EventViewer.py:860
 msgid "Cu_t"
-msgstr ""
+msgstr "_Torri"
 
-#: ../../Jokosher/EventViewer.py:812
+#: ../../Jokosher/EventViewer.py:861
 msgid "_Copy"
-msgstr ""
+msgstr "_Copïo"
 
-#: ../../Jokosher/EventViewer.py:1051
+#: ../../Jokosher/EventViewer.py:1107
 msgid "Error loading file:"
-msgstr ""
+msgstr "Gwall yn llwytho feil:"
 
-#: ../../Jokosher/EventViewer.py:1052
+#: ../../Jokosher/EventViewer.py:1108
 msgid ""
 "Please make sure the file exists, and the appropriate plugin is installed."
 msgstr ""
+"Gwnewch yn sicir fod y ffeil yn bodoli a fod y atodyn addas wedi'i osod."
 
-#: ../../Jokosher/EventViewer.py:1269
+#: ../../Jokosher/EventViewer.py:1325
 #, python-format
 msgid ""
 "Event, %(name)s, %(dur)0.2f seconds long, starting at %(start)0.2f seconds."
 msgstr ""
+"Digwyddiad, %(name)s, %(dur)0.2f eiliad o hyd, dechrau yn %(start)0.2f "
+"eiliad."
 
-#: ../../Jokosher/Extension.py:49
+#: ../../Jokosher/Extension.py:50
 msgid "This is a Jokosher extension; it is not meant to be run directly."
 msgstr "Mae hyn yn estyniad i Jokosher; ni ddylir rhedeg yn uniongyrchol."
 
-#: ../../Jokosher/Extension.py:50
+#: ../../Jokosher/Extension.py:51
 #, python-format
 msgid ""
 "To install it, move it to the directory %s\n"
@@ -870,7 +940,7 @@ msgstr ""
 "I'w gosod, symudwch i'r plygell %s\n"
 "ac yna rhedeg Jokosher."
 
-#: ../../Jokosher/Extension.py:53
+#: ../../Jokosher/Extension.py:54
 msgid ""
 "This is a Jokosher extension, which needs to be installed. Would you like to "
 "install it?"
@@ -878,11 +948,11 @@ msgstr ""
 "Mae hyn yn estyniad i Jokosher, sydd angen ei osod. Byddwch chi'n hoffi i'w "
 "osod?"
 
-#: ../../Jokosher/Extension.py:55
+#: ../../Jokosher/Extension.py:56
 msgid "Install"
 msgstr "Gosod"
 
-#: ../../Jokosher/Extension.py:65
+#: ../../Jokosher/Extension.py:66
 #, python-format
 msgid ""
 "You already have a extension with the name %s installed; would you like to "
@@ -891,11 +961,11 @@ msgstr ""
 "Mae gennych estyniad o'r enw %s wedi ei osod yn barod; byddwch yn hoffi ei "
 "amnewid?"
 
-#: ../../Jokosher/Extension.py:68
+#: ../../Jokosher/Extension.py:69
 msgid "Replace"
 msgstr "Amnewid"
 
-#: ../../Jokosher/Extension.py:81
+#: ../../Jokosher/Extension.py:82
 msgid "Your new extension is now available in Jokosher!"
 msgstr "Mae eich estyniad newydd nawr ar gael yn Jokosher!"
 
@@ -920,73 +990,73 @@ msgid ""
 "An error occurred when trying to launch the preferences for the extension"
 msgstr "Mi fuodd gwall ddigwydd pan yn ceisio lawnsio gosodiadau i'r estyniad"
 
-#: ../../Jokosher/Globals.py:434
-msgid "Broken"
-msgstr ""
-
 #: ../../Jokosher/Globals.py:435
-msgid "Unclassified"
-msgstr ""
+msgid "Broken"
+msgstr "Wedi Torri"
 
 #: ../../Jokosher/Globals.py:436
-msgid "Amplifiers"
-msgstr ""
+msgid "Unclassified"
+msgstr "Annosbarthedig"
 
 #: ../../Jokosher/Globals.py:437
-msgid "Chorus"
-msgstr ""
+msgid "Amplifiers"
+msgstr "Mwyhaduron"
 
 #: ../../Jokosher/Globals.py:438
-msgid "Compressors"
-msgstr ""
+msgid "Chorus"
+msgstr "Corws"
 
 #: ../../Jokosher/Globals.py:439
-msgid "Delays"
-msgstr ""
+msgid "Compressors"
+msgstr "Cywasgyddion"
 
 #: ../../Jokosher/Globals.py:440
-msgid "Distortions"
-msgstr ""
+msgid "Delays"
+msgstr "Oediadau"
 
 #: ../../Jokosher/Globals.py:441
-msgid "Equalizers"
-msgstr ""
+msgid "Distortions"
+msgstr "Afluniadau"
 
 #: ../../Jokosher/Globals.py:442
-msgid "Filters"
-msgstr ""
+msgid "Equalizers"
+msgstr "Hafalyddion"
 
 #: ../../Jokosher/Globals.py:443
+msgid "Filters"
+msgstr "Hidlyddion"
+
+#: ../../Jokosher/Globals.py:444
 msgid "Flangers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:444
-msgid "Miscellaneous"
-msgstr ""
-
 #: ../../Jokosher/Globals.py:445
-msgid "Modulators"
-msgstr ""
+msgid "Miscellaneous"
+msgstr "Amrywiol"
 
 #: ../../Jokosher/Globals.py:446
-msgid "Oscillators"
-msgstr ""
+msgid "Modulators"
+msgstr "Trosiaduron"
 
 #: ../../Jokosher/Globals.py:447
-msgid "Phasers"
-msgstr ""
+msgid "Oscillators"
+msgstr "Osgilyddion"
 
 #: ../../Jokosher/Globals.py:448
+msgid "Phasers"
+msgstr "Ffasors"
+
+#: ../../Jokosher/Globals.py:449
 msgid "Reverbs"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:449
+#: ../../Jokosher/Globals.py:450
 msgid "Simulators"
 msgstr ""
 
-#: ../../Jokosher/Instrument.py:534
+#: ../../Jokosher/Instrument.py:463
 msgid "Recorded audio"
-msgstr ""
+msgstr "Sain sydd wedi'i recordio"
 
 #: ../../Jokosher/InstrumentConnectionsDialog.py:56
 msgid "There are no instruments to connect"
@@ -994,12 +1064,12 @@ msgstr "Does dim offerynnau i'w gysylltu"
 
 #: ../../Jokosher/InstrumentConnectionsDialog.py:110
 msgid "Default"
-msgstr ""
+msgstr "Rhagosodol"
 
 #: ../../Jokosher/InstrumentConnectionsDialog.py:118
 #, python-format
 msgid "%(device)s input %(input)d"
-msgstr ""
+msgstr "%(device)s mewnbwn %(input)d"
 
 #: ../../Jokosher/InstrumentEffectsDialog.py:114
 #: ../../Jokosher/InstrumentViewer.py:164
@@ -1009,35 +1079,35 @@ msgstr "Effeithiau Offerynnau"
 #: ../../Jokosher/InstrumentEffectsDialog.py:140
 #: ../../Jokosher/InstrumentEffectsDialog.py:142
 msgid "Name"
-msgstr ""
+msgstr "Enw"
 
 #: ../../Jokosher/InstrumentEffectsDialog.py:141
 msgid "Type"
-msgstr ""
+msgstr "Math"
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:410
+#: ../../Jokosher/InstrumentEffectsDialog.py:407
 msgid "_Move up..."
-msgstr ""
+msgstr "S_ymyd i fyny..."
+
+#: ../../Jokosher/InstrumentEffectsDialog.py:408
+msgid "M_ove down..."
+msgstr "_Symyd i lawr..."
 
 #: ../../Jokosher/InstrumentEffectsDialog.py:411
-msgid "M_ove down..."
-msgstr ""
-
-#: ../../Jokosher/InstrumentEffectsDialog.py:414
 msgid "_Settings"
-msgstr ""
+msgstr "_Gosodiadau"
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:455
+#: ../../Jokosher/InstrumentEffectsDialog.py:452
 msgid "_Activate effect"
-msgstr ""
+msgstr "_Gweithredu effaith"
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:637
+#: ../../Jokosher/InstrumentEffectsDialog.py:634
 msgid "Effect Settings"
 msgstr "Gosodiadau Effeithiau"
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:673
+#: ../../Jokosher/InstrumentEffectsDialog.py:668
 msgid "-parameter not readable-"
-msgstr ""
+msgstr "-paramedr yn anddarllenadwy-"
 
 #: ../../Jokosher/InstrumentViewer.py:127 ../../Jokosher/MixerStrip.py:104
 msgid "Enable this instrument for recording"
@@ -1045,7 +1115,7 @@ msgstr "Galleuogi'r offeryn ar gyfer recordio"
 
 #: ../../Jokosher/InstrumentViewer.py:128 ../../Jokosher/MixerStrip.py:105
 msgid "Disable this instrument for recording"
-msgstr ""
+msgstr "Analliogi'r offenyn hon i recordio"
 
 #: ../../Jokosher/InstrumentViewer.py:129 ../../Jokosher/MixerStrip.py:106
 msgid "Mute - silence this instrument"
@@ -1053,7 +1123,7 @@ msgstr "Mudo - distewi yn offenyn hon"
 
 #: ../../Jokosher/InstrumentViewer.py:130 ../../Jokosher/MixerStrip.py:107
 msgid "Unmute - hear this instrument"
-msgstr ""
+msgstr "Dad-fudo - clywed yr offeryn hon"
 
 #: ../../Jokosher/InstrumentViewer.py:131 ../../Jokosher/MixerStrip.py:108
 msgid "Activate Solo - silence all other instruments"
@@ -1065,7 +1135,7 @@ msgstr ""
 
 #: ../../Jokosher/JokosherApp.py:61 ../../Jokosher/JokosherApp.py:63
 msgid "Stop recording"
-msgstr ""
+msgstr "Atal recordio"
 
 #: ../../Jokosher/JokosherApp.py:65
 msgid "Currently working in the Recording workspace"
@@ -1075,23 +1145,29 @@ msgstr "Gweithio'n bresennol yn y man Recordio"
 msgid "Currently working in the Mixing workspace"
 msgstr "Gweithio'n bresennol yn y man Cymysgu"
 
-#: ../../Jokosher/JokosherApp.py:416
+#: ../../Jokosher/JokosherApp.py:445
 #, python-format
 msgid ""
 "<big>Couldn't launch the jokosher website automatically.</big>\n"
 "\n"
 "Please visit %s to access it."
 msgstr ""
+"<big>Methu cychwyn wefan jokosher yn ymysgogol.</big>\n"
+"\n"
+"Ymwelwech gyda %s i'w gyrchu os gwelwch yn dda."
 
-#: ../../Jokosher/JokosherApp.py:427
+#: ../../Jokosher/JokosherApp.py:456
 #, python-format
 msgid ""
 "<big>Couldn't launch the launchpad website automatically.</big>\n"
 "\n"
 "Please visit %s to access it."
 msgstr ""
+"<big>Methu cychwyn wefan launchpad yn ymysgogol.</big>\n"
+"\n"
+"Ymwelwech gyda %s i'w gyrchu os gwelwch yn dda."
 
-#: ../../Jokosher/JokosherApp.py:459
+#: ../../Jokosher/JokosherApp.py:488
 #, python-format
 msgid ""
 "The instruments '%(name1)s' and '%(name2)s' both have the same input "
@@ -1099,7 +1175,7 @@ msgid ""
 "input through 'Project -> Recording Inputs'"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:500
+#: ../../Jokosher/JokosherApp.py:529
 msgid ""
 "No channels capable of recording have been found, please attach a device and "
 "try again."
@@ -1107,7 +1183,7 @@ msgstr ""
 "Does dim sianeli sy'n gallu recordio wedi eu darganfod, ail-gysylltwch "
 "dyfais a cheisiwch eto os gwelwch yn dda."
 
-#: ../../Jokosher/JokosherApp.py:502
+#: ../../Jokosher/JokosherApp.py:531
 msgid ""
 "Your sound card isn't capable of recording from multiple sources at the same "
 "time. Please disarm all but one instrument."
@@ -1115,7 +1191,7 @@ msgstr ""
 "Dydy eich cerdyn sain ddim yn gallu recordio o nifer o tarddiadau ar yr un "
 "amser. Diarfogwch pob offeryn heblaw un."
 
-#: ../../Jokosher/JokosherApp.py:504
+#: ../../Jokosher/JokosherApp.py:533
 msgid ""
 "You require the GStreamer channel splitting element to be able to record "
 "from multiple input devices. This can be downloaded from http://www.jokosher."
@@ -1125,36 +1201,38 @@ msgstr ""
 "ddefeisiau mewnbwn. Mae'n bosib lawrlwytho hyn o\r\n"
 "http://www.jokosher.org/download."
 
-#: ../../Jokosher/JokosherApp.py:621 ../../Jokosher/MixdownProfiles.py:285
+#: ../../Jokosher/JokosherApp.py:665 ../../Jokosher/MixdownProfiles.py:287
 msgid "Save as file type:"
 msgstr "Arbed ffeil fel fath:"
 
-#: ../../Jokosher/JokosherApp.py:660
+#: ../../Jokosher/JokosherApp.py:704
 msgid "Preparing to mixdown project"
 msgstr "Paratoi i lawrgymysgu'r prosiect"
 
-#: ../../Jokosher/JokosherApp.py:666
+#: ../../Jokosher/JokosherApp.py:710
 #, python-format
 msgid "%(progress)d of %(total)d seconds completed"
 msgstr ""
+"Copy text   \t\r\n"
+"%(progress)d o %(total)d o eiliadau wedi'i cyflawni"
 
-#: ../../Jokosher/JokosherApp.py:765
+#: ../../Jokosher/JokosherApp.py:809
 msgid "Choose a Jokosher project file"
 msgstr "Dewis ffeil prosiect Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:771
+#: ../../Jokosher/JokosherApp.py:815
 msgid "All Files"
 msgstr "Pob Ffeil"
 
-#: ../../Jokosher/JokosherApp.py:775
+#: ../../Jokosher/JokosherApp.py:819
 msgid "Jokosher Project File (*.jokosher)"
 msgstr "Ffeil Prosiect Jokosher (*.jokosher)"
 
-#: ../../Jokosher/JokosherApp.py:825
+#: ../../Jokosher/JokosherApp.py:869
 msgid "Choose a location to save the project"
 msgstr "Dewis lleoliad i arbed y prosiect"
 
-#: ../../Jokosher/JokosherApp.py:883
+#: ../../Jokosher/JokosherApp.py:927
 #, python-format
 msgid ""
 "<span size='large' weight='bold'>Save changes to project \"%s\" before "
@@ -1167,48 +1245,48 @@ msgstr ""
 "\n"
 "Mi fydd eich newidiadau yn cael eu colli os nad ydych yn eu harbed."
 
-#: ../../Jokosher/JokosherApp.py:892
+#: ../../Jokosher/JokosherApp.py:936
 msgid "Close _Without Saving"
 msgstr "Cau _Heb Arbed"
 
-#: ../../Jokosher/JokosherApp.py:995
+#: ../../Jokosher/JokosherApp.py:1038
 #, python-format
 msgid "Mixing project to file: %s"
 msgstr "Cymysgu prosiect i ffeil: %s"
 
-#: ../../Jokosher/JokosherApp.py:1009
+#: ../../Jokosher/JokosherApp.py:1052
 #, python-format
 msgid "*%s - Jokosher"
 msgstr "*%s - Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:1011
+#: ../../Jokosher/JokosherApp.py:1054
 #, python-format
 msgid "%s - Jokosher"
 msgstr "%s - Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:1014
+#: ../../Jokosher/JokosherApp.py:1057
 msgid "Argh! Something went wrong and a serious error occurred:"
-msgstr ""
+msgstr "Aaaa! Aaeth rywbeth o'i le a ddigwyddodd gwall difrifol:"
 
-#: ../../Jokosher/JokosherApp.py:1015
+#: ../../Jokosher/JokosherApp.py:1058 ../../Jokosher/JokosherApp.py:1748
 msgid ""
 "It is recommended that you report this to the Jokosher developers or get "
 "help at http://www.jokosher.org/forums/"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1096
+#: ../../Jokosher/JokosherApp.py:1139
 msgid "Clear the list of recent projects"
 msgstr "Clirio'r rhestr o projectau diweddar"
 
-#: ../../Jokosher/JokosherApp.py:1340
+#: ../../Jokosher/JokosherApp.py:1383
 msgid "Jokosher"
 msgstr "Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:1501
+#: ../../Jokosher/JokosherApp.py:1548
 msgid "The project references non-existant files:\n"
 msgstr "Mae'r brosiect yn cyfeirio at ffeiliau sydd ddim yn bodoli:\n"
 
-#: ../../Jokosher/JokosherApp.py:1505
+#: ../../Jokosher/JokosherApp.py:1552
 msgid ""
 "\n"
 "The project references non-existant images:\n"
@@ -1216,7 +1294,7 @@ msgstr ""
 "\n"
 "Mae'r prosiect yn cyfeirio at delweddau sydd ddim yn bodoli:\n"
 
-#: ../../Jokosher/JokosherApp.py:1513
+#: ../../Jokosher/JokosherApp.py:1560
 #, python-format
 msgid ""
 "%s\n"
@@ -1225,25 +1303,27 @@ msgstr ""
 "%s\n"
 " Ffeil annilys neu llygredig, methu agor."
 
-#: ../../Jokosher/JokosherApp.py:1545
+#: ../../Jokosher/JokosherApp.py:1590
 msgid "You must have Gstreamer version 0.10.9 or higher.\n"
 msgstr "Rhaid i chi gael Gstreamer fersiwn 0.10.9 neu uwch.\n"
 
-#: ../../Jokosher/JokosherApp.py:1553
+#: ../../Jokosher/JokosherApp.py:1598
 msgid "You must have Gstreamer plugin gnonlin version 0.10.4.2 or later.\n"
 msgstr "Rhaid cael ategyn Gstreamer gnonlin fersiwn 0.10.4.2 neu hwyrach.\n"
 
-#: ../../Jokosher/JokosherApp.py:1555
+#: ../../Jokosher/JokosherApp.py:1600
 msgid "Gstreamer plugin gnonlin is not installed."
 msgstr "Dydy'r ategyn Gstreamer gnonlin heb ei sefydlu."
 
-#: ../../Jokosher/JokosherApp.py:1556
+#: ../../Jokosher/JokosherApp.py:1601
 msgid ""
 "\n"
 "See http://doc.jokosher.org/Installation for more details.\n"
 msgstr ""
+"\n"
+"Gwelwch http://doc.jokosher.org/Installation am rhagor o wybodaeth.\n"
 
-#: ../../Jokosher/JokosherApp.py:1559
+#: ../../Jokosher/JokosherApp.py:1604
 msgid ""
 "You must have the Gstreamer plugin packs gst-plugins-base and gst-plugins-"
 "good installed.\n"
@@ -1251,7 +1331,7 @@ msgstr ""
 "Mae'n rhaid i chi cael y atodion Gstreamer gst-plugins-base a gst-plugins-"
 "good wedi eu sefydlu.\n"
 
-#: ../../Jokosher/JokosherApp.py:1565
+#: ../../Jokosher/JokosherApp.py:1610
 #, python-format
 msgid ""
 "<big>Some functionality will not work correctly or at all.</big>\n"
@@ -1262,51 +1342,57 @@ msgstr ""
 "\n"
 "%s"
 
-#: ../../Jokosher/JokosherApp.py:1615
+#: ../../Jokosher/JokosherApp.py:1660
 msgid "<big>Couldn't launch the Yelp help browser.</big>"
-msgstr ""
+msgstr "<big>Methu cychwyn y porydd help Yelp.</big>"
 
-#: ../../Jokosher/JokosherApp.py:1628
+#: ../../Jokosher/JokosherApp.py:1673
 #, python-format
 msgid ""
 "<big>Couldn't launch the forums website automatically.</big>\n"
 "\n"
 "Please visit %s to access them."
 msgstr ""
+"<big>Methu cychwyn wefan y fforymau yn ymysgogol.</big>\n"
+"\n"
+"Ymwelwch gyda %s i'w gyrchu."
 
-#: ../../Jokosher/JokosherApp.py:1656
+#: ../../Jokosher/JokosherApp.py:1701
 msgid "<b>To find out more, visit:</b>"
-msgstr ""
+msgstr "<b>I ddarganfod mwy, ymwelwch â:</b>"
 
-#: ../../Jokosher/JokosherApp.py:1677
+#: ../../Jokosher/JokosherApp.py:1722
 #, python-format
 msgid ""
 "<big>Couldn't launch the contributing website automatically.</big>\n"
 "\n"
 "Please visit %s to access it."
 msgstr ""
+"<big>Methu cychwyn wefan cyfrannu yn ymysgogol.</big>\n"
+"\n"
+"Ymwelwech gyda %s i'w gyrchu os gwelwch yn dda."
 
-#: ../../Jokosher/JokosherApp.py:1693
+#: ../../Jokosher/JokosherApp.py:1738
 #, python-format
 msgid "The URI scheme '%s' is either invalid or not supported."
 msgstr "Mae'r cynllun URI '%s' unai'n annilys neu neu ddim yn cael ei gynnal."
 
-#: ../../Jokosher/JokosherApp.py:1695
+#: ../../Jokosher/JokosherApp.py:1740
 #, python-format
 msgid "Unable to unzip the project file %s"
 msgstr "Methu dadgywasgu ffeil prosiect %s"
 
-#: ../../Jokosher/JokosherApp.py:1697
+#: ../../Jokosher/JokosherApp.py:1742
 #, python-format
 msgid "The project file was created with version \"%s\" of Jokosher.\n"
 msgstr "Gafodd y ffeil prosiect ei greu gyda fersiwn \"%s\" o Jokosher.\n"
 
-#: ../../Jokosher/JokosherApp.py:1698
+#: ../../Jokosher/JokosherApp.py:1743
 #, python-format
 msgid "Projects from version \"%s\" are incompatible with this release.\n"
 msgstr "Mae prosiectau o fersiwn \"%s\" yn anghydnaws gyda'r rhyddhâd yma.\n"
 
-#: ../../Jokosher/JokosherApp.py:1700
+#: ../../Jokosher/JokosherApp.py:1745
 #, python-format
 msgid ""
 "The project:\n"
@@ -1319,34 +1405,34 @@ msgstr ""
 "\n"
 "ddim yn bodoli\n"
 
-#: ../../Jokosher/JokosherApp.py:1702
+#: ../../Jokosher/JokosherApp.py:1747 ../../Jokosher/JokosherApp.py:1751
 msgid "The project file could not be opened.\n"
 msgstr "Ni oedd yn bosib agor y ffeil prosiect.\n"
 
-#: ../../Jokosher/JokosherApp.py:1781
+#: ../../Jokosher/JokosherApp.py:1830
 msgid "Copy file to project"
 msgstr "Copio ffeil i prosiect"
 
-#: ../../Jokosher/JokosherApp.py:1786
+#: ../../Jokosher/JokosherApp.py:1835
 msgid "Add Audio File..."
-msgstr ""
+msgstr "Ychwanegu Feil Sain"
 
-#: ../../Jokosher/JokosherApp.py:1850
+#: ../../Jokosher/JokosherApp.py:1900
 msgid "_Mixdown as"
-msgstr ""
+msgstr "_Lawrgymysgu fel"
 
-#: ../../Jokosher/JokosherApp.py:1855
+#: ../../Jokosher/JokosherApp.py:1905
 msgid "Mixdown as"
-msgstr ""
+msgstr "Lawrgymysgu fel"
 
 #: ../../Jokosher/MasterMixerStrip.py:46
 msgid "Master Volume:"
-msgstr ""
+msgstr "Prif Lefel Sain"
 
 #: ../../Jokosher/MixdownProfileDialog.py:71
 #, python-format
 msgid "<b>Steps to mixdown %(projectname)s</b>"
-msgstr ""
+msgstr "<b>Camau i lawrgymysgu %(projectname)s</b>"
 
 #: ../../Jokosher/MixdownProfileDialog.py:122
 msgid "Edit this mixdown step settings"
@@ -1354,50 +1440,55 @@ msgstr ""
 
 #: ../../Jokosher/MixdownProfileDialog.py:128
 msgid "Remove this mixdown step"
-msgstr ""
+msgstr "Gwaredu'r cam llawrgymysgu hyn"
 
 #: ../../Jokosher/MixdownProfileDialog.py:280
 msgid "Don't save these mixdown settings"
-msgstr ""
+msgstr "Peidio arbed y gosodiadau lawrgymysgu hyn"
 
 #: ../../Jokosher/MixdownProfileDialog.py:283
 msgid "Choose a name for this profile"
-msgstr ""
+msgstr "Dewiswch enw ar gyfer y profil hyn"
 
-#: ../../Jokosher/MixdownProfiles.py:156 ../../Jokosher/MixdownProfiles.py:260
+#: ../../Jokosher/MixdownProfiles.py:156 ../../Jokosher/MixdownProfiles.py:262
 msgid "Export file"
-msgstr ""
+msgstr "Allforio feil"
 
 #: ../../Jokosher/MixdownProfiles.py:183
 msgid "An unspecified MixdownAction"
-msgstr ""
+msgstr "GweithredLawrgymysgu amhenodol"
 
-#: ../../Jokosher/MixdownProfiles.py:249
+#: ../../Jokosher/MixdownProfiles.py:251
 #, python-format
 msgid "Export to %(file)s as %(desc)s"
-msgstr ""
+msgstr "Allforio %(file)s fel %(desc)s"
 
-#: ../../Jokosher/MixdownProfiles.py:279
+#: ../../Jokosher/MixdownProfiles.py:281
 msgid "Export as"
-msgstr ""
+msgstr "Allforio fel"
 
-#: ../../Jokosher/MixdownProfiles.py:342
+#: ../../Jokosher/MixdownProfiles.py:369
 #, python-format
 msgid "Run script %s"
-msgstr ""
+msgstr "Rhedeg sgript %s"
 
-#: ../../Jokosher/MixdownProfiles.py:351
+#: ../../Jokosher/MixdownProfiles.py:378
 msgid "Run external script"
-msgstr ""
+msgstr "Rhedeg sgript allanol"
 
-#: ../../Jokosher/MixdownProfiles.py:371
+#: ../../Jokosher/MixdownProfiles.py:403
 #, python-format
-msgid "No such script %s"
+msgid "An error occured with the script %s"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:373
+#: ../../Jokosher/MixdownProfiles.py:405
 #, python-format
 msgid "Error in script %s"
+msgstr "Gwall yn sgript %s"
+
+#: ../../Jokosher/MixdownProfiles.py:408
+#, python-format
+msgid "The script %s does not exist."
 msgstr ""
 
 #: ../../Jokosher/MixerStrip.py:63
@@ -1406,7 +1497,7 @@ msgstr "Lleihau Offeryn"
 
 #: ../../Jokosher/MixerStrip.py:69
 msgid "Balance:"
-msgstr ""
+msgstr "Cydbwysedd:"
 
 #: ../../Jokosher/MixerStrip.py:73
 msgid "L"
@@ -1418,25 +1509,25 @@ msgstr "R"
 
 #: ../../Jokosher/MixerStrip.py:80
 msgid "Adjust instrument balance. Right-click to center"
-msgstr ""
+msgstr "Newid cydbwysedd offeryn. Clic-dde i ganoli"
 
 #: ../../Jokosher/MixerStrip.py:94
 msgid "Volume:"
-msgstr ""
+msgstr "Lefel Sain:"
 
 #: ../../Jokosher/MixerStrip.py:314
 #, python-format
 msgid "Current balance is <b>%d%%</b> left"
-msgstr ""
+msgstr "Cydbwsedd presenol yw <b>%d%%</b> chwith"
 
 #: ../../Jokosher/MixerStrip.py:316
 msgid "Current balance is <b>centered</b>"
-msgstr ""
+msgstr "Cydbwsedd presenol yw <b>canoledig</b>"
 
 #: ../../Jokosher/MixerStrip.py:318
 #, python-format
 msgid "Current balance is <b>%d%%</b> right"
-msgstr ""
+msgstr "Cydbwsedd presenol yw <b>%d%%</b> dde"
 
 #: ../../Jokosher/NewProjectDialog.py:96
 msgid "Unknown Author"
@@ -1469,7 +1560,7 @@ msgstr ""
 
 #: ../../Jokosher/NewProjectDialog.py:119
 msgid "Unable to load required Gstreamer plugin:"
-msgstr ""
+msgstr "Methu llwytho atodyn Gstreamer angenrheidiol:"
 
 #: ../../Jokosher/NewProjectDialog.py:126
 #, python-format
@@ -1487,25 +1578,28 @@ msgstr ""
 #: ../../Jokosher/PreferencesDialog.py:113
 #: ../../Jokosher/PreferencesDialog.py:119
 msgid "Hz"
-msgstr ""
+msgstr "Hz"
 
-#: ../../Jokosher/RecordingView.py:132
+#: ../../Jokosher/RecordingView.py:116
 msgid "Zoom the timeline"
 msgstr "Chwyddo llinell amser"
 
-#: ../../Jokosher/TimeLine.py:423
+#: ../../Jokosher/TimeLine.py:495
 #, python-format
 msgid "Timeline, %(bars)d bars, %(beats)d beats and %(ticks)d ticks in"
 msgstr ""
+"Llinell amser, %(bars)d bariau, %(beats)d curiadau and %(ticks)d ticiau yn"
 
-#: ../../Jokosher/TimeLine.py:427
+#: ../../Jokosher/TimeLine.py:499
 #, python-format
 msgid ""
 "Timeline, %(hours)d hours, %(mins)d minutes, %(secs)d seconds and %(millis)d "
 "milliseconds in"
 msgstr ""
+"Llinell amser, %(hours)d oriau, %(mins)d munudau, %(secs)d ciliadau and %"
+"(millis)d milieiliadau yn"
 
-#: ../../Jokosher/TimeLineBar.py:58 ../../Jokosher/TimeLineBar.py:367
+#: ../../Jokosher/TimeLineBar.py:58 ../../Jokosher/TimeLineBar.py:373
 msgid "Turn click track on"
 msgstr "Troi'r trac clicio ymlaen"
 
@@ -1515,27 +1609,44 @@ msgstr "Curiadau pob munud"
 
 #: ../../Jokosher/TimeLineBar.py:80
 msgid "Time signature"
-msgstr ""
+msgstr "Llofnod amser"
 
-#: ../../Jokosher/TimeLineBar.py:364
+#: ../../Jokosher/TimeLineBar.py:370
 msgid "Turn click track off"
 msgstr "Troi'r trac clicio bant"
 
 #: ../../Jokosher/TimeView.py:47
 msgid "Double click to change the time format"
-msgstr ""
+msgstr "Clic dwbwl i newid y fformat amser"
 
 #: ../../Jokosher/VUWidget.py:140
 msgid "<b>Drag</b> the <b>slider</b> to alter volume levels"
 msgstr "<b>Llusgwch</b> y <b>llithrydd</b> i newid lefelau sain"
 
+#: ../../Jokosher/gtkexcepthook.py:13
+msgid ""
+"<big><b>A programming error has been detected during the execution of this "
+"program.</b></big>\n"
+"\n"
+"It probably isn't fatal, but should be reported to the developers "
+"nonetheless."
+msgstr ""
+
+#: ../../Jokosher/gtkexcepthook.py:15
+msgid "Bug Detected"
+msgstr ""
+
+#: ../../Jokosher/gtkexcepthook.py:19
+msgid "Show Details"
+msgstr ""
+
 #: ../../Jokosher/Jokosher:66
 msgid "Print debug output to stdout"
-msgstr ""
+msgstr "Argraffu allbwn ddatnamu i stdout"
 
 #: ../../Jokosher/Jokosher:68
 msgid "Sent debug output to Gstreamer's debug system"
-msgstr ""
+msgstr "Wedi danfon allbwn ddadnamu i system ddadnamu Gstreamer"
 
 #: ../../Jokosher/Jokosher:70
 msgid "Don't load extensions or last project on startup (same as -ne)"
@@ -1543,15 +1654,15 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher:72
 msgid "Force the welcome dialog to show on startup"
-msgstr ""
+msgstr "Gorfodi'r ymgom croeso i ddangos ar ddechrau"
 
 #: ../../Jokosher/Jokosher:74
 msgid "Force Jokosher to load without a welcome dialog or project"
-msgstr ""
+msgstr "Gorfodi'i Jokosher llwyddo heb ymgom croeso nag project"
 
 #: ../../Jokosher/Jokosher:76
 msgid "Do not load extensions on startup"
-msgstr ""
+msgstr "Peidio llwytho estyniadau pan yn dechrau"
 
 #: i18n.instr.h:1
 msgid "Acoustic Guitar"
@@ -1625,186 +1736,8 @@ msgstr "Ffidil"
 msgid "Vocal"
 msgstr "Llaisiol"
 
-#~ msgid ""
-#~ "%s\n"
-#~ "\n"
-#~ "File is corrupt, not an audio file, or the associated plugin is not "
-#~ "installed"
-#~ msgstr ""
-#~ "%s\n"
-#~ "\n"
-#~ "Mae'r ffeil wedi ei lygru, ddim yn ffeil sain, neu dydy'r atodyn "
-#~ "cysylltiedig heb ei syfydlu."
-
-#~ msgid "Adjust instrument balance"
-#~ msgstr "Newid cydbwysedd yr offeryn"
-
-#~ msgid "Solo - silence all other instruments"
-#~ msgstr "Solo - distewi pob offeryn arall"
-
-#~ msgid "Muted"
-#~ msgstr "Mudo"
-
-#~ msgid "Unmuted"
-#~ msgstr "Dadfudo"
-
-#~ msgid ""
-#~ "The instruments '%s' and '%s' both have the same input selected (%s). "
-#~ "Please either disarm one, or connect it to a different input through "
-#~ "'Project -> Instrument Connections'"
-#~ msgstr ""
-#~ "Mae'r offerynau '%s' a '%s' gyda'r un fewnbwn wedi ei ddewn (%s). Unai "
-#~ "diarfogwch un, neu cysylltwch ef i fewnbwn gwahanol trwy 'Prosiect -> "
-#~ "Cysylltiadau Offerynau' os gwelwch yn dda."
-
-#~ msgid "%d of %d seconds completed"
-#~ msgstr "%d o %d eiliad wedi ei gwblhau"
-
-#~ msgid ""
-#~ "\n"
-#~ "See http://jokosher.org/trac/wiki/GettingJokosher for more details.\n"
-#~ msgstr ""
-#~ "\n"
-#~ "Gwelwch http://jokosher.org/trac/wiki/GettingJokosher am fwy o fanylion\n"
-
-#~ msgid "<b>Audio Playback Device</b>"
-#~ msgstr "<b>Dyfais Ailchwarae Awdio</b>"
-
-#~ msgid ""
-#~ "<b>To find out more, visit:</b>\n"
-#~ "http://www.jokosher.org/contribute"
-#~ msgstr ""
-#~ "<b>I ddarganfod mwy, ymwelwch â</b>\n"
-#~ "http://www.jokosher.org/contribute"
-
-#~ msgid "Add the selected effect"
-#~ msgstr "Ychwanegu'r effaith benodol"
-
-#~ msgid "Change the selected instrument type"
-#~ msgstr "Newid fath y offeryn dewiswyd"
-
-#~ msgid "Contributing to Jokosher"
-#~ msgstr "Cyfrannu i Jokosher"
-
-#~ msgid "Don't use these effects"
-#~ msgstr "Peidio defnyddio'r effeithiau hyn"
-
-#~ msgid "Instrument Connections"
-#~ msgstr "Cysylltiadau Offeryn"
-
-#~ msgid "Notes about this release"
-#~ msgstr "Nodiadau ar y rhyddhâd hyn"
-
-#~ msgid "Pre-release Notes"
-#~ msgstr "Nodiauau Cyn-ryddhad"
-
-#~ msgid "Presets"
-#~ msgstr "Rhagosodau"
-
-#~ msgid "Recent Projects"
-#~ msgstr "Prosiectau Diweddar"
-
-#~ msgid "Remove curently selected extension"
-#~ msgstr "Gwaredu'r estyniad sydd wedi ei ddewis"
-
-#~ msgid "Save the current effects configuration"
-#~ msgstr "Arbed ffurfweddiad yr effeithiau presennol"
-
-#~ msgid "Save your connections and close this window"
-#~ msgstr "Arbed eich cysylltiadau a chau'r ffenest hon"
-
-#~ msgid "Select an effect"
-#~ msgstr "Dewis effaith"
-
-#~ msgid "Select an effect to add to the instrument"
-#~ msgstr "Dewiswch effaith y ychwanegu i'r offeryn"
-
-#~ msgid "Select an instrument, then click here to begin recording"
-#~ msgstr "Dewiswch offeryn, yna cliciwch yma i dechrau recordio"
-
-#~ msgid "Show as Bars, Beats, Ticks"
-#~ msgstr "Dangos fel Bariau, Curiadau, Ticiau"
-
-#~ msgid "Show as Hours, Minutes, Seconds"
-#~ msgstr "Dangos fel Oriau, Munudau, Eiliadau"
-
-#~ msgid "Switch to Mixing workspace"
-#~ msgstr "Newid i'r man Cymysgu"
-
-#~ msgid "Switch to Recording workspace"
-#~ msgstr "Newid i'r man Recordio"
-
-#~ msgid "Time Format"
-#~ msgstr "Fformat Amser"
-
-#~ msgid "Type the preset's name"
-#~ msgstr "Teipiwch enw'r rhagosodiad"
-
-#~ msgid ""
-#~ "Use the combo boxes below to select which input is used with which "
-#~ "instrument"
-#~ msgstr ""
-#~ "Defnyddiwch y bocsys cyfun islaw i ddewis pa fewnbwn sy'n cael ei "
-#~ "ddefnyddio a pha offeryn"
-
-#~ msgid "_Extensions"
-#~ msgstr "_Estyniadau"
-
-#~ msgid "translator-credits"
-#~ msgstr "clodau-cyfieithwyr"
-
-#~ msgid "Import Audio File..."
-#~ msgstr "Mewnforio Ffeil Sain..."
-
-#~ msgid "Paste"
-#~ msgstr "Gludo"
-
-#~ msgid "Delete"
-#~ msgstr "Dileu"
-
-#~ msgid "Import file..."
-#~ msgstr "Mewnforio ffeil..."
-
-#~ msgid ""
-#~ "<b>NOTE</b>: The volume sliders in this pre-release version of Jokosher "
-#~ "do not affect the audio."
-#~ msgstr ""
-#~ "<b>NODYN</b>: Mae'r llithryddion lefel sain yn y fersiwn cyn-rhyddhâd hyn "
-#~ "o Jokosher ddim yn effeithio ar y sain."
-
-#~ msgid "Split"
-#~ msgstr "Hollti"
-
-#~ msgid "Cut"
-#~ msgstr "Torri"
-
-#~ msgid "Copy"
-#~ msgstr "Copïo"
-
-#~ msgid ""
-#~ "No instruments are armed for recording. You need to arm an instrument "
-#~ "before you can begin recording."
-#~ msgstr ""
-#~ "Does ddim offerynau wedi eu harfogi i recordio. Mae'r rhaid i chi arfogi "
-#~ "offeryn cyn allwch derchrau recordio."
-
-#~ msgid ""
-#~ "<big>Notes about this release</big>\n"
-#~ "\n"
-#~ "This version of Jokosher (0.2) is a pre-release version. As such, you may "
-#~ "encounter some bugs and functionality that is not present."
-#~ msgstr ""
-#~ "<big>Nodiadau ar y rhyddhâd hyn</big>\n"
-#~ "\n"
-#~ "Mae'r fersiwn hyn o Jokosher (0.2) yn fersiwn gyn-ryddhâd. Felly mae'n "
-#~ "bosib i chi ddod ar draws rhai namau ac swyddogaethau sydd ddim yn "
-#~ "bresennol."
-
-#~ msgid "Master Volume"
-#~ msgstr "Prif Lefel Sain"
-
-#~ msgid "Volume: %.2f"
-#~ msgstr "Lefel Sain: %.2f"
+#~ msgid "No such script %s"
+#~ msgstr "Ddim y fath sgript %s"
 
 #~ msgid ""
 #~ "16 bit\n"
@@ -1845,11 +1778,24 @@ msgstr "Llaisiol"
 #~ msgid "<b>Quality</b>"
 #~ msgstr "<b>Ansawdd</b>"
 
+#~ msgid ""
+#~ "<b>To find out more, visit:</b>\n"
+#~ "http://www.jokosher.org/contribute"
+#~ msgstr ""
+#~ "<b>I ddarganfod mwy, ymwelwch â</b>\n"
+#~ "http://www.jokosher.org/contribute"
+
+#~ msgid "Contributing to Jokosher"
+#~ msgstr "Cyfrannu i Jokosher"
+
 #~ msgid "Device"
 #~ msgstr "Dyfais"
 
 #~ msgid "General"
 #~ msgstr "Cyffredinol"
+
+#~ msgid "Instrument Connections"
+#~ msgstr "Cysylltiadau Offeryn"
 
 #~ msgid ""
 #~ "Jokosher must be restarted in\n"
@@ -1864,8 +1810,20 @@ msgstr "Llaisiol"
 #~ msgid "Playback"
 #~ msgstr "Chwarae"
 
+#~ msgid "Pre-release Notes"
+#~ msgstr "Nodiauau Cyn-ryddhad"
+
+#~ msgid "Presets"
+#~ msgstr "Rhagosodau"
+
 #~ msgid "Preview"
 #~ msgstr "Rhagweld"
+
+#~ msgid "Recent Projects"
+#~ msgstr "Prosiectau Diweddar"
+
+#~ msgid "Remove curently selected extension"
+#~ msgstr "Gwaredu'r estyniad sydd wedi ei ddewis"
 
 #~ msgid "Sample Format"
 #~ msgstr "Fformat Samplu"
@@ -1876,6 +1834,31 @@ msgstr "Llaisiol"
 #~ msgid "Save Files As"
 #~ msgstr "Arbed Ffeiliau Fel"
 
+#~ msgid "Select an effect"
+#~ msgstr "Dewis effaith"
+
+#~ msgid "Select an effect to add to the instrument"
+#~ msgstr "Dewiswch effaith y ychwanegu i'r offeryn"
+
+#~ msgid "Select an instrument, then click here to begin recording"
+#~ msgstr "Dewiswch offeryn, yna cliciwch yma i dechrau recordio"
+
+#~ msgid "Show as Bars, Beats, Ticks"
+#~ msgstr "Dangos fel Bariau, Curiadau, Ticiau"
+
+#~ msgid "Show as Hours, Minutes, Seconds"
+#~ msgstr "Dangos fel Oriau, Munudau, Eiliadau"
+
+#~ msgid "Time Format"
+#~ msgstr "Fformat Amser"
+
+#~ msgid ""
+#~ "Use the combo boxes below to select which input is used with which "
+#~ "instrument"
+#~ msgstr ""
+#~ "Defnyddiwch y bocsys cyfun islaw i ddewis pa fewnbwn sy'n cael ei "
+#~ "ddefnyddio a pha offeryn"
+
 #~ msgid ""
 #~ "Wave\n"
 #~ "FLAC\n"
@@ -1885,11 +1868,88 @@ msgstr "Llaisiol"
 #~ "FLAC\n"
 #~ "Ogg Vorbis"
 
+#~ msgid "_Extensions"
+#~ msgstr "_Estyniadau"
+
 #~ msgid "foo"
 #~ msgstr "foo"
 
+#~ msgid "Import Audio File..."
+#~ msgstr "Mewnforio Ffeil Sain..."
+
+#~ msgid "Paste"
+#~ msgstr "Gludo"
+
+#~ msgid "Delete"
+#~ msgstr "Dileu"
+
+#~ msgid "Import file..."
+#~ msgstr "Mewnforio ffeil..."
+
+#~ msgid ""
+#~ "<b>NOTE</b>: The volume sliders in this pre-release version of Jokosher "
+#~ "do not affect the audio."
+#~ msgstr ""
+#~ "<b>NODYN</b>: Mae'r llithryddion lefel sain yn y fersiwn cyn-rhyddhâd hyn "
+#~ "o Jokosher ddim yn effeithio ar y sain."
+
+#~ msgid "Split"
+#~ msgstr "Hollti"
+
+#~ msgid "Cut"
+#~ msgstr "Torri"
+
+#~ msgid "Copy"
+#~ msgstr "Copïo"
+
+#~ msgid ""
+#~ "%s\n"
+#~ "\n"
+#~ "File is corrupt, not an audio file, or the associated plugin is not "
+#~ "installed"
+#~ msgstr ""
+#~ "%s\n"
+#~ "\n"
+#~ "Mae'r ffeil wedi ei lygru, ddim yn ffeil sain, neu dydy'r atodyn "
+#~ "cysylltiedig heb ei syfydlu."
+
+#~ msgid "Solo - silence all other instruments"
+#~ msgstr "Solo - distewi pob offeryn arall"
+
+#~ msgid "Muted"
+#~ msgstr "Mudo"
+
+#~ msgid "Unmuted"
+#~ msgstr "Dadfudo"
+
 #~ msgid "Instrument Effects..."
 #~ msgstr "Effeithiau Offerynnau"
+
+#~ msgid ""
+#~ "The instruments '%s' and '%s' both have the same input selected (%s). "
+#~ "Please either disarm one, or connect it to a different input through "
+#~ "'Project -> Instrument Connections'"
+#~ msgstr ""
+#~ "Mae'r offerynau '%s' a '%s' gyda'r un fewnbwn wedi ei ddewn (%s). Unai "
+#~ "diarfogwch un, neu cysylltwch ef i fewnbwn gwahanol trwy 'Prosiect -> "
+#~ "Cysylltiadau Offerynau' os gwelwch yn dda."
+
+#~ msgid ""
+#~ "No instruments are armed for recording. You need to arm an instrument "
+#~ "before you can begin recording."
+#~ msgstr ""
+#~ "Does ddim offerynau wedi eu harfogi i recordio. Mae'r rhaid i chi arfogi "
+#~ "offeryn cyn allwch derchrau recordio."
+
+#~ msgid "%d of %d seconds completed"
+#~ msgstr "%d o %d eiliad wedi ei gwblhau"
+
+#~ msgid ""
+#~ "\n"
+#~ "See http://jokosher.org/trac/wiki/GettingJokosher for more details.\n"
+#~ msgstr ""
+#~ "\n"
+#~ "Gwelwch http://jokosher.org/trac/wiki/GettingJokosher am fwy o fanylion\n"
 
 #~ msgid ""
 #~ "<big>Notes about this release</big>\n"
@@ -1903,3 +1963,12 @@ msgstr "Llaisiol"
 #~ "Mae'r fersiwn hyn o Jokosher (0.1) yn fersiwn cyn-rhyddhâd, ac yn wir, "
 #~ "ein rhyddhâd cyntaf. Felly, mae'n bosib i chi dod ar draws namau a "
 #~ "swyddogaethau sydd ddim yn bresennol."
+
+#~ msgid "Master Volume"
+#~ msgstr "Prif Lefel Sain"
+
+#~ msgid "Volume: %.2f"
+#~ msgstr "Lefel Sain: %.2f"
+
+#~ msgid "translator-credits"
+#~ msgstr "clodau-cyfieithwyr"

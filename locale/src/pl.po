@@ -9,17 +9,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2007-02-09 12:41-0500\n"
-"PO-Revision-Date: 2006-11-16 16:07+0000\n"
-"Last-Translator: Konrad Adamczyk <konrad@svx.pl>\n"
+"POT-Creation-Date: 2007-05-06 09:37-0400\n"
+"PO-Revision-Date: 2007-05-01 19:20+0000\n"
+"Last-Translator: Szucio <szucio@szucio.info>\n"
 "Language-Team: Polish\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"X-Rosetta-Export-Date: 2007-05-06 13:18:19+0000\n"
 
 #: ../../Jokosher/Jokosher.glade.h:1
+#, fuzzy
 msgid "<b>Active effects for: </b>"
-msgstr ""
+msgstr "<b>Efekty aktywne dla: </b>"
 
 #: ../../Jokosher/Jokosher.glade.h:2
 msgid "<b>Application Start-up</b>"
@@ -31,7 +33,7 @@ msgstr "<b>Sztuka</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:4
 msgid "<b>Audio Output Plugin</b>"
-msgstr ""
+msgstr "<b>Wtyczka wyjścia dźwiękowego</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:5
 msgid "<b>Coding</b>"
@@ -43,11 +45,11 @@ msgstr "<b>Dokumentacja</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:7
 msgid "<b>Effect Name</b>"
-msgstr ""
+msgstr "<b>Nazwa efektu</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:8
 msgid "<b>Effects</b>"
-msgstr ""
+msgstr "<b>Efekty</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:9
 msgid ""
@@ -60,7 +62,7 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:10
 msgid "<b>Presets for:</b>"
-msgstr ""
+msgstr "<b>Ustawienia dla:</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:11
 msgid "<b>Recent Projects</b>"
@@ -68,11 +70,11 @@ msgstr "<b>Ostatnie projekty</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:12
 msgid "<b>Recorded Audio Format</b>"
-msgstr ""
+msgstr "<b>Format nagrywanego dźwięku</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:13
 msgid "<b>Recording Sample Rate</b>"
-msgstr ""
+msgstr "<b>Częstotliwość próbkowania nagrywania</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:14
 msgid "<b>Testing</b>"
@@ -80,15 +82,15 @@ msgstr "<b>Testowanie</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:15
 msgid "<b>Time Signature</b>"
-msgstr ""
+msgstr "<b>Sygnatura czasowa</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:16
 msgid "Activate the selected effect"
-msgstr ""
+msgstr "Aktywuj zaznaczony efekt"
 
 #: ../../Jokosher/Jokosher.glade.h:17
 msgid "Add Audio File"
-msgstr ""
+msgstr "Dodaj plik dźwiękowy"
 
 #: ../../Jokosher/Jokosher.glade.h:18
 msgid "Add Instrument"
@@ -100,15 +102,15 @@ msgstr "Dodaj nowy instrument"
 
 #: ../../Jokosher/Jokosher.glade.h:20
 msgid "Add a new step:"
-msgstr ""
+msgstr "Dodaj nowy krok:"
 
 #: ../../Jokosher/Jokosher.glade.h:21
 msgid "Add an audio file to the project"
-msgstr ""
+msgstr "Dodaj plik dźwiękowy do projektu"
 
 #: ../../Jokosher/Jokosher.glade.h:22
 msgid "Add an audio file to the selected instrument"
-msgstr ""
+msgstr "Dodaj plik dźwiękowy do wybranego instrumentu"
 
 #: ../../Jokosher/Jokosher.glade.h:23
 msgid "Add an extension"
@@ -135,8 +137,9 @@ msgid "Adjust the amount of beats per measure"
 msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:29
+#, fuzzy
 msgid "Adjust the settings for the currently selected active effect"
-msgstr ""
+msgstr "Dopasuj ustawienia dla wybranego aktywnego efektu"
 
 #: ../../Jokosher/Jokosher.glade.h:30 ../../Jokosher/JokosherApp.py:62
 msgid "Arm an instrument, then click here to begin recording"
@@ -151,19 +154,24 @@ msgid "Author"
 msgstr "Autor"
 
 #: ../../Jokosher/Jokosher.glade.h:33
+#, fuzzy
 msgid ""
 "Autodetect\n"
 "ALSA\n"
 "Custom"
 msgstr ""
+"Automatyczne wykrycie\n"
+"ALSA\n"
+"Inne"
 
 #: ../../Jokosher/Jokosher.glade.h:36
 msgid "Beat value"
-msgstr ""
+msgstr "Wartość basów"
 
 #: ../../Jokosher/Jokosher.glade.h:37
+#, fuzzy
 msgid "Beats per measure"
-msgstr ""
+msgstr "Uderzenia na rytm"
 
 #: ../../Jokosher/Jokosher.glade.h:38
 msgid "Browse for an Existing Project"
@@ -184,19 +192,19 @@ msgstr "Zmień preferencje Jokoshera"
 
 #: ../../Jokosher/Jokosher.glade.h:42
 msgid "Change the timeline"
-msgstr ""
+msgstr "Zmień linię czasową"
 
 #: ../../Jokosher/Jokosher.glade.h:43
 msgid "Change the timeline to show bars, beats and ticks"
-msgstr ""
+msgstr "Zmień linię czasową, aby wyświetlała kostki, rytmy i tykanie"
 
 #: ../../Jokosher/Jokosher.glade.h:44
 msgid "Change the timeline to show hours, minutes and seconds"
-msgstr ""
+msgstr "Zmień linię czasową, aby wyświetlała godziny, minuty i sekundy"
 
 #: ../../Jokosher/Jokosher.glade.h:45
 msgid "Change type of the selected instrument"
-msgstr ""
+msgstr "Zmień rodzaj zaznaczonego instrumentu"
 
 #: ../../Jokosher/Jokosher.glade.h:46
 msgid "Choose a chain effects preset."
@@ -232,7 +240,7 @@ msgstr "Konfiguruj efekty instrumentów"
 
 #: ../../Jokosher/Jokosher.glade.h:54
 msgid "Copy the current selection"
-msgstr ""
+msgstr "Kopiuj bieżące zaznaczenie"
 
 #: ../../Jokosher/Jokosher.glade.h:55
 msgid "Create a New Project"
@@ -248,27 +256,28 @@ msgstr "Utwórz projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:58
 msgid "Cut the current selection"
-msgstr ""
+msgstr "Wytnij bieżące zaznaczenie"
 
 #: ../../Jokosher/Jokosher.glade.h:59
+#, fuzzy
 msgid "Deactivate the currently selected active effect"
-msgstr ""
+msgstr "Wyłącz aktualnie wybrany aktywny efekt"
 
 #: ../../Jokosher/Jokosher.glade.h:60
 msgid "Delete the current selection"
-msgstr ""
+msgstr "Usuń bieżące zaznaczenie"
 
 #: ../../Jokosher/Jokosher.glade.h:61
 msgid "Delete the currently active effects preset"
-msgstr ""
+msgstr "Usuń aktualnie aktywne ustawienia efektów"
 
 #: ../../Jokosher/Jokosher.glade.h:62
 msgid "Delete the currently active preset"
-msgstr ""
+msgstr "Usuń aktualnie aktywne ustawienia"
 
 #: ../../Jokosher/Jokosher.glade.h:63
 msgid "Device:"
-msgstr ""
+msgstr "Urządzenie:"
 
 #: ../../Jokosher/Jokosher.glade.h:64
 msgid "Don't add an instrument"
@@ -288,11 +297,11 @@ msgstr "Nie wyświetlaj tego okna przy starcie programu"
 
 #: ../../Jokosher/Jokosher.glade.h:68
 msgid "Double-click an active effect to adjust its settings"
-msgstr ""
+msgstr "Kliknij dwukrotnie aktywny efekt, aby zmienić jego ustawienia"
 
 #: ../../Jokosher/Jokosher.glade.h:69
 msgid "Double-click an effect to activate it"
-msgstr ""
+msgstr "Kliknij dwukrotnie na efekt, aby go aktywować"
 
 #: ../../Jokosher/Jokosher.glade.h:70
 msgid "Double-click on a recent project to open"
@@ -304,7 +313,7 @@ msgstr "Rysowanie ikon i obrazów."
 
 #: ../../Jokosher/Jokosher.glade.h:72
 msgid "Edit Jokosher preferences"
-msgstr ""
+msgstr "Zmień preferencje Jokoshera"
 
 #: ../../Jokosher/Jokosher.glade.h:73
 msgid ""
@@ -313,7 +322,7 @@ msgstr "Podaj nazwę dla swojego projektu i wybierz folder do jego zapisu:"
 
 #: ../../Jokosher/Jokosher.glade.h:74
 msgid "Enter the author's name"
-msgstr ""
+msgstr "Wpisz autora:"
 
 #: ../../Jokosher/Jokosher.glade.h:75
 msgid "Enter the project's name"
@@ -321,7 +330,7 @@ msgstr "Podaj nazwę projektu"
 
 #: ../../Jokosher/Jokosher.glade.h:76
 msgid "Ex_tensions"
-msgstr ""
+msgstr "Roz_szerzenia"
 
 #: ../../Jokosher/Jokosher.glade.h:77
 msgid "Export current project to an audio file"
@@ -405,6 +414,66 @@ msgid ""
 "David Nielsen <david@lovesunix.net>\n"
 "daave <fan.d.liu@gmail.com>\n"
 msgstr ""
+"Copy text   \t\n"
+"Iestyn Pryce <dylunio@gmail.com>\n"
+"Jerome S. Gotangco <jgotangco@ubuntu.com>\n"
+"torb <torrb@musiker.nu>\n"
+"Robert Renling Berencreuz <berencreuz@gmail.com>\n"
+"Ola Jeppsson <ola.jeppsson@gmail.com>\n"
+"Daniel Nylander <po@danielnylander.se>\n"
+"aruiz <aruiz@synaptia.net>\n"
+"Manuel Duran Moyano <mduran@ubiobio.cl>\n"
+"Laszlo Pandy <laszlok2@gmail.com>\n"
+"Iván Edgardo Vázquez Santos\n"
+"David Corrales <corrales.david@gmail.com>\n"
+"Benjamin A'Lee <bma@bmalee.eu>\n"
+"Peter Baričič <pbaricic@gmail.com>\n"
+"Артём Попов <artfwo@gmail.com>\n"
+"deepred <psalmos@swissinfo.org>\n"
+"KeepYourMind <keepyourmind@gmail.com>\n"
+"Georgy Faradzhev <georgy.faradzhev@gmail.com>\n"
+"Gendolf <pr-baukalo@rambler.ru>\n"
+"Rodrigo NSH <rodrigo.nsh@gmail.com>\n"
+"Christian Reis <kiko@async.com.br>\n"
+"Lourabe Multimédia\n"
+"Tomasz Dominikowski <dominikowski@gmail.com>\n"
+"Konrad Adamczyk <konrad@svx.pl>\n"
+"Hender <simsalabimladen@gmail.com>\n"
+"sklp\n"
+"Bård Aase <base@kvarteret.no>\n"
+"Pecisk <pecisk@gmail.com>\n"
+"Luca Ferretti <elle.uca@libero.it>\n"
+"Daniele Medri <daniele@medri.org>\n"
+"Igor Khanin\n"
+"Tobias Frederick <me@tbfr.org>\n"
+"Tim Fuchs <tim.fuchs@gmail.com>\n"
+"Ramona Barte\n"
+"Marcus Hochstadt\n"
+"Lebowski\n"
+"Julian Turner\n"
+"Dennis Lichtenthäler <dennis.lichtenthaeler@episode-iv.de>\n"
+"dyphil <dyphil@wanadoo.fr>\n"
+"XioNoX\n"
+"Stemp <StempUbuntu@gmail.com>\n"
+"Signez\n"
+"Pierre Slamich <pierre.slamich@gmail.com>\n"
+"Nicolas Velin <nsv@fr.st>\n"
+"Jean-Francois Arseneau <jf.arseneau@gmail.com>\n"
+"Guillaume Hoffmann\n"
+"Gabriel de Perthuis <gabriel.de-perthuis@laposte.net>\n"
+"Bruno Bord <bruno@jehaisleprintemps.net>\n"
+"Mikko Virkkilä <mvirkkil@cc.hut.fi>\n"
+"Boyd Timothy\n"
+"William Anderson<neuro@well.com>\n"
+"Sridhar Dhanapalan <sridhar@dhanapalan.com>\n"
+"Roger Light <roger@atchoo.org>\n"
+"Malcolm Parsons\n"
+"Peturrr <peterdekraker@planet.nl>\n"
+"jerven Bolleman <ik@jerven.eu>\n"
+"Mathias-K <mathias@computergeil.dk>\n"
+"Niels Kjøller Hansen <niels.k.h@gmail.com>\n"
+"David Nielsen <david@lovesunix.net>\n"
+"daave <fan.d.liu@gmail.com>\n"
 
 #: ../../Jokosher/Jokosher.glade.h:143
 #, fuzzy
@@ -415,7 +484,7 @@ msgstr "Przesłuchaj efekty"
 msgid "Manage instrument recording inputs"
 msgstr ""
 
-#: ../../Jokosher/Jokosher.glade.h:145 ../../Jokosher/JokosherApp.py:615
+#: ../../Jokosher/Jokosher.glade.h:145 ../../Jokosher/JokosherApp.py:659
 msgid "Mixdown Project"
 msgstr "Zmiksuj Projekt"
 
@@ -437,11 +506,11 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:150
 msgid "Move the selected active effect down on the effects chain"
-msgstr ""
+msgstr "Przenieś zaznaczony aktywny efekt w dół łańcucha efektów"
 
 #: ../../Jokosher/Jokosher.glade.h:151
 msgid "Move the selected active effect up on the effects chain"
-msgstr ""
+msgstr "Przenieś zaznaczony aktywny efekt w górę łańcucha efektów"
 
 #: ../../Jokosher/Jokosher.glade.h:152 ../../Jokosher/NewProjectDialog.py:92
 msgid "New Project"
@@ -469,7 +538,7 @@ msgstr "Otwórz zarządcę rozszerzeń"
 
 #: ../../Jokosher/Jokosher.glade.h:158
 msgid "Output:"
-msgstr ""
+msgstr "Wyjście:"
 
 #: ../../Jokosher/Jokosher.glade.h:159
 msgid "Paste the contents of the clipboard"
@@ -477,7 +546,7 @@ msgstr "Wklej zawartość schowka"
 
 #: ../../Jokosher/Jokosher.glade.h:160
 msgid "Pipeline:"
-msgstr ""
+msgstr "Potok:"
 
 #: ../../Jokosher/Jokosher.glade.h:161
 msgid "Preferences"
@@ -493,7 +562,7 @@ msgstr "Zamknij program"
 
 #: ../../Jokosher/Jokosher.glade.h:164
 msgid "Record"
-msgstr ""
+msgstr "Nagrywaj"
 
 #: ../../Jokosher/Jokosher.glade.h:165
 msgid "Recording"
@@ -501,7 +570,7 @@ msgstr "Nagrywanie"
 
 #: ../../Jokosher/Jokosher.glade.h:166
 msgid "Recording Workspace"
-msgstr ""
+msgstr "Obszar roboczy nagrywania"
 
 #: ../../Jokosher/Jokosher.glade.h:167
 msgid "Redo"
@@ -513,19 +582,19 @@ msgstr "Powtórz poprzednią edycję"
 
 #: ../../Jokosher/Jokosher.glade.h:169
 msgid "Remove Selected Instrument"
-msgstr ""
+msgstr "Usuń zaznaczony instrument"
 
 #: ../../Jokosher/Jokosher.glade.h:170
 msgid "Remove the currently selected extension"
-msgstr ""
+msgstr "Usuń bieżąco zaznaczone rozszerzenie"
 
 #: ../../Jokosher/Jokosher.glade.h:171
 msgid "Remove the selected instrument"
-msgstr ""
+msgstr "Usuń zaznaczony instrument"
 
 #: ../../Jokosher/Jokosher.glade.h:172
 msgid "Report a bug in Jokosher"
-msgstr ""
+msgstr "Zgłoś błąd w Jokosher"
 
 #: ../../Jokosher/Jokosher.glade.h:173
 msgid "Rewind"
@@ -558,7 +627,7 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:180
 msgid "Save your selections and close this window"
-msgstr ""
+msgstr "Zapisz twój wybór i zamknij okno"
 
 #: ../../Jokosher/Jokosher.glade.h:181
 msgid "Search:"
@@ -590,7 +659,7 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:188
 msgid "Show as _Hours, Minutes, Seconds"
-msgstr ""
+msgstr "Pokaż jako _Godziny, Minuty, Sekundy"
 
 #: ../../Jokosher/Jokosher.glade.h:189
 msgid "Show welcome dialog"
@@ -602,11 +671,11 @@ msgstr "Uruchom program z pustym projektem"
 
 #: ../../Jokosher/Jokosher.glade.h:191
 msgid "Start playback"
-msgstr ""
+msgstr "Rozpocznij odtwarzanie"
 
 #: ../../Jokosher/Jokosher.glade.h:192
 msgid "Stop"
-msgstr ""
+msgstr "Zatrzymaj"
 
 #: ../../Jokosher/Jokosher.glade.h:193
 msgid "Stop mixing the project"
@@ -614,7 +683,7 @@ msgstr "Zatrzymaj miksowanie projektu"
 
 #: ../../Jokosher/Jokosher.glade.h:194 ../../Jokosher/JokosherApp.py:64
 msgid "Stop playback"
-msgstr ""
+msgstr "Zatrzymanie odtwarzania"
 
 #: ../../Jokosher/Jokosher.glade.h:195 ../../Jokosher/JokosherApp.py:68
 msgid "Switch to the Mixing workspace"
@@ -629,8 +698,9 @@ msgid "Testing Jokosher, and submitting bugs."
 msgstr "Testowanie Jokosher, wysyłanie raportów o błędach."
 
 #: ../../Jokosher/Jokosher.glade.h:198
+#, fuzzy
 msgid "Type here to search for an instrument"
-msgstr ""
+msgstr "Szukaj instrumentu:"
 
 #: ../../Jokosher/Jokosher.glade.h:199
 msgid "Undo"
@@ -642,7 +712,7 @@ msgstr "Cofnij ostatnią edycję"
 
 #: ../../Jokosher/Jokosher.glade.h:201
 msgid "Use these effect settings"
-msgstr ""
+msgstr "Użyj tych ustawień efektów"
 
 #: ../../Jokosher/Jokosher.glade.h:202
 msgid "Use these effects"
@@ -650,11 +720,11 @@ msgstr "Użyj tych efektów"
 
 #: ../../Jokosher/Jokosher.glade.h:203
 msgid "Use these settings"
-msgstr ""
+msgstr "Użyj tych ustawień"
 
 #: ../../Jokosher/Jokosher.glade.h:204
 msgid "User manual contents"
-msgstr ""
+msgstr "Zawartość podręcznika użytkownika"
 
 #: ../../Jokosher/Jokosher.glade.h:205
 msgid "Version information, credits and licence"
@@ -662,7 +732,7 @@ msgstr "Informacja o wersji, autorach i licencja"
 
 #: ../../Jokosher/Jokosher.glade.h:206
 msgid "Visit Jokosher's online forums"
-msgstr ""
+msgstr "Odwiedź fora internetowa Jokosher"
 
 #: ../../Jokosher/Jokosher.glade.h:207
 msgid "Welcome to Jokosher!"
@@ -682,11 +752,11 @@ msgstr "Pisanie łatwej w zrozumieniu dokumentacji."
 
 #: ../../Jokosher/Jokosher.glade.h:211
 msgid "_Add Instrument"
-msgstr ""
+msgstr "Dod_aj instrument"
 
 #: ../../Jokosher/Jokosher.glade.h:212
 msgid "_Contributing to Jokosher"
-msgstr ""
+msgstr "Własn_y wkład w Jokosher"
 
 #: ../../Jokosher/Jokosher.glade.h:213
 msgid "_Edit"
@@ -702,13 +772,13 @@ msgstr "_Pomoc"
 
 #: ../../Jokosher/Jokosher.glade.h:216
 msgid "_Instrument"
-msgstr ""
+msgstr "_Instrument"
 
 #: ../../Jokosher/Jokosher.glade.h:217
 msgid "_Manage Extensions"
 msgstr "_Obsługa rozszerzeń"
 
-#: ../../Jokosher/Jokosher.glade.h:218 ../../Jokosher/JokosherApp.py:1867
+#: ../../Jokosher/Jokosher.glade.h:218 ../../Jokosher/JokosherApp.py:1917
 msgid "_Mixdown Project"
 msgstr "Zmi_ksuj projekt"
 
@@ -718,7 +788,7 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:220
 msgid "_Online Forums"
-msgstr ""
+msgstr "F_ora internetowe"
 
 #: ../../Jokosher/Jokosher.glade.h:221
 msgid "_Project"
@@ -734,7 +804,7 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:224
 msgid "_Report Bug..."
-msgstr ""
+msgstr "_Raportuj Błąd..."
 
 #: ../../Jokosher/Jokosher.glade.h:225
 msgid "_Save these settings"
@@ -742,83 +812,83 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:226
 msgid "_Time Format"
-msgstr ""
+msgstr "_Format Czasu"
 
 #: ../../Jokosher/Jokosher.glade.h:227
 msgid "autoaudiosink"
-msgstr ""
+msgstr "autoaudiosink"
 
 #: ../../Jokosher/Jokosher.glade.h:228
 msgid "version 0.9"
-msgstr ""
+msgstr "wersja 0.9"
 
 #: ../../Jokosher/AddInstrumentDialog.py:63
 #, python-format
 msgid "Choose the new instrument type for %s"
 msgstr "Wybierz nowy typ instrumentu dla %s"
 
-#: ../../Jokosher/CompactMixView.py:120
+#: ../../Jokosher/CompactMixView.py:69
 msgid "<b>Instruments Not Shown:</b>"
 msgstr "<b>Instrument Niewyświetlane:</b>"
 
-#: ../../Jokosher/Event.py:625
+#: ../../Jokosher/Event.py:617
 #, python-format
 msgid "%(title)s by %(artist)s"
-msgstr ""
+msgstr "%(title)s %(artist)s"
 
-#: ../../Jokosher/EventLaneViewer.py:226
+#: ../../Jokosher/EventLaneViewer.py:229
 msgid "_Add Audio File..."
-msgstr ""
+msgstr "_Dodaj Plik Ðźwiękowy..."
 
-#: ../../Jokosher/EventLaneViewer.py:228
+#: ../../Jokosher/EventLaneViewer.py:231
 msgid "_Paste"
-msgstr ""
+msgstr "_Wklej"
 
-#: ../../Jokosher/EventLaneViewer.py:229 ../../Jokosher/EventViewer.py:813
-#: ../../Jokosher/InstrumentEffectsDialog.py:413
+#: ../../Jokosher/EventLaneViewer.py:232 ../../Jokosher/EventViewer.py:862
+#: ../../Jokosher/InstrumentEffectsDialog.py:410
 msgid "_Delete"
-msgstr ""
+msgstr "_Usuń"
 
-#: ../../Jokosher/EventLaneViewer.py:289
+#: ../../Jokosher/EventLaneViewer.py:292
 msgid "<b>Right-click</b> for more options."
 msgstr "<b>Kliknij prawym przyciskiem myszy</b> po więcej opcji."
 
-#: ../../Jokosher/EventViewer.py:139
+#: ../../Jokosher/EventViewer.py:143
 msgid "Trim"
 msgstr "Przytnij"
 
-#: ../../Jokosher/EventViewer.py:150
+#: ../../Jokosher/EventViewer.py:154
 #, fuzzy
 msgid "Delete Fade Points"
 msgstr "Wytnij Punkty Zaniku"
 
-#: ../../Jokosher/EventViewer.py:158
+#: ../../Jokosher/EventViewer.py:162
 msgid "Snap To Fade Points"
 msgstr ""
 
-#: ../../Jokosher/EventViewer.py:393
+#: ../../Jokosher/EventViewer.py:402
 msgid "Downloading..."
-msgstr ""
+msgstr "Pobieranie...."
 
-#: ../../Jokosher/EventViewer.py:395
+#: ../../Jokosher/EventViewer.py:404
 msgid "Loading..."
-msgstr ""
+msgstr "Ładowanie..."
 
-#: ../../Jokosher/EventViewer.py:399
+#: ../../Jokosher/EventViewer.py:408
 #, python-format
 msgid "Downloading (%d%%)..."
 msgstr ""
 
-#: ../../Jokosher/EventViewer.py:401
+#: ../../Jokosher/EventViewer.py:410
 #, python-format
 msgid "Loading (%d%%)..."
 msgstr "Wczytywanie (%d%%)..."
 
-#: ../../Jokosher/EventViewer.py:404
+#: ../../Jokosher/EventViewer.py:421
 msgid "Recording..."
-msgstr ""
+msgstr "Nagrywanie..."
 
-#: ../../Jokosher/EventViewer.py:446
+#: ../../Jokosher/EventViewer.py:465
 msgid ""
 "To <b>Split, Double-Click</b> the wave - To <b>Select, Shift-Click</b> and "
 "drag the mouse"
@@ -826,7 +896,11 @@ msgstr ""
 "Aby <b>rozdzielić, kliknij dwukrotnie</b> falę - Aby <b>wybrać, kliknij z "
 "klawiszem Shift</b> i przeciągnij myszą"
 
-#: ../../Jokosher/EventViewer.py:568
+#: ../../Jokosher/EventViewer.py:479
+msgid "<b>Drag</b> the red sliders to modify the volume fade."
+msgstr ""
+
+#: ../../Jokosher/EventViewer.py:593
 msgid ""
 "<b>Click</b> the buttons below the selection to do something to that portion "
 "of audio."
@@ -834,39 +908,39 @@ msgstr ""
 "<b>Kliknij</b> na przyciski poniżej wyboru, aby wykonać czynność na tym "
 "fragmencie dźwięku."
 
-#: ../../Jokosher/EventViewer.py:809
+#: ../../Jokosher/EventViewer.py:858
 msgid "_Split"
-msgstr ""
+msgstr "_Rozdziel"
 
-#: ../../Jokosher/EventViewer.py:811
+#: ../../Jokosher/EventViewer.py:860
 msgid "Cu_t"
-msgstr ""
+msgstr "Wy_tnij"
 
-#: ../../Jokosher/EventViewer.py:812
+#: ../../Jokosher/EventViewer.py:861
 msgid "_Copy"
-msgstr ""
+msgstr "_Skopiuj"
 
-#: ../../Jokosher/EventViewer.py:1051
+#: ../../Jokosher/EventViewer.py:1107
 msgid "Error loading file:"
 msgstr ""
 
-#: ../../Jokosher/EventViewer.py:1052
+#: ../../Jokosher/EventViewer.py:1108
 msgid ""
 "Please make sure the file exists, and the appropriate plugin is installed."
 msgstr ""
 
-#: ../../Jokosher/EventViewer.py:1269
+#: ../../Jokosher/EventViewer.py:1325
 #, python-format
 msgid ""
 "Event, %(name)s, %(dur)0.2f seconds long, starting at %(start)0.2f seconds."
 msgstr ""
 
-#: ../../Jokosher/Extension.py:49
+#: ../../Jokosher/Extension.py:50
 msgid "This is a Jokosher extension; it is not meant to be run directly."
 msgstr ""
 "Oto rozszerzenie Jokoshera; nie koniecznie będzie ono działać prawidowo."
 
-#: ../../Jokosher/Extension.py:50
+#: ../../Jokosher/Extension.py:51
 #, python-format
 msgid ""
 "To install it, move it to the directory %s\n"
@@ -875,28 +949,30 @@ msgstr ""
 "By je zainstalować, przenieś je do %s\n"
 "i   uruchom Jokoshera."
 
-#: ../../Jokosher/Extension.py:53
+#: ../../Jokosher/Extension.py:54
 msgid ""
 "This is a Jokosher extension, which needs to be installed. Would you like to "
 "install it?"
 msgstr ""
+"To jest rozszerzenie Jokosher, które musi zostać zainstalowane. Czy chcesz "
+"je zainstalować?"
 
-#: ../../Jokosher/Extension.py:55
+#: ../../Jokosher/Extension.py:56
 msgid "Install"
 msgstr "Wgraj"
 
-#: ../../Jokosher/Extension.py:65
+#: ../../Jokosher/Extension.py:66
 #, python-format
 msgid ""
 "You already have a extension with the name %s installed; would you like to "
 "replace it?"
 msgstr "Masz już zainstalowane rozszerzenie o nazwie %s. Chcesz je zastąpić?"
 
-#: ../../Jokosher/Extension.py:68
+#: ../../Jokosher/Extension.py:69
 msgid "Replace"
 msgstr "Zastąp"
 
-#: ../../Jokosher/Extension.py:81
+#: ../../Jokosher/Extension.py:82
 msgid "Your new extension is now available in Jokosher!"
 msgstr "Nowe rozszerzenie będzie już dostępne w programie!"
 
@@ -921,71 +997,71 @@ msgid ""
 "An error occurred when trying to launch the preferences for the extension"
 msgstr "Wystąpił problem podczas próby uruchomienia ustawień rozszerzenia"
 
-#: ../../Jokosher/Globals.py:434
-msgid "Broken"
-msgstr ""
-
 #: ../../Jokosher/Globals.py:435
-msgid "Unclassified"
-msgstr ""
+msgid "Broken"
+msgstr "Uszkodzone"
 
 #: ../../Jokosher/Globals.py:436
+msgid "Unclassified"
+msgstr "Niesklasyfikowane"
+
+#: ../../Jokosher/Globals.py:437
 msgid "Amplifiers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:437
+#: ../../Jokosher/Globals.py:438
 msgid "Chorus"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:438
+#: ../../Jokosher/Globals.py:439
 msgid "Compressors"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:439
+#: ../../Jokosher/Globals.py:440
 msgid "Delays"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:440
+#: ../../Jokosher/Globals.py:441
 msgid "Distortions"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:441
-msgid "Equalizers"
-msgstr ""
-
 #: ../../Jokosher/Globals.py:442
-msgid "Filters"
-msgstr ""
+msgid "Equalizers"
+msgstr "Equalizery"
 
 #: ../../Jokosher/Globals.py:443
+msgid "Filters"
+msgstr "Filtry"
+
+#: ../../Jokosher/Globals.py:444
 msgid "Flangers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:444
-msgid "Miscellaneous"
-msgstr ""
-
 #: ../../Jokosher/Globals.py:445
+msgid "Miscellaneous"
+msgstr "Różne"
+
+#: ../../Jokosher/Globals.py:446
 msgid "Modulators"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:446
+#: ../../Jokosher/Globals.py:447
 msgid "Oscillators"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:447
+#: ../../Jokosher/Globals.py:448
 msgid "Phasers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:448
+#: ../../Jokosher/Globals.py:449
 msgid "Reverbs"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:449
+#: ../../Jokosher/Globals.py:450
 msgid "Simulators"
-msgstr ""
+msgstr "Symulatory"
 
-#: ../../Jokosher/Instrument.py:534
+#: ../../Jokosher/Instrument.py:463
 msgid "Recorded audio"
 msgstr ""
 
@@ -995,7 +1071,7 @@ msgstr "Brak instrumentów do połączenia"
 
 #: ../../Jokosher/InstrumentConnectionsDialog.py:110
 msgid "Default"
-msgstr ""
+msgstr "Domyślne"
 
 #: ../../Jokosher/InstrumentConnectionsDialog.py:118
 #, python-format
@@ -1010,33 +1086,33 @@ msgstr "Efekty Instrumentów"
 #: ../../Jokosher/InstrumentEffectsDialog.py:140
 #: ../../Jokosher/InstrumentEffectsDialog.py:142
 msgid "Name"
-msgstr ""
+msgstr "Nazwa"
 
 #: ../../Jokosher/InstrumentEffectsDialog.py:141
 msgid "Type"
 msgstr ""
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:410
+#: ../../Jokosher/InstrumentEffectsDialog.py:407
 msgid "_Move up..."
 msgstr ""
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:411
+#: ../../Jokosher/InstrumentEffectsDialog.py:408
 msgid "M_ove down..."
-msgstr ""
+msgstr "Przenieść w dół..."
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:414
+#: ../../Jokosher/InstrumentEffectsDialog.py:411
 msgid "_Settings"
-msgstr ""
+msgstr "U_stawienia"
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:455
+#: ../../Jokosher/InstrumentEffectsDialog.py:452
 msgid "_Activate effect"
-msgstr ""
+msgstr "_Aktywuj efekt"
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:637
+#: ../../Jokosher/InstrumentEffectsDialog.py:634
 msgid "Effect Settings"
 msgstr "Ustawienia Efektów"
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:673
+#: ../../Jokosher/InstrumentEffectsDialog.py:668
 msgid "-parameter not readable-"
 msgstr ""
 
@@ -1046,7 +1122,7 @@ msgstr "Włącz ten instrument do nagrywania"
 
 #: ../../Jokosher/InstrumentViewer.py:128 ../../Jokosher/MixerStrip.py:105
 msgid "Disable this instrument for recording"
-msgstr ""
+msgstr "Wyłącz ten instrument na czas nagrywania"
 
 #: ../../Jokosher/InstrumentViewer.py:129 ../../Jokosher/MixerStrip.py:106
 msgid "Mute - silence this instrument"
@@ -1062,21 +1138,22 @@ msgstr ""
 
 #: ../../Jokosher/InstrumentViewer.py:132 ../../Jokosher/MixerStrip.py:109
 msgid "Deactivate Solo - hear all the instruments"
-msgstr ""
+msgstr "Dezaktywuj Solo - słysz wszystkie instrumenty"
 
 #: ../../Jokosher/JokosherApp.py:61 ../../Jokosher/JokosherApp.py:63
+#, fuzzy
 msgid "Stop recording"
-msgstr ""
+msgstr "Zatrzymaj nagrywanie"
 
 #: ../../Jokosher/JokosherApp.py:65
 msgid "Currently working in the Recording workspace"
-msgstr ""
+msgstr "Obecnie praca w obszarze roboczym nagrywania"
 
 #: ../../Jokosher/JokosherApp.py:67
 msgid "Currently working in the Mixing workspace"
-msgstr ""
+msgstr "Obecnie praca w obszarze roboczym miksowania"
 
-#: ../../Jokosher/JokosherApp.py:416
+#: ../../Jokosher/JokosherApp.py:445
 #, python-format
 msgid ""
 "<big>Couldn't launch the jokosher website automatically.</big>\n"
@@ -1084,7 +1161,7 @@ msgid ""
 "Please visit %s to access it."
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:427
+#: ../../Jokosher/JokosherApp.py:456
 #, python-format
 msgid ""
 "<big>Couldn't launch the launchpad website automatically.</big>\n"
@@ -1092,7 +1169,7 @@ msgid ""
 "Please visit %s to access it."
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:459
+#: ../../Jokosher/JokosherApp.py:488
 #, python-format
 msgid ""
 "The instruments '%(name1)s' and '%(name2)s' both have the same input "
@@ -1100,7 +1177,7 @@ msgid ""
 "input through 'Project -> Recording Inputs'"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:500
+#: ../../Jokosher/JokosherApp.py:529
 msgid ""
 "No channels capable of recording have been found, please attach a device and "
 "try again."
@@ -1108,7 +1185,7 @@ msgstr ""
 "Brak kanałów z możliwością nagrywania, proszę podłączyć urządzenie i "
 "spróbować ponownie."
 
-#: ../../Jokosher/JokosherApp.py:502
+#: ../../Jokosher/JokosherApp.py:531
 msgid ""
 "Your sound card isn't capable of recording from multiple sources at the same "
 "time. Please disarm all but one instrument."
@@ -1116,7 +1193,7 @@ msgstr ""
 "Twoja karta dzwiękowa nie jest zdolna do nagrywania wielu źródeł "
 "jednocześnie. Proszę rozbroić wszystkie instrumenty oprócz jednego."
 
-#: ../../Jokosher/JokosherApp.py:504
+#: ../../Jokosher/JokosherApp.py:533
 msgid ""
 "You require the GStreamer channel splitting element to be able to record "
 "from multiple input devices. This can be downloaded from http://www.jokosher."
@@ -1125,36 +1202,36 @@ msgstr ""
 "Potrzebujesz elementu GStreamer rozdzielającego kanały, by móc nagrywać z "
 "wielu źródeł na raz. Możesz go pobrać z http://www.jokosher.org/download."
 
-#: ../../Jokosher/JokosherApp.py:621 ../../Jokosher/MixdownProfiles.py:285
+#: ../../Jokosher/JokosherApp.py:665 ../../Jokosher/MixdownProfiles.py:287
 msgid "Save as file type:"
 msgstr "Zapisz jako typ pliku:"
 
-#: ../../Jokosher/JokosherApp.py:660
+#: ../../Jokosher/JokosherApp.py:704
 msgid "Preparing to mixdown project"
 msgstr "Przygotowywanie do zmiksowania projektu"
 
-#: ../../Jokosher/JokosherApp.py:666
+#: ../../Jokosher/JokosherApp.py:710
 #, python-format
 msgid "%(progress)d of %(total)d seconds completed"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:765
+#: ../../Jokosher/JokosherApp.py:809
 msgid "Choose a Jokosher project file"
 msgstr "Wybierz plik projektu Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:771
+#: ../../Jokosher/JokosherApp.py:815
 msgid "All Files"
 msgstr "Wszystkie pliki"
 
-#: ../../Jokosher/JokosherApp.py:775
+#: ../../Jokosher/JokosherApp.py:819
 msgid "Jokosher Project File (*.jokosher)"
 msgstr "Plik projektu Jokosher (*.jokosher)"
 
-#: ../../Jokosher/JokosherApp.py:825
+#: ../../Jokosher/JokosherApp.py:869
 msgid "Choose a location to save the project"
 msgstr "Wybierz położenie do zapisu projektu"
 
-#: ../../Jokosher/JokosherApp.py:883
+#: ../../Jokosher/JokosherApp.py:927
 #, python-format
 msgid ""
 "<span size='large' weight='bold'>Save changes to project \"%s\" before "
@@ -1167,48 +1244,48 @@ msgstr ""
 "\n"
 "Zmiany zostaną utracone, jeśli nie zostaną zapisane."
 
-#: ../../Jokosher/JokosherApp.py:892
+#: ../../Jokosher/JokosherApp.py:936
 msgid "Close _Without Saving"
 msgstr "Zamknij _bez zapisywania"
 
-#: ../../Jokosher/JokosherApp.py:995
+#: ../../Jokosher/JokosherApp.py:1038
 #, python-format
 msgid "Mixing project to file: %s"
 msgstr "Miksowanie projektu do pliku: %s"
 
-#: ../../Jokosher/JokosherApp.py:1009
+#: ../../Jokosher/JokosherApp.py:1052
 #, python-format
 msgid "*%s - Jokosher"
 msgstr "*%s - Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:1011
+#: ../../Jokosher/JokosherApp.py:1054
 #, python-format
 msgid "%s - Jokosher"
 msgstr "%s - Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:1014
+#: ../../Jokosher/JokosherApp.py:1057
 msgid "Argh! Something went wrong and a serious error occurred:"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1015
+#: ../../Jokosher/JokosherApp.py:1058 ../../Jokosher/JokosherApp.py:1748
 msgid ""
 "It is recommended that you report this to the Jokosher developers or get "
 "help at http://www.jokosher.org/forums/"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1096
+#: ../../Jokosher/JokosherApp.py:1139
 msgid "Clear the list of recent projects"
 msgstr "Wyczyść listę ostatnich projektów"
 
-#: ../../Jokosher/JokosherApp.py:1340
+#: ../../Jokosher/JokosherApp.py:1383
 msgid "Jokosher"
 msgstr "Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:1501
+#: ../../Jokosher/JokosherApp.py:1548
 msgid "The project references non-existant files:\n"
 msgstr "Projekt wskazuje na nieistniejące pliki:\n"
 
-#: ../../Jokosher/JokosherApp.py:1505
+#: ../../Jokosher/JokosherApp.py:1552
 msgid ""
 "\n"
 "The project references non-existant images:\n"
@@ -1216,7 +1293,7 @@ msgstr ""
 "\n"
 "Projekt wskazuje na nieistniejące obrazy:\n"
 
-#: ../../Jokosher/JokosherApp.py:1513
+#: ../../Jokosher/JokosherApp.py:1560
 #, python-format
 msgid ""
 "%s\n"
@@ -1225,25 +1302,25 @@ msgstr ""
 "%s\n"
 " Niepoprawny lub uszkodzon plik projektu, nie zostanie otwarty."
 
-#: ../../Jokosher/JokosherApp.py:1545
+#: ../../Jokosher/JokosherApp.py:1590
 msgid "You must have Gstreamer version 0.10.9 or higher.\n"
 msgstr "Musisz mieć GStreamer w wersji co najmniej 0.10.9.\n"
 
-#: ../../Jokosher/JokosherApp.py:1553
+#: ../../Jokosher/JokosherApp.py:1598
 msgid "You must have Gstreamer plugin gnonlin version 0.10.4.2 or later.\n"
 msgstr "Musisz mieć wtyczkę GStreamer gnonlin w wersji co najmniej 0.10.4.2.\n"
 
-#: ../../Jokosher/JokosherApp.py:1555
+#: ../../Jokosher/JokosherApp.py:1600
 msgid "Gstreamer plugin gnonlin is not installed."
 msgstr "Wtyczka GStreamer gnonlin nie jest zainstalowana."
 
-#: ../../Jokosher/JokosherApp.py:1556
+#: ../../Jokosher/JokosherApp.py:1601
 msgid ""
 "\n"
 "See http://doc.jokosher.org/Installation for more details.\n"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1559
+#: ../../Jokosher/JokosherApp.py:1604
 msgid ""
 "You must have the Gstreamer plugin packs gst-plugins-base and gst-plugins-"
 "good installed.\n"
@@ -1251,7 +1328,7 @@ msgstr ""
 "Musisz mieć zainstalowane pakiety wtyczek gst-plugins-base i gst-plugins-"
 "good.\n"
 
-#: ../../Jokosher/JokosherApp.py:1565
+#: ../../Jokosher/JokosherApp.py:1610
 #, python-format
 msgid ""
 "<big>Some functionality will not work correctly or at all.</big>\n"
@@ -1263,11 +1340,11 @@ msgstr ""
 "\n"
 "%s"
 
-#: ../../Jokosher/JokosherApp.py:1615
+#: ../../Jokosher/JokosherApp.py:1660
 msgid "<big>Couldn't launch the Yelp help browser.</big>"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1628
+#: ../../Jokosher/JokosherApp.py:1673
 #, python-format
 msgid ""
 "<big>Couldn't launch the forums website automatically.</big>\n"
@@ -1275,11 +1352,11 @@ msgid ""
 "Please visit %s to access them."
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1656
+#: ../../Jokosher/JokosherApp.py:1701
 msgid "<b>To find out more, visit:</b>"
-msgstr ""
+msgstr "<b>Aby dowiedzieć się więcej odwiedź:</b>"
 
-#: ../../Jokosher/JokosherApp.py:1677
+#: ../../Jokosher/JokosherApp.py:1722
 #, python-format
 msgid ""
 "<big>Couldn't launch the contributing website automatically.</big>\n"
@@ -1287,27 +1364,27 @@ msgid ""
 "Please visit %s to access it."
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1693
+#: ../../Jokosher/JokosherApp.py:1738
 #, python-format
 msgid "The URI scheme '%s' is either invalid or not supported."
 msgstr "Położenie \"%s\" jest niepoprawne lub nieobsługiwane."
 
-#: ../../Jokosher/JokosherApp.py:1695
+#: ../../Jokosher/JokosherApp.py:1740
 #, python-format
 msgid "Unable to unzip the project file %s"
 msgstr "Nie można rozpakować pliku projektu %s"
 
-#: ../../Jokosher/JokosherApp.py:1697
+#: ../../Jokosher/JokosherApp.py:1742
 #, python-format
 msgid "The project file was created with version \"%s\" of Jokosher.\n"
 msgstr "Plik projektu został utworzony przez Jokosher w wersji \"%s\".\n"
 
-#: ../../Jokosher/JokosherApp.py:1698
+#: ../../Jokosher/JokosherApp.py:1743
 #, python-format
 msgid "Projects from version \"%s\" are incompatible with this release.\n"
 msgstr "Projekty z wersji \"%s\" nie są kompatybilne z tym wydaniem.\n"
 
-#: ../../Jokosher/JokosherApp.py:1700
+#: ../../Jokosher/JokosherApp.py:1745
 #, python-format
 msgid ""
 "The project:\n"
@@ -1320,23 +1397,23 @@ msgstr ""
 "\n"
 "nie istnieje.\n"
 
-#: ../../Jokosher/JokosherApp.py:1702
+#: ../../Jokosher/JokosherApp.py:1747 ../../Jokosher/JokosherApp.py:1751
 msgid "The project file could not be opened.\n"
 msgstr "Plik projektu nie mógł zostać otwarty.\n"
 
-#: ../../Jokosher/JokosherApp.py:1781
+#: ../../Jokosher/JokosherApp.py:1830
 msgid "Copy file to project"
 msgstr "Skopiuj plik do projektu"
 
-#: ../../Jokosher/JokosherApp.py:1786
+#: ../../Jokosher/JokosherApp.py:1835
 msgid "Add Audio File..."
-msgstr ""
+msgstr "Dodaj plik dźwiękowy..."
 
-#: ../../Jokosher/JokosherApp.py:1850
+#: ../../Jokosher/JokosherApp.py:1900
 msgid "_Mixdown as"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1855
+#: ../../Jokosher/JokosherApp.py:1905
 msgid "Mixdown as"
 msgstr ""
 
@@ -1363,42 +1440,47 @@ msgstr ""
 
 #: ../../Jokosher/MixdownProfileDialog.py:283
 msgid "Choose a name for this profile"
-msgstr ""
+msgstr "Nadaj nazwę temu profilowi"
 
-#: ../../Jokosher/MixdownProfiles.py:156 ../../Jokosher/MixdownProfiles.py:260
+#: ../../Jokosher/MixdownProfiles.py:156 ../../Jokosher/MixdownProfiles.py:262
 msgid "Export file"
-msgstr ""
+msgstr "Ekspotuj plik"
 
 #: ../../Jokosher/MixdownProfiles.py:183
 msgid "An unspecified MixdownAction"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:249
+#: ../../Jokosher/MixdownProfiles.py:251
 #, python-format
 msgid "Export to %(file)s as %(desc)s"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:279
+#: ../../Jokosher/MixdownProfiles.py:281
 msgid "Export as"
-msgstr ""
+msgstr "Eksportuj jako"
 
-#: ../../Jokosher/MixdownProfiles.py:342
+#: ../../Jokosher/MixdownProfiles.py:369
 #, python-format
 msgid "Run script %s"
-msgstr ""
+msgstr "Uruchom skrypt %s"
 
-#: ../../Jokosher/MixdownProfiles.py:351
+#: ../../Jokosher/MixdownProfiles.py:378
 msgid "Run external script"
-msgstr ""
+msgstr "Uruchom zewnętrzny skrypt %s"
 
-#: ../../Jokosher/MixdownProfiles.py:371
+#: ../../Jokosher/MixdownProfiles.py:403
 #, python-format
-msgid "No such script %s"
+msgid "An error occured with the script %s"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:373
+#: ../../Jokosher/MixdownProfiles.py:405
 #, python-format
 msgid "Error in script %s"
+msgstr "Błąd w skrypcie %s"
+
+#: ../../Jokosher/MixdownProfiles.py:408
+#, python-format
+msgid "The script %s does not exist."
 msgstr ""
 
 #: ../../Jokosher/MixerStrip.py:63
@@ -1407,7 +1489,7 @@ msgstr "Zminimalizuj instrument"
 
 #: ../../Jokosher/MixerStrip.py:69
 msgid "Balance:"
-msgstr ""
+msgstr "Balans:"
 
 #: ../../Jokosher/MixerStrip.py:73
 msgid "L"
@@ -1489,45 +1571,62 @@ msgstr ""
 msgid "Hz"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:132
+#: ../../Jokosher/RecordingView.py:116
 msgid "Zoom the timeline"
-msgstr ""
+msgstr "Przybliż linię czasową"
 
-#: ../../Jokosher/TimeLine.py:423
+#: ../../Jokosher/TimeLine.py:495
 #, python-format
 msgid "Timeline, %(bars)d bars, %(beats)d beats and %(ticks)d ticks in"
 msgstr ""
 
-#: ../../Jokosher/TimeLine.py:427
+#: ../../Jokosher/TimeLine.py:499
 #, python-format
 msgid ""
 "Timeline, %(hours)d hours, %(mins)d minutes, %(secs)d seconds and %(millis)d "
 "milliseconds in"
 msgstr ""
 
-#: ../../Jokosher/TimeLineBar.py:58 ../../Jokosher/TimeLineBar.py:367
+#: ../../Jokosher/TimeLineBar.py:58 ../../Jokosher/TimeLineBar.py:373
 msgid "Turn click track on"
 msgstr ""
 
 #: ../../Jokosher/TimeLineBar.py:65
 msgid "Beats per minute"
-msgstr ""
+msgstr "Uderzeń na minutę"
 
 #: ../../Jokosher/TimeLineBar.py:80
 msgid "Time signature"
 msgstr ""
 
-#: ../../Jokosher/TimeLineBar.py:364
+#: ../../Jokosher/TimeLineBar.py:370
 msgid "Turn click track off"
 msgstr ""
 
 #: ../../Jokosher/TimeView.py:47
 msgid "Double click to change the time format"
-msgstr ""
+msgstr "Podwójnie kliknij, aby zmienić format czasu"
 
 #: ../../Jokosher/VUWidget.py:140
 msgid "<b>Drag</b> the <b>slider</b> to alter volume levels"
 msgstr "<b>Przeciągnij suwak</b>, aby zmienić poziomy głośności."
+
+#: ../../Jokosher/gtkexcepthook.py:13
+msgid ""
+"<big><b>A programming error has been detected during the execution of this "
+"program.</b></big>\n"
+"\n"
+"It probably isn't fatal, but should be reported to the developers "
+"nonetheless."
+msgstr ""
+
+#: ../../Jokosher/gtkexcepthook.py:15
+msgid "Bug Detected"
+msgstr ""
+
+#: ../../Jokosher/gtkexcepthook.py:19
+msgid "Show Details"
+msgstr ""
 
 #: ../../Jokosher/Jokosher:66
 msgid "Print debug output to stdout"
@@ -1626,171 +1725,6 @@ msgid "Vocal"
 msgstr "Wokal"
 
 #~ msgid ""
-#~ "%s\n"
-#~ "\n"
-#~ "File is corrupt, not an audio file, or the associated plugin is not "
-#~ "installed"
-#~ msgstr ""
-#~ "%s\n"
-#~ "\n"
-#~ "Plik jest uszkodzony, nie jest plikiem dźwiękowym lub związana z nim "
-#~ "wtyczka nie jest zainstalowana"
-
-#, fuzzy
-#~ msgid "Adjust instrument balance"
-#~ msgstr "Zmień balans instrumentu"
-
-#~ msgid "Solo - silence all other instruments"
-#~ msgstr "Solo - wyciszenie wszystkich pozostałych instrumentów"
-
-#~ msgid "Muted"
-#~ msgstr "Wyciszony"
-
-#~ msgid "Unmuted"
-#~ msgstr "Wyciszenie wyłączone"
-
-#~ msgid ""
-#~ "The instruments '%s' and '%s' both have the same input selected (%s). "
-#~ "Please either disarm one, or connect it to a different input through "
-#~ "'Project -> Instrument Connections'"
-#~ msgstr ""
-#~ "Instrumenty \"%s\" i \"%s\" mają wybrane te samo wejście (%s). Proszę "
-#~ "albo jeden rozbroić albo połączyć z innym wejściem poprzez \"Projekt -> "
-#~ "Połączenia instrumentów\""
-
-#~ msgid "%d of %d seconds completed"
-#~ msgstr "%d z %d sekund ukończono"
-
-#~ msgid ""
-#~ "\n"
-#~ "See http://jokosher.org/trac/wiki/GettingJokosher for more details.\n"
-#~ msgstr ""
-#~ "\n"
-#~ "Zobacz http://jokosher.org/trac/wiki/GettingJokosher·po więcej "
-#~ "informacji.\n"
-
-#~ msgid ""
-#~ "<b>To find out more, visit:</b>\n"
-#~ "http://www.jokosher.org/contribute"
-#~ msgstr ""
-#~ "<b>Aby dowiedzieć się więcej, odwiedź</b>\n"
-#~ "http://www.jokosher.org/contribute"
-
-#~ msgid "Add the selected effect"
-#~ msgstr "Dodaj wybrany efekt"
-
-#~ msgid "Change the selected instrument type"
-#~ msgstr "Zmień typ wybranego instrumentu"
-
-#~ msgid "Contributing to Jokosher"
-#~ msgstr "Udział w projekcie Jokosher"
-
-#~ msgid "Don't use these effects"
-#~ msgstr "Nie używaj tych efektów"
-
-#~ msgid "Instrument Connections"
-#~ msgstr "Połączenia instrumentów"
-
-#~ msgid "Notes about this release"
-#~ msgstr "O tym wydaniu"
-
-#~ msgid "Pre-release Notes"
-#~ msgstr "Notatki o wydaniu"
-
-#~ msgid "Presets"
-#~ msgstr "Gotowe ustawienia"
-
-#~ msgid "Recent Projects"
-#~ msgstr "Ostatnie projekty"
-
-#~ msgid "Remove curently selected extension"
-#~ msgstr "Usuń wybrane rozszerzenie"
-
-#~ msgid "Save the current effects configuration"
-#~ msgstr "Zapisz obecne ustawienia efektów"
-
-#~ msgid "Save your connections and close this window"
-#~ msgstr "Zapisz swoje połączenia i zamknij to okno"
-
-#~ msgid "Select an effect"
-#~ msgstr "Wybierz efekt"
-
-#~ msgid "Select an effect to add to the instrument"
-#~ msgstr "Wybierz efekt do dodania do instrumentu"
-
-#~ msgid "Select an instrument, then click here to begin recording"
-#~ msgstr "Wybierz instrument, następne kliknij tutaj aby rozpocząć nagrywanie"
-
-#~ msgid "Show as Bars, Beats, Ticks"
-#~ msgstr "Wyświetlaj jako kostka, rytm, tykanie"
-
-#~ msgid "Show as Hours, Minutes, Seconds"
-#~ msgstr "Wyświetlaj jako godzina, minuta, sekunda"
-
-#~ msgid "Switch to Mixing workspace"
-#~ msgstr "Przełącz na obszar Miksowania"
-
-#~ msgid "Switch to Recording workspace"
-#~ msgstr "Przełącz na obszar Nagrywania"
-
-#~ msgid "Time Format"
-#~ msgstr "Format czasu"
-
-#~ msgid ""
-#~ "Use the combo boxes below to select which input is used with which "
-#~ "instrument"
-#~ msgstr ""
-#~ "Zaznacz poniższe pola, aby wybrać które wejście używane jest z danym "
-#~ "instrumentem"
-
-#~ msgid "_Extensions"
-#~ msgstr "_Rozsz_erzenia"
-
-#~ msgid "translator-credits"
-#~ msgstr "Tomasz Dominikowski <dominikowski@gmail.com>"
-
-#~ msgid "Import Audio File..."
-#~ msgstr "Importuj Plik Dźwiękowy..."
-
-#~ msgid "Paste"
-#~ msgstr "Wklej"
-
-#~ msgid "Delete"
-#~ msgstr "Usuń"
-
-#~ msgid "Import file..."
-#~ msgstr "Importuj plik..."
-
-#~ msgid ""
-#~ "<b>NOTE</b>: The volume sliders in this pre-release version of Jokosher "
-#~ "do not affect the audio."
-#~ msgstr ""
-#~ "<b>UWAGA</b>: Suwaki głośności w tej wersji Jokoshera nie mają wpływu na "
-#~ "dźwięk."
-
-#~ msgid "Split"
-#~ msgstr "Rozdziel"
-
-#~ msgid "Cut"
-#~ msgstr "Wytnij"
-
-#~ msgid "Copy"
-#~ msgstr "Skopiuj"
-
-#~ msgid ""
-#~ "No instruments are armed for recording. You need to arm an instrument "
-#~ "before you can begin recording."
-#~ msgstr ""
-#~ "Brak instrumentów uzbrojonych do nagrywania. Musisz uzbroić instrument "
-#~ "przed rozpoczęciem nagrywania."
-
-#~ msgid "Master Volume"
-#~ msgstr "Główny poziom głośności"
-
-#~ msgid "Volume: %.2f"
-#~ msgstr "Głośność: %.2f"
-
-#~ msgid ""
 #~ "16 bit\n"
 #~ "24 bit\n"
 #~ "32 bit"
@@ -1829,11 +1763,24 @@ msgstr "Wokal"
 #~ msgid "<b>Quality</b>"
 #~ msgstr "<b>Jakość</b>"
 
+#~ msgid ""
+#~ "<b>To find out more, visit:</b>\n"
+#~ "http://www.jokosher.org/contribute"
+#~ msgstr ""
+#~ "<b>Aby dowiedzieć się więcej, odwiedź</b>\n"
+#~ "http://www.jokosher.org/contribute"
+
+#~ msgid "Contributing to Jokosher"
+#~ msgstr "Udział w projekcie Jokosher"
+
 #~ msgid "Device"
 #~ msgstr "Urządzenie"
 
 #~ msgid "General"
 #~ msgstr "Ogólne"
+
+#~ msgid "Instrument Connections"
+#~ msgstr "Połączenia instrumentów"
 
 #~ msgid "Output Format"
 #~ msgstr "Format wyjściowy"
@@ -1841,8 +1788,20 @@ msgstr "Wokal"
 #~ msgid "Playback"
 #~ msgstr "Odtwarzanie"
 
+#~ msgid "Pre-release Notes"
+#~ msgstr "Notatki o wydaniu"
+
+#~ msgid "Presets"
+#~ msgstr "Gotowe ustawienia"
+
 #~ msgid "Preview"
 #~ msgstr "Podgląd"
+
+#~ msgid "Recent Projects"
+#~ msgstr "Ostatnie projekty"
+
+#~ msgid "Remove curently selected extension"
+#~ msgstr "Usuń wybrane rozszerzenie"
 
 #~ msgid "Sample Format"
 #~ msgstr "Format próbkowania"
@@ -1853,6 +1812,31 @@ msgstr "Wokal"
 #~ msgid "Save Files As"
 #~ msgstr "Zapisz pliki jako"
 
+#~ msgid "Select an effect"
+#~ msgstr "Wybierz efekt"
+
+#~ msgid "Select an effect to add to the instrument"
+#~ msgstr "Wybierz efekt do dodania do instrumentu"
+
+#~ msgid "Select an instrument, then click here to begin recording"
+#~ msgstr "Wybierz instrument, następne kliknij tutaj aby rozpocząć nagrywanie"
+
+#~ msgid "Show as Bars, Beats, Ticks"
+#~ msgstr "Wyświetlaj jako kostka, rytm, tykanie"
+
+#~ msgid "Show as Hours, Minutes, Seconds"
+#~ msgstr "Wyświetlaj jako godzina, minuta, sekunda"
+
+#~ msgid "Time Format"
+#~ msgstr "Format czasu"
+
+#~ msgid ""
+#~ "Use the combo boxes below to select which input is used with which "
+#~ "instrument"
+#~ msgstr ""
+#~ "Zaznacz poniższe pola, aby wybrać które wejście używane jest z danym "
+#~ "instrumentem"
+
 #~ msgid ""
 #~ "Wave\n"
 #~ "FLAC\n"
@@ -1862,11 +1846,89 @@ msgstr "Wokal"
 #~ "FLAC\n"
 #~ "Ogg·Vorbis"
 
+#~ msgid "_Extensions"
+#~ msgstr "_Rozsz_erzenia"
+
 #~ msgid "foo"
 #~ msgstr "foo"
 
+#~ msgid "Import Audio File..."
+#~ msgstr "Importuj Plik Dźwiękowy..."
+
+#~ msgid "Paste"
+#~ msgstr "Wklej"
+
+#~ msgid "Delete"
+#~ msgstr "Usuń"
+
+#~ msgid "Import file..."
+#~ msgstr "Importuj plik..."
+
+#~ msgid ""
+#~ "<b>NOTE</b>: The volume sliders in this pre-release version of Jokosher "
+#~ "do not affect the audio."
+#~ msgstr ""
+#~ "<b>UWAGA</b>: Suwaki głośności w tej wersji Jokoshera nie mają wpływu na "
+#~ "dźwięk."
+
+#~ msgid "Split"
+#~ msgstr "Rozdziel"
+
+#~ msgid "Cut"
+#~ msgstr "Wytnij"
+
+#~ msgid "Copy"
+#~ msgstr "Skopiuj"
+
+#~ msgid ""
+#~ "%s\n"
+#~ "\n"
+#~ "File is corrupt, not an audio file, or the associated plugin is not "
+#~ "installed"
+#~ msgstr ""
+#~ "%s\n"
+#~ "\n"
+#~ "Plik jest uszkodzony, nie jest plikiem dźwiękowym lub związana z nim "
+#~ "wtyczka nie jest zainstalowana"
+
+#~ msgid "Solo - silence all other instruments"
+#~ msgstr "Solo - wyciszenie wszystkich pozostałych instrumentów"
+
+#~ msgid "Muted"
+#~ msgstr "Wyciszony"
+
+#~ msgid "Unmuted"
+#~ msgstr "Wyciszenie wyłączone"
+
 #~ msgid "Instrument Effects..."
 #~ msgstr "Efekty instrumentów..."
+
+#~ msgid ""
+#~ "The instruments '%s' and '%s' both have the same input selected (%s). "
+#~ "Please either disarm one, or connect it to a different input through "
+#~ "'Project -> Instrument Connections'"
+#~ msgstr ""
+#~ "Instrumenty \"%s\" i \"%s\" mają wybrane te samo wejście (%s). Proszę "
+#~ "albo jeden rozbroić albo połączyć z innym wejściem poprzez \"Projekt -> "
+#~ "Połączenia instrumentów\""
+
+#~ msgid ""
+#~ "No instruments are armed for recording. You need to arm an instrument "
+#~ "before you can begin recording."
+#~ msgstr ""
+#~ "Brak instrumentów uzbrojonych do nagrywania. Musisz uzbroić instrument "
+#~ "przed rozpoczęciem nagrywania."
+
+#~ msgid "%d of %d seconds completed"
+#~ msgstr "%d z %d sekund ukończono"
+
+#~ msgid ""
+#~ "\n"
+#~ "See http://jokosher.org/trac/wiki/GettingJokosher for more details.\n"
+#~ msgstr ""
+#~ "\n"
+#~ "Zobacz http://jokosher.org/trac/wiki/GettingJokosher·po więcej "
+#~ "informacji.\n"
 
 #~ msgid ""
 #~ "<big>Notes about this release</big>\n"
@@ -1879,3 +1941,12 @@ msgstr "Wokal"
 #~ "\n"
 #~ "Ta wersja Jokosher (0.1) to wydanie testowe, nasze pierwsze. Z tego "
 #~ "względu możesz napotkać błędy i braki w funkcjonalności."
+
+#~ msgid "Master Volume"
+#~ msgstr "Główny poziom głośności"
+
+#~ msgid "Volume: %.2f"
+#~ msgstr "Głośność: %.2f"
+
+#~ msgid "translator-credits"
+#~ msgstr "Tomasz Dominikowski <dominikowski@gmail.com>"

@@ -8,17 +8,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jokosher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2007-02-09 12:41-0500\n"
-"PO-Revision-Date: 2006-11-18 17:15+0000\n"
-"Last-Translator: Mathias-K <mathias@computergeil.dk>\n"
+"POT-Creation-Date: 2007-05-06 09:37-0400\n"
+"PO-Revision-Date: 2007-02-09 22:45+0000\n"
+"Last-Translator: hansharhoff <hansharhoff@gmail.com>\n"
 "Language-Team: Danish <da@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"X-Rosetta-Export-Date: 2007-02-12 21:28+0000\n"
 
 #: ../../Jokosher/Jokosher.glade.h:1
 msgid "<b>Active effects for: </b>"
-msgstr ""
+msgstr "<b>Aktive effekter for: </b>"
 
 #: ../../Jokosher/Jokosher.glade.h:2
 msgid "<b>Application Start-up</b>"
@@ -30,7 +31,7 @@ msgstr "<b>Stilart</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:4
 msgid "<b>Audio Output Plugin</b>"
-msgstr ""
+msgstr "<b>Audio Output Plugin</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:5
 msgid "<b>Coding</b>"
@@ -42,11 +43,11 @@ msgstr "<b>Dokumentation</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:7
 msgid "<b>Effect Name</b>"
-msgstr ""
+msgstr "<b>Effekt navn</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:8
 msgid "<b>Effects</b>"
-msgstr ""
+msgstr "<b>Effekter</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:9
 msgid ""
@@ -58,7 +59,7 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:10
 msgid "<b>Presets for:</b>"
-msgstr ""
+msgstr "<b>Indstillinger for:</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:11
 msgid "<b>Recent Projects</b>"
@@ -70,7 +71,7 @@ msgstr "<b>Optageformat</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:13
 msgid "<b>Recording Sample Rate</b>"
-msgstr ""
+msgstr "<b>Optagelses samplingsrate</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:14
 msgid "<b>Testing</b>"
@@ -78,15 +79,15 @@ msgstr "<b>Afprøvning</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:15
 msgid "<b>Time Signature</b>"
-msgstr ""
+msgstr "<b>Tidssignatur</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:16
 msgid "Activate the selected effect"
-msgstr ""
+msgstr "Aktiver den valgte effekt"
 
 #: ../../Jokosher/Jokosher.glade.h:17
 msgid "Add Audio File"
-msgstr ""
+msgstr "Tilføj lydfil"
 
 #: ../../Jokosher/Jokosher.glade.h:18
 msgid "Add Instrument"
@@ -98,15 +99,15 @@ msgstr "Tilføj nyt instrument"
 
 #: ../../Jokosher/Jokosher.glade.h:20
 msgid "Add a new step:"
-msgstr ""
+msgstr "Tilføj nyt skridt:"
 
 #: ../../Jokosher/Jokosher.glade.h:21
 msgid "Add an audio file to the project"
-msgstr ""
+msgstr "Tilføj en lydfil til projektet"
 
 #: ../../Jokosher/Jokosher.glade.h:22
 msgid "Add an audio file to the selected instrument"
-msgstr ""
+msgstr "Tilføj en lydfil til det valgte instrument"
 
 #: ../../Jokosher/Jokosher.glade.h:23
 msgid "Add an extension"
@@ -126,19 +127,19 @@ msgstr "Tilføj det valgte instrument"
 
 #: ../../Jokosher/Jokosher.glade.h:27
 msgid "Add this step to the current mixdown"
-msgstr ""
+msgstr "Tilføj dette skridt til det aktive mixdown"
 
 #: ../../Jokosher/Jokosher.glade.h:28
 msgid "Adjust the amount of beats per measure"
-msgstr ""
+msgstr "Justér mængden af beats per measure"
 
 #: ../../Jokosher/Jokosher.glade.h:29
 msgid "Adjust the settings for the currently selected active effect"
-msgstr ""
+msgstr "Justér indstillinger for den nuværende valgte aktive effekt."
 
 #: ../../Jokosher/Jokosher.glade.h:30 ../../Jokosher/JokosherApp.py:62
 msgid "Arm an instrument, then click here to begin recording"
-msgstr ""
+msgstr "Armér et instrument, og klik dernæst her for at begynde optagelsen"
 
 #: ../../Jokosher/Jokosher.glade.h:31
 msgid "Audio production made simple."
@@ -154,14 +155,17 @@ msgid ""
 "ALSA\n"
 "Custom"
 msgstr ""
+"Autodetekter\n"
+"ALSA\n"
+"Brugerspecificeret"
 
 #: ../../Jokosher/Jokosher.glade.h:36
 msgid "Beat value"
-msgstr ""
+msgstr "Beat-værdi"
 
 #: ../../Jokosher/Jokosher.glade.h:37
 msgid "Beats per measure"
-msgstr ""
+msgstr "Beats per measure"
 
 #: ../../Jokosher/Jokosher.glade.h:38
 msgid "Browse for an Existing Project"
@@ -169,7 +173,7 @@ msgstr "Gennemse for et eksisterende projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:39
 msgid "Cancel the mixdown"
-msgstr ""
+msgstr "Annuller mixdown"
 
 #: ../../Jokosher/Jokosher.glade.h:40 ../../Jokosher/AddInstrumentDialog.py:61
 msgid "Change Instrument Type"
@@ -193,15 +197,15 @@ msgstr "Skift tidslinjen til at vise timer, minutter og sekunder"
 
 #: ../../Jokosher/Jokosher.glade.h:45
 msgid "Change type of the selected instrument"
-msgstr ""
+msgstr "Skift type for instrument"
 
 #: ../../Jokosher/Jokosher.glade.h:46
 msgid "Choose a chain effects preset."
-msgstr ""
+msgstr "Vælg en kædeeffekts-forudindstilling"
 
 #: ../../Jokosher/Jokosher.glade.h:47
 msgid "Choose an effect preset."
-msgstr ""
+msgstr "Vælg en effekt indstilling."
 
 #: ../../Jokosher/Jokosher.glade.h:48
 msgid "Choose one or more instruments to add to your project."
@@ -249,7 +253,7 @@ msgstr "Klip den nuværende markering"
 
 #: ../../Jokosher/Jokosher.glade.h:59
 msgid "Deactivate the currently selected active effect"
-msgstr ""
+msgstr "Deaktiver den valgte aktive effekt"
 
 #: ../../Jokosher/Jokosher.glade.h:60
 msgid "Delete the current selection"
@@ -257,15 +261,15 @@ msgstr "Slet den nuværende markering"
 
 #: ../../Jokosher/Jokosher.glade.h:61
 msgid "Delete the currently active effects preset"
-msgstr ""
+msgstr "Slet den valgte aktive effekts indstilling"
 
 #: ../../Jokosher/Jokosher.glade.h:62
 msgid "Delete the currently active preset"
-msgstr ""
+msgstr "Slet den aktive indstilling"
 
 #: ../../Jokosher/Jokosher.glade.h:63
 msgid "Device:"
-msgstr ""
+msgstr "Enhed:"
 
 #: ../../Jokosher/Jokosher.glade.h:64
 msgid "Don't add an instrument"
@@ -285,11 +289,11 @@ msgstr "Vis ikke dette ved opstart"
 
 #: ../../Jokosher/Jokosher.glade.h:68
 msgid "Double-click an active effect to adjust its settings"
-msgstr ""
+msgstr "Dobbeltklik på en aktiv effekt for at justere dens indstillinger"
 
 #: ../../Jokosher/Jokosher.glade.h:69
 msgid "Double-click an effect to activate it"
-msgstr ""
+msgstr "Dobbeltklik på en effekt for at aktivere den"
 
 #: ../../Jokosher/Jokosher.glade.h:70
 msgid "Double-click on a recent project to open"
@@ -318,7 +322,7 @@ msgstr "Indtast projektets navn"
 
 #: ../../Jokosher/Jokosher.glade.h:76
 msgid "Ex_tensions"
-msgstr ""
+msgstr "Udvidelser"
 
 #: ../../Jokosher/Jokosher.glade.h:77
 msgid "Export current project to an audio file"
@@ -326,7 +330,7 @@ msgstr "Eksporter nuværende projekt til en lydfil"
 
 #: ../../Jokosher/Jokosher.glade.h:78
 msgid "FastForward"
-msgstr ""
+msgstr "Spol fremad"
 
 #: ../../Jokosher/Jokosher.glade.h:79
 msgid "Find and open an existing project"
@@ -402,6 +406,65 @@ msgid ""
 "David Nielsen <david@lovesunix.net>\n"
 "daave <fan.d.liu@gmail.com>\n"
 msgstr ""
+"Iestyn Pryce <dylunio@gmail.com>\n"
+"Jerome S. Gotangco <jgotangco@ubuntu.com>\n"
+"torb <torrb@musiker.nu>\n"
+"Robert Renling Berencreuz <berencreuz@gmail.com>\n"
+"Ola Jeppsson <ola.jeppsson@gmail.com>\n"
+"Daniel Nylander <po@danielnylander.se>\n"
+"aruiz <aruiz@synaptia.net>\n"
+"Manuel Duran Moyano <mduran@ubiobio.cl>\n"
+"Laszlo Pandy <laszlok2@gmail.com>\n"
+"Iván Edgardo Vázquez Santos \n"
+"David Corrales <corrales.david@gmail.com>\n"
+"Benjamin A'Lee <bma@bmalee.eu>\n"
+"Peter Baričič <pbaricic@gmail.com>\n"
+"Артёпов <artfwo@gmail.com>\n"
+"deepred <psalmos@swissinfo.org>\n"
+"KeepYourMind <keepyourmind@gmail.com>\n"
+"Georgy Faradzhev <georgy.faradzhev@gmail.com>\n"
+"Gendolf <pr-baukalo@rambler.ru>\n"
+"Rodrigo NSH <rodrigo.nsh@gmail.com>\n"
+"Christian Reis <kiko@async.com.br>\n"
+"Lourabe Multimédia \n"
+"Tomasz Dominikowski <dominikowski@gmail.com>\n"
+"Konrad Adamczyk <konrad@svx.pl>\n"
+"Hender <simsalabimladen@gmail.com>\n"
+"sklp\n"
+"Bård Aase <base@kvarteret.no>\n"
+"Pecisk <pecisk@gmail.com>\n"
+"Luca Ferretti <elle.uca@libero.it>\n"
+"Daniele Medri <daniele@medri.org>\n"
+"Igor Khanin \n"
+"Tobias Frederick <me@tbfr.org>\n"
+"Tim Fuchs <tim.fuchs@gmail.com>\n"
+"Ramona Barte \n"
+"Marcus Hochstadt\n"
+"Lebowski\n"
+"Julian Turner\n"
+"Dennis Lichtenthäler <dennis.lichtenthaeler@episode-iv.de>\n"
+"dyphil <dyphil@wanadoo.fr>\n"
+"XioNoX \n"
+"Stemp <StempUbuntu@gmail.com>\n"
+"Signez\n"
+"Pierre Slamich <pierre.slamich@gmail.com>\n"
+"Nicolas Velin <nsv@fr.st>\n"
+"Jean-Francois Arseneau <jf.arseneau@gmail.com>\n"
+"Guillaume Hoffmann \n"
+"Gabriel de Perthuis <gabriel.de-perthuis@laposte.net>\n"
+"Bruno Bord <bruno@jehaisleprintemps.net>\n"
+"Mikko Virkkilä <mvirkkil@cc.hut.fi>\n"
+"Boyd Timothy\n"
+"William Anderson<neuro@well.com>\n"
+"Sridhar Dhanapalan <sridhar@dhanapalan.com>\n"
+"Roger Light <roger@atchoo.org>\n"
+"Malcolm Parsons\n"
+"Peturrr <peterdekraker@planet.nl>\n"
+"jerven Bolleman <ik@jerven.eu>\n"
+"Mathias-K <mathias@computergeil.dk>\n"
+"Niels Kjøller Hansen <niels.k.h@gmail.com>\n"
+"David Nielsen <david@lovesunix.net>\n"
+"daave <fan.d.liu@gmail.com>\n"
 
 #: ../../Jokosher/Jokosher.glade.h:143
 msgid "Listen to these effects"
@@ -411,13 +474,13 @@ msgstr "Lyt til disse effekter"
 msgid "Manage instrument recording inputs"
 msgstr "Håndter instrument-input"
 
-#: ../../Jokosher/Jokosher.glade.h:145 ../../Jokosher/JokosherApp.py:615
+#: ../../Jokosher/Jokosher.glade.h:145 ../../Jokosher/JokosherApp.py:659
 msgid "Mixdown Project"
 msgstr "Sammenmiks projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:146
 msgid "Mixdown the project using these settings"
-msgstr ""
+msgstr "Mix projektet med disse indstillinger"
 
 #: ../../Jokosher/Jokosher.glade.h:147
 msgid "Mixing"
@@ -429,15 +492,15 @@ msgstr "Mikser projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:149
 msgid "Mixing Workspace"
-msgstr ""
+msgstr "Mixer arbejdsområde"
 
 #: ../../Jokosher/Jokosher.glade.h:150
 msgid "Move the selected active effect down on the effects chain"
-msgstr ""
+msgstr "Flyt den valgte aktive effect ned ad effekt-kæden"
 
 #: ../../Jokosher/Jokosher.glade.h:151
 msgid "Move the selected active effect up on the effects chain"
-msgstr ""
+msgstr "Flyt den valgte aktive effect op ad effekt-kæden"
 
 #: ../../Jokosher/Jokosher.glade.h:152 ../../Jokosher/NewProjectDialog.py:92
 msgid "New Project"
@@ -465,7 +528,7 @@ msgstr "Åbn udvidelseshåndteringen"
 
 #: ../../Jokosher/Jokosher.glade.h:158
 msgid "Output:"
-msgstr ""
+msgstr "Uddata:"
 
 #: ../../Jokosher/Jokosher.glade.h:159
 msgid "Paste the contents of the clipboard"
@@ -473,7 +536,7 @@ msgstr "Indsæt fra klippebordet"
 
 #: ../../Jokosher/Jokosher.glade.h:160
 msgid "Pipeline:"
-msgstr ""
+msgstr "Pipeline:"
 
 #: ../../Jokosher/Jokosher.glade.h:161
 msgid "Preferences"
@@ -489,7 +552,7 @@ msgstr "Afslut Jokosher"
 
 #: ../../Jokosher/Jokosher.glade.h:164
 msgid "Record"
-msgstr ""
+msgstr "Optag"
 
 #: ../../Jokosher/Jokosher.glade.h:165
 msgid "Recording"
@@ -497,7 +560,7 @@ msgstr "Optager"
 
 #: ../../Jokosher/Jokosher.glade.h:166
 msgid "Recording Workspace"
-msgstr ""
+msgstr "Optagelse arbejdsområde"
 
 #: ../../Jokosher/Jokosher.glade.h:167
 msgid "Redo"
@@ -509,23 +572,23 @@ msgstr "Gentag den forrige redigering"
 
 #: ../../Jokosher/Jokosher.glade.h:169
 msgid "Remove Selected Instrument"
-msgstr ""
+msgstr "Fjern valgt instrument"
 
 #: ../../Jokosher/Jokosher.glade.h:170
 msgid "Remove the currently selected extension"
-msgstr ""
+msgstr "Fjern valgte udvidelse"
 
 #: ../../Jokosher/Jokosher.glade.h:171
 msgid "Remove the selected instrument"
-msgstr ""
+msgstr "Fjern valgte dokument"
 
 #: ../../Jokosher/Jokosher.glade.h:172
 msgid "Report a bug in Jokosher"
-msgstr ""
+msgstr "Rapporter en fejl i Jokosher"
 
 #: ../../Jokosher/Jokosher.glade.h:173
 msgid "Rewind"
-msgstr ""
+msgstr "Spol tilbage"
 
 #: ../../Jokosher/Jokosher.glade.h:174
 msgid "Save a copy of the current project"
@@ -541,20 +604,20 @@ msgstr "Gem det nuværende projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:177
 msgid "Save the current settings as a preset"
-msgstr ""
+msgstr "Gem de nuværende indstilling som en forudindstilling"
 
 #: ../../Jokosher/Jokosher.glade.h:178
 msgid "Save the currently active effects as a preset"
-msgstr ""
+msgstr "Gem de aktive effekter som en forudindstilling"
 
 #: ../../Jokosher/Jokosher.glade.h:179
 #: ../../Jokosher/MixdownProfileDialog.py:279
 msgid "Save these mixdown settings"
-msgstr ""
+msgstr "Gem disse mixdown indstillinger"
 
 #: ../../Jokosher/Jokosher.glade.h:180
 msgid "Save your selections and close this window"
-msgstr ""
+msgstr "Gem det valgte og luk vindue"
 
 #: ../../Jokosher/Jokosher.glade.h:181
 msgid "Search:"
@@ -570,11 +633,11 @@ msgstr "Vælg et projekt at åbne fra listen"
 
 #: ../../Jokosher/Jokosher.glade.h:184
 msgid "Select the audio input to use with each instrument."
-msgstr ""
+msgstr "Vælg lydinddata der skal bruges med hvert instrument."
 
 #: ../../Jokosher/Jokosher.glade.h:185
 msgid "Set Time Signature"
-msgstr ""
+msgstr "Sæt tids-signatur"
 
 #: ../../Jokosher/Jokosher.glade.h:186
 msgid "Settings"
@@ -582,11 +645,11 @@ msgstr "Indstillinger"
 
 #: ../../Jokosher/Jokosher.glade.h:187
 msgid "Show as _Bars, Beats, Ticks"
-msgstr ""
+msgstr "Vis som takter, taktslag, ticks"
 
 #: ../../Jokosher/Jokosher.glade.h:188
 msgid "Show as _Hours, Minutes, Seconds"
-msgstr ""
+msgstr "Vis som _Timer, Minutter, Sekunder"
 
 #: ../../Jokosher/Jokosher.glade.h:189
 msgid "Show welcome dialog"
@@ -602,7 +665,7 @@ msgstr "Start afspilning"
 
 #: ../../Jokosher/Jokosher.glade.h:192
 msgid "Stop"
-msgstr ""
+msgstr "Stop"
 
 #: ../../Jokosher/Jokosher.glade.h:193
 msgid "Stop mixing the project"
@@ -638,7 +701,7 @@ msgstr "Fortryd sidste redigering"
 
 #: ../../Jokosher/Jokosher.glade.h:201
 msgid "Use these effect settings"
-msgstr ""
+msgstr "Brug disse effekt indstillinger"
 
 #: ../../Jokosher/Jokosher.glade.h:202
 msgid "Use these effects"
@@ -646,11 +709,11 @@ msgstr "Brug disse effekter"
 
 #: ../../Jokosher/Jokosher.glade.h:203
 msgid "Use these settings"
-msgstr ""
+msgstr "Brug disse indstillinger"
 
 #: ../../Jokosher/Jokosher.glade.h:204
 msgid "User manual contents"
-msgstr ""
+msgstr "Indhold af brugermanual"
 
 #: ../../Jokosher/Jokosher.glade.h:205
 msgid "Version information, credits and licence"
@@ -658,7 +721,7 @@ msgstr "Versionsinformation, medvirkende og licens"
 
 #: ../../Jokosher/Jokosher.glade.h:206
 msgid "Visit Jokosher's online forums"
-msgstr ""
+msgstr "Besøg Jokoshers online forummer."
 
 #: ../../Jokosher/Jokosher.glade.h:207
 msgid "Welcome to Jokosher!"
@@ -678,11 +741,11 @@ msgstr "Skriv let læselig dokumentation"
 
 #: ../../Jokosher/Jokosher.glade.h:211
 msgid "_Add Instrument"
-msgstr ""
+msgstr "_Tilføj Instrument"
 
 #: ../../Jokosher/Jokosher.glade.h:212
 msgid "_Contributing to Jokosher"
-msgstr ""
+msgstr "Bidrage til Jokosher"
 
 #: ../../Jokosher/Jokosher.glade.h:213
 msgid "_Edit"
@@ -698,23 +761,23 @@ msgstr "_Hjælp"
 
 #: ../../Jokosher/Jokosher.glade.h:216
 msgid "_Instrument"
-msgstr ""
+msgstr "_Instrument"
 
 #: ../../Jokosher/Jokosher.glade.h:217
 msgid "_Manage Extensions"
 msgstr "Håndter _Udvidelser"
 
-#: ../../Jokosher/Jokosher.glade.h:218 ../../Jokosher/JokosherApp.py:1867
+#: ../../Jokosher/Jokosher.glade.h:218 ../../Jokosher/JokosherApp.py:1917
 msgid "_Mixdown Project"
 msgstr "_Sammenmiks projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:219
 msgid "_Mixdown the project"
-msgstr ""
+msgstr "_Mix projektet ned"
 
 #: ../../Jokosher/Jokosher.glade.h:220
 msgid "_Online Forums"
-msgstr ""
+msgstr "_Online Forummer"
 
 #: ../../Jokosher/Jokosher.glade.h:221
 msgid "_Project"
@@ -722,98 +785,98 @@ msgstr "_Projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:222
 msgid "_Recent Projects"
-msgstr ""
+msgstr "Seneste projekter"
 
 #: ../../Jokosher/Jokosher.glade.h:223
 msgid "_Recording Inputs"
-msgstr ""
+msgstr "Optagelses input"
 
 #: ../../Jokosher/Jokosher.glade.h:224
 msgid "_Report Bug..."
-msgstr ""
+msgstr "Rapporter fejl..."
 
 #: ../../Jokosher/Jokosher.glade.h:225
 msgid "_Save these settings"
-msgstr ""
+msgstr "Gem disse indstillinger"
 
 #: ../../Jokosher/Jokosher.glade.h:226
 msgid "_Time Format"
-msgstr ""
+msgstr "_Tidsformat"
 
 #: ../../Jokosher/Jokosher.glade.h:227
 msgid "autoaudiosink"
-msgstr ""
+msgstr "autoaudiosink"
 
 #: ../../Jokosher/Jokosher.glade.h:228
 msgid "version 0.9"
-msgstr ""
+msgstr "version 0.9"
 
 #: ../../Jokosher/AddInstrumentDialog.py:63
 #, python-format
 msgid "Choose the new instrument type for %s"
 msgstr "Vælg ny instrument type for %s"
 
-#: ../../Jokosher/CompactMixView.py:120
+#: ../../Jokosher/CompactMixView.py:69
 msgid "<b>Instruments Not Shown:</b>"
 msgstr "<b>Instrumenter som ikke bliver vist:</b>"
 
-#: ../../Jokosher/Event.py:625
+#: ../../Jokosher/Event.py:617
 #, python-format
 msgid "%(title)s by %(artist)s"
-msgstr ""
+msgstr "%(title)s af %(artist)s"
 
-#: ../../Jokosher/EventLaneViewer.py:226
+#: ../../Jokosher/EventLaneViewer.py:229
 msgid "_Add Audio File..."
-msgstr ""
+msgstr "_Tilføj lydfil..."
 
-#: ../../Jokosher/EventLaneViewer.py:228
+#: ../../Jokosher/EventLaneViewer.py:231
 msgid "_Paste"
-msgstr ""
+msgstr "_Sæt ind"
 
-#: ../../Jokosher/EventLaneViewer.py:229 ../../Jokosher/EventViewer.py:813
-#: ../../Jokosher/InstrumentEffectsDialog.py:413
+#: ../../Jokosher/EventLaneViewer.py:232 ../../Jokosher/EventViewer.py:862
+#: ../../Jokosher/InstrumentEffectsDialog.py:410
 msgid "_Delete"
-msgstr ""
+msgstr "_Slet"
 
-#: ../../Jokosher/EventLaneViewer.py:289
+#: ../../Jokosher/EventLaneViewer.py:292
 msgid "<b>Right-click</b> for more options."
 msgstr "<b>Højreklik</b> for flere valgmuligheder."
 
-#: ../../Jokosher/EventViewer.py:139
+#: ../../Jokosher/EventViewer.py:143
 msgid "Trim"
 msgstr "Beskær"
 
-#: ../../Jokosher/EventViewer.py:150
+#: ../../Jokosher/EventViewer.py:154
 msgid "Delete Fade Points"
 msgstr "Slet fade-punkter"
 
-#: ../../Jokosher/EventViewer.py:158
+#: ../../Jokosher/EventViewer.py:162
 msgid "Snap To Fade Points"
 msgstr "ret ind til fade-punkter"
 
-#: ../../Jokosher/EventViewer.py:393
+#: ../../Jokosher/EventViewer.py:402
 msgid "Downloading..."
-msgstr ""
+msgstr "Downloader..."
 
-#: ../../Jokosher/EventViewer.py:395
+#: ../../Jokosher/EventViewer.py:404
 msgid "Loading..."
-msgstr ""
+msgstr "Indlæser ..."
 
-#: ../../Jokosher/EventViewer.py:399
+#: ../../Jokosher/EventViewer.py:408
 #, python-format
 msgid "Downloading (%d%%)..."
-msgstr ""
+msgstr "Downloader (%d%%)..."
 
-#: ../../Jokosher/EventViewer.py:401
+#: ../../Jokosher/EventViewer.py:410
 #, python-format
 msgid "Loading (%d%%)..."
 msgstr "Indlæser (%d%%)..."
 
-#: ../../Jokosher/EventViewer.py:404
+#: ../../Jokosher/EventViewer.py:421
 msgid "Recording..."
-msgstr ""
+msgstr "Optager..."
 
-#: ../../Jokosher/EventViewer.py:446
+#: ../../Jokosher/EventViewer.py:465
 msgid ""
 "To <b>Split, Double-Click</b> the wave - To <b>Select, Shift-Click</b> and "
 "drag the mouse"
@@ -821,45 +884,52 @@ msgstr ""
 "For at <b>opdele, dobbeltklik</b> bølgen - For at <b>udvælge, shift-klik</b> "
 "og træk markøren"
 
-#: ../../Jokosher/EventViewer.py:568
+#: ../../Jokosher/EventViewer.py:479
+msgid "<b>Drag</b> the red sliders to modify the volume fade."
+msgstr ""
+
+#: ../../Jokosher/EventViewer.py:593
 msgid ""
 "<b>Click</b> the buttons below the selection to do something to that portion "
 "of audio."
 msgstr ""
 "<b>Klik</b> knapperne forneden for at påvirke den markerede del af lyden."
 
-#: ../../Jokosher/EventViewer.py:809
+#: ../../Jokosher/EventViewer.py:858
 msgid "_Split"
-msgstr ""
+msgstr "_Split"
 
-#: ../../Jokosher/EventViewer.py:811
+#: ../../Jokosher/EventViewer.py:860
 msgid "Cu_t"
-msgstr ""
+msgstr "_Klip"
 
-#: ../../Jokosher/EventViewer.py:812
+#: ../../Jokosher/EventViewer.py:861
 msgid "_Copy"
-msgstr ""
+msgstr "_Kopier"
 
-#: ../../Jokosher/EventViewer.py:1051
+#: ../../Jokosher/EventViewer.py:1107
 msgid "Error loading file:"
-msgstr ""
+msgstr "Fejl ved indlæsning af fil:"
 
-#: ../../Jokosher/EventViewer.py:1052
+#: ../../Jokosher/EventViewer.py:1108
 msgid ""
 "Please make sure the file exists, and the appropriate plugin is installed."
 msgstr ""
+"Kontroller at filen eksisterer og at det passende plugin er installeret."
 
-#: ../../Jokosher/EventViewer.py:1269
+#: ../../Jokosher/EventViewer.py:1325
 #, python-format
 msgid ""
 "Event, %(name)s, %(dur)0.2f seconds long, starting at %(start)0.2f seconds."
 msgstr ""
+"Begivenhed, %(name)s, %(dur)0.2f sekunder lang, starter ved %(start)0.2f "
+"sekunder."
 
-#: ../../Jokosher/Extension.py:49
+#: ../../Jokosher/Extension.py:50
 msgid "This is a Jokosher extension; it is not meant to be run directly."
 msgstr "Dette er en Jokosherudvidelse; den skal ikke køres direkte."
 
-#: ../../Jokosher/Extension.py:50
+#: ../../Jokosher/Extension.py:51
 #, python-format
 msgid ""
 "To install it, move it to the directory %s\n"
@@ -868,18 +938,18 @@ msgstr ""
 "For at installere den, flyt den til mappen %s\n"
 "og kør Jokosher."
 
-#: ../../Jokosher/Extension.py:53
+#: ../../Jokosher/Extension.py:54
 msgid ""
 "This is a Jokosher extension, which needs to be installed. Would you like to "
 "install it?"
 msgstr ""
 "Dette er en Jokosherudvidelse, der skal installeres. Vil du installere den?"
 
-#: ../../Jokosher/Extension.py:55
+#: ../../Jokosher/Extension.py:56
 msgid "Install"
 msgstr "Installér"
 
-#: ../../Jokosher/Extension.py:65
+#: ../../Jokosher/Extension.py:66
 #, python-format
 msgid ""
 "You already have a extension with the name %s installed; would you like to "
@@ -887,11 +957,11 @@ msgid ""
 msgstr ""
 "Du har allerede en udvidelse ved navn %s installeret; vil du erstatte den?"
 
-#: ../../Jokosher/Extension.py:68
+#: ../../Jokosher/Extension.py:69
 msgid "Replace"
 msgstr "Erstat"
 
-#: ../../Jokosher/Extension.py:81
+#: ../../Jokosher/Extension.py:82
 msgid "Your new extension is now available in Jokosher!"
 msgstr "Din nye udvidelse er nu tilgængelig i Jokosher!"
 
@@ -917,73 +987,73 @@ msgid ""
 msgstr ""
 "Der skete en fejl i forsøget på at starte indstillingsvinduet for udvidelsen"
 
-#: ../../Jokosher/Globals.py:434
-msgid "Broken"
-msgstr ""
-
 #: ../../Jokosher/Globals.py:435
-msgid "Unclassified"
-msgstr ""
+msgid "Broken"
+msgstr "Ødelagt"
 
 #: ../../Jokosher/Globals.py:436
-msgid "Amplifiers"
-msgstr ""
+msgid "Unclassified"
+msgstr "Uklassificeret"
 
 #: ../../Jokosher/Globals.py:437
-msgid "Chorus"
-msgstr ""
+msgid "Amplifiers"
+msgstr "Forstærkere"
 
 #: ../../Jokosher/Globals.py:438
-msgid "Compressors"
-msgstr ""
+msgid "Chorus"
+msgstr "Kor"
 
 #: ../../Jokosher/Globals.py:439
-msgid "Delays"
-msgstr ""
+msgid "Compressors"
+msgstr "Kompressorer"
 
 #: ../../Jokosher/Globals.py:440
-msgid "Distortions"
-msgstr ""
+msgid "Delays"
+msgstr "Forsinkelser"
 
 #: ../../Jokosher/Globals.py:441
-msgid "Equalizers"
-msgstr ""
+msgid "Distortions"
+msgstr "Forvrængere"
 
 #: ../../Jokosher/Globals.py:442
-msgid "Filters"
-msgstr ""
+msgid "Equalizers"
+msgstr "Equalisere"
 
 #: ../../Jokosher/Globals.py:443
-msgid "Flangers"
-msgstr ""
+msgid "Filters"
+msgstr "Filtre"
 
 #: ../../Jokosher/Globals.py:444
-msgid "Miscellaneous"
-msgstr ""
+msgid "Flangers"
+msgstr "Flangere"
 
 #: ../../Jokosher/Globals.py:445
-msgid "Modulators"
-msgstr ""
+msgid "Miscellaneous"
+msgstr "Diverse"
 
 #: ../../Jokosher/Globals.py:446
-msgid "Oscillators"
-msgstr ""
+msgid "Modulators"
+msgstr "Modulatorer"
 
 #: ../../Jokosher/Globals.py:447
-msgid "Phasers"
-msgstr ""
+msgid "Oscillators"
+msgstr "Oscilloscoper"
 
 #: ../../Jokosher/Globals.py:448
-msgid "Reverbs"
-msgstr ""
+msgid "Phasers"
+msgstr "Phasere"
 
 #: ../../Jokosher/Globals.py:449
-msgid "Simulators"
-msgstr ""
+msgid "Reverbs"
+msgstr "Reverbs"
 
-#: ../../Jokosher/Instrument.py:534
+#: ../../Jokosher/Globals.py:450
+msgid "Simulators"
+msgstr "Simulatorer"
+
+#: ../../Jokosher/Instrument.py:463
 msgid "Recorded audio"
-msgstr ""
+msgstr "Optaget lyd"
 
 #: ../../Jokosher/InstrumentConnectionsDialog.py:56
 msgid "There are no instruments to connect"
@@ -991,12 +1061,12 @@ msgstr "Der er intet instrument at forbinde"
 
 #: ../../Jokosher/InstrumentConnectionsDialog.py:110
 msgid "Default"
-msgstr ""
+msgstr "Default"
 
 #: ../../Jokosher/InstrumentConnectionsDialog.py:118
 #, python-format
 msgid "%(device)s input %(input)d"
-msgstr ""
+msgstr "%(device)s inddate %(input)d"
 
 #: ../../Jokosher/InstrumentEffectsDialog.py:114
 #: ../../Jokosher/InstrumentViewer.py:164
@@ -1006,35 +1076,35 @@ msgstr "Instrumenteffekter"
 #: ../../Jokosher/InstrumentEffectsDialog.py:140
 #: ../../Jokosher/InstrumentEffectsDialog.py:142
 msgid "Name"
-msgstr ""
+msgstr "Navn"
 
 #: ../../Jokosher/InstrumentEffectsDialog.py:141
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:410
+#: ../../Jokosher/InstrumentEffectsDialog.py:407
 msgid "_Move up..."
-msgstr ""
+msgstr "Flyt op..."
+
+#: ../../Jokosher/InstrumentEffectsDialog.py:408
+msgid "M_ove down..."
+msgstr "Flyt ned..."
 
 #: ../../Jokosher/InstrumentEffectsDialog.py:411
-msgid "M_ove down..."
-msgstr ""
-
-#: ../../Jokosher/InstrumentEffectsDialog.py:414
 msgid "_Settings"
-msgstr ""
+msgstr "Indstillinger"
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:455
+#: ../../Jokosher/InstrumentEffectsDialog.py:452
 msgid "_Activate effect"
-msgstr ""
+msgstr "Aktiver effekt"
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:637
+#: ../../Jokosher/InstrumentEffectsDialog.py:634
 msgid "Effect Settings"
 msgstr "Effektindstillinger"
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:673
+#: ../../Jokosher/InstrumentEffectsDialog.py:668
 msgid "-parameter not readable-"
-msgstr ""
+msgstr "-parameter ikke læsbar-"
 
 #: ../../Jokosher/InstrumentViewer.py:127 ../../Jokosher/MixerStrip.py:104
 msgid "Enable this instrument for recording"
@@ -1042,7 +1112,7 @@ msgstr "Slå indspilning af dette instrument til"
 
 #: ../../Jokosher/InstrumentViewer.py:128 ../../Jokosher/MixerStrip.py:105
 msgid "Disable this instrument for recording"
-msgstr ""
+msgstr "Slå dette instrument fra ved optagelse"
 
 #: ../../Jokosher/InstrumentViewer.py:129 ../../Jokosher/MixerStrip.py:106
 msgid "Mute - silence this instrument"
@@ -1050,19 +1120,19 @@ msgstr "Mute - gør dette instrument lydløst"
 
 #: ../../Jokosher/InstrumentViewer.py:130 ../../Jokosher/MixerStrip.py:107
 msgid "Unmute - hear this instrument"
-msgstr ""
+msgstr "Slå lydløs fra - hør dette instrument"
 
 #: ../../Jokosher/InstrumentViewer.py:131 ../../Jokosher/MixerStrip.py:108
 msgid "Activate Solo - silence all other instruments"
-msgstr ""
+msgstr "Aktiver solo - alle andre instrumenter lydløse"
 
 #: ../../Jokosher/InstrumentViewer.py:132 ../../Jokosher/MixerStrip.py:109
 msgid "Deactivate Solo - hear all the instruments"
-msgstr ""
+msgstr "Deaktiver solo - hør alle instrumenter"
 
 #: ../../Jokosher/JokosherApp.py:61 ../../Jokosher/JokosherApp.py:63
 msgid "Stop recording"
-msgstr ""
+msgstr "Stop optagelse"
 
 #: ../../Jokosher/JokosherApp.py:65
 msgid "Currently working in the Recording workspace"
@@ -1072,31 +1142,38 @@ msgstr "Arbejder i indspilnings-arbejdsområdet"
 msgid "Currently working in the Mixing workspace"
 msgstr "Arbejder i miksnings-arbejdsområdet"
 
-#: ../../Jokosher/JokosherApp.py:416
+#: ../../Jokosher/JokosherApp.py:445
 #, python-format
 msgid ""
 "<big>Couldn't launch the jokosher website automatically.</big>\n"
 "\n"
 "Please visit %s to access it."
 msgstr ""
+"<big>Kunne ikke åbne jokoshers hjemmeside automatisk.</big>\n"
+"Gå til %s for at åbne den."
 
-#: ../../Jokosher/JokosherApp.py:427
+#: ../../Jokosher/JokosherApp.py:456
 #, python-format
 msgid ""
 "<big>Couldn't launch the launchpad website automatically.</big>\n"
 "\n"
 "Please visit %s to access it."
 msgstr ""
+"<big>Kunne ikke åbne launchpad-siden automatisk.</big>\n"
+"Gå til %s for at åbne den."
 
-#: ../../Jokosher/JokosherApp.py:459
-#, python-format
+#: ../../Jokosher/JokosherApp.py:488
+#, fuzzy, python-format
 msgid ""
 "The instruments '%(name1)s' and '%(name2)s' both have the same input "
 "selected (%(track)s). Please either disarm one, or connect it to a different "
 "input through 'Project -> Recording Inputs'"
 msgstr ""
+"Instrumenterne '%(name1)s' og '%(name2)s' har begge valgt samme inddata (%"
+"(track)s). Fravælg en eller forbind med en anden inddatakilde ved hjælp af "
+"'Project -> Recording Inputs'"
 
-#: ../../Jokosher/JokosherApp.py:500
+#: ../../Jokosher/JokosherApp.py:529
 msgid ""
 "No channels capable of recording have been found, please attach a device and "
 "try again."
@@ -1104,7 +1181,7 @@ msgstr ""
 "Ingen kanaler, der kan anvendes til indspilning er fundet. Tilslut venligst "
 "en enhed og prøv igen."
 
-#: ../../Jokosher/JokosherApp.py:502
+#: ../../Jokosher/JokosherApp.py:531
 msgid ""
 "Your sound card isn't capable of recording from multiple sources at the same "
 "time. Please disarm all but one instrument."
@@ -1112,7 +1189,7 @@ msgstr ""
 "Dit lydkort er ikke istand til at fortage optagelse fra flere indgange på "
 "samme tid. Frakobl venligst alle undtagen et instrument."
 
-#: ../../Jokosher/JokosherApp.py:504
+#: ../../Jokosher/JokosherApp.py:533
 msgid ""
 "You require the GStreamer channel splitting element to be able to record "
 "from multiple input devices. This can be downloaded from http://www.jokosher."
@@ -1122,36 +1199,36 @@ msgstr ""
 "flere inputenheder. Dette kan downloades fra http://www.jokosher.org/"
 "download."
 
-#: ../../Jokosher/JokosherApp.py:621 ../../Jokosher/MixdownProfiles.py:285
+#: ../../Jokosher/JokosherApp.py:665 ../../Jokosher/MixdownProfiles.py:287
 msgid "Save as file type:"
 msgstr "Gem som filtype:"
 
-#: ../../Jokosher/JokosherApp.py:660
+#: ../../Jokosher/JokosherApp.py:704
 msgid "Preparing to mixdown project"
 msgstr "Forbereder til sammenmiksning af projekt"
 
-#: ../../Jokosher/JokosherApp.py:666
+#: ../../Jokosher/JokosherApp.py:710
 #, python-format
 msgid "%(progress)d of %(total)d seconds completed"
-msgstr ""
+msgstr "%(progress)d af %(total)d sekunder færdiggjort"
 
-#: ../../Jokosher/JokosherApp.py:765
+#: ../../Jokosher/JokosherApp.py:809
 msgid "Choose a Jokosher project file"
 msgstr "Vælg en jokosher projektfil"
 
-#: ../../Jokosher/JokosherApp.py:771
+#: ../../Jokosher/JokosherApp.py:815
 msgid "All Files"
 msgstr "Alle filer"
 
-#: ../../Jokosher/JokosherApp.py:775
+#: ../../Jokosher/JokosherApp.py:819
 msgid "Jokosher Project File (*.jokosher)"
 msgstr "Jokosher projektfil (*.jokosher)"
 
-#: ../../Jokosher/JokosherApp.py:825
+#: ../../Jokosher/JokosherApp.py:869
 msgid "Choose a location to save the project"
 msgstr "Vælg et sted til at gemme projektet"
 
-#: ../../Jokosher/JokosherApp.py:883
+#: ../../Jokosher/JokosherApp.py:927
 #, python-format
 msgid ""
 "<span size='large' weight='bold'>Save changes to project \"%s\" before "
@@ -1164,48 +1241,50 @@ msgstr ""
 "\n"
 "Dine ændringer vil gå tabt hvis du ikke gemmer dem."
 
-#: ../../Jokosher/JokosherApp.py:892
+#: ../../Jokosher/JokosherApp.py:936
 msgid "Close _Without Saving"
 msgstr "Luk _uden gemning"
 
-#: ../../Jokosher/JokosherApp.py:995
+#: ../../Jokosher/JokosherApp.py:1038
 #, python-format
 msgid "Mixing project to file: %s"
 msgstr "Mikser projekt til fil: %s"
 
-#: ../../Jokosher/JokosherApp.py:1009
+#: ../../Jokosher/JokosherApp.py:1052
 #, python-format
 msgid "*%s - Jokosher"
 msgstr "*%s - Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:1011
+#: ../../Jokosher/JokosherApp.py:1054
 #, python-format
 msgid "%s - Jokosher"
 msgstr "%s - Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:1014
+#: ../../Jokosher/JokosherApp.py:1057
 msgid "Argh! Something went wrong and a serious error occurred:"
-msgstr ""
+msgstr "Argh! Noget gik galt og der skete en seriøs fejl:"
 
-#: ../../Jokosher/JokosherApp.py:1015
+#: ../../Jokosher/JokosherApp.py:1058 ../../Jokosher/JokosherApp.py:1748
 msgid ""
 "It is recommended that you report this to the Jokosher developers or get "
 "help at http://www.jokosher.org/forums/"
 msgstr ""
+"Det anbefales at du rapporterer dette til Jokoshers udviklere eller får "
+"hjælp på http://www.jokosher.org/forums/"
 
-#: ../../Jokosher/JokosherApp.py:1096
+#: ../../Jokosher/JokosherApp.py:1139
 msgid "Clear the list of recent projects"
 msgstr "Ryd listen over nyligt brugte projekter"
 
-#: ../../Jokosher/JokosherApp.py:1340
+#: ../../Jokosher/JokosherApp.py:1383
 msgid "Jokosher"
 msgstr "Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:1501
+#: ../../Jokosher/JokosherApp.py:1548
 msgid "The project references non-existant files:\n"
 msgstr "Projekt refererer til ikke-eksisterende filer:\n"
 
-#: ../../Jokosher/JokosherApp.py:1505
+#: ../../Jokosher/JokosherApp.py:1552
 msgid ""
 "\n"
 "The project references non-existant images:\n"
@@ -1213,7 +1292,7 @@ msgstr ""
 "\n"
 "Projektet refererer til ikke-eksisterende billeder:\n"
 
-#: ../../Jokosher/JokosherApp.py:1513
+#: ../../Jokosher/JokosherApp.py:1560
 #, python-format
 msgid ""
 "%s\n"
@@ -1222,27 +1301,29 @@ msgstr ""
 "%s\n"
 " Ugyldig eller korrupt projektfil, kan ikke åbnes."
 
-#: ../../Jokosher/JokosherApp.py:1545
+#: ../../Jokosher/JokosherApp.py:1590
 msgid "You must have Gstreamer version 0.10.9 or higher.\n"
 msgstr "Du skal have GStreamer version 0.10.9 eller højere.\n"
 
-#: ../../Jokosher/JokosherApp.py:1553
+#: ../../Jokosher/JokosherApp.py:1598
 msgid "You must have Gstreamer plugin gnonlin version 0.10.4.2 or later.\n"
 msgstr ""
 "Du skal have GStreamer gnonlin udvidelsesmodul version 0.10.4.2 eller "
 "højere\n"
 
-#: ../../Jokosher/JokosherApp.py:1555
+#: ../../Jokosher/JokosherApp.py:1600
 msgid "Gstreamer plugin gnonlin is not installed."
 msgstr "GStreamer gnonlin udvidelsesmodul er ikke installeret"
 
-#: ../../Jokosher/JokosherApp.py:1556
+#: ../../Jokosher/JokosherApp.py:1601
 msgid ""
 "\n"
 "See http://doc.jokosher.org/Installation for more details.\n"
 msgstr ""
+"\n"
+"Se http://doc.jokosher.org/Installation for flere detaljer.\n"
 
-#: ../../Jokosher/JokosherApp.py:1559
+#: ../../Jokosher/JokosherApp.py:1604
 msgid ""
 "You must have the Gstreamer plugin packs gst-plugins-base and gst-plugins-"
 "good installed.\n"
@@ -1250,7 +1331,7 @@ msgstr ""
 "Du er nødt til at have følgende GStreamer plugin-pakker installeret: gst-"
 "plugins-base, gst-plugins-good.\n"
 
-#: ../../Jokosher/JokosherApp.py:1565
+#: ../../Jokosher/JokosherApp.py:1610
 #, python-format
 msgid ""
 "<big>Some functionality will not work correctly or at all.</big>\n"
@@ -1261,51 +1342,56 @@ msgstr ""
 "\n"
 "%s"
 
-#: ../../Jokosher/JokosherApp.py:1615
+#: ../../Jokosher/JokosherApp.py:1660
 msgid "<big>Couldn't launch the Yelp help browser.</big>"
-msgstr ""
+msgstr "<big>Kunne ikke åbne hjælpebrowseren Yelp.</big>"
 
-#: ../../Jokosher/JokosherApp.py:1628
+#: ../../Jokosher/JokosherApp.py:1673
 #, python-format
 msgid ""
 "<big>Couldn't launch the forums website automatically.</big>\n"
 "\n"
 "Please visit %s to access them."
 msgstr ""
+"<big>Kunne ikke åbne forumhjemmesiden automatisk.</big>\n"
+"Besøg %s for at tilgå dem."
 
-#: ../../Jokosher/JokosherApp.py:1656
+#: ../../Jokosher/JokosherApp.py:1701
 msgid "<b>To find out more, visit:</b>"
-msgstr ""
+msgstr "<b>Hvis du vil vide mere besøg da:</b>"
 
-#: ../../Jokosher/JokosherApp.py:1677
+#: ../../Jokosher/JokosherApp.py:1722
 #, python-format
 msgid ""
 "<big>Couldn't launch the contributing website automatically.</big>\n"
 "\n"
 "Please visit %s to access it."
 msgstr ""
+"<big>Kunne ikke åbne siden for bidragsydere automatisk.</big>\n"
+"\n"
+"Gå til %s for at åbne den."
 
-#: ../../Jokosher/JokosherApp.py:1693
+#: ../../Jokosher/JokosherApp.py:1738
 #, python-format
 msgid "The URI scheme '%s' is either invalid or not supported."
 msgstr "URI-ordningen '%s' er ikke gyldig eller ikke understøttet."
 
-#: ../../Jokosher/JokosherApp.py:1695
+#: ../../Jokosher/JokosherApp.py:1740
 #, python-format
 msgid "Unable to unzip the project file %s"
 msgstr "Ikke istand til at udpakke projektfilen %s"
 
-#: ../../Jokosher/JokosherApp.py:1697
+#: ../../Jokosher/JokosherApp.py:1742
 #, python-format
 msgid "The project file was created with version \"%s\" of Jokosher.\n"
 msgstr "Projektfilen blev oprettet med version \"%s\" af Jokosher.\n"
 
-#: ../../Jokosher/JokosherApp.py:1698
+#: ../../Jokosher/JokosherApp.py:1743
 #, python-format
 msgid "Projects from version \"%s\" are incompatible with this release.\n"
 msgstr "Projekter fra version \"%s\" er ikke-kompatibel med denne version.\n"
 
-#: ../../Jokosher/JokosherApp.py:1700
+#: ../../Jokosher/JokosherApp.py:1745
 #, python-format
 msgid ""
 "The project:\n"
@@ -1318,85 +1404,90 @@ msgstr ""
 "\n"
 "eksisterer ikke.\n"
 
-#: ../../Jokosher/JokosherApp.py:1702
+#: ../../Jokosher/JokosherApp.py:1747 ../../Jokosher/JokosherApp.py:1751
 msgid "The project file could not be opened.\n"
 msgstr "Projektfilen kunne ikke åbnes.\n"
 
-#: ../../Jokosher/JokosherApp.py:1781
+#: ../../Jokosher/JokosherApp.py:1830
 msgid "Copy file to project"
 msgstr "Kopiér fil til projekt"
 
-#: ../../Jokosher/JokosherApp.py:1786
+#: ../../Jokosher/JokosherApp.py:1835
 msgid "Add Audio File..."
-msgstr ""
+msgstr "Tilføj lydfil..."
 
-#: ../../Jokosher/JokosherApp.py:1850
+#: ../../Jokosher/JokosherApp.py:1900
 msgid "_Mixdown as"
-msgstr ""
+msgstr "_Mixdown som"
 
-#: ../../Jokosher/JokosherApp.py:1855
+#: ../../Jokosher/JokosherApp.py:1905
 msgid "Mixdown as"
-msgstr ""
+msgstr "Mixdown som"
 
 #: ../../Jokosher/MasterMixerStrip.py:46
 msgid "Master Volume:"
-msgstr ""
+msgstr "Master Volumen:"
 
 #: ../../Jokosher/MixdownProfileDialog.py:71
 #, python-format
 msgid "<b>Steps to mixdown %(projectname)s</b>"
-msgstr ""
+msgstr "<b>Opgaver for at mixe %(projectname)s sammen</b>"
 
 #: ../../Jokosher/MixdownProfileDialog.py:122
 msgid "Edit this mixdown step settings"
-msgstr ""
+msgstr "Ændr denne mix-opgaves indstillinger"
 
 #: ../../Jokosher/MixdownProfileDialog.py:128
 msgid "Remove this mixdown step"
-msgstr ""
+msgstr "Fjern denne mix-opgave."
 
 #: ../../Jokosher/MixdownProfileDialog.py:280
 msgid "Don't save these mixdown settings"
-msgstr ""
+msgstr "Gem ikke disse mixdown indstillinger"
 
 #: ../../Jokosher/MixdownProfileDialog.py:283
 msgid "Choose a name for this profile"
-msgstr ""
+msgstr "Vælg et navn til denne profil"
 
-#: ../../Jokosher/MixdownProfiles.py:156 ../../Jokosher/MixdownProfiles.py:260
+#: ../../Jokosher/MixdownProfiles.py:156 ../../Jokosher/MixdownProfiles.py:262
 msgid "Export file"
-msgstr ""
+msgstr "Eksportér fil"
 
 #: ../../Jokosher/MixdownProfiles.py:183
 msgid "An unspecified MixdownAction"
-msgstr ""
+msgstr "En uspecificeret Mixdownhandling"
 
-#: ../../Jokosher/MixdownProfiles.py:249
+#: ../../Jokosher/MixdownProfiles.py:251
 #, python-format
 msgid "Export to %(file)s as %(desc)s"
-msgstr ""
+msgstr "Eksporter til %(file)s as %(desc)s"
 
-#: ../../Jokosher/MixdownProfiles.py:279
+#: ../../Jokosher/MixdownProfiles.py:281
 msgid "Export as"
-msgstr ""
+msgstr "Eksporter som"
 
-#: ../../Jokosher/MixdownProfiles.py:342
+#: ../../Jokosher/MixdownProfiles.py:369
 #, python-format
 msgid "Run script %s"
-msgstr ""
+msgstr "Kør skript %s"
 
-#: ../../Jokosher/MixdownProfiles.py:351
+#: ../../Jokosher/MixdownProfiles.py:378
 msgid "Run external script"
-msgstr ""
+msgstr "Kør eksternt skript"
 
-#: ../../Jokosher/MixdownProfiles.py:371
+#: ../../Jokosher/MixdownProfiles.py:403
 #, python-format
-msgid "No such script %s"
+msgid "An error occured with the script %s"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:373
+#: ../../Jokosher/MixdownProfiles.py:405
 #, python-format
 msgid "Error in script %s"
+msgstr "Fejl i skript %s"
+
+#: ../../Jokosher/MixdownProfiles.py:408
+#, python-format
+msgid "The script %s does not exist."
 msgstr ""
 
 #: ../../Jokosher/MixerStrip.py:63
@@ -1405,7 +1496,7 @@ msgstr "Minimér instrument"
 
 #: ../../Jokosher/MixerStrip.py:69
 msgid "Balance:"
-msgstr ""
+msgstr "Balance:"
 
 #: ../../Jokosher/MixerStrip.py:73
 msgid "L"
@@ -1417,25 +1508,25 @@ msgstr "H"
 
 #: ../../Jokosher/MixerStrip.py:80
 msgid "Adjust instrument balance. Right-click to center"
-msgstr ""
+msgstr "Juster instrument balance. Højre-klik for at centrere"
 
 #: ../../Jokosher/MixerStrip.py:94
 msgid "Volume:"
-msgstr ""
+msgstr "Volumen:"
 
 #: ../../Jokosher/MixerStrip.py:314
 #, python-format
 msgid "Current balance is <b>%d%%</b> left"
-msgstr ""
+msgstr "Den nuværende balance er <b>%d%%</b> venstre"
 
 #: ../../Jokosher/MixerStrip.py:316
 msgid "Current balance is <b>centered</b>"
-msgstr ""
+msgstr "Den nuværende balance eer <b>centreret</b>"
 
 #: ../../Jokosher/MixerStrip.py:318
 #, python-format
 msgid "Current balance is <b>%d%%</b> right"
-msgstr ""
+msgstr "Den nuværende balance er <b>%d%%</b> højre"
 
 #: ../../Jokosher/NewProjectDialog.py:96
 msgid "Unknown Author"
@@ -1467,7 +1558,7 @@ msgstr "Den indtastede URI-ordning er ikke gyldig eller ikke understøttet"
 
 #: ../../Jokosher/NewProjectDialog.py:119
 msgid "Unable to load required Gstreamer plugin:"
-msgstr ""
+msgstr "Ude af stand til at indlæse det nødvendige Gstreamer plugin:"
 
 #: ../../Jokosher/NewProjectDialog.py:126
 #, python-format
@@ -1485,25 +1576,27 @@ msgstr ""
 #: ../../Jokosher/PreferencesDialog.py:113
 #: ../../Jokosher/PreferencesDialog.py:119
 msgid "Hz"
-msgstr ""
+msgstr "Hz"
 
-#: ../../Jokosher/RecordingView.py:132
+#: ../../Jokosher/RecordingView.py:116
 msgid "Zoom the timeline"
 msgstr "Zoom tidslinjen"
 
-#: ../../Jokosher/TimeLine.py:423
+#: ../../Jokosher/TimeLine.py:495
 #, python-format
 msgid "Timeline, %(bars)d bars, %(beats)d beats and %(ticks)d ticks in"
-msgstr ""
+msgstr "Tidslinje. %(bars)d takter, %(beats)d taksslag og %(ticks)d ticks inde"
 
-#: ../../Jokosher/TimeLine.py:427
+#: ../../Jokosher/TimeLine.py:499
 #, python-format
 msgid ""
 "Timeline, %(hours)d hours, %(mins)d minutes, %(secs)d seconds and %(millis)d "
 "milliseconds in"
 msgstr ""
+"Tidslinje, %(hours)d timer, %(mins)d minutter, %(secs)d sekunder og %(millis)"
+"d millisekunder inde"
 
-#: ../../Jokosher/TimeLineBar.py:58 ../../Jokosher/TimeLineBar.py:367
+#: ../../Jokosher/TimeLineBar.py:58 ../../Jokosher/TimeLineBar.py:373
 msgid "Turn click track on"
 msgstr "Slå klik-spor til"
 
@@ -1513,43 +1606,61 @@ msgstr "taktslag i minuttet"
 
 #: ../../Jokosher/TimeLineBar.py:80
 msgid "Time signature"
-msgstr ""
+msgstr "Tidssignatur"
 
-#: ../../Jokosher/TimeLineBar.py:364
+#: ../../Jokosher/TimeLineBar.py:370
 msgid "Turn click track off"
 msgstr "Slå klik-spor fra"
 
 #: ../../Jokosher/TimeView.py:47
 msgid "Double click to change the time format"
-msgstr ""
+msgstr "Dobbeltklik for at ændre tidsformat"
 
 #: ../../Jokosher/VUWidget.py:140
 msgid "<b>Drag</b> the <b>slider</b> to alter volume levels"
 msgstr "<b>Flyt</b> <b>skyderen</b> for at ændre lydstyrken"
 
+#: ../../Jokosher/gtkexcepthook.py:13
+msgid ""
+"<big><b>A programming error has been detected during the execution of this "
+"program.</b></big>\n"
+"\n"
+"It probably isn't fatal, but should be reported to the developers "
+"nonetheless."
+msgstr ""
+
+#: ../../Jokosher/gtkexcepthook.py:15
+msgid "Bug Detected"
+msgstr ""
+
+#: ../../Jokosher/gtkexcepthook.py:19
+msgid "Show Details"
+msgstr ""
+
 #: ../../Jokosher/Jokosher:66
 msgid "Print debug output to stdout"
-msgstr ""
+msgstr "Print debug output til stdout"
 
 #: ../../Jokosher/Jokosher:68
 msgid "Sent debug output to Gstreamer's debug system"
-msgstr ""
+msgstr "Sendte debub output til Gstreamers debug system"
 
 #: ../../Jokosher/Jokosher:70
 msgid "Don't load extensions or last project on startup (same as -ne)"
 msgstr ""
+"Indlæs ikke udvidelser eller seneste projekt ved opstart( samme som -ne)"
 
 #: ../../Jokosher/Jokosher:72
 msgid "Force the welcome dialog to show on startup"
-msgstr ""
+msgstr "Tving velkomstboksen til at fremkomme ved startup"
 
 #: ../../Jokosher/Jokosher:74
 msgid "Force Jokosher to load without a welcome dialog or project"
-msgstr ""
+msgstr "Tving Jokosher til at starte uden velkomstdialog eller projekt"
 
 #: ../../Jokosher/Jokosher:76
 msgid "Do not load extensions on startup"
-msgstr ""
+msgstr "Indlæs ingen udvidelser ved opstart"
 
 #: i18n.instr.h:1
 msgid "Acoustic Guitar"
@@ -1623,185 +1734,8 @@ msgstr "Violin"
 msgid "Vocal"
 msgstr "Vokal"
 
-#~ msgid ""
-#~ "%s\n"
-#~ "\n"
-#~ "File is corrupt, not an audio file, or the associated plugin is not "
-#~ "installed"
-#~ msgstr ""
-#~ "%s\n"
-#~ "\n"
-#~ "Filen er korrupt, ikke en lydfil eller det associerede plugin er ikke "
-#~ "installeret"
-
-#~ msgid "Adjust instrument balance"
-#~ msgstr "Justér instrument balance"
-
-#~ msgid "Solo - silence all other instruments"
-#~ msgstr "Solo - gør alle andre instrumenter lydløse"
-
-#~ msgid "Muted"
-#~ msgstr "Uden lyd"
-
-#~ msgid "Unmuted"
-#~ msgstr "Med lyd"
-
-#~ msgid ""
-#~ "The instruments '%s' and '%s' both have the same input selected (%s). "
-#~ "Please either disarm one, or connect it to a different input through "
-#~ "'Project -> Instrument Connections'"
-#~ msgstr ""
-#~ "Instrumenterne \"%s\" og \"%s\" har begge den samme indgang (%s). Fjern "
-#~ "venligst et eller forbinde det til en anden indgang gennem \"Projekt -> "
-#~ "Instrument indgange\""
-
-#~ msgid "%d of %d seconds completed"
-#~ msgstr "%d af %d sekunder gennemført"
-
-#~ msgid ""
-#~ "\n"
-#~ "See http://jokosher.org/trac/wiki/GettingJokosher for more details.\n"
-#~ msgstr ""
-#~ "\n"
-#~ "Besøg http://jokosher.org/trac/wiki/GettingJokosher for flere detajler.\n"
-
-#~ msgid "<b>Audio Playback Device</b>"
-#~ msgstr "<b>Lydafspilnings-enhed</b>"
-
-#~ msgid ""
-#~ "<b>To find out more, visit:</b>\n"
-#~ "http://www.jokosher.org/contribute"
-#~ msgstr ""
-#~ "<b>For at finde ud af mere, besøg venligst:</b>\n"
-#~ "http://www.jokosher.org/contribute"
-
-#~ msgid "Add the selected effect"
-#~ msgstr "Tilføj den valgte effekt"
-
-#~ msgid "Change the selected instrument type"
-#~ msgstr "Skift det valgte instruments type"
-
-#~ msgid "Contributing to Jokosher"
-#~ msgstr "Bidrag til Jokosher"
-
-#~ msgid "Don't use these effects"
-#~ msgstr "Brug ikke disse effekter"
-
-#~ msgid "Instrument Connections"
-#~ msgstr "Indtrument forbindelser"
-
-#~ msgid "Notes about this release"
-#~ msgstr "Noter om denne udgivelse"
-
-#~ msgid "Pre-release Notes"
-#~ msgstr "Forløbige udgivelsesnoter"
-
-#~ msgid "Presets"
-#~ msgstr "Forudindstillinger"
-
-#~ msgid "Recent Projects"
-#~ msgstr "Nylige projekter"
-
-#~ msgid "Remove curently selected extension"
-#~ msgstr "Fjern valgte udvidelse"
-
-#~ msgid "Save the current effects configuration"
-#~ msgstr "Gem den nuværende effektkonfiguration"
-
-#~ msgid "Save your connections and close this window"
-#~ msgstr "Gem forbindelser og luk dette vindue"
-
-#~ msgid "Select an effect"
-#~ msgstr "Vælg en effekt"
-
-#~ msgid "Select an effect to add to the instrument"
-#~ msgstr "Vælg en effekt som skal tilføjes til instrumentet"
-
-#~ msgid "Select an instrument, then click here to begin recording"
-#~ msgstr "Vælg et instrument, klik derefter her for at begynde indspilning"
-
-#~ msgid "Show as Bars, Beats, Ticks"
-#~ msgstr "Vis som takter og taktslag"
-
-#~ msgid "Show as Hours, Minutes, Seconds"
-#~ msgstr "Vis som timer, minutter, sekunder"
-
-#~ msgid "Switch to Mixing workspace"
-#~ msgstr "Skift til miksnings-arbejdsområde"
-
-#~ msgid "Switch to Recording workspace"
-#~ msgstr "Skift til indspilnings-arbejdsområde"
-
-#~ msgid "Time Format"
-#~ msgstr "Klokkeslætsformat"
-
-#~ msgid "Type the preset's name"
-#~ msgstr "Skriv forvalgets navn"
-
-#~ msgid ""
-#~ "Use the combo boxes below to select which input is used with which "
-#~ "instrument"
-#~ msgstr ""
-#~ "Brug kombinationsfelterne forneden til at vælge hvilken indgang der skal "
-#~ "bruges til hvilket instrument"
-
-#~ msgid "_Extensions"
-#~ msgstr "_Udvidelser"
-
-#~ msgid "translator-credits"
-#~ msgstr ""
-#~ "David Nielsen <david@lovesunix.net>, Niels Kjøller Hansen <niels.k."
-#~ "h@gmail.com>"
-
-#~ msgid "Import Audio File..."
-#~ msgstr "Importér lydfil.."
-
-#~ msgid "Paste"
-#~ msgstr "Indsæt"
-
-#~ msgid "Delete"
-#~ msgstr "Slet"
-
-#~ msgid "Import file..."
-#~ msgstr "Importér fil..."
-
-#~ msgid ""
-#~ "<b>NOTE</b>: The volume sliders in this pre-release version of Jokosher "
-#~ "do not affect the audio."
-#~ msgstr ""
-#~ "<b>Bemærk</b>: Lydstyrkeindstillingerne i denne forløbige version af "
-#~ "Jokosher påvirker ikke lyden."
-
-#~ msgid "Split"
-#~ msgstr "Opdel"
-
-#~ msgid "Cut"
-#~ msgstr "Klip"
-
-#~ msgid "Copy"
-#~ msgstr "Kopiér"
-
-#~ msgid ""
-#~ "No instruments are armed for recording. You need to arm an instrument "
-#~ "before you can begin recording."
-#~ msgstr ""
-#~ "Ingen instrumenter er forbundet til optagelse. Du skal forbinde et "
-#~ "instrument før du kan begynde optagelse."
-
-#~ msgid ""
-#~ "<big>Notes about this release</big>\n"
-#~ "\n"
-#~ "This version of Jokosher (0.2) is a pre-release version. As such, you may "
-#~ "encounter some bugs and functionality that is not present."
-#~ msgstr ""
-#~ "Denne version af Jokosher (0.2) er en pre-release udgave. Således kan du "
-#~ "opleve fejl og manglende funktionalitet."
-
-#~ msgid "Master Volume"
-#~ msgstr "Hovedlydstyrke"
-
-#~ msgid "Volume: %.2f"
-#~ msgstr "Lydstyrke: %.2f"
+#~ msgid "No such script %s"
+#~ msgstr "Intet skript kaldet %s"
 
 #~ msgid ""
 #~ "16 bit\n"
@@ -1842,11 +1776,24 @@ msgstr "Vokal"
 #~ msgid "<b>Quality</b>"
 #~ msgstr "<b>Kvalitet</b>"
 
+#~ msgid ""
+#~ "<b>To find out more, visit:</b>\n"
+#~ "http://www.jokosher.org/contribute"
+#~ msgstr ""
+#~ "<b>For at finde ud af mere, besøg venligst:</b>\n"
+#~ "http://www.jokosher.org/contribute"
+
+#~ msgid "Contributing to Jokosher"
+#~ msgstr "Bidrag til Jokosher"
+
 #~ msgid "Device"
 #~ msgstr "Enhed"
 
 #~ msgid "General"
 #~ msgstr "Generelt"
+
+#~ msgid "Instrument Connections"
+#~ msgstr "Indtrument forbindelser"
 
 #~ msgid "Output Format"
 #~ msgstr "Uddataformat"
@@ -1854,14 +1801,48 @@ msgstr "Vokal"
 #~ msgid "Playback"
 #~ msgstr "Afspilning"
 
+#~ msgid "Pre-release Notes"
+#~ msgstr "Forløbige udgivelsesnoter"
+
+#~ msgid "Presets"
+#~ msgstr "Forudindstillinger"
+
 #~ msgid "Preview"
 #~ msgstr "Forhåndsvisning"
+
+#~ msgid "Recent Projects"
+#~ msgstr "Nylige projekter"
 
 #~ msgid "Sample Format"
 #~ msgstr "Sampleformat"
 
 #~ msgid "Sample Rate (Hz)"
 #~ msgstr "Samplerate (Hz)"
+
+#~ msgid "Select an effect"
+#~ msgstr "Vælg en effekt"
+
+#~ msgid "Select an effect to add to the instrument"
+#~ msgstr "Vælg en effekt som skal tilføjes til instrumentet"
+
+#~ msgid "Select an instrument, then click here to begin recording"
+#~ msgstr "Vælg et instrument, klik derefter her for at begynde indspilning"
+
+#~ msgid "Show as Bars, Beats, Ticks"
+#~ msgstr "Vis som takter og taktslag"
+
+#~ msgid "Show as Hours, Minutes, Seconds"
+#~ msgstr "Vis som timer, minutter, sekunder"
+
+#~ msgid "Time Format"
+#~ msgstr "Klokkeslætsformat"
+
+#~ msgid ""
+#~ "Use the combo boxes below to select which input is used with which "
+#~ "instrument"
+#~ msgstr ""
+#~ "Brug kombinationsfelterne forneden til at vælge hvilken indgang der skal "
+#~ "bruges til hvilket instrument"
 
 #~ msgid ""
 #~ "Wave\n"
@@ -1872,8 +1853,90 @@ msgstr "Vokal"
 #~ "FLAC\n"
 #~ "Ogg Vorbis"
 
+#~ msgid "_Extensions"
+#~ msgstr "_Udvidelser"
+
+#~ msgid "translator-credits"
+#~ msgstr ""
+#~ "David Nielsen <david@lovesunix.net>, Niels Kjøller Hansen <niels.k."
+#~ "h@gmail.com>"
+
+#~ msgid "Import Audio File..."
+#~ msgstr "Importér lydfil.."
+
+#~ msgid "Paste"
+#~ msgstr "Indsæt"
+
+#~ msgid "Delete"
+#~ msgstr "Slet"
+
+#~ msgid "Import file..."
+#~ msgstr "Importér fil..."
+
+#~ msgid ""
+#~ "<b>NOTE</b>: The volume sliders in this pre-release version of Jokosher "
+#~ "do not affect the audio."
+#~ msgstr ""
+#~ "<b>Bemærk</b>: Lydstyrkeindstillingerne i denne forløbige version af "
+#~ "Jokosher påvirker ikke lyden."
+
+#~ msgid "Split"
+#~ msgstr "Opdel"
+
+#~ msgid "Cut"
+#~ msgstr "Klip"
+
+#~ msgid "Copy"
+#~ msgstr "Kopiér"
+
+#~ msgid ""
+#~ "%s\n"
+#~ "\n"
+#~ "File is corrupt, not an audio file, or the associated plugin is not "
+#~ "installed"
+#~ msgstr ""
+#~ "%s\n"
+#~ "\n"
+#~ "Filen er korrupt, ikke en lydfil eller det associerede plugin er ikke "
+#~ "installeret"
+
+#~ msgid "Solo - silence all other instruments"
+#~ msgstr "Solo - gør alle andre instrumenter lydløse"
+
+#~ msgid "Muted"
+#~ msgstr "Uden lyd"
+
+#~ msgid "Unmuted"
+#~ msgstr "Med lyd"
+
 #~ msgid "Instrument Effects..."
 #~ msgstr "Instrument effekter..."
+
+#~ msgid ""
+#~ "The instruments '%s' and '%s' both have the same input selected (%s). "
+#~ "Please either disarm one, or connect it to a different input through "
+#~ "'Project -> Instrument Connections'"
+#~ msgstr ""
+#~ "Instrumenterne \"%s\" og \"%s\" har begge den samme indgang (%s). Fjern "
+#~ "venligst et eller forbinde det til en anden indgang gennem \"Projekt -> "
+#~ "Instrument indgange\""
+
+#~ msgid ""
+#~ "No instruments are armed for recording. You need to arm an instrument "
+#~ "before you can begin recording."
+#~ msgstr ""
+#~ "Ingen instrumenter er forbundet til optagelse. Du skal forbinde et "
+#~ "instrument før du kan begynde optagelse."
+
+#~ msgid "%d of %d seconds completed"
+#~ msgstr "%d af %d sekunder gennemført"
+
+#~ msgid ""
+#~ "\n"
+#~ "See http://jokosher.org/trac/wiki/GettingJokosher for more details.\n"
+#~ msgstr ""
+#~ "\n"
+#~ "Besøg http://jokosher.org/trac/wiki/GettingJokosher for flere detajler.\n"
 
 #~ msgid ""
 #~ "<big>Notes about this release</big>\n"
@@ -1887,6 +1950,12 @@ msgstr "Vokal"
 #~ "Denne version af Jokosher (0.1) er en forløbig version og er faktisk "
 #~ "vores allerførste udgivelse. Som sådan kan du støde på fejl eller "
 #~ "manglende funktionalitet."
+
+#~ msgid "Master Volume"
+#~ msgstr "Hovedlydstyrke"
+
+#~ msgid "Volume: %.2f"
+#~ msgstr "Lydstyrke: %.2f"
 
 #~ msgid "Files Saves As"
 #~ msgstr "Filer gemmes som"

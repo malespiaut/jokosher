@@ -8,17 +8,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jokosher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2007-02-09 12:41-0500\n"
-"PO-Revision-Date: 2006-08-24 20:30+0000\n"
+"POT-Creation-Date: 2007-05-06 09:37-0400\n"
+"PO-Revision-Date: 2007-03-13 21:52+0000\n"
 "Last-Translator: Peter Baričič <pbaricic@gmail.com>\n"
 "Language-Team: Slovak <sk@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"X-Rosetta-Export-Date: 2007-04-27 17:18:25+0000\n"
 
 #: ../../Jokosher/Jokosher.glade.h:1
 msgid "<b>Active effects for: </b>"
-msgstr ""
+msgstr "<b>Aktívne efekty pre: </b>"
 
 #: ../../Jokosher/Jokosher.glade.h:2
 msgid "<b>Application Start-up</b>"
@@ -30,7 +31,7 @@ msgstr "<b>Umenie</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:4
 msgid "<b>Audio Output Plugin</b>"
-msgstr ""
+msgstr "<b>Rozšírenie pre zvukový výstup</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:5
 msgid "<b>Coding</b>"
@@ -42,11 +43,11 @@ msgstr "<b>Dokumentácia</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:7
 msgid "<b>Effect Name</b>"
-msgstr ""
+msgstr "<b>Názov efektu</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:8
 msgid "<b>Effects</b>"
-msgstr ""
+msgstr "<b>Efekty</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:9
 #, fuzzy
@@ -59,7 +60,7 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:10
 msgid "<b>Presets for:</b>"
-msgstr ""
+msgstr "<b>Predvoľby pre:</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:11
 msgid "<b>Recent Projects</b>"
@@ -67,7 +68,7 @@ msgstr "<b>Nedávne projekty</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:12
 msgid "<b>Recorded Audio Format</b>"
-msgstr ""
+msgstr "<b>Záznamový audio formát</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:13
 msgid "<b>Recording Sample Rate</b>"
@@ -79,15 +80,15 @@ msgstr "<b>Testujem</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:15
 msgid "<b>Time Signature</b>"
-msgstr ""
+msgstr "<b>Časová signatúra</b>"
 
 #: ../../Jokosher/Jokosher.glade.h:16
 msgid "Activate the selected effect"
-msgstr ""
+msgstr "Aktivovať zvolený efekt"
 
 #: ../../Jokosher/Jokosher.glade.h:17
 msgid "Add Audio File"
-msgstr ""
+msgstr "Pridať zvukový súbor"
 
 #: ../../Jokosher/Jokosher.glade.h:18
 msgid "Add Instrument"
@@ -95,23 +96,23 @@ msgstr "Pridať nástroj"
 
 #: ../../Jokosher/Jokosher.glade.h:19
 msgid "Add a new instrument"
-msgstr ""
+msgstr "Pridať nový inštrument"
 
 #: ../../Jokosher/Jokosher.glade.h:20
 msgid "Add a new step:"
-msgstr ""
+msgstr "Pridať nový krok:"
 
 #: ../../Jokosher/Jokosher.glade.h:21
 msgid "Add an audio file to the project"
-msgstr ""
+msgstr "Pridať zvukový súbor do projektu"
 
 #: ../../Jokosher/Jokosher.glade.h:22
 msgid "Add an audio file to the selected instrument"
-msgstr ""
+msgstr "Pridať zvukový súbor do označeného nástroja"
 
 #: ../../Jokosher/Jokosher.glade.h:23
 msgid "Add an extension"
-msgstr ""
+msgstr "Pridať rozšírenie"
 
 #: ../../Jokosher/Jokosher.glade.h:24
 msgid "Add an instrument"
@@ -119,15 +120,15 @@ msgstr "Pridať nástroj"
 
 #: ../../Jokosher/Jokosher.glade.h:25
 msgid "Add an instrument to the project"
-msgstr ""
+msgstr "Pridať inštrument k projektu"
 
 #: ../../Jokosher/Jokosher.glade.h:26
 msgid "Add the selected instrument"
-msgstr ""
+msgstr "Pridať vybraný inštrument"
 
 #: ../../Jokosher/Jokosher.glade.h:27
 msgid "Add this step to the current mixdown"
-msgstr ""
+msgstr "Pridať tento krok do súčasného mixdownu"
 
 #: ../../Jokosher/Jokosher.glade.h:28
 msgid "Adjust the amount of beats per measure"
@@ -135,11 +136,11 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:29
 msgid "Adjust the settings for the currently selected active effect"
-msgstr ""
+msgstr "Upraviť nastavenia pre aktuálne označený aktívny efekt"
 
 #: ../../Jokosher/Jokosher.glade.h:30 ../../Jokosher/JokosherApp.py:62
 msgid "Arm an instrument, then click here to begin recording"
-msgstr ""
+msgstr "Pripoj nástroj, potom klikni na spustenie nahrávania"
 
 #: ../../Jokosher/Jokosher.glade.h:31
 msgid "Audio production made simple."
@@ -155,6 +156,9 @@ msgid ""
 "ALSA\n"
 "Custom"
 msgstr ""
+"Autodetekcia\n"
+"ALSA\n"
+"Vlastné"
 
 #: ../../Jokosher/Jokosher.glade.h:36
 msgid "Beat value"
@@ -170,19 +174,19 @@ msgstr "Otvoriť existujúci projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:39
 msgid "Cancel the mixdown"
-msgstr ""
+msgstr "Zrušiť zmixovanie"
 
 #: ../../Jokosher/Jokosher.glade.h:40 ../../Jokosher/AddInstrumentDialog.py:61
 msgid "Change Instrument Type"
-msgstr ""
+msgstr "Zmeniť typ nástroja"
 
 #: ../../Jokosher/Jokosher.glade.h:41
 msgid "Change Jokosher preferences"
-msgstr ""
+msgstr "Zmeniť nastavenia"
 
 #: ../../Jokosher/Jokosher.glade.h:42
 msgid "Change the timeline"
-msgstr ""
+msgstr "Zmeniť časovú os"
 
 #: ../../Jokosher/Jokosher.glade.h:43
 msgid "Change the timeline to show bars, beats and ticks"
@@ -190,11 +194,11 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:44
 msgid "Change the timeline to show hours, minutes and seconds"
-msgstr ""
+msgstr "Zmeniť časovú os aby zobrazovala hodiny, minúty a sekundy"
 
 #: ../../Jokosher/Jokosher.glade.h:45
 msgid "Change type of the selected instrument"
-msgstr ""
+msgstr "Zmeniť typ zvoleného nástroja"
 
 #: ../../Jokosher/Jokosher.glade.h:46
 msgid "Choose a chain effects preset."
@@ -202,7 +206,7 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:47
 msgid "Choose an effect preset."
-msgstr ""
+msgstr "Vybrať predvoľbu efektu."
 
 #: ../../Jokosher/Jokosher.glade.h:48
 #, fuzzy
@@ -211,19 +215,19 @@ msgstr "Vyber jeden alebo viac nástrojov do tvojho projektu."
 
 #: ../../Jokosher/Jokosher.glade.h:49
 msgid "Click and hold to fast forward"
-msgstr ""
+msgstr "Klikni a drž pre rýchle pretáčanie dopredu"
 
 #: ../../Jokosher/Jokosher.glade.h:50
 msgid "Click and hold to rewind"
-msgstr ""
+msgstr "Klikni a drž pre pretočenie dozadu"
 
 #: ../../Jokosher/Jokosher.glade.h:51
 msgid "Close the current project"
-msgstr ""
+msgstr "Zatvoriť aktuálny projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:52
 msgid "Close the extension manager"
-msgstr ""
+msgstr "Zatvoriť manažéra rozšírení"
 
 #: ../../Jokosher/Jokosher.glade.h:53
 msgid "Configure Instrument Effects"
@@ -231,7 +235,7 @@ msgstr "Nastaviť efekt nástroju"
 
 #: ../../Jokosher/Jokosher.glade.h:54
 msgid "Copy the current selection"
-msgstr ""
+msgstr "Kopírovať výber"
 
 #: ../../Jokosher/Jokosher.glade.h:55
 msgid "Create a New Project"
@@ -239,47 +243,47 @@ msgstr "Vytvoriť nový projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:56
 msgid "Create a new project"
-msgstr ""
+msgstr "Vytvoriť nový projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:57
 msgid "Create the project"
-msgstr ""
+msgstr "Vytvoriť projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:58
 msgid "Cut the current selection"
-msgstr ""
+msgstr "Vystrihnúť výber"
 
 #: ../../Jokosher/Jokosher.glade.h:59
 msgid "Deactivate the currently selected active effect"
-msgstr ""
+msgstr "Deaktivovať aktuálne označený aktívny efekt"
 
 #: ../../Jokosher/Jokosher.glade.h:60
 msgid "Delete the current selection"
-msgstr ""
+msgstr "Zmazať výber"
 
 #: ../../Jokosher/Jokosher.glade.h:61
 msgid "Delete the currently active effects preset"
-msgstr ""
+msgstr "Zmazať aktuálne aktívnu predvoľbu efektov"
 
 #: ../../Jokosher/Jokosher.glade.h:62
 msgid "Delete the currently active preset"
-msgstr ""
+msgstr "Zmazať aktuálne aktívnu predvoľbu"
 
 #: ../../Jokosher/Jokosher.glade.h:63
 msgid "Device:"
-msgstr ""
+msgstr "Zariadenie:"
 
 #: ../../Jokosher/Jokosher.glade.h:64
 msgid "Don't add an instrument"
-msgstr ""
+msgstr "Nepridať nové nástroje"
 
 #: ../../Jokosher/Jokosher.glade.h:65
 msgid "Don't create the project"
-msgstr ""
+msgstr "Nevytvoriť nový projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:66
 msgid "Don't open anything"
-msgstr "Nič neotvor"
+msgstr "Nič neotvoriť"
 
 #: ../../Jokosher/Jokosher.glade.h:67
 msgid "Don't show this on start-up"
@@ -287,15 +291,15 @@ msgstr "Neotvárať toto okno pri štarte programu"
 
 #: ../../Jokosher/Jokosher.glade.h:68
 msgid "Double-click an active effect to adjust its settings"
-msgstr ""
+msgstr "Dvojklikni na aktívny efekt pre zmenu jeho nastavenia"
 
 #: ../../Jokosher/Jokosher.glade.h:69
 msgid "Double-click an effect to activate it"
-msgstr ""
+msgstr "Dvojklikni na efekt pre jeho aktiváciu"
 
 #: ../../Jokosher/Jokosher.glade.h:70
 msgid "Double-click on a recent project to open"
-msgstr ""
+msgstr "Dvojklik myšou otvorí posledný projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:71
 msgid "Drawing icons, images and other art."
@@ -303,40 +307,40 @@ msgstr "Kreslenie ikon, obrázkov a inej grafiky."
 
 #: ../../Jokosher/Jokosher.glade.h:72
 msgid "Edit Jokosher preferences"
-msgstr ""
+msgstr "Zmeniť nastavenia"
 
 #: ../../Jokosher/Jokosher.glade.h:73
 msgid ""
 "Enter a name for your project and select a folder to store the project in:"
-msgstr "Vlož názov pre tvoj projekt a vyber priečinok kam sa projekt uloží"
+msgstr "Vlož názov pre tvoj projekt a vyber priečinok kam sa projekt uloží:"
 
 #: ../../Jokosher/Jokosher.glade.h:74
 msgid "Enter the author's name"
-msgstr ""
+msgstr "Zadaj meno autora"
 
 #: ../../Jokosher/Jokosher.glade.h:75
 msgid "Enter the project's name"
-msgstr ""
+msgstr "Zadaj názov projektu"
 
 #: ../../Jokosher/Jokosher.glade.h:76
 msgid "Ex_tensions"
-msgstr ""
+msgstr "Ro_zšírenia"
 
 #: ../../Jokosher/Jokosher.glade.h:77
 msgid "Export current project to an audio file"
-msgstr ""
+msgstr "Exportovať projekt do zvukového súboru"
 
 #: ../../Jokosher/Jokosher.glade.h:78
 msgid "FastForward"
-msgstr ""
+msgstr "RýchlePretáčanie"
 
 #: ../../Jokosher/Jokosher.glade.h:79
 msgid "Find and open an existing project"
-msgstr ""
+msgstr "Nájsť a otvoriť existujúci projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:80
 msgid "Find out how you can help"
-msgstr ""
+msgstr "Zisti ako môžeš pomôcť"
 
 #: ../../Jokosher/Jokosher.glade.h:81
 msgid "Folder"
@@ -404,22 +408,82 @@ msgid ""
 "David Nielsen <david@lovesunix.net>\n"
 "daave <fan.d.liu@gmail.com>\n"
 msgstr ""
+"Copy text   \t\n"
+"Iestyn Pryce <dylunio@gmail.com>\n"
+"Jerome S. Gotangco <jgotangco@ubuntu.com>\n"
+"torb <torrb@musiker.nu>\n"
+"Robert Renling Berencreuz <berencreuz@gmail.com>\n"
+"Ola Jeppsson <ola.jeppsson@gmail.com>\n"
+"Daniel Nylander <po@danielnylander.se>\n"
+"aruiz <aruiz@synaptia.net>\n"
+"Manuel Duran Moyano <mduran@ubiobio.cl>\n"
+"Laszlo Pandy <laszlok2@gmail.com>\n"
+"Iván Edgardo Vázquez Santos\n"
+"David Corrales <corrales.david@gmail.com>\n"
+"Benjamin A'Lee <bma@bmalee.eu>\n"
+"Peter Baričič <pbaricic@gmail.com>\n"
+"Артём Попов <artfwo@gmail.com>\n"
+"deepred <psalmos@swissinfo.org>\n"
+"KeepYourMind <keepyourmind@gmail.com>\n"
+"Georgy Faradzhev <georgy.faradzhev@gmail.com>\n"
+"Gendolf <pr-baukalo@rambler.ru>\n"
+"Rodrigo NSH <rodrigo.nsh@gmail.com>\n"
+"Christian Reis <kiko@async.com.br>\n"
+"Lourabe Multimédia\n"
+"Tomasz Dominikowski <dominikowski@gmail.com>\n"
+"Konrad Adamczyk <konrad@svx.pl>\n"
+"Hender <simsalabimladen@gmail.com>\n"
+"sklp\n"
+"Bård Aase <base@kvarteret.no>\n"
+"Pecisk <pecisk@gmail.com>\n"
+"Luca Ferretti <elle.uca@libero.it>\n"
+"Daniele Medri <daniele@medri.org>\n"
+"Igor Khanin\n"
+"Tobias Frederick <me@tbfr.org>\n"
+"Tim Fuchs <tim.fuchs@gmail.com>\n"
+"Ramona Barte\n"
+"Marcus Hochstadt\n"
+"Lebowski\n"
+"Julian Turner\n"
+"Dennis Lichtenthäler <dennis.lichtenthaeler@episode-iv.de>\n"
+"dyphil <dyphil@wanadoo.fr>\n"
+"XioNoX\n"
+"Stemp <StempUbuntu@gmail.com>\n"
+"Signez\n"
+"Pierre Slamich <pierre.slamich@gmail.com>\n"
+"Nicolas Velin <nsv@fr.st>\n"
+"Jean-Francois Arseneau <jf.arseneau@gmail.com>\n"
+"Guillaume Hoffmann\n"
+"Gabriel de Perthuis <gabriel.de-perthuis@laposte.net>\n"
+"Bruno Bord <bruno@jehaisleprintemps.net>\n"
+"Mikko Virkkilä <mvirkkil@cc.hut.fi>\n"
+"Boyd Timothy\n"
+"William Anderson<neuro@well.com>\n"
+"Sridhar Dhanapalan <sridhar@dhanapalan.com>\n"
+"Roger Light <roger@atchoo.org>\n"
+"Malcolm Parsons\n"
+"Peturrr <peterdekraker@planet.nl>\n"
+"jerven Bolleman <ik@jerven.eu>\n"
+"Mathias-K <mathias@computergeil.dk>\n"
+"Niels Kjøller Hansen <niels.k.h@gmail.com>\n"
+"David Nielsen <david@lovesunix.net>\n"
+"daave <fan.d.liu@gmail.com>\n"
 
 #: ../../Jokosher/Jokosher.glade.h:143
 msgid "Listen to these effects"
-msgstr ""
+msgstr "Vypočuť si tieto efekty"
 
 #: ../../Jokosher/Jokosher.glade.h:144
 msgid "Manage instrument recording inputs"
-msgstr ""
+msgstr "Spravovať nahrávacie vstupy nástrojov"
 
-#: ../../Jokosher/Jokosher.glade.h:145 ../../Jokosher/JokosherApp.py:615
+#: ../../Jokosher/Jokosher.glade.h:145 ../../Jokosher/JokosherApp.py:659
 msgid "Mixdown Project"
 msgstr "Zmixuj projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:146
 msgid "Mixdown the project using these settings"
-msgstr ""
+msgstr "Zmixovať projekt s týmito nastaveniami"
 
 #: ../../Jokosher/Jokosher.glade.h:147
 msgid "Mixing"
@@ -435,11 +499,11 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:150
 msgid "Move the selected active effect down on the effects chain"
-msgstr ""
+msgstr "Posunúť zvolený efekt nižšie v reťazi efektov"
 
 #: ../../Jokosher/Jokosher.glade.h:151
 msgid "Move the selected active effect up on the effects chain"
-msgstr ""
+msgstr "Posunúť zvolený efekt vyššie v reťazi efektov"
 
 #: ../../Jokosher/Jokosher.glade.h:152 ../../Jokosher/NewProjectDialog.py:92
 msgid "New Project"
@@ -447,31 +511,31 @@ msgstr "Nový projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:153
 msgid "Open Selected Project"
-msgstr "Otvor vybraný projekt"
+msgstr "Otvoriť vybraný projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:154
 msgid "Open a recent project"
-msgstr ""
+msgstr "Otvoriť posledný projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:155
 msgid "Open an existing project"
-msgstr ""
+msgstr "Otvoriť existujúci projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:156
 msgid "Open most recent project"
-msgstr "Otvor posledný projekt"
+msgstr "Otvoriť posledný projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:157
 msgid "Open the extension manager"
-msgstr ""
+msgstr "Otvoriť manažéra rozšírení"
 
 #: ../../Jokosher/Jokosher.glade.h:158
 msgid "Output:"
-msgstr ""
+msgstr "Výstup:"
 
 #: ../../Jokosher/Jokosher.glade.h:159
 msgid "Paste the contents of the clipboard"
-msgstr ""
+msgstr "Vložiť obsah schránky"
 
 #: ../../Jokosher/Jokosher.glade.h:160
 msgid "Pipeline:"
@@ -487,11 +551,11 @@ msgstr "Názov projektu"
 
 #: ../../Jokosher/Jokosher.glade.h:163
 msgid "Quit Jokosher"
-msgstr ""
+msgstr "Ukončiť Jokosher"
 
 #: ../../Jokosher/Jokosher.glade.h:164
 msgid "Record"
-msgstr ""
+msgstr "Nahrať"
 
 #: ../../Jokosher/Jokosher.glade.h:165
 msgid "Recording"
@@ -499,7 +563,7 @@ msgstr "Nahrávanie"
 
 #: ../../Jokosher/Jokosher.glade.h:166
 msgid "Recording Workspace"
-msgstr ""
+msgstr "Nahrávací priestor"
 
 #: ../../Jokosher/Jokosher.glade.h:167
 msgid "Redo"
@@ -507,56 +571,56 @@ msgstr "Opakovať vrátené"
 
 #: ../../Jokosher/Jokosher.glade.h:168
 msgid "Redo the previous edit"
-msgstr ""
+msgstr "Vrátiť poslednú úpravu"
 
 #: ../../Jokosher/Jokosher.glade.h:169
 msgid "Remove Selected Instrument"
-msgstr ""
+msgstr "Odstrániť zvolený nástroj"
 
 #: ../../Jokosher/Jokosher.glade.h:170
 msgid "Remove the currently selected extension"
-msgstr ""
+msgstr "Odstrániť zvolené rozšírenie"
 
 #: ../../Jokosher/Jokosher.glade.h:171
 msgid "Remove the selected instrument"
-msgstr ""
+msgstr "Odstrániť zvolený nástroj"
 
 #: ../../Jokosher/Jokosher.glade.h:172
 msgid "Report a bug in Jokosher"
-msgstr ""
+msgstr "Nahlásiť chybu"
 
 #: ../../Jokosher/Jokosher.glade.h:173
 msgid "Rewind"
-msgstr ""
+msgstr "Previnúť"
 
 #: ../../Jokosher/Jokosher.glade.h:174
 msgid "Save a copy of the current project"
-msgstr ""
+msgstr "Uložiť kópiu projektu"
 
 #: ../../Jokosher/Jokosher.glade.h:175
 msgid "Save preferences and close"
-msgstr ""
+msgstr "Uložiť nastavenia a zatvoriť"
 
 #: ../../Jokosher/Jokosher.glade.h:176
 msgid "Save the current project"
-msgstr ""
+msgstr "Uložiť aktuálny projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:177
 msgid "Save the current settings as a preset"
-msgstr ""
+msgstr "Uložiť aktuálne nastavenia ako predvoľbu"
 
 #: ../../Jokosher/Jokosher.glade.h:178
 msgid "Save the currently active effects as a preset"
-msgstr ""
+msgstr "Uložiť aktuálne aktívne efekty ako predvoľbu"
 
 #: ../../Jokosher/Jokosher.glade.h:179
 #: ../../Jokosher/MixdownProfileDialog.py:279
 msgid "Save these mixdown settings"
-msgstr ""
+msgstr "Uložiť tieto mixdown nastavenia"
 
 #: ../../Jokosher/Jokosher.glade.h:180
 msgid "Save your selections and close this window"
-msgstr ""
+msgstr "Uložte svoj výber a zatvorte toto okno"
 
 #: ../../Jokosher/Jokosher.glade.h:181
 msgid "Search:"
@@ -568,11 +632,11 @@ msgstr "Vyber priečinok"
 
 #: ../../Jokosher/Jokosher.glade.h:183
 msgid "Select a project to open from the list"
-msgstr ""
+msgstr "Vyberte projekt k otvoreniu zo zoznamu"
 
 #: ../../Jokosher/Jokosher.glade.h:184
 msgid "Select the audio input to use with each instrument."
-msgstr ""
+msgstr "Vyberte zvukový vstup pre každý nástroj"
 
 #: ../../Jokosher/Jokosher.glade.h:185
 msgid "Set Time Signature"
@@ -588,47 +652,47 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:188
 msgid "Show as _Hours, Minutes, Seconds"
-msgstr ""
+msgstr "Zobraziť ako _Hodiny, Minúty, Sekundy"
 
 #: ../../Jokosher/Jokosher.glade.h:189
 msgid "Show welcome dialog"
-msgstr "Zobraz uvítacú obrazovku"
+msgstr "Zobraziť uvítacú obrazovku"
 
 #: ../../Jokosher/Jokosher.glade.h:190
 msgid "Start Jokosher with an empty project"
-msgstr ""
+msgstr "Spustiť Jokosher s prázdnym projektom"
 
 #: ../../Jokosher/Jokosher.glade.h:191
 msgid "Start playback"
-msgstr ""
+msgstr "Spustiť prehrávanie"
 
 #: ../../Jokosher/Jokosher.glade.h:192
 msgid "Stop"
-msgstr ""
+msgstr "Zastaviť"
 
 #: ../../Jokosher/Jokosher.glade.h:193
 msgid "Stop mixing the project"
-msgstr ""
+msgstr "Zastaviť mixovanie projektu"
 
 #: ../../Jokosher/Jokosher.glade.h:194 ../../Jokosher/JokosherApp.py:64
 msgid "Stop playback"
-msgstr ""
+msgstr "Zastaviť prehrávanie"
 
 #: ../../Jokosher/Jokosher.glade.h:195 ../../Jokosher/JokosherApp.py:68
 msgid "Switch to the Mixing workspace"
-msgstr ""
+msgstr "Prepnúť na mixážnu plochu"
 
 #: ../../Jokosher/Jokosher.glade.h:196 ../../Jokosher/JokosherApp.py:66
 msgid "Switch to the Recording workspace"
-msgstr ""
+msgstr "Prepnúť na nahrávaciu plochu"
 
 #: ../../Jokosher/Jokosher.glade.h:197
 msgid "Testing Jokosher, and submitting bugs."
-msgstr "Testovanie Jokosher, posielanie hlásení o chybách"
+msgstr "Testovanie Jokosher a posielanie hlásení o chybách."
 
 #: ../../Jokosher/Jokosher.glade.h:198
 msgid "Type here to search for an instrument"
-msgstr ""
+msgstr "Zadajte hľadaný nástroj"
 
 #: ../../Jokosher/Jokosher.glade.h:199
 msgid "Undo"
@@ -636,31 +700,31 @@ msgstr "Vrátiť späť"
 
 #: ../../Jokosher/Jokosher.glade.h:200
 msgid "Undo the last edit"
-msgstr ""
+msgstr "Vrátiť poslednú úpravu"
 
 #: ../../Jokosher/Jokosher.glade.h:201
 msgid "Use these effect settings"
-msgstr ""
+msgstr "Použiť tieto nastavenia efektov"
 
 #: ../../Jokosher/Jokosher.glade.h:202
 msgid "Use these effects"
-msgstr ""
+msgstr "Použiť tieto efekty"
 
 #: ../../Jokosher/Jokosher.glade.h:203
 msgid "Use these settings"
-msgstr ""
+msgstr "Použiť tieto nastavenia"
 
 #: ../../Jokosher/Jokosher.glade.h:204
 msgid "User manual contents"
-msgstr ""
+msgstr "Obsah užívateľského manuálu"
 
 #: ../../Jokosher/Jokosher.glade.h:205
 msgid "Version information, credits and licence"
-msgstr ""
+msgstr "Informácie o verzii, príspevkoch a licencii"
 
 #: ../../Jokosher/Jokosher.glade.h:206
 msgid "Visit Jokosher's online forums"
-msgstr ""
+msgstr "Naštíviť internetové fórum Jokosher"
 
 #: ../../Jokosher/Jokosher.glade.h:207
 msgid "Welcome to Jokosher!"
@@ -668,7 +732,7 @@ msgstr "Vitaj v Jokosher!"
 
 #: ../../Jokosher/Jokosher.glade.h:208
 msgid "Workspaces"
-msgstr "Pracovné miesta"
+msgstr "Pracovné plochy"
 
 #: ../../Jokosher/Jokosher.glade.h:209
 msgid "Writing code and features in Python."
@@ -680,15 +744,15 @@ msgstr "Písanie zrozumiteľnej dokumentácie"
 
 #: ../../Jokosher/Jokosher.glade.h:211
 msgid "_Add Instrument"
-msgstr ""
+msgstr "_Pridať nástroj"
 
 #: ../../Jokosher/Jokosher.glade.h:212
 msgid "_Contributing to Jokosher"
-msgstr ""
+msgstr "_Prispievanie do Jokosher"
 
 #: ../../Jokosher/Jokosher.glade.h:213
 msgid "_Edit"
-msgstr "_Uprav"
+msgstr "_Upraviť"
 
 #: ../../Jokosher/Jokosher.glade.h:214
 msgid "_File"
@@ -700,23 +764,23 @@ msgstr "_Pomoc"
 
 #: ../../Jokosher/Jokosher.glade.h:216
 msgid "_Instrument"
-msgstr ""
+msgstr "_Nástroj"
 
 #: ../../Jokosher/Jokosher.glade.h:217
 msgid "_Manage Extensions"
 msgstr "_Správa rozšírení"
 
-#: ../../Jokosher/Jokosher.glade.h:218 ../../Jokosher/JokosherApp.py:1867
+#: ../../Jokosher/Jokosher.glade.h:218 ../../Jokosher/JokosherApp.py:1917
 msgid "_Mixdown Project"
 msgstr "_Zmixuj projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:219
 msgid "_Mixdown the project"
-msgstr ""
+msgstr "_Zmixovať projektu"
 
 #: ../../Jokosher/Jokosher.glade.h:220
 msgid "_Online Forums"
-msgstr ""
+msgstr "_Internetové fórum"
 
 #: ../../Jokosher/Jokosher.glade.h:221
 msgid "_Project"
@@ -724,104 +788,110 @@ msgstr "_Projekt"
 
 #: ../../Jokosher/Jokosher.glade.h:222
 msgid "_Recent Projects"
-msgstr ""
+msgstr "_Nedávne projekty"
 
 #: ../../Jokosher/Jokosher.glade.h:223
 msgid "_Recording Inputs"
-msgstr ""
+msgstr "_Nahrávacie vstupy"
 
 #: ../../Jokosher/Jokosher.glade.h:224
 msgid "_Report Bug..."
-msgstr ""
+msgstr "_Nahlásiť chybu..."
 
 #: ../../Jokosher/Jokosher.glade.h:225
 msgid "_Save these settings"
-msgstr ""
+msgstr "_Uložiť tieto nastavenia"
 
 #: ../../Jokosher/Jokosher.glade.h:226
 msgid "_Time Format"
-msgstr ""
+msgstr "_Časový formát"
 
 #: ../../Jokosher/Jokosher.glade.h:227
 msgid "autoaudiosink"
-msgstr ""
+msgstr "autoaudiosink"
 
 #: ../../Jokosher/Jokosher.glade.h:228
 msgid "version 0.9"
-msgstr ""
+msgstr "verzia 0.9"
 
 #: ../../Jokosher/AddInstrumentDialog.py:63
 #, python-format
 msgid "Choose the new instrument type for %s"
-msgstr ""
+msgstr "Vybrať nový typ inštrumentu pre %s"
 
-#: ../../Jokosher/CompactMixView.py:120
+#: ../../Jokosher/CompactMixView.py:69
 msgid "<b>Instruments Not Shown:</b>"
 msgstr "<b>Nezobrazené nástroje:</b>"
 
-#: ../../Jokosher/Event.py:625
+#: ../../Jokosher/Event.py:617
 #, python-format
 msgid "%(title)s by %(artist)s"
 msgstr ""
 
-#: ../../Jokosher/EventLaneViewer.py:226
+#: ../../Jokosher/EventLaneViewer.py:229
 msgid "_Add Audio File..."
-msgstr ""
+msgstr "_Pridať zvukový súbor..."
 
-#: ../../Jokosher/EventLaneViewer.py:228
+#: ../../Jokosher/EventLaneViewer.py:231
 msgid "_Paste"
-msgstr ""
+msgstr "_Vlepiť"
 
-#: ../../Jokosher/EventLaneViewer.py:229 ../../Jokosher/EventViewer.py:813
-#: ../../Jokosher/InstrumentEffectsDialog.py:413
+#: ../../Jokosher/EventLaneViewer.py:232 ../../Jokosher/EventViewer.py:862
+#: ../../Jokosher/InstrumentEffectsDialog.py:410
 msgid "_Delete"
-msgstr ""
+msgstr "_Odstrániť"
 
-#: ../../Jokosher/EventLaneViewer.py:289
+#: ../../Jokosher/EventLaneViewer.py:292
 msgid "<b>Right-click</b> for more options."
 msgstr "<b>Klikni pravým tlačítkom myši</b> pre viac možností."
 
-#: ../../Jokosher/EventViewer.py:139
+#: ../../Jokosher/EventViewer.py:143
 msgid "Trim"
 msgstr "Orezať"
 
-#: ../../Jokosher/EventViewer.py:150
+#: ../../Jokosher/EventViewer.py:154
 msgid "Delete Fade Points"
-msgstr ""
+msgstr "Zmazať body dozvuku"
 
-#: ../../Jokosher/EventViewer.py:158
+#: ../../Jokosher/EventViewer.py:162
 msgid "Snap To Fade Points"
 msgstr ""
 
-#: ../../Jokosher/EventViewer.py:393
+#: ../../Jokosher/EventViewer.py:402
 msgid "Downloading..."
-msgstr ""
-
-#: ../../Jokosher/EventViewer.py:395
-msgid "Loading..."
-msgstr ""
-
-#: ../../Jokosher/EventViewer.py:399
-#, python-format
-msgid "Downloading (%d%%)..."
-msgstr ""
-
-#: ../../Jokosher/EventViewer.py:401
-#, python-format
-msgid "Loading (%d%%)..."
-msgstr "Nahrávam (%d%%)..."
+msgstr "Sťahujem..."
 
 #: ../../Jokosher/EventViewer.py:404
-msgid "Recording..."
-msgstr ""
+msgid "Loading..."
+msgstr "Načítavam...."
 
-#: ../../Jokosher/EventViewer.py:446
+#: ../../Jokosher/EventViewer.py:408
+#, python-format
+msgid "Downloading (%d%%)..."
+msgstr "Sťahujem (%d%%)..."
+
+#: ../../Jokosher/EventViewer.py:410
+#, python-format
+msgid "Loading (%d%%)..."
+msgstr "Načítavam (%d%%)..."
+
+#: ../../Jokosher/EventViewer.py:421
+msgid "Recording..."
+msgstr "Nahrávam..."
+
+#: ../../Jokosher/EventViewer.py:465
 msgid ""
 "To <b>Split, Double-Click</b> the wave - To <b>Select, Shift-Click</b> and "
 "drag the mouse"
 msgstr ""
+"Pre <b>rozdelenie, dvoj-klikni</b> na zvukovú vlnu - Pre <b>výber, drž Shift "
+"a klikni</b> a pohni myšou"
 
-#: ../../Jokosher/EventViewer.py:568
+#: ../../Jokosher/EventViewer.py:479
+msgid "<b>Drag</b> the red sliders to modify the volume fade."
+msgstr ""
+
+#: ../../Jokosher/EventViewer.py:593
 msgid ""
 "<b>Click</b> the buttons below the selection to do something to that portion "
 "of audio."
@@ -829,155 +899,157 @@ msgstr ""
 "<b>Klikni</b> na tlačítka pod výberom na vykonanie činnosti s tou časťou "
 "zvuku."
 
-#: ../../Jokosher/EventViewer.py:809
+#: ../../Jokosher/EventViewer.py:858
 msgid "_Split"
-msgstr ""
+msgstr "_Rozdeliť"
 
-#: ../../Jokosher/EventViewer.py:811
+#: ../../Jokosher/EventViewer.py:860
 msgid "Cu_t"
-msgstr ""
+msgstr "Vy_strihnúť"
 
-#: ../../Jokosher/EventViewer.py:812
+#: ../../Jokosher/EventViewer.py:861
 msgid "_Copy"
-msgstr ""
+msgstr "_Kopírovať"
 
-#: ../../Jokosher/EventViewer.py:1051
+#: ../../Jokosher/EventViewer.py:1107
 msgid "Error loading file:"
-msgstr ""
+msgstr "Chyba pri načítavaní súboru:"
 
-#: ../../Jokosher/EventViewer.py:1052
+#: ../../Jokosher/EventViewer.py:1108
 msgid ""
 "Please make sure the file exists, and the appropriate plugin is installed."
 msgstr ""
 
-#: ../../Jokosher/EventViewer.py:1269
+#: ../../Jokosher/EventViewer.py:1325
 #, python-format
 msgid ""
 "Event, %(name)s, %(dur)0.2f seconds long, starting at %(start)0.2f seconds."
 msgstr ""
 
-#: ../../Jokosher/Extension.py:49
+#: ../../Jokosher/Extension.py:50
 msgid "This is a Jokosher extension; it is not meant to be run directly."
 msgstr ""
 
-#: ../../Jokosher/Extension.py:50
+#: ../../Jokosher/Extension.py:51
 #, python-format
 msgid ""
 "To install it, move it to the directory %s\n"
 "and run Jokosher."
 msgstr ""
 
-#: ../../Jokosher/Extension.py:53
+#: ../../Jokosher/Extension.py:54
 msgid ""
 "This is a Jokosher extension, which needs to be installed. Would you like to "
 "install it?"
 msgstr ""
+"Toto je Jokosher rozšírenie, ktoré musí byť nainštalované. Chcete ho "
+"nainštalovať?"
 
-#: ../../Jokosher/Extension.py:55
+#: ../../Jokosher/Extension.py:56
 msgid "Install"
-msgstr ""
+msgstr "Inštalovať"
 
-#: ../../Jokosher/Extension.py:65
+#: ../../Jokosher/Extension.py:66
 #, python-format
 msgid ""
 "You already have a extension with the name %s installed; would you like to "
 "replace it?"
-msgstr ""
+msgstr "Rozšírenie %s už máte nainštalované; chcete ho nahradiť?"
 
-#: ../../Jokosher/Extension.py:68
+#: ../../Jokosher/Extension.py:69
 msgid "Replace"
-msgstr ""
+msgstr "Nahradiť"
 
-#: ../../Jokosher/Extension.py:81
+#: ../../Jokosher/Extension.py:82
 msgid "Your new extension is now available in Jokosher!"
-msgstr ""
+msgstr "Vaše nové rozšírenie je k dispozícii v Jokosher!"
 
 #: ../../Jokosher/ExtensionManagerDialog.py:162
 msgid "Choose a Jokosher Extension file"
-msgstr ""
+msgstr "Vybrať Jokosher súbor s rozšírením"
 
 #: ../../Jokosher/ExtensionManagerDialog.py:168
 msgid "Jokosher Extension Files (*.py *.egg)"
-msgstr ""
+msgstr "Súbory rozšírenia Jokosher (*.py *.egg)"
 
 #: ../../Jokosher/ExtensionManagerDialog.py:190
 msgid "There was a problem loading the extension"
-msgstr ""
+msgstr "Nastal problém s načítavaním rozšírenia"
 
 #: ../../Jokosher/ExtensionManagerDialog.py:228
 msgid "There was a problem removing the extension"
-msgstr ""
+msgstr "Nastal problém pri odstranovaní rozšírenia"
 
 #: ../../Jokosher/ExtensionManagerDialog.py:265
 msgid ""
 "An error occurred when trying to launch the preferences for the extension"
-msgstr ""
-
-#: ../../Jokosher/Globals.py:434
-msgid "Broken"
-msgstr ""
+msgstr "Nastala chyba pri spúšťaní nastavenia rozšírenia"
 
 #: ../../Jokosher/Globals.py:435
+msgid "Broken"
+msgstr "Poškodené"
+
+#: ../../Jokosher/Globals.py:436
 msgid "Unclassified"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:436
+#: ../../Jokosher/Globals.py:437
 msgid "Amplifiers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:437
+#: ../../Jokosher/Globals.py:438
 msgid "Chorus"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:438
-msgid "Compressors"
-msgstr ""
-
 #: ../../Jokosher/Globals.py:439
-msgid "Delays"
-msgstr ""
+msgid "Compressors"
+msgstr "Kompresory"
 
 #: ../../Jokosher/Globals.py:440
-msgid "Distortions"
-msgstr ""
+msgid "Delays"
+msgstr "Oneskorenia"
 
 #: ../../Jokosher/Globals.py:441
+msgid "Distortions"
+msgstr "Skreslenia"
+
+#: ../../Jokosher/Globals.py:442
 msgid "Equalizers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:442
-msgid "Filters"
-msgstr ""
-
 #: ../../Jokosher/Globals.py:443
+msgid "Filters"
+msgstr "Filtre"
+
+#: ../../Jokosher/Globals.py:444
 msgid "Flangers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:444
-msgid "Miscellaneous"
-msgstr ""
-
 #: ../../Jokosher/Globals.py:445
-msgid "Modulators"
-msgstr ""
+msgid "Miscellaneous"
+msgstr "Rôzne"
 
 #: ../../Jokosher/Globals.py:446
-msgid "Oscillators"
-msgstr ""
+msgid "Modulators"
+msgstr "Modulátory"
 
 #: ../../Jokosher/Globals.py:447
-msgid "Phasers"
-msgstr ""
+msgid "Oscillators"
+msgstr "Oscilátory"
 
 #: ../../Jokosher/Globals.py:448
-msgid "Reverbs"
-msgstr ""
+msgid "Phasers"
+msgstr "Fázovače"
 
 #: ../../Jokosher/Globals.py:449
+msgid "Reverbs"
+msgstr "Odrazy"
+
+#: ../../Jokosher/Globals.py:450
 msgid "Simulators"
 msgstr ""
 
-#: ../../Jokosher/Instrument.py:534
+#: ../../Jokosher/Instrument.py:463
 msgid "Recorded audio"
 msgstr ""
 
@@ -1009,29 +1081,29 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:410
+#: ../../Jokosher/InstrumentEffectsDialog.py:407
 msgid "_Move up..."
 msgstr ""
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:411
+#: ../../Jokosher/InstrumentEffectsDialog.py:408
 msgid "M_ove down..."
 msgstr ""
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:414
+#: ../../Jokosher/InstrumentEffectsDialog.py:411
 msgid "_Settings"
-msgstr ""
+msgstr "_Nastavenie"
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:455
+#: ../../Jokosher/InstrumentEffectsDialog.py:452
 msgid "_Activate effect"
-msgstr ""
+msgstr "_Aktivovať efekt"
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:637
+#: ../../Jokosher/InstrumentEffectsDialog.py:634
 msgid "Effect Settings"
-msgstr ""
+msgstr "Nastavenie efektov"
 
-#: ../../Jokosher/InstrumentEffectsDialog.py:673
+#: ../../Jokosher/InstrumentEffectsDialog.py:668
 msgid "-parameter not readable-"
-msgstr ""
+msgstr "-parameter je nečitateľný-"
 
 #: ../../Jokosher/InstrumentViewer.py:127 ../../Jokosher/MixerStrip.py:104
 msgid "Enable this instrument for recording"
@@ -1047,29 +1119,31 @@ msgstr "Stlmiť - umlčať tento nástroj"
 
 #: ../../Jokosher/InstrumentViewer.py:130 ../../Jokosher/MixerStrip.py:107
 msgid "Unmute - hear this instrument"
-msgstr ""
+msgstr "Odmlčiť - počuť tento nástroj"
 
 #: ../../Jokosher/InstrumentViewer.py:131 ../../Jokosher/MixerStrip.py:108
 msgid "Activate Solo - silence all other instruments"
-msgstr ""
+msgstr "Aktivovať sólo - umlčať ostatné nástroje"
 
 #: ../../Jokosher/InstrumentViewer.py:132 ../../Jokosher/MixerStrip.py:109
 msgid "Deactivate Solo - hear all the instruments"
-msgstr ""
+msgstr "Deaktivovať sólo - počuť ostatné nástroje"
 
 #: ../../Jokosher/JokosherApp.py:61 ../../Jokosher/JokosherApp.py:63
 msgid "Stop recording"
-msgstr ""
+msgstr "Zastaviť nahrávanie"
 
 #: ../../Jokosher/JokosherApp.py:65
+#, fuzzy
 msgid "Currently working in the Recording workspace"
-msgstr ""
+msgstr "Nachádzate sa v nahrávacom priestore"
 
 #: ../../Jokosher/JokosherApp.py:67
+#, fuzzy
 msgid "Currently working in the Mixing workspace"
-msgstr ""
+msgstr "Nachádzate sa v mixovacom priestore"
 
-#: ../../Jokosher/JokosherApp.py:416
+#: ../../Jokosher/JokosherApp.py:445
 #, python-format
 msgid ""
 "<big>Couldn't launch the jokosher website automatically.</big>\n"
@@ -1077,7 +1151,7 @@ msgid ""
 "Please visit %s to access it."
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:427
+#: ../../Jokosher/JokosherApp.py:456
 #, python-format
 msgid ""
 "<big>Couldn't launch the launchpad website automatically.</big>\n"
@@ -1085,7 +1159,7 @@ msgid ""
 "Please visit %s to access it."
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:459
+#: ../../Jokosher/JokosherApp.py:488
 #, python-format
 msgid ""
 "The instruments '%(name1)s' and '%(name2)s' both have the same input "
@@ -1093,7 +1167,7 @@ msgid ""
 "input through 'Project -> Recording Inputs'"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:500
+#: ../../Jokosher/JokosherApp.py:529
 #, fuzzy
 msgid ""
 "No channels capable of recording have been found, please attach a device and "
@@ -1102,51 +1176,53 @@ msgstr ""
 "Nenašiel sa žiaden zvukový kanál schopný nahrávania, prosím pripojte "
 "zariadenie a skúste znova"
 
-#: ../../Jokosher/JokosherApp.py:502
+#: ../../Jokosher/JokosherApp.py:531
 msgid ""
 "Your sound card isn't capable of recording from multiple sources at the same "
 "time. Please disarm all but one instrument."
 msgstr ""
 "Vaša zvuková karta nedokáže nahrávať z viacerých zdrojov v rovnakom čase. "
-"Prosím"
+"Prosím odpojte všetky nástroje okrem jedného."
 
-#: ../../Jokosher/JokosherApp.py:504
+#: ../../Jokosher/JokosherApp.py:533
 msgid ""
 "You require the GStreamer channel splitting element to be able to record "
 "from multiple input devices. This can be downloaded from http://www.jokosher."
 "org/download."
 msgstr ""
+"Potrebujete Gstreamer rozdelujúci element aby ste mohli nahrávať z viacerých "
+"vstupov. Tento sa dá stiahnuť z http://www.jokosher.org/download."
 
-#: ../../Jokosher/JokosherApp.py:621 ../../Jokosher/MixdownProfiles.py:285
+#: ../../Jokosher/JokosherApp.py:665 ../../Jokosher/MixdownProfiles.py:287
 msgid "Save as file type:"
 msgstr "Uložiť ako typ súboru:"
 
-#: ../../Jokosher/JokosherApp.py:660
+#: ../../Jokosher/JokosherApp.py:704
 msgid "Preparing to mixdown project"
 msgstr "Pripravujem zmixovanie projektu"
 
-#: ../../Jokosher/JokosherApp.py:666
+#: ../../Jokosher/JokosherApp.py:710
 #, python-format
 msgid "%(progress)d of %(total)d seconds completed"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:765
+#: ../../Jokosher/JokosherApp.py:809
 msgid "Choose a Jokosher project file"
-msgstr "Vyber súbor projektu Jokosher"
+msgstr "Vyberte súbor projektu Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:771
+#: ../../Jokosher/JokosherApp.py:815
 msgid "All Files"
 msgstr "Všetky súboru"
 
-#: ../../Jokosher/JokosherApp.py:775
+#: ../../Jokosher/JokosherApp.py:819
 msgid "Jokosher Project File (*.jokosher)"
 msgstr "Súbor projektu Jokoser (*.jokosher)"
 
-#: ../../Jokosher/JokosherApp.py:825
+#: ../../Jokosher/JokosherApp.py:869
 msgid "Choose a location to save the project"
-msgstr "Vyber lokáciu na uloženie projektu"
+msgstr "Vyberte lokáciu na uloženie projektu"
 
-#: ../../Jokosher/JokosherApp.py:883
+#: ../../Jokosher/JokosherApp.py:927
 #, python-format
 msgid ""
 "<span size='large' weight='bold'>Save changes to project \"%s\" before "
@@ -1159,48 +1235,48 @@ msgstr ""
 "\n"
 "Vaše zmeny budú stratené ak ich neuložíte."
 
-#: ../../Jokosher/JokosherApp.py:892
+#: ../../Jokosher/JokosherApp.py:936
 msgid "Close _Without Saving"
-msgstr "Zatvor _bez uloženia"
+msgstr "Zatvoriť _bez uloženia"
 
-#: ../../Jokosher/JokosherApp.py:995
+#: ../../Jokosher/JokosherApp.py:1038
 #, python-format
 msgid "Mixing project to file: %s"
-msgstr "Mixovanie projektu do súboru: %s"
+msgstr "Projekt mixujem do súboru: %s"
 
-#: ../../Jokosher/JokosherApp.py:1009
+#: ../../Jokosher/JokosherApp.py:1052
 #, python-format
 msgid "*%s - Jokosher"
 msgstr "*%s - Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:1011
+#: ../../Jokosher/JokosherApp.py:1054
 #, python-format
 msgid "%s - Jokosher"
 msgstr "%s - Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:1014
+#: ../../Jokosher/JokosherApp.py:1057
 msgid "Argh! Something went wrong and a serious error occurred:"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1015
+#: ../../Jokosher/JokosherApp.py:1058 ../../Jokosher/JokosherApp.py:1748
 msgid ""
 "It is recommended that you report this to the Jokosher developers or get "
 "help at http://www.jokosher.org/forums/"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1096
+#: ../../Jokosher/JokosherApp.py:1139
 msgid "Clear the list of recent projects"
-msgstr ""
+msgstr "Vyčistiť zoznam nedávnych projektov"
 
-#: ../../Jokosher/JokosherApp.py:1340
+#: ../../Jokosher/JokosherApp.py:1383
 msgid "Jokosher"
 msgstr "Jokosher"
 
-#: ../../Jokosher/JokosherApp.py:1501
+#: ../../Jokosher/JokosherApp.py:1548
 msgid "The project references non-existant files:\n"
 msgstr "Projekt odkazuje na neexistujúce súbory:\n"
 
-#: ../../Jokosher/JokosherApp.py:1505
+#: ../../Jokosher/JokosherApp.py:1552
 msgid ""
 "\n"
 "The project references non-existant images:\n"
@@ -1208,7 +1284,7 @@ msgstr ""
 "\n"
 "Projekt odkazuje na neexistujúce obrázky:\n"
 
-#: ../../Jokosher/JokosherApp.py:1513
+#: ../../Jokosher/JokosherApp.py:1560
 #, python-format
 msgid ""
 "%s\n"
@@ -1217,32 +1293,32 @@ msgstr ""
 "%s\n"
 " Neplatný alebo poškodený súbor projektu, nebude otvorený."
 
-#: ../../Jokosher/JokosherApp.py:1545
+#: ../../Jokosher/JokosherApp.py:1590
 msgid "You must have Gstreamer version 0.10.9 or higher.\n"
 msgstr "Musíte mať Gstreamer verzie minimálne 0.10.9.\n"
 
-#: ../../Jokosher/JokosherApp.py:1553
+#: ../../Jokosher/JokosherApp.py:1598
 msgid "You must have Gstreamer plugin gnonlin version 0.10.4.2 or later.\n"
 msgstr "Musíte mať Gstreamer plugin gnonlin verzie minimálne 0.10.4.2.\n"
 
-#: ../../Jokosher/JokosherApp.py:1555
+#: ../../Jokosher/JokosherApp.py:1600
 msgid "Gstreamer plugin gnonlin is not installed."
 msgstr "Gstreamer plugin gnonlin nie je nainštalovaný."
 
-#: ../../Jokosher/JokosherApp.py:1556
+#: ../../Jokosher/JokosherApp.py:1601
 msgid ""
 "\n"
 "See http://doc.jokosher.org/Installation for more details.\n"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1559
+#: ../../Jokosher/JokosherApp.py:1604
 msgid ""
 "You must have the Gstreamer plugin packs gst-plugins-base and gst-plugins-"
 "good installed.\n"
 msgstr ""
 "Musíte mať nainštalované balíčky gst-plugins-base a gst-plugins-good.\n"
 
-#: ../../Jokosher/JokosherApp.py:1565
+#: ../../Jokosher/JokosherApp.py:1610
 #, python-format
 msgid ""
 "<big>Some functionality will not work correctly or at all.</big>\n"
@@ -1253,11 +1329,11 @@ msgstr ""
 "\n"
 "%s"
 
-#: ../../Jokosher/JokosherApp.py:1615
+#: ../../Jokosher/JokosherApp.py:1660
 msgid "<big>Couldn't launch the Yelp help browser.</big>"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1628
+#: ../../Jokosher/JokosherApp.py:1673
 #, python-format
 msgid ""
 "<big>Couldn't launch the forums website automatically.</big>\n"
@@ -1265,11 +1341,11 @@ msgid ""
 "Please visit %s to access them."
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1656
+#: ../../Jokosher/JokosherApp.py:1701
 msgid "<b>To find out more, visit:</b>"
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1677
+#: ../../Jokosher/JokosherApp.py:1722
 #, python-format
 msgid ""
 "<big>Couldn't launch the contributing website automatically.</big>\n"
@@ -1277,27 +1353,27 @@ msgid ""
 "Please visit %s to access it."
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1693
+#: ../../Jokosher/JokosherApp.py:1738
 #, python-format
 msgid "The URI scheme '%s' is either invalid or not supported."
 msgstr ""
 
-#: ../../Jokosher/JokosherApp.py:1695
+#: ../../Jokosher/JokosherApp.py:1740
 #, python-format
 msgid "Unable to unzip the project file %s"
 msgstr "Nemôžem rozpakovať projektový súbor %s"
 
-#: ../../Jokosher/JokosherApp.py:1697
+#: ../../Jokosher/JokosherApp.py:1742
 #, python-format
 msgid "The project file was created with version \"%s\" of Jokosher.\n"
 msgstr "Projektový súbor bol vytvorený Jokosher verziou \"%s\".\n"
 
-#: ../../Jokosher/JokosherApp.py:1698
+#: ../../Jokosher/JokosherApp.py:1743
 #, python-format
 msgid "Projects from version \"%s\" are incompatible with this release.\n"
 msgstr "Projekty z verzie \"%s\" sú nekompatibilné s týmto vydaním.\n"
 
-#: ../../Jokosher/JokosherApp.py:1700
+#: ../../Jokosher/JokosherApp.py:1745
 #, python-format
 msgid ""
 "The project:\n"
@@ -1310,25 +1386,25 @@ msgstr ""
 "\n"
 "neexistuje.\n"
 
-#: ../../Jokosher/JokosherApp.py:1702
+#: ../../Jokosher/JokosherApp.py:1747 ../../Jokosher/JokosherApp.py:1751
 msgid "The project file could not be opened.\n"
 msgstr "Projektový súbor nemohol byť otvorený.\n"
 
-#: ../../Jokosher/JokosherApp.py:1781
+#: ../../Jokosher/JokosherApp.py:1830
 msgid "Copy file to project"
 msgstr "Kopíruj súbor do projektu"
 
-#: ../../Jokosher/JokosherApp.py:1786
+#: ../../Jokosher/JokosherApp.py:1835
 msgid "Add Audio File..."
-msgstr ""
+msgstr "Pridať zvukový súbor..."
 
-#: ../../Jokosher/JokosherApp.py:1850
+#: ../../Jokosher/JokosherApp.py:1900
 msgid "_Mixdown as"
-msgstr ""
+msgstr "_Zmixovať ako"
 
-#: ../../Jokosher/JokosherApp.py:1855
+#: ../../Jokosher/JokosherApp.py:1905
 msgid "Mixdown as"
-msgstr ""
+msgstr "Zmixovať ako"
 
 #: ../../Jokosher/MasterMixerStrip.py:46
 msgid "Master Volume:"
@@ -1355,7 +1431,7 @@ msgstr ""
 msgid "Choose a name for this profile"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:156 ../../Jokosher/MixdownProfiles.py:260
+#: ../../Jokosher/MixdownProfiles.py:156 ../../Jokosher/MixdownProfiles.py:262
 msgid "Export file"
 msgstr ""
 
@@ -1363,32 +1439,37 @@ msgstr ""
 msgid "An unspecified MixdownAction"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:249
+#: ../../Jokosher/MixdownProfiles.py:251
 #, python-format
 msgid "Export to %(file)s as %(desc)s"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:279
+#: ../../Jokosher/MixdownProfiles.py:281
 msgid "Export as"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:342
+#: ../../Jokosher/MixdownProfiles.py:369
 #, python-format
 msgid "Run script %s"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:351
+#: ../../Jokosher/MixdownProfiles.py:378
 msgid "Run external script"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:371
+#: ../../Jokosher/MixdownProfiles.py:403
 #, python-format
-msgid "No such script %s"
+msgid "An error occured with the script %s"
 msgstr ""
 
-#: ../../Jokosher/MixdownProfiles.py:373
+#: ../../Jokosher/MixdownProfiles.py:405
 #, python-format
 msgid "Error in script %s"
+msgstr ""
+
+#: ../../Jokosher/MixdownProfiles.py:408
+#, python-format
+msgid "The script %s does not exist."
 msgstr ""
 
 #: ../../Jokosher/MixerStrip.py:63
@@ -1401,11 +1482,11 @@ msgstr ""
 
 #: ../../Jokosher/MixerStrip.py:73
 msgid "L"
-msgstr ""
+msgstr "L"
 
 #: ../../Jokosher/MixerStrip.py:74
 msgid "R"
-msgstr ""
+msgstr "R"
 
 #: ../../Jokosher/MixerStrip.py:80
 msgid "Adjust instrument balance. Right-click to center"
@@ -1480,23 +1561,23 @@ msgstr ""
 msgid "Hz"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:132
+#: ../../Jokosher/RecordingView.py:116
 msgid "Zoom the timeline"
-msgstr ""
+msgstr "Priblížiť časovú osu"
 
-#: ../../Jokosher/TimeLine.py:423
+#: ../../Jokosher/TimeLine.py:495
 #, python-format
 msgid "Timeline, %(bars)d bars, %(beats)d beats and %(ticks)d ticks in"
 msgstr ""
 
-#: ../../Jokosher/TimeLine.py:427
+#: ../../Jokosher/TimeLine.py:499
 #, python-format
 msgid ""
 "Timeline, %(hours)d hours, %(mins)d minutes, %(secs)d seconds and %(millis)d "
 "milliseconds in"
 msgstr ""
 
-#: ../../Jokosher/TimeLineBar.py:58 ../../Jokosher/TimeLineBar.py:367
+#: ../../Jokosher/TimeLineBar.py:58 ../../Jokosher/TimeLineBar.py:373
 msgid "Turn click track on"
 msgstr ""
 
@@ -1508,7 +1589,7 @@ msgstr ""
 msgid "Time signature"
 msgstr ""
 
-#: ../../Jokosher/TimeLineBar.py:364
+#: ../../Jokosher/TimeLineBar.py:370
 msgid "Turn click track off"
 msgstr ""
 
@@ -1520,6 +1601,23 @@ msgstr ""
 #, fuzzy
 msgid "<b>Drag</b> the <b>slider</b> to alter volume levels"
 msgstr "<b>Ťahaj posuvníkom</b> pre úpravu hlasitosti"
+
+#: ../../Jokosher/gtkexcepthook.py:13
+msgid ""
+"<big><b>A programming error has been detected during the execution of this "
+"program.</b></big>\n"
+"\n"
+"It probably isn't fatal, but should be reported to the developers "
+"nonetheless."
+msgstr ""
+
+#: ../../Jokosher/gtkexcepthook.py:15
+msgid "Bug Detected"
+msgstr ""
+
+#: ../../Jokosher/gtkexcepthook.py:19
+msgid "Show Details"
+msgstr ""
 
 #: ../../Jokosher/Jokosher:66
 msgid "Print debug output to stdout"
@@ -1543,11 +1641,11 @@ msgstr ""
 
 #: ../../Jokosher/Jokosher:76
 msgid "Do not load extensions on startup"
-msgstr ""
+msgstr "Nenahrávať rozšírenia pri štarte"
 
 #: i18n.instr.h:1
 msgid "Acoustic Guitar"
-msgstr ""
+msgstr "Akustická gitara"
 
 #: i18n.instr.h:2
 msgid "Audio File"
@@ -1595,7 +1693,7 @@ msgstr "Iné"
 
 #: i18n.instr.h:13
 msgid "Saxophone"
-msgstr ""
+msgstr "Saxofón"
 
 #: i18n.instr.h:14
 msgid "Snare"
@@ -1616,130 +1714,6 @@ msgstr "Husle"
 #: i18n.instr.h:18
 msgid "Vocal"
 msgstr "Spev"
-
-#~ msgid ""
-#~ "%s\n"
-#~ "\n"
-#~ "File is corrupt, not an audio file, or the associated plugin is not "
-#~ "installed"
-#~ msgstr ""
-#~ "%s\n"
-#~ "\n"
-#~ "Súbor je poškodený, alebo nie je zvukový súbor, alebo nie je "
-#~ "nainštalované požadované rozšírenie"
-
-#~ msgid "Solo - silence all other instruments"
-#~ msgstr "Sólo - umlčať všetky ostatné nástroje"
-
-#~ msgid "Muted"
-#~ msgstr "Bez zvuku"
-
-#~ msgid "Unmuted"
-#~ msgstr "So zvukom"
-
-#~ msgid ""
-#~ "The instruments '%s' and '%s' both have the same input selected (%s). "
-#~ "Please either disarm one, or connect it to a different input through "
-#~ "'Project -> Instrument Connections'"
-#~ msgstr ""
-#~ "Nástroje '%s' a '%s' majú zvolený rovnaký vstup (%s). Prosím buď odpojte "
-#~ "jeden, alebo ho pripojte na iný vstup cez 'Projekt -> Pripojenia "
-#~ "nástrojov'"
-
-#~ msgid "%d of %d seconds completed"
-#~ msgstr "%d z %d sekúnd dokončených"
-
-#~ msgid ""
-#~ "\n"
-#~ "See http://jokosher.org/trac/wiki/GettingJokosher for more details.\n"
-#~ msgstr ""
-#~ "\n"
-#~ "Pozri http://jokosher.org/trac/wiki/GettingJokosher pre viac informácií.\n"
-
-#~ msgid ""
-#~ "<b>To find out more, visit:</b>\n"
-#~ "http://www.jokosher.org/contribute"
-#~ msgstr ""
-#~ "<b>Pre viac informácií naštív:</b>\n"
-#~ "http://www.jokosher.org/contribute"
-
-#~ msgid "Contributing to Jokosher"
-#~ msgstr "Prispievanie do Jokosher-a"
-
-#~ msgid "Instrument Connections"
-#~ msgstr "Prepojenia nástrojov"
-
-#~ msgid "Pre-release Notes"
-#~ msgstr "Poznámky k vydaniu"
-
-#~ msgid "Presets"
-#~ msgstr "Predvoľby"
-
-#~ msgid "Recent Projects"
-#~ msgstr "Nedávne projekty"
-
-#~ msgid "Select an effect"
-#~ msgstr "Vyber efekt"
-
-#, fuzzy
-#~ msgid "Select an effect to add to the instrument"
-#~ msgstr "Vyber efekt na pridanie ku nástroju"
-
-#~ msgid "Select an instrument, then click here to begin recording"
-#~ msgstr "Vyber nástroj, potom klikni sem pre spustenie nahrávania"
-
-#~ msgid "Show as Hours, Minutes, Seconds"
-#~ msgstr "Zobraz ako hodiny, minúty, sekundy"
-
-#~ msgid "Time Format"
-#~ msgstr "Formát času"
-
-#, fuzzy
-#~ msgid ""
-#~ "Use the combo boxes below to select which input is used with which "
-#~ "instrument"
-#~ msgstr ""
-#~ "Použi combo box dole na výber ktorý vstup je použitý s ktorým nástrojom"
-
-#~ msgid "_Extensions"
-#~ msgstr "_Rozšírenia"
-
-#~ msgid "translator-credits"
-#~ msgstr "Slovenský prekladateľský tím Ubuntu"
-
-#~ msgid "Import Audio File..."
-#~ msgstr "Importovať zvukový súbor..."
-
-#~ msgid "Paste"
-#~ msgstr "Vložiť"
-
-#~ msgid "Delete"
-#~ msgstr "Zmazať"
-
-#~ msgid "Import file..."
-#~ msgstr "Importovať súbor..."
-
-#~ msgid ""
-#~ "<b>NOTE</b>: The volume sliders in this pre-release version of Jokosher "
-#~ "do not affect the audio."
-#~ msgstr ""
-#~ "<b>POZNÁMKA</b>: Posuvníky hlasitosti nemajú v tejto verzii Jokosher "
-#~ "vplyv na zvuk."
-
-#~ msgid "Split"
-#~ msgstr "Rozdeliť"
-
-#~ msgid "Cut"
-#~ msgstr "Vystrihnúť"
-
-#~ msgid "Copy"
-#~ msgstr "Kopírovať"
-
-#~ msgid "Master Volume"
-#~ msgstr "Hlavná hlasitosť"
-
-#~ msgid "Volume: %.2f"
-#~ msgstr "Hlasitosť: %.2f"
 
 #~ msgid ""
 #~ "16 bit\n"
@@ -1780,11 +1754,24 @@ msgstr "Spev"
 #~ msgid "<b>Quality</b>"
 #~ msgstr "<b>Kvalita</b>"
 
+#~ msgid ""
+#~ "<b>To find out more, visit:</b>\n"
+#~ "http://www.jokosher.org/contribute"
+#~ msgstr ""
+#~ "<b>Pre viac informácií naštív:</b>\n"
+#~ "http://www.jokosher.org/contribute"
+
+#~ msgid "Contributing to Jokosher"
+#~ msgstr "Prispievanie do Jokosher-a"
+
 #~ msgid "Device"
 #~ msgstr "Zariadenie"
 
 #~ msgid "General"
 #~ msgstr "Všeobecné"
+
+#~ msgid "Instrument Connections"
+#~ msgstr "Prepojenia nástrojov"
 
 #~ msgid "Output Format"
 #~ msgstr "Výstupný formát"
@@ -1792,8 +1779,20 @@ msgstr "Spev"
 #~ msgid "Playback"
 #~ msgstr "Prehrávanie"
 
+#~ msgid "Pre-release Notes"
+#~ msgstr "Poznámky k vydaniu"
+
+#~ msgid "Presets"
+#~ msgstr "Predvoľby"
+
 #~ msgid "Preview"
 #~ msgstr "Náhľad"
+
+#~ msgid "Recent Projects"
+#~ msgstr "Nedávne projekty"
+
+#~ msgid "Remove curently selected extension"
+#~ msgstr "Odobrať aktuálny výber rozšírení"
 
 #~ msgid "Sample Format"
 #~ msgstr "Formát vzorkovania"
@@ -1804,6 +1803,29 @@ msgstr "Spev"
 #~ msgid "Save Files As"
 #~ msgstr "Uložiť súbory ako"
 
+#~ msgid "Select an effect"
+#~ msgstr "Vyber efekt"
+
+#, fuzzy
+#~ msgid "Select an effect to add to the instrument"
+#~ msgstr "Vyber efekt na pridanie ku nástroju"
+
+#~ msgid "Select an instrument, then click here to begin recording"
+#~ msgstr "Vyber nástroj, potom klikni sem pre spustenie nahrávania"
+
+#~ msgid "Show as Hours, Minutes, Seconds"
+#~ msgstr "Zobraz ako hodiny, minúty, sekundy"
+
+#~ msgid "Time Format"
+#~ msgstr "Formát času"
+
+#, fuzzy
+#~ msgid ""
+#~ "Use the combo boxes below to select which input is used with which "
+#~ "instrument"
+#~ msgstr ""
+#~ "Použi combo box dole na výber ktorý vstup je použitý s ktorým nástrojom"
+
 #~ msgid ""
 #~ "Wave\n"
 #~ "FLAC\n"
@@ -1813,11 +1835,88 @@ msgstr "Spev"
 #~ "FLAC\n"
 #~ "Ogg Vorbis"
 
+#~ msgid "_Extensions"
+#~ msgstr "_Rozšírenia"
+
 #~ msgid "foo"
 #~ msgstr "foo"
 
+#~ msgid "Import Audio File..."
+#~ msgstr "Importovať zvukový súbor..."
+
+#~ msgid "Paste"
+#~ msgstr "Vložiť"
+
+#~ msgid "Delete"
+#~ msgstr "Zmazať"
+
+#~ msgid "Import file..."
+#~ msgstr "Importovať súbor..."
+
+#~ msgid ""
+#~ "<b>NOTE</b>: The volume sliders in this pre-release version of Jokosher "
+#~ "do not affect the audio."
+#~ msgstr ""
+#~ "<b>POZNÁMKA</b>: Posuvníky hlasitosti nemajú v tejto verzii Jokosher "
+#~ "vplyv na zvuk."
+
+#~ msgid "Split"
+#~ msgstr "Rozdeliť"
+
+#~ msgid "Cut"
+#~ msgstr "Vystrihnúť"
+
+#~ msgid "Copy"
+#~ msgstr "Kopírovať"
+
+#~ msgid ""
+#~ "%s\n"
+#~ "\n"
+#~ "File is corrupt, not an audio file, or the associated plugin is not "
+#~ "installed"
+#~ msgstr ""
+#~ "%s\n"
+#~ "\n"
+#~ "Súbor je poškodený, alebo nie je zvukový súbor, alebo nie je "
+#~ "nainštalované požadované rozšírenie"
+
+#~ msgid "Solo - silence all other instruments"
+#~ msgstr "Sólo - umlčať všetky ostatné nástroje"
+
+#~ msgid "Muted"
+#~ msgstr "Bez zvuku"
+
+#~ msgid "Unmuted"
+#~ msgstr "So zvukom"
+
 #~ msgid "Instrument Effects..."
 #~ msgstr "Efekty nástrojov..."
+
+#~ msgid ""
+#~ "The instruments '%s' and '%s' both have the same input selected (%s). "
+#~ "Please either disarm one, or connect it to a different input through "
+#~ "'Project -> Instrument Connections'"
+#~ msgstr ""
+#~ "Nástroje '%s' a '%s' majú zvolený rovnaký vstup (%s). Prosím buď odpojte "
+#~ "jeden, alebo ho pripojte na iný vstup cez 'Projekt -> Pripojenia "
+#~ "nástrojov'"
+
+#~ msgid ""
+#~ "No instruments are armed for recording. You need to arm an instrument "
+#~ "before you can begin recording."
+#~ msgstr ""
+#~ "Žiadne nástroje nie sú zapojené na nahrávanie. Je treba zapojiť nástroj "
+#~ "pred začiatkom nahrávania záznamu."
+
+#~ msgid "%d of %d seconds completed"
+#~ msgstr "%d z %d sekúnd dokončených"
+
+#~ msgid ""
+#~ "\n"
+#~ "See http://jokosher.org/trac/wiki/GettingJokosher for more details.\n"
+#~ msgstr ""
+#~ "\n"
+#~ "Pozri http://jokosher.org/trac/wiki/GettingJokosher pre viac informácií.\n"
 
 #~ msgid ""
 #~ "<big>Notes about this release</big>\n"
@@ -1831,3 +1930,12 @@ msgstr "Spev"
 #~ "Táto verzia Jokosher (0.1) je testovacie vydanie a v skutočnosti aj naše "
 #~ "prvé vydanie. Z tohoto dôvodu môžete naraziť na chyby alebo funkčnosť, "
 #~ "ktorá nie je prítomná."
+
+#~ msgid "Master Volume"
+#~ msgstr "Hlavná hlasitosť"
+
+#~ msgid "Volume: %.2f"
+#~ msgstr "Hlasitosť: %.2f"
+
+#~ msgid "translator-credits"
+#~ msgstr "Slovenský prekladateľský tím Ubuntu"
