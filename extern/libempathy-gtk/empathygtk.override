@@ -1,0 +1,61 @@
+%%
+headers
+#include <Python.h>
+#include <pygobject.h>
+#include "empathy-contact-dialogs.h"
+#include "empathy-contact-widget.h"
+#include "empathy-images.h"
+#include "empathy-main-window.h"
+#include "empathy-status-icon.h"
+#include "ephy-spinner.h"
+#include "gossip-about-dialog.h"
+#include "gossip-account-chooser.h"
+#include "gossip-account-widget-generic.h"
+#include "gossip-account-widget-jabber.h"
+#include "gossip-accounts-dialog.h"
+#include "gossip-cell-renderer-expander.h"
+#include "gossip-cell-renderer-text.h"
+#include "gossip-chat-view.h"
+#include "gossip-chat-window.h"
+#include "gossip-chat.h"
+#include "gossip-chatrooms-window.h"
+#include "gossip-contact-groups.h"
+#include "gossip-contact-list-store.h"
+#include "gossip-contact-list-view.h"
+#include "gossip-geometry.h"
+#include "gossip-group-chat.h"
+#include "gossip-new-chatroom-dialog.h"
+#include "gossip-preferences.h"
+#include "gossip-presence-chooser.h"
+#include "gossip-private-chat.h"
+#include "gossip-profile-chooser.h"
+#include "gossip-spell-dialog.h"
+#include "gossip-spell.h"
+#include "gossip-status-presets.h"
+#include "gossip-theme-manager.h"
+#include "gossip-ui-utils.h"
+
+#define GOSSIP_TYPE_SMILEY 1
+#define GOSSIP_TYPE_CONTACT_LIST_STORE_COL 2
+%%
+modulename empathygtk
+%%
+import gobject.GObject as PyGObject_Type
+import gtk.Widget as PyGtkWidget_Type
+import gtk.Window as PyGtkWindow_Type
+import gtk.CellRenderer as PyGtkCellRenderer_Type
+import gtk.CellRendererText as PyGtkCellRendererText_Type
+import gtk.TextView as PyGtkTextView_Type
+import gtk.TreeView as PyGtkTreeView_Type
+import gtk.TreeStore as PyGtkTreeStore_Type
+import gtk.ToggleButton as PyGtkToggleButton_Type
+import gtk.ComboBox as PyGtkComboBox_Type
+%%
+ignore-glob
+	*_get_type
+%%
+ignore
+	gossip_chat_correct_word
+	gossip_chat_view_set_margin
+	gossip_chat_get_view
+%%

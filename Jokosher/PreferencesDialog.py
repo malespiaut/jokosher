@@ -47,6 +47,7 @@ class PreferencesDialog:
 		self.signals = {
 			"on_Setting_changed" : self.OnSettingChanged,
 			"on_playbackSink_changed" : self.OnPlaybackSinkChanged,
+			"on_accountsButton_clicked" : self.OnAccountsButtonClicked,
 			"on_Close_clicked" : self.OnClose,
 		}
 
@@ -184,6 +185,22 @@ class PreferencesDialog:
 		self.dlg.destroy()
 
 	#_____________________________________________________________________
+
+	def OnAccountsButtonClicked(self, button=None):
+		"""
+		Called when the user clicked on the "Configure Accounts" button for Network Instruments
+
+		Parameters:
+			button -- reserved for GTK callbacks, don't use it explicitly.
+		"""
+		try:
+			import empathygtk
+			empathygtk.gossip_accounts_dialog_show().run()
+		except:
+			print "Empathy bindings unavailable"
+
+	#_____________________________________________________________________
+
 
 	def OnSettingChanged(self, combobox=None):
 		"""

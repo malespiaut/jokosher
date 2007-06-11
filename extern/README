@@ -1,0 +1,3 @@
+This directory contains work in progress python bindings to some libraries which I'm making use of for the network instruments. Hopefully once they're completed they will be moved in to the relevant upstream projects.
+
+If you wish to build them then you need to copy the file in to the source directory for the relevant library.

@@ -1,0 +1,1637 @@
+;; -*- scheme -*-
+; object definitions ...
+(define-object Chandler
+  (in-module "Empathy")
+  (parent "GObject")
+  (c-name "EmpathyChandler")
+  (gtype-id "EMPATHY_TYPE_CHANDLER")
+)
+
+(define-object ContactList
+  (in-module "Empathy")
+  (c-name "EmpathyContactList")
+  (gtype-id "EMPATHY_TYPE_CONTACT_LIST")
+)
+
+(define-object ContactManager
+  (in-module "Empathy")
+  (parent "GObject")
+  (c-name "EmpathyContactManager")
+  (gtype-id "EMPATHY_TYPE_CONTACT_MANAGER")
+)
+
+(define-object Idle
+  (in-module "Empathy")
+  (parent "GObject")
+  (c-name "EmpathyIdle")
+  (gtype-id "EMPATHY_TYPE_IDLE")
+)
+
+(define-object LogManager
+  (in-module "Empathy")
+  (parent "GObject")
+  (c-name "EmpathyLogManager")
+  (gtype-id "EMPATHY_TYPE_LOG_MANAGER")
+)
+
+(define-object TpChat
+  (in-module "Empathy")
+  (parent "GObject")
+  (c-name "EmpathyTpChat")
+  (gtype-id "EMPATHY_TYPE_TP_CHAT")
+)
+
+(define-object TpChatroom
+  (in-module "Empathy")
+  (parent "EmpathyTpChat")
+  (c-name "EmpathyTpChatroom")
+  (gtype-id "EMPATHY_TYPE_TP_CHATROOM")
+)
+
+(define-object TpContactList
+  (in-module "Empathy")
+  (parent "GObject")
+  (c-name "EmpathyTpContactList")
+  (gtype-id "EMPATHY_TYPE_TP_CONTACT_LIST")
+)
+
+(define-object Chatroom
+  (in-module "Gossip")
+  (parent "GObject")
+  (c-name "GossipChatroom")
+  (gtype-id "GOSSIP_TYPE_CHATROOM")
+)
+
+(define-object ChatroomManager
+  (in-module "Gossip")
+  (parent "GObject")
+  (c-name "GossipChatroomManager")
+  (gtype-id "GOSSIP_TYPE_CHATROOM_MANAGER")
+)
+
+(define-object Conf
+  (in-module "Gossip")
+  (parent "GObject")
+  (c-name "GossipConf")
+  (gtype-id "GOSSIP_TYPE_CONF")
+)
+
+(define-object Contact
+  (in-module "Gossip")
+  (parent "GObject")
+  (c-name "GossipContact")
+  (gtype-id "GOSSIP_TYPE_CONTACT")
+)
+
+(define-object Message
+  (in-module "Gossip")
+  (parent "GObject")
+  (c-name "GossipMessage")
+  (gtype-id "GOSSIP_TYPE_MESSAGE")
+)
+
+(define-object Presence
+  (in-module "Gossip")
+  (parent "GObject")
+  (c-name "GossipPresence")
+  (gtype-id "GOSSIP_TYPE_PRESENCE")
+)
+
+(define-object TelepathyGroup
+  (in-module "Gossip")
+  (parent "GObject")
+  (c-name "GossipTelepathyGroup")
+  (gtype-id "GOSSIP_TYPE_TELEPATHY_GROUP")
+)
+
+;; Enumerations and flags ...
+
+(define-flags Subscription
+  (in-module "Gossip")
+  (c-name "GossipSubscription")
+  (gtype-id "GOSSIP_TYPE_SUBSCRIPTION")
+  (values
+    '("none" "GOSSIP_SUBSCRIPTION_NONE")
+    '("to" "GOSSIP_SUBSCRIPTION_TO")
+    '("from" "GOSSIP_SUBSCRIPTION_FROM")
+    '("both" "GOSSIP_SUBSCRIPTION_BOTH")
+  )
+)
+
+(define-enum MessageType
+  (in-module "Gossip")
+  (c-name "GossipMessageType")
+  (gtype-id "GOSSIP_TYPE_MESSAGE_TYPE")
+  (values
+    '("normal" "GOSSIP_MESSAGE_TYPE_NORMAL")
+    '("action" "GOSSIP_MESSAGE_TYPE_ACTION")
+    '("notice" "GOSSIP_MESSAGE_TYPE_NOTICE")
+    '("auto-reply" "GOSSIP_MESSAGE_TYPE_AUTO_REPLY")
+    '("last" "GOSSIP_MESSAGE_TYPE_LAST")
+  )
+)
+
+(define-enum RegExType
+  (in-module "Gossip")
+  (c-name "GossipRegExType")
+  (gtype-id "GOSSIP_TYPE_REG_EX_TYPE")
+  (values
+    '("as-is" "GOSSIP_REGEX_AS_IS")
+    '("browser" "GOSSIP_REGEX_BROWSER")
+    '("email" "GOSSIP_REGEX_EMAIL")
+    '("other" "GOSSIP_REGEX_OTHER")
+    '("all" "GOSSIP_REGEX_ALL")
+  )
+)
+
+
+;; From empathy-chandler-glue.h
+
+(define-function dbus_glib_marshal_empathy_chandler_BOOLEAN__STRING_BOXED_STRING_BOXED_UINT_UINT_POINTER
+  (c-name "dbus_glib_marshal_empathy_chandler_BOOLEAN__STRING_BOXED_STRING_BOXED_UINT_UINT_POINTER")
+  (return-type "none")
+  (parameters
+    '("GClosure*" "closure")
+    '("GValue*" "return_value")
+    '("guint" "n_param_values")
+    '("const-GValue*" "param_values")
+    '("gpointer" "invocation_hint")
+    '("gpointer" "marshal_data")
+  )
+)
+
+
+
+;; From empathy-chandler.h
+
+(define-function empathy_chandler_get_type
+  (c-name "empathy_chandler_get_type")
+  (return-type "GType")
+)
+
+(define-function empathy_chandler_new
+  (c-name "empathy_chandler_new")
+  (is-constructor-of "EmpathyChandler")
+  (return-type "EmpathyChandler*")
+  (parameters
+    '("const-gchar*" "bus_name")
+    '("const-gchar*" "object_path")
+  )
+)
+
+
+
+;; From empathy-contact-list.h
+
+(define-function empathy_contact_list_get_type
+  (c-name "empathy_contact_list_get_type")
+  (return-type "GType")
+)
+
+(define-function empathy_contact_list_info_new
+  (c-name "empathy_contact_list_info_new")
+  (is-constructor-of "EmpathyContactListInfo")
+  (return-type "EmpathyContactListInfo*")
+  (parameters
+    '("GossipContact*" "contact")
+    '("const-gchar*" "message")
+  )
+)
+
+(define-method free
+  (of-object "EmpathyContactListInfo")
+  (c-name "empathy_contact_list_info_free")
+  (return-type "none")
+)
+
+(define-method setup
+  (of-object "EmpathyContactList")
+  (c-name "empathy_contact_list_setup")
+  (return-type "none")
+)
+
+(define-method find
+  (of-object "EmpathyContactList")
+  (c-name "empathy_contact_list_find")
+  (return-type "GossipContact*")
+  (parameters
+    '("const-gchar*" "id")
+  )
+)
+
+(define-method add
+  (of-object "EmpathyContactList")
+  (c-name "empathy_contact_list_add")
+  (return-type "none")
+  (parameters
+    '("GossipContact*" "contact")
+    '("const-gchar*" "message")
+  )
+)
+
+(define-method remove
+  (of-object "EmpathyContactList")
+  (c-name "empathy_contact_list_remove")
+  (return-type "none")
+  (parameters
+    '("GossipContact*" "contact")
+    '("const-gchar*" "message")
+  )
+)
+
+(define-method get_members
+  (of-object "EmpathyContactList")
+  (c-name "empathy_contact_list_get_members")
+  (return-type "GList*")
+)
+
+(define-method get_local_pending
+  (of-object "EmpathyContactList")
+  (c-name "empathy_contact_list_get_local_pending")
+  (return-type "GList*")
+)
+
+
+
+;; From empathy-contact-manager.h
+
+(define-function empathy_contact_manager_get_type
+  (c-name "empathy_contact_manager_get_type")
+  (return-type "GType")
+)
+
+(define-function empathy_contact_manager_new
+  (c-name "empathy_contact_manager_new")
+  (is-constructor-of "EmpathyContactManager")
+  (return-type "EmpathyContactManager*")
+)
+
+(define-method get_list
+  (of-object "EmpathyContactManager")
+  (c-name "empathy_contact_manager_get_list")
+  (return-type "EmpathyTpContactList*")
+  (parameters
+    '("McAccount*" "account")
+  )
+)
+
+(define-method get_user
+  (of-object "EmpathyContactManager")
+  (c-name "empathy_contact_manager_get_user")
+  (return-type "GossipContact*")
+  (parameters
+    '("McAccount*" "account")
+  )
+)
+
+(define-method create
+  (of-object "EmpathyContactManager")
+  (c-name "empathy_contact_manager_create")
+  (return-type "GossipContact*")
+  (parameters
+    '("McAccount*" "account")
+    '("const-gchar*" "id")
+  )
+)
+
+(define-method rename_group
+  (of-object "EmpathyContactManager")
+  (c-name "empathy_contact_manager_rename_group")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "old_group")
+    '("const-gchar*" "new_group")
+  )
+)
+
+(define-method get_groups
+  (of-object "EmpathyContactManager")
+  (c-name "empathy_contact_manager_get_groups")
+  (return-type "GList*")
+)
+
+
+
+;; From empathy-idle.h
+
+(define-function empathy_idle_get_type
+  (c-name "empathy_idle_get_type")
+  (return-type "GType")
+)
+
+(define-function empathy_idle_new
+  (c-name "empathy_idle_new")
+  (is-constructor-of "EmpathyIdle")
+  (return-type "EmpathyIdle*")
+)
+
+(define-method get_state
+  (of-object "EmpathyIdle")
+  (c-name "empathy_idle_get_state")
+  (return-type "McPresence")
+)
+
+(define-method set_state
+  (of-object "EmpathyIdle")
+  (c-name "empathy_idle_set_state")
+  (return-type "none")
+  (parameters
+    '("McPresence" "state")
+  )
+)
+
+(define-method get_status
+  (of-object "EmpathyIdle")
+  (c-name "empathy_idle_get_status")
+  (return-type "const-gchar*")
+)
+
+(define-method set_status
+  (of-object "EmpathyIdle")
+  (c-name "empathy_idle_set_status")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "message")
+  )
+)
+
+(define-method get_slack_state
+  (of-object "EmpathyIdle")
+  (c-name "empathy_idle_get_slack_state")
+  (return-type "McPresence")
+)
+
+(define-method set_slack_state
+  (of-object "EmpathyIdle")
+  (c-name "empathy_idle_set_slack_state")
+  (return-type "none")
+  (parameters
+    '("McPresence" "state")
+  )
+)
+
+
+
+;; From empathy-log-manager.h
+
+(define-function empathy_log_manager_get_type
+  (c-name "empathy_log_manager_get_type")
+  (return-type "GType")
+)
+
+(define-function empathy_log_manager_new
+  (c-name "empathy_log_manager_new")
+  (is-constructor-of "EmpathyLogManager")
+  (return-type "EmpathyLogManager*")
+)
+
+(define-method add_message
+  (of-object "EmpathyLogManager")
+  (c-name "empathy_log_manager_add_message")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "chat_id")
+    '("GossipMessage*" "message")
+  )
+)
+
+(define-method get_dates
+  (of-object "EmpathyLogManager")
+  (c-name "empathy_log_manager_get_dates")
+  (return-type "GList*")
+  (parameters
+    '("McAccount*" "account")
+    '("const-gchar*" "chat_id")
+  )
+)
+
+(define-method get_messages_for_date
+  (of-object "EmpathyLogManager")
+  (c-name "empathy_log_manager_get_messages_for_date")
+  (return-type "GList*")
+  (parameters
+    '("McAccount*" "account")
+    '("const-gchar*" "chat_id")
+    '("const-gchar*" "date")
+  )
+)
+
+(define-method get_last_messages
+  (of-object "EmpathyLogManager")
+  (c-name "empathy_log_manager_get_last_messages")
+  (return-type "GList*")
+  (parameters
+    '("McAccount*" "account")
+    '("const-gchar*" "chat_id")
+  )
+)
+
+
+
+;; From empathy-marshal.h
+
+
+
+;; From empathy-tp-chat.h
+
+(define-function empathy_tp_chat_get_type
+  (c-name "empathy_tp_chat_get_type")
+  (return-type "GType")
+)
+
+(define-function empathy_tp_chat_new
+  (c-name "empathy_tp_chat_new")
+  (is-constructor-of "EmpathyTpChat")
+  (return-type "EmpathyTpChat*")
+  (parameters
+    '("McAccount*" "account")
+    '("TpChan*" "tp_chan")
+  )
+)
+
+(define-function empathy_tp_chat_new_with_contact
+  (c-name "empathy_tp_chat_new_with_contact")
+  (return-type "EmpathyTpChat*")
+  (parameters
+    '("GossipContact*" "contact")
+  )
+)
+
+(define-method request_pending
+  (of-object "EmpathyTpChat")
+  (c-name "empathy_tp_chat_request_pending")
+  (return-type "none")
+)
+
+(define-method send
+  (of-object "EmpathyTpChat")
+  (c-name "empathy_tp_chat_send")
+  (return-type "none")
+  (parameters
+    '("GossipMessage*" "message")
+  )
+)
+
+(define-method set_state
+  (of-object "EmpathyTpChat")
+  (c-name "empathy_tp_chat_set_state")
+  (return-type "none")
+  (parameters
+    '("TelepathyChannelChatState" "state")
+  )
+)
+
+(define-method get_id
+  (of-object "EmpathyTpChat")
+  (c-name "empathy_tp_chat_get_id")
+  (return-type "const-gchar*")
+)
+
+
+
+;; From empathy-tp-chatroom.h
+
+(define-function empathy_tp_chatroom_get_type
+  (c-name "empathy_tp_chatroom_get_type")
+  (return-type "GType")
+)
+
+(define-function empathy_tp_chatroom_new
+  (c-name "empathy_tp_chatroom_new")
+  (is-constructor-of "EmpathyTpChatroom")
+  (return-type "EmpathyTpChatroom*")
+  (parameters
+    '("McAccount*" "account")
+    '("TpChan*" "tp_chan")
+  )
+)
+
+(define-method get_invitation
+  (of-object "EmpathyTpChatroom")
+  (c-name "empathy_tp_chatroom_get_invitation")
+  (return-type "gboolean")
+  (parameters
+    '("GossipContact**" "contact")
+    '("const-gchar**" "message")
+  )
+)
+
+(define-method accept_invitation
+  (of-object "EmpathyTpChatroom")
+  (c-name "empathy_tp_chatroom_accept_invitation")
+  (return-type "none")
+)
+
+(define-method set_topic
+  (of-object "EmpathyTpChatroom")
+  (c-name "empathy_tp_chatroom_set_topic")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "topic")
+  )
+)
+
+
+
+;; From empathy-tp-contact-list.h
+
+(define-function empathy_tp_contact_list_get_type
+  (c-name "empathy_tp_contact_list_get_type")
+  (return-type "GType")
+)
+
+(define-function empathy_tp_contact_list_new
+  (c-name "empathy_tp_contact_list_new")
+  (is-constructor-of "EmpathyTpContactList")
+  (return-type "EmpathyTpContactList*")
+  (parameters
+    '("McAccount*" "account")
+  )
+)
+
+(define-method get_account
+  (of-object "EmpathyTpContactList")
+  (c-name "empathy_tp_contact_list_get_account")
+  (return-type "McAccount*")
+)
+
+(define-method get_user
+  (of-object "EmpathyTpContactList")
+  (c-name "empathy_tp_contact_list_get_user")
+  (return-type "GossipContact*")
+)
+
+(define-method get_from_id
+  (of-object "EmpathyTpContactList")
+  (c-name "empathy_tp_contact_list_get_from_id")
+  (return-type "GossipContact*")
+  (parameters
+    '("const-gchar*" "id")
+  )
+)
+
+(define-method get_from_handle
+  (of-object "EmpathyTpContactList")
+  (c-name "empathy_tp_contact_list_get_from_handle")
+  (return-type "GossipContact*")
+  (parameters
+    '("guint" "handle")
+  )
+)
+
+(define-method get_from_handles
+  (of-object "EmpathyTpContactList")
+  (c-name "empathy_tp_contact_list_get_from_handles")
+  (return-type "GList*")
+  (parameters
+    '("GArray*" "handles")
+  )
+)
+
+(define-method rename_group
+  (of-object "EmpathyTpContactList")
+  (c-name "empathy_tp_contact_list_rename_group")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "old_group")
+    '("const-gchar*" "new_group")
+  )
+)
+
+(define-method get_groups
+  (of-object "EmpathyTpContactList")
+  (c-name "empathy_tp_contact_list_get_groups")
+  (return-type "GList*")
+)
+
+
+
+;; From gossip-avatar.h
+
+(define-function gossip_avatar_get_gtype
+  (c-name "gossip_avatar_get_gtype")
+  (return-type "GType")
+)
+
+(define-function gossip_avatar_new
+  (c-name "gossip_avatar_new")
+  (is-constructor-of "GossipAvatar")
+  (return-type "GossipAvatar*")
+  (parameters
+    '("guchar*" "avatar")
+    '("gsize" "len")
+    '("gchar*" "format")
+  )
+)
+
+(define-method ref
+  (of-object "GossipAvatar")
+  (c-name "gossip_avatar_ref")
+  (return-type "GossipAvatar*")
+)
+
+(define-method unref
+  (of-object "GossipAvatar")
+  (c-name "gossip_avatar_unref")
+  (return-type "none")
+)
+
+
+
+;; From gossip-chatroom-manager.h
+
+(define-function gossip_chatroom_manager_get_type
+  (c-name "gossip_chatroom_manager_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_chatroom_manager_new
+  (c-name "gossip_chatroom_manager_new")
+  (is-constructor-of "GossipChatroomManager")
+  (return-type "GossipChatroomManager*")
+)
+
+(define-method add
+  (of-object "GossipChatroomManager")
+  (c-name "gossip_chatroom_manager_add")
+  (return-type "gboolean")
+  (parameters
+    '("GossipChatroom*" "chatroom")
+  )
+)
+
+(define-method remove
+  (of-object "GossipChatroomManager")
+  (c-name "gossip_chatroom_manager_remove")
+  (return-type "none")
+  (parameters
+    '("GossipChatroom*" "chatroom")
+  )
+)
+
+(define-method find
+  (of-object "GossipChatroomManager")
+  (c-name "gossip_chatroom_manager_find")
+  (return-type "GossipChatroom*")
+  (parameters
+    '("McAccount*" "account")
+    '("const-gchar*" "room")
+  )
+)
+
+(define-method get_chatrooms
+  (of-object "GossipChatroomManager")
+  (c-name "gossip_chatroom_manager_get_chatrooms")
+  (return-type "GList*")
+  (parameters
+    '("McAccount*" "account")
+  )
+)
+
+(define-method get_count
+  (of-object "GossipChatroomManager")
+  (c-name "gossip_chatroom_manager_get_count")
+  (return-type "guint")
+  (parameters
+    '("McAccount*" "account")
+  )
+)
+
+(define-method store
+  (of-object "GossipChatroomManager")
+  (c-name "gossip_chatroom_manager_store")
+  (return-type "none")
+)
+
+
+
+;; From gossip-chatroom.h
+
+(define-function gossip_chatroom_get_type
+  (c-name "gossip_chatroom_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_chatroom_new
+  (c-name "gossip_chatroom_new")
+  (is-constructor-of "GossipChatroom")
+  (return-type "GossipChatroom*")
+  (parameters
+    '("McAccount*" "account")
+    '("const-gchar*" "room")
+  )
+)
+
+(define-function gossip_chatroom_new_full
+  (c-name "gossip_chatroom_new_full")
+  (return-type "GossipChatroom*")
+  (parameters
+    '("McAccount*" "account")
+    '("const-gchar*" "room")
+    '("const-gchar*" "name")
+    '("gboolean" "auto_connect")
+  )
+)
+
+(define-method get_account
+  (of-object "GossipChatroom")
+  (c-name "gossip_chatroom_get_account")
+  (return-type "McAccount*")
+)
+
+(define-method set_account
+  (of-object "GossipChatroom")
+  (c-name "gossip_chatroom_set_account")
+  (return-type "none")
+  (parameters
+    '("McAccount*" "account")
+  )
+)
+
+(define-method get_room
+  (of-object "GossipChatroom")
+  (c-name "gossip_chatroom_get_room")
+  (return-type "const-gchar*")
+)
+
+(define-method set_room
+  (of-object "GossipChatroom")
+  (c-name "gossip_chatroom_set_room")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "room")
+  )
+)
+
+(define-method get_name
+  (of-object "GossipChatroom")
+  (c-name "gossip_chatroom_get_name")
+  (return-type "const-gchar*")
+)
+
+(define-method set_name
+  (of-object "GossipChatroom")
+  (c-name "gossip_chatroom_set_name")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "name")
+  )
+)
+
+(define-method get_auto_connect
+  (of-object "GossipChatroom")
+  (c-name "gossip_chatroom_get_auto_connect")
+  (return-type "gboolean")
+)
+
+(define-method set_auto_connect
+  (of-object "GossipChatroom")
+  (c-name "gossip_chatroom_set_auto_connect")
+  (return-type "none")
+  (parameters
+    '("gboolean" "auto_connect")
+  )
+)
+
+(define-function gossip_chatroom_equal
+  (c-name "gossip_chatroom_equal")
+  (return-type "gboolean")
+  (parameters
+    '("gconstpointer" "v1")
+    '("gconstpointer" "v2")
+  )
+)
+
+
+
+;; From gossip-conf.h
+
+(define-function gossip_conf_get_type
+  (c-name "gossip_conf_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_conf_get
+  (c-name "gossip_conf_get")
+  (return-type "GossipConf*")
+)
+
+(define-function gossip_conf_shutdown
+  (c-name "gossip_conf_shutdown")
+  (return-type "none")
+)
+
+(define-method notify_add
+  (of-object "GossipConf")
+  (c-name "gossip_conf_notify_add")
+  (return-type "guint")
+  (parameters
+    '("const-gchar*" "key")
+    '("GossipConfNotifyFunc" "func")
+    '("gpointer" "data")
+  )
+)
+
+(define-method notify_remove
+  (of-object "GossipConf")
+  (c-name "gossip_conf_notify_remove")
+  (return-type "gboolean")
+  (parameters
+    '("guint" "id")
+  )
+)
+
+(define-method set_int
+  (of-object "GossipConf")
+  (c-name "gossip_conf_set_int")
+  (return-type "gboolean")
+  (parameters
+    '("const-gchar*" "key")
+    '("gint" "value")
+  )
+)
+
+(define-method get_int
+  (of-object "GossipConf")
+  (c-name "gossip_conf_get_int")
+  (return-type "gboolean")
+  (parameters
+    '("const-gchar*" "key")
+    '("gint*" "value")
+  )
+)
+
+(define-method set_bool
+  (of-object "GossipConf")
+  (c-name "gossip_conf_set_bool")
+  (return-type "gboolean")
+  (parameters
+    '("const-gchar*" "key")
+    '("gboolean" "value")
+  )
+)
+
+(define-method get_bool
+  (of-object "GossipConf")
+  (c-name "gossip_conf_get_bool")
+  (return-type "gboolean")
+  (parameters
+    '("const-gchar*" "key")
+    '("gboolean*" "value")
+  )
+)
+
+(define-method set_string
+  (of-object "GossipConf")
+  (c-name "gossip_conf_set_string")
+  (return-type "gboolean")
+  (parameters
+    '("const-gchar*" "key")
+    '("const-gchar*" "value")
+  )
+)
+
+(define-method get_string
+  (of-object "GossipConf")
+  (c-name "gossip_conf_get_string")
+  (return-type "gboolean")
+  (parameters
+    '("const-gchar*" "key")
+    '("gchar**" "value")
+  )
+)
+
+(define-method set_string_list
+  (of-object "GossipConf")
+  (c-name "gossip_conf_set_string_list")
+  (return-type "gboolean")
+  (parameters
+    '("const-gchar*" "key")
+    '("GSList*" "value")
+  )
+)
+
+(define-method get_string_list
+  (of-object "GossipConf")
+  (c-name "gossip_conf_get_string_list")
+  (return-type "gboolean")
+  (parameters
+    '("const-gchar*" "key")
+    '("GSList**" "value")
+  )
+)
+
+
+
+;; From gossip-contact.h
+
+(define-function gossip_contact_get_gtype
+  (c-name "gossip_contact_get_gtype")
+  (return-type "GType")
+)
+
+(define-function gossip_contact_new
+  (c-name "gossip_contact_new")
+  (is-constructor-of "GossipContact")
+  (return-type "GossipContact*")
+  (parameters
+    '("McAccount*" "account")
+  )
+)
+
+(define-function gossip_contact_new_full
+  (c-name "gossip_contact_new_full")
+  (return-type "GossipContact*")
+  (parameters
+    '("McAccount*" "account")
+    '("const-gchar*" "id")
+    '("const-gchar*" "name")
+  )
+)
+
+(define-method get_id
+  (of-object "GossipContact")
+  (c-name "gossip_contact_get_id")
+  (return-type "const-gchar*")
+)
+
+(define-method get_name
+  (of-object "GossipContact")
+  (c-name "gossip_contact_get_name")
+  (return-type "const-gchar*")
+)
+
+(define-method get_avatar
+  (of-object "GossipContact")
+  (c-name "gossip_contact_get_avatar")
+  (return-type "GossipAvatar*")
+)
+
+(define-method get_account
+  (of-object "GossipContact")
+  (c-name "gossip_contact_get_account")
+  (return-type "McAccount*")
+)
+
+(define-method get_presence
+  (of-object "GossipContact")
+  (c-name "gossip_contact_get_presence")
+  (return-type "GossipPresence*")
+)
+
+(define-method get_groups
+  (of-object "GossipContact")
+  (c-name "gossip_contact_get_groups")
+  (return-type "GList*")
+)
+
+(define-method get_subscription
+  (of-object "GossipContact")
+  (c-name "gossip_contact_get_subscription")
+  (return-type "GossipSubscription")
+)
+
+(define-method get_handle
+  (of-object "GossipContact")
+  (c-name "gossip_contact_get_handle")
+  (return-type "guint")
+)
+
+(define-method set_id
+  (of-object "GossipContact")
+  (c-name "gossip_contact_set_id")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "id")
+  )
+)
+
+(define-method set_name
+  (of-object "GossipContact")
+  (c-name "gossip_contact_set_name")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "name")
+  )
+)
+
+(define-method set_avatar
+  (of-object "GossipContact")
+  (c-name "gossip_contact_set_avatar")
+  (return-type "none")
+  (parameters
+    '("GossipAvatar*" "avatar")
+  )
+)
+
+(define-method set_account
+  (of-object "GossipContact")
+  (c-name "gossip_contact_set_account")
+  (return-type "none")
+  (parameters
+    '("McAccount*" "account")
+  )
+)
+
+(define-method set_presence
+  (of-object "GossipContact")
+  (c-name "gossip_contact_set_presence")
+  (return-type "none")
+  (parameters
+    '("GossipPresence*" "presence")
+  )
+)
+
+(define-method set_groups
+  (of-object "GossipContact")
+  (c-name "gossip_contact_set_groups")
+  (return-type "none")
+  (parameters
+    '("GList*" "categories")
+  )
+)
+
+(define-method set_subscription
+  (of-object "GossipContact")
+  (c-name "gossip_contact_set_subscription")
+  (return-type "none")
+  (parameters
+    '("GossipSubscription" "subscription")
+  )
+)
+
+(define-method set_handle
+  (of-object "GossipContact")
+  (c-name "gossip_contact_set_handle")
+  (return-type "none")
+  (parameters
+    '("guint" "handle")
+  )
+)
+
+(define-method add_group
+  (of-object "GossipContact")
+  (c-name "gossip_contact_add_group")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "group")
+  )
+)
+
+(define-method remove_group
+  (of-object "GossipContact")
+  (c-name "gossip_contact_remove_group")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "group")
+  )
+)
+
+(define-method is_online
+  (of-object "GossipContact")
+  (c-name "gossip_contact_is_online")
+  (return-type "gboolean")
+)
+
+(define-method is_in_group
+  (of-object "GossipContact")
+  (c-name "gossip_contact_is_in_group")
+  (return-type "gboolean")
+  (parameters
+    '("const-gchar*" "group")
+  )
+)
+
+(define-method get_status
+  (of-object "GossipContact")
+  (c-name "gossip_contact_get_status")
+  (return-type "const-gchar*")
+)
+
+(define-method get_user
+  (of-object "GossipContact")
+  (c-name "gossip_contact_get_user")
+  (return-type "GossipContact*")
+)
+
+(define-function gossip_contact_equal
+  (c-name "gossip_contact_equal")
+  (return-type "gboolean")
+  (parameters
+    '("gconstpointer" "v1")
+    '("gconstpointer" "v2")
+  )
+)
+
+(define-function gossip_contact_hash
+  (c-name "gossip_contact_hash")
+  (return-type "guint")
+  (parameters
+    '("gconstpointer" "key")
+  )
+)
+
+
+
+;; From gossip-debug.h
+
+(define-function gossip_debug_impl
+  (c-name "gossip_debug_impl")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "domain")
+    '("const-gchar*" "msg")
+  )
+  (varargs #t)
+)
+
+
+
+;; From gossip-message.h
+
+(define-function gossip_message_get_gtype
+  (c-name "gossip_message_get_gtype")
+  (return-type "GType")
+)
+
+(define-function gossip_message_new
+  (c-name "gossip_message_new")
+  (is-constructor-of "GossipMessage")
+  (return-type "GossipMessage*")
+  (parameters
+    '("const-gchar*" "body")
+  )
+)
+
+(define-method get_type
+  (of-object "GossipMessage")
+  (c-name "gossip_message_get_type")
+  (return-type "GossipMessageType")
+)
+
+(define-method set_type
+  (of-object "GossipMessage")
+  (c-name "gossip_message_set_type")
+  (return-type "none")
+  (parameters
+    '("GossipMessageType" "type")
+  )
+)
+
+(define-method get_sender
+  (of-object "GossipMessage")
+  (c-name "gossip_message_get_sender")
+  (return-type "GossipContact*")
+)
+
+(define-method set_sender
+  (of-object "GossipMessage")
+  (c-name "gossip_message_set_sender")
+  (return-type "none")
+  (parameters
+    '("GossipContact*" "contact")
+  )
+)
+
+(define-method get_body
+  (of-object "GossipMessage")
+  (c-name "gossip_message_get_body")
+  (return-type "const-gchar*")
+)
+
+(define-method set_body
+  (of-object "GossipMessage")
+  (c-name "gossip_message_set_body")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "body")
+  )
+)
+
+(define-method get_timestamp
+  (of-object "GossipMessage")
+  (c-name "gossip_message_get_timestamp")
+  (return-type "GossipTime")
+)
+
+(define-method set_timestamp
+  (of-object "GossipMessage")
+  (c-name "gossip_message_set_timestamp")
+  (return-type "none")
+  (parameters
+    '("GossipTime" "timestamp")
+  )
+)
+
+
+
+;; From gossip-presence.h
+
+(define-function gossip_presence_get_type
+  (c-name "gossip_presence_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_presence_new
+  (c-name "gossip_presence_new")
+  (is-constructor-of "GossipPresence")
+  (return-type "GossipPresence*")
+)
+
+(define-function gossip_presence_new_full
+  (c-name "gossip_presence_new_full")
+  (return-type "GossipPresence*")
+  (parameters
+    '("McPresence" "state")
+    '("const-gchar*" "status")
+  )
+)
+
+(define-method get_state
+  (of-object "GossipPresence")
+  (c-name "gossip_presence_get_state")
+  (return-type "McPresence")
+)
+
+(define-method get_status
+  (of-object "GossipPresence")
+  (c-name "gossip_presence_get_status")
+  (return-type "const-gchar*")
+)
+
+(define-method set_state
+  (of-object "GossipPresence")
+  (c-name "gossip_presence_set_state")
+  (return-type "none")
+  (parameters
+    '("McPresence" "state")
+  )
+)
+
+(define-method set_status
+  (of-object "GossipPresence")
+  (c-name "gossip_presence_set_status")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "status")
+  )
+)
+
+(define-function gossip_presence_sort_func
+  (c-name "gossip_presence_sort_func")
+  (return-type "gint")
+  (parameters
+    '("gconstpointer" "a")
+    '("gconstpointer" "b")
+  )
+)
+
+(define-function gossip_presence_state_get_default_status
+  (c-name "gossip_presence_state_get_default_status")
+  (return-type "const-gchar*")
+  (parameters
+    '("McPresence" "state")
+  )
+)
+
+(define-function gossip_presence_state_to_str
+  (c-name "gossip_presence_state_to_str")
+  (return-type "const-gchar*")
+  (parameters
+    '("McPresence" "state")
+  )
+)
+
+(define-function gossip_presence_state_from_str
+  (c-name "gossip_presence_state_from_str")
+  (return-type "McPresence")
+  (parameters
+    '("const-gchar*" "str")
+  )
+)
+
+
+
+;; From gossip-telepathy-group.h
+
+(define-function gossip_telepathy_group_get_type
+  (c-name "gossip_telepathy_group_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_telepathy_group_new
+  (c-name "gossip_telepathy_group_new")
+  (is-constructor-of "GossipTelepathyGroup")
+  (return-type "GossipTelepathyGroup*")
+  (parameters
+    '("TpChan*" "tp_chan")
+    '("TpConn*" "tp_conn")
+  )
+)
+
+(define-method add_members
+  (of-object "GossipTelepathyGroup")
+  (c-name "gossip_telepathy_group_add_members")
+  (return-type "none")
+  (parameters
+    '("GArray*" "handles")
+    '("const-gchar*" "message")
+  )
+)
+
+(define-method add_member
+  (of-object "GossipTelepathyGroup")
+  (c-name "gossip_telepathy_group_add_member")
+  (return-type "none")
+  (parameters
+    '("guint" "handle")
+    '("const-gchar*" "message")
+  )
+)
+
+(define-method remove_members
+  (of-object "GossipTelepathyGroup")
+  (c-name "gossip_telepathy_group_remove_members")
+  (return-type "none")
+  (parameters
+    '("GArray*" "handle")
+    '("const-gchar*" "message")
+  )
+)
+
+(define-method remove_member
+  (of-object "GossipTelepathyGroup")
+  (c-name "gossip_telepathy_group_remove_member")
+  (return-type "none")
+  (parameters
+    '("guint" "handle")
+    '("const-gchar*" "message")
+  )
+)
+
+(define-method get_members
+  (of-object "GossipTelepathyGroup")
+  (c-name "gossip_telepathy_group_get_members")
+  (return-type "GArray*")
+)
+
+(define-method get_all_members
+  (of-object "GossipTelepathyGroup")
+  (c-name "gossip_telepathy_group_get_all_members")
+  (return-type "none")
+  (parameters
+    '("GArray**" "members")
+    '("GArray**" "local_pending")
+    '("GArray**" "remote_pending")
+  )
+)
+
+(define-method get_local_pending_members_with_info
+  (of-object "GossipTelepathyGroup")
+  (c-name "gossip_telepathy_group_get_local_pending_members_with_info")
+  (return-type "GList*")
+)
+
+(define-function gossip_telepathy_group_info_list_free
+  (c-name "gossip_telepathy_group_info_list_free")
+  (return-type "none")
+  (parameters
+    '("GList*" "infos")
+  )
+)
+
+(define-method get_name
+  (of-object "GossipTelepathyGroup")
+  (c-name "gossip_telepathy_group_get_name")
+  (return-type "const-gchar*")
+)
+
+(define-method get_self_handle
+  (of-object "GossipTelepathyGroup")
+  (c-name "gossip_telepathy_group_get_self_handle")
+  (return-type "guint")
+)
+
+(define-method get_object_path
+  (of-object "GossipTelepathyGroup")
+  (c-name "gossip_telepathy_group_get_object_path")
+  (return-type "const-gchar*")
+)
+
+(define-method is_member
+  (of-object "GossipTelepathyGroup")
+  (c-name "gossip_telepathy_group_is_member")
+  (return-type "gboolean")
+  (parameters
+    '("guint" "handle")
+  )
+)
+
+
+
+;; From gossip-time.h
+
+(define-function gossip_time_get_current
+  (c-name "gossip_time_get_current")
+  (return-type "GossipTime")
+)
+
+(define-function gossip_time_get_local_time
+  (c-name "gossip_time_get_local_time")
+  (return-type "time_t")
+  (parameters
+    '("struct-tm*" "tm")
+  )
+)
+
+(define-function gossip_time_parse
+  (c-name "gossip_time_parse")
+  (return-type "GossipTime")
+  (parameters
+    '("const-gchar*" "str")
+  )
+)
+
+(define-function gossip_time_parse_format
+  (c-name "gossip_time_parse_format")
+  (return-type "GossipTime")
+  (parameters
+    '("const-gchar*" "str")
+    '("const-gchar*" "format")
+  )
+)
+
+(define-method to_string_utc
+  (of-object "GossipTime")
+  (c-name "gossip_time_to_string_utc")
+  (return-type "gchar*")
+  (parameters
+    '("const-gchar*" "format")
+  )
+)
+
+(define-method to_string_local
+  (of-object "GossipTime")
+  (c-name "gossip_time_to_string_local")
+  (return-type "gchar*")
+  (parameters
+    '("const-gchar*" "format")
+  )
+)
+
+
+
+;; From gossip-utils.h
+
+(define-function gossip_substring
+  (c-name "gossip_substring")
+  (return-type "gchar*")
+  (parameters
+    '("const-gchar*" "str")
+    '("gint" "start")
+    '("gint" "end")
+  )
+)
+
+(define-function gossip_regex_match
+  (c-name "gossip_regex_match")
+  (return-type "gint")
+  (parameters
+    '("GossipRegExType" "type")
+    '("const-gchar*" "msg")
+    '("GArray*" "start")
+    '("GArray*" "end")
+  )
+)
+
+(define-function gossip_strcasecmp
+  (c-name "gossip_strcasecmp")
+  (return-type "gint")
+  (parameters
+    '("const-gchar*" "s1")
+    '("const-gchar*" "s2")
+  )
+)
+
+(define-function gossip_strncasecmp
+  (c-name "gossip_strncasecmp")
+  (return-type "gint")
+  (parameters
+    '("const-gchar*" "s1")
+    '("const-gchar*" "s2")
+    '("gsize" "n")
+  )
+)
+
+(define-function gossip_xml_validate
+  (c-name "gossip_xml_validate")
+  (return-type "gboolean")
+  (parameters
+    '("xmlDoc*" "doc")
+    '("const-gchar*" "dtd_filename")
+  )
+)
+
+(define-function gossip_xml_node_get_child
+  (c-name "gossip_xml_node_get_child")
+  (return-type "xmlNodePtr")
+  (parameters
+    '("xmlNodePtr" "node")
+    '("const-gchar*" "child_name")
+  )
+)
+
+(define-function gossip_xml_node_get_child_content
+  (c-name "gossip_xml_node_get_child_content")
+  (return-type "xmlChar*")
+  (parameters
+    '("xmlNodePtr" "node")
+    '("const-gchar*" "child_name")
+  )
+)
+
+(define-function gossip_xml_node_find_child_prop_value
+  (c-name "gossip_xml_node_find_child_prop_value")
+  (return-type "xmlNodePtr")
+  (parameters
+    '("xmlNodePtr" "node")
+    '("const-gchar*" "prop_name")
+    '("const-gchar*" "prop_value")
+  )
+)
+
+(define-function gossip_dbus_type_to_g_type
+  (c-name "gossip_dbus_type_to_g_type")
+  (return-type "GType")
+  (parameters
+    '("const-gchar*" "dbus_type_string")
+  )
+)
+
+(define-function gossip_g_type_to_dbus_type
+  (c-name "gossip_g_type_to_dbus_type")
+  (return-type "const-gchar*")
+  (parameters
+    '("GType" "g_type")
+  )
+)
+
+(define-function gossip_g_value_to_string
+  (c-name "gossip_g_value_to_string")
+  (return-type "gchar*")
+  (parameters
+    '("const-GValue*" "value")
+  )
+)
+
+(define-function gossip_string_to_g_value
+  (c-name "gossip_string_to_g_value")
+  (return-type "GValue*")
+  (parameters
+    '("const-gchar*" "str")
+    '("GType" "type")
+  )
+)
+
+(define-function gossip_g_value_equal
+  (c-name "gossip_g_value_equal")
+  (return-type "gboolean")
+  (parameters
+    '("const-GValue*" "value1")
+    '("const-GValue*" "value2")
+  )
+)
+
+(define-function gossip_account_hash
+  (c-name "gossip_account_hash")
+  (return-type "guint")
+  (parameters
+    '("gconstpointer" "key")
+  )
+)
+
+(define-function gossip_account_equal
+  (c-name "gossip_account_equal")
+  (return-type "gboolean")
+  (parameters
+    '("gconstpointer" "a")
+    '("gconstpointer" "b")
+  )
+)
+
+(define-function gossip_mission_control_new
+  (c-name "gossip_mission_control_new")
+  (is-constructor-of "GossipMissionControl")
+  (return-type "MissionControl*")
+)
+
+(define-function gossip_get_channel_id
+  (c-name "gossip_get_channel_id")
+  (return-type "gchar*")
+  (parameters
+    '("McAccount*" "account")
+    '("TpChan*" "tp_chan")
+  )
+)
+
+

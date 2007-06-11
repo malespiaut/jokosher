@@ -1,0 +1,1664 @@
+;; -*- scheme -*-
+; object definitions ...
+(define-object StatusIcon
+  (in-module "Empathy")
+  (parent "GObject")
+  (c-name "EmpathyStatusIcon")
+  (gtype-id "EMPATHY_TYPE_STATUS_ICON")
+)
+
+(define-object Spinner
+  (in-module "Ephy")
+  (parent "GtkWidget")
+  (c-name "EphySpinner")
+  (gtype-id "EPHY_TYPE_SPINNER")
+)
+
+(define-object AccountChooser
+  (in-module "Gossip")
+  (parent "GtkComboBox")
+  (c-name "GossipAccountChooser")
+  (gtype-id "GOSSIP_TYPE_ACCOUNT_CHOOSER")
+)
+
+(define-object CellRendererExpander
+  (in-module "Gossip")
+  (parent "GtkCellRenderer")
+  (c-name "GossipCellRendererExpander")
+  (gtype-id "GOSSIP_TYPE_CELL_RENDERER_EXPANDER")
+)
+
+(define-object CellRendererText
+  (in-module "Gossip")
+  (parent "GtkCellRendererText")
+  (c-name "GossipCellRendererText")
+  (gtype-id "GOSSIP_TYPE_CELL_RENDERER_TEXT")
+)
+
+(define-object Chat
+  (in-module "Gossip")
+  (parent "GObject")
+  (c-name "GossipChat")
+  (gtype-id "GOSSIP_TYPE_CHAT")
+)
+
+(define-object ChatView
+  (in-module "Gossip")
+  (parent "GtkTextView")
+  (c-name "GossipChatView")
+  (gtype-id "GOSSIP_TYPE_CHAT_VIEW")
+)
+
+(define-object ChatWindow
+  (in-module "Gossip")
+  (parent "GObject")
+  (c-name "GossipChatWindow")
+  (gtype-id "GOSSIP_TYPE_CHAT_WINDOW")
+)
+
+(define-object ContactListStore
+  (in-module "Gossip")
+  (parent "GtkTreeStore")
+  (c-name "GossipContactListStore")
+  (gtype-id "GOSSIP_TYPE_CONTACT_LIST_STORE")
+)
+
+(define-object ContactListView
+  (in-module "Gossip")
+  (parent "GtkTreeView")
+  (c-name "GossipContactListView")
+  (gtype-id "GOSSIP_TYPE_CONTACT_LIST_VIEW")
+)
+
+(define-object GroupChat
+  (in-module "Gossip")
+  (parent "GossipChat")
+  (c-name "GossipGroupChat")
+  (gtype-id "GOSSIP_TYPE_GROUP_CHAT")
+)
+
+(define-object PresenceChooser
+  (in-module "Gossip")
+  (parent "GtkToggleButton")
+  (c-name "GossipPresenceChooser")
+  (gtype-id "GOSSIP_TYPE_PRESENCE_CHOOSER")
+)
+
+(define-object PrivateChat
+  (in-module "Gossip")
+  (parent "GossipChat")
+  (c-name "GossipPrivateChat")
+  (gtype-id "GOSSIP_TYPE_PRIVATE_CHAT")
+)
+
+(define-object ThemeManager
+  (in-module "Gossip")
+  (parent "GObject")
+  (c-name "GossipThemeManager")
+  (gtype-id "GOSSIP_TYPE_THEME_MANAGER")
+)
+
+;; Enumerations and flags ...
+
+(define-enum Smiley
+  (in-module "Gossip")
+  (c-name "GossipSmiley")
+  (gtype-id "GOSSIP_TYPE_SMILEY")
+  (values
+    '("normal" "GOSSIP_SMILEY_NORMAL")
+    '("wink" "GOSSIP_SMILEY_WINK")
+    '("bigeye" "GOSSIP_SMILEY_BIGEYE")
+    '("nose" "GOSSIP_SMILEY_NOSE")
+    '("cry" "GOSSIP_SMILEY_CRY")
+    '("sad" "GOSSIP_SMILEY_SAD")
+    '("sceptical" "GOSSIP_SMILEY_SCEPTICAL")
+    '("bigsmile" "GOSSIP_SMILEY_BIGSMILE")
+    '("indifferent" "GOSSIP_SMILEY_INDIFFERENT")
+    '("tounge" "GOSSIP_SMILEY_TOUNGE")
+    '("shocked" "GOSSIP_SMILEY_SHOCKED")
+    '("cool" "GOSSIP_SMILEY_COOL")
+    '("sorry" "GOSSIP_SMILEY_SORRY")
+    '("kiss" "GOSSIP_SMILEY_KISS")
+    '("shutup" "GOSSIP_SMILEY_SHUTUP")
+    '("yawn" "GOSSIP_SMILEY_YAWN")
+    '("confused" "GOSSIP_SMILEY_CONFUSED")
+    '("angel" "GOSSIP_SMILEY_ANGEL")
+    '("oooh" "GOSSIP_SMILEY_OOOH")
+    '("lookaway" "GOSSIP_SMILEY_LOOKAWAY")
+    '("blush" "GOSSIP_SMILEY_BLUSH")
+    '("coolbigsmile" "GOSSIP_SMILEY_COOLBIGSMILE")
+    '("angry" "GOSSIP_SMILEY_ANGRY")
+    '("boss" "GOSSIP_SMILEY_BOSS")
+    '("monkey" "GOSSIP_SMILEY_MONKEY")
+    '("silly" "GOSSIP_SMILEY_SILLY")
+    '("sick" "GOSSIP_SMILEY_SICK")
+    '("count" "GOSSIP_SMILEY_COUNT")
+  )
+)
+
+(define-enum ContactListStoreSort
+  (in-module "Gossip")
+  (c-name "GossipContactListStoreSort")
+  (gtype-id "GOSSIP_TYPE_CONTACT_LIST_STORE_SORT")
+  (values
+    '("state" "GOSSIP_CONTACT_LIST_STORE_SORT_STATE")
+    '("name" "GOSSIP_CONTACT_LIST_STORE_SORT_NAME")
+  )
+)
+
+(define-enum ContactListStoreCol
+  (in-module "Gossip")
+  (c-name "GossipContactListStoreCol")
+  (gtype-id "GOSSIP_TYPE_CONTACT_LIST_STORE_COL")
+  (values
+    '("icon-status" "COL_ICON_STATUS")
+    '("pixbuf-avatar" "COL_PIXBUF_AVATAR")
+    '("pixbuf-avatar-visible" "COL_PIXBUF_AVATAR_VISIBLE")
+    '("name" "COL_NAME")
+    '("status" "COL_STATUS")
+    '("status-visible" "COL_STATUS_VISIBLE")
+    '("contact" "COL_CONTACT")
+    '("is-group" "COL_IS_GROUP")
+    '("is-active" "COL_IS_ACTIVE")
+    '("is-online" "COL_IS_ONLINE")
+    '("is-separator" "COL_IS_SEPARATOR")
+    '("count" "COL_COUNT")
+  )
+)
+
+
+;; From empathy-contact-dialogs.h
+
+(define-function empathy_subscription_dialog_show
+  (c-name "empathy_subscription_dialog_show")
+  (return-type "none")
+  (parameters
+    '("GossipContact*" "contact")
+    '("GtkWindow*" "parent")
+  )
+)
+
+(define-function empathy_contact_information_dialog_show
+  (c-name "empathy_contact_information_dialog_show")
+  (return-type "none")
+  (parameters
+    '("GossipContact*" "contact")
+    '("GtkWindow*" "parent")
+    '("gboolean" "edit")
+  )
+)
+
+(define-function empathy_new_contact_dialog_show
+  (c-name "empathy_new_contact_dialog_show")
+  (return-type "none")
+  (parameters
+    '("GtkWindow*" "parent")
+  )
+)
+
+
+
+;; From empathy-contact-widget.h
+
+(define-function empathy_contact_widget_new
+  (c-name "empathy_contact_widget_new")
+  (is-constructor-of "EmpathyContactWidget")
+  (return-type "GtkWidget*")
+  (parameters
+    '("GossipContact*" "contact")
+    '("gboolean" "editable")
+  )
+)
+
+(define-function empathy_contact_widget_get_contact
+  (c-name "empathy_contact_widget_get_contact")
+  (return-type "GossipContact*")
+  (parameters
+    '("GtkWidget*" "widget")
+  )
+)
+
+
+
+;; From empathy-images.h
+
+
+
+;; From empathy-main-window.h
+
+(define-function empathy_main_window_show
+  (c-name "empathy_main_window_show")
+  (return-type "GtkWidget*")
+)
+
+
+
+;; From empathy-status-icon.h
+
+(define-function empathy_status_icon_get_type
+  (c-name "empathy_status_icon_get_type")
+  (return-type "GType")
+)
+
+(define-function empathy_status_icon_new
+  (c-name "empathy_status_icon_new")
+  (is-constructor-of "EmpathyStatusIcon")
+  (return-type "EmpathyStatusIcon*")
+  (parameters
+    '("GtkWindow*" "window")
+  )
+)
+
+
+
+;; From ephy-spinner.h
+
+(define-function ephy_spinner_get_type
+  (c-name "ephy_spinner_get_type")
+  (return-type "GType")
+)
+
+(define-function ephy_spinner_new
+  (c-name "ephy_spinner_new")
+  (is-constructor-of "EphySpinner")
+  (return-type "GtkWidget*")
+)
+
+(define-method start
+  (of-object "EphySpinner")
+  (c-name "ephy_spinner_start")
+  (return-type "none")
+)
+
+(define-method stop
+  (of-object "EphySpinner")
+  (c-name "ephy_spinner_stop")
+  (return-type "none")
+)
+
+(define-method set_size
+  (of-object "EphySpinner")
+  (c-name "ephy_spinner_set_size")
+  (return-type "none")
+  (parameters
+    '("GtkIconSize" "size")
+  )
+)
+
+
+
+;; From gossip-about-dialog.h
+
+(define-function gossip_about_dialog_new
+  (c-name "gossip_about_dialog_new")
+  (return-type "none")
+  (parameters
+    '("GtkWindow*" "parent")
+  )
+)
+
+
+
+;; From gossip-account-chooser.h
+
+(define-function gossip_account_chooser_get_type
+  (c-name "gossip_account_chooser_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_account_chooser_new
+  (c-name "gossip_account_chooser_new")
+  (is-constructor-of "GossipAccountChooser")
+  (return-type "GtkWidget*")
+)
+
+(define-method get_account
+  (of-object "GossipAccountChooser")
+  (c-name "gossip_account_chooser_get_account")
+  (return-type "McAccount*")
+)
+
+(define-method set_account
+  (of-object "GossipAccountChooser")
+  (c-name "gossip_account_chooser_set_account")
+  (return-type "gboolean")
+  (parameters
+    '("McAccount*" "account")
+  )
+)
+
+(define-method get_can_select_all
+  (of-object "GossipAccountChooser")
+  (c-name "gossip_account_chooser_get_can_select_all")
+  (return-type "gboolean")
+)
+
+(define-method set_can_select_all
+  (of-object "GossipAccountChooser")
+  (c-name "gossip_account_chooser_set_can_select_all")
+  (return-type "none")
+  (parameters
+    '("gboolean" "can_select_all")
+  )
+)
+
+(define-method get_has_all_option
+  (of-object "GossipAccountChooser")
+  (c-name "gossip_account_chooser_get_has_all_option")
+  (return-type "gboolean")
+)
+
+(define-method set_has_all_option
+  (of-object "GossipAccountChooser")
+  (c-name "gossip_account_chooser_set_has_all_option")
+  (return-type "none")
+  (parameters
+    '("gboolean" "has_all_option")
+  )
+)
+
+
+
+;; From gossip-account-widget-generic.h
+
+(define-function gossip_account_widget_generic_new
+  (c-name "gossip_account_widget_generic_new")
+  (is-constructor-of "GossipAccountWidgetGeneric")
+  (return-type "GtkWidget*")
+  (parameters
+    '("McAccount*" "account")
+    '("GtkWidget*" "label_name")
+  )
+)
+
+
+
+;; From gossip-account-widget-jabber.h
+
+(define-function gossip_account_widget_jabber_new
+  (c-name "gossip_account_widget_jabber_new")
+  (is-constructor-of "GossipAccountWidgetJabber")
+  (return-type "GtkWidget*")
+  (parameters
+    '("McAccount*" "account")
+  )
+)
+
+
+
+;; From gossip-accounts-dialog.h
+
+(define-function gossip_accounts_dialog_show
+  (c-name "gossip_accounts_dialog_show")
+  (return-type "GtkWidget*")
+  (parameters
+    '("GtkWindow*" "parent")
+  )
+)
+
+
+
+;; From gossip-cell-renderer-expander.h
+
+(define-function gossip_cell_renderer_expander_get_type
+  (c-name "gossip_cell_renderer_expander_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_cell_renderer_expander_new
+  (c-name "gossip_cell_renderer_expander_new")
+  (is-constructor-of "GossipCellRendererExpander")
+  (return-type "GtkCellRenderer*")
+)
+
+
+
+;; From gossip-cell-renderer-text.h
+
+(define-function gossip_cell_renderer_text_get_type
+  (c-name "gossip_cell_renderer_text_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_cell_renderer_text_new
+  (c-name "gossip_cell_renderer_text_new")
+  (is-constructor-of "GossipCellRendererText")
+  (return-type "GtkCellRenderer*")
+)
+
+
+
+;; From gossip-chat-view.h
+
+(define-function gossip_chat_view_get_type
+  (c-name "gossip_chat_view_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_chat_view_new
+  (c-name "gossip_chat_view_new")
+  (is-constructor-of "GossipChatView")
+  (return-type "GossipChatView*")
+)
+
+(define-method append_message
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_append_message")
+  (return-type "none")
+  (parameters
+    '("GossipMessage*" "msg")
+  )
+)
+
+(define-method append_event
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_append_event")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "str")
+  )
+)
+
+(define-method append_button
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_append_button")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "message")
+    '("GtkWidget*" "button1")
+    '("GtkWidget*" "button2")
+  )
+)
+
+(define-method set_margin
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_set_margin")
+  (return-type "none")
+  (parameters
+    '("gint" "margin")
+  )
+)
+
+(define-method scroll
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_scroll")
+  (return-type "none")
+  (parameters
+    '("gboolean" "allow_scrolling")
+  )
+)
+
+(define-method scroll_down
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_scroll_down")
+  (return-type "none")
+)
+
+(define-method get_selection_bounds
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_get_selection_bounds")
+  (return-type "gboolean")
+  (parameters
+    '("GtkTextIter*" "start")
+    '("GtkTextIter*" "end")
+  )
+)
+
+(define-method clear
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_clear")
+  (return-type "none")
+)
+
+(define-method find_previous
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_find_previous")
+  (return-type "gboolean")
+  (parameters
+    '("const-gchar*" "search_criteria")
+    '("gboolean" "new_search")
+  )
+)
+
+(define-method find_next
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_find_next")
+  (return-type "gboolean")
+  (parameters
+    '("const-gchar*" "search_criteria")
+    '("gboolean" "new_search")
+  )
+)
+
+(define-method find_abilities
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_find_abilities")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "search_criteria")
+    '("gboolean*" "can_do_previous")
+    '("gboolean*" "can_do_next")
+  )
+)
+
+(define-method highlight
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_highlight")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "text")
+  )
+)
+
+(define-method copy_clipboard
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_copy_clipboard")
+  (return-type "none")
+)
+
+(define-method get_irc_style
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_get_irc_style")
+  (return-type "gboolean")
+)
+
+(define-method set_irc_style
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_set_irc_style")
+  (return-type "none")
+  (parameters
+    '("gboolean" "irc_style")
+  )
+)
+
+(define-method set_margin
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_set_margin")
+  (return-type "none")
+  (parameters
+    '("gint" "margin")
+  )
+)
+
+(define-function gossip_chat_view_get_smiley_image
+  (c-name "gossip_chat_view_get_smiley_image")
+  (return-type "GdkPixbuf*")
+  (parameters
+    '("GossipSmiley" "smiley")
+  )
+)
+
+(define-function gossip_chat_view_get_smiley_text
+  (c-name "gossip_chat_view_get_smiley_text")
+  (return-type "const-gchar*")
+  (parameters
+    '("GossipSmiley" "smiley")
+  )
+)
+
+(define-function gossip_chat_view_get_smiley_menu
+  (c-name "gossip_chat_view_get_smiley_menu")
+  (return-type "GtkWidget*")
+  (parameters
+    '("GCallback" "callback")
+    '("gpointer" "user_data")
+    '("GtkTooltips*" "tooltips")
+  )
+)
+
+(define-method set_is_group_chat
+  (of-object "GossipChatView")
+  (c-name "gossip_chat_view_set_is_group_chat")
+  (return-type "none")
+  (parameters
+    '("gboolean" "is_group_chat")
+  )
+)
+
+
+
+;; From gossip-chat-window.h
+
+(define-function gossip_chat_window_get_type
+  (c-name "gossip_chat_window_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_chat_window_get_default
+  (c-name "gossip_chat_window_get_default")
+  (return-type "GossipChatWindow*")
+)
+
+(define-function gossip_chat_window_new
+  (c-name "gossip_chat_window_new")
+  (is-constructor-of "GossipChatWindow")
+  (return-type "GossipChatWindow*")
+)
+
+(define-method get_dialog
+  (of-object "GossipChatWindow")
+  (c-name "gossip_chat_window_get_dialog")
+  (return-type "GtkWidget*")
+)
+
+(define-method add_chat
+  (of-object "GossipChatWindow")
+  (c-name "gossip_chat_window_add_chat")
+  (return-type "none")
+  (parameters
+    '("GossipChat*" "chat")
+  )
+)
+
+(define-method remove_chat
+  (of-object "GossipChatWindow")
+  (c-name "gossip_chat_window_remove_chat")
+  (return-type "none")
+  (parameters
+    '("GossipChat*" "chat")
+  )
+)
+
+(define-method move_chat
+  (of-object "GossipChatWindow")
+  (c-name "gossip_chat_window_move_chat")
+  (return-type "none")
+  (parameters
+    '("GossipChatWindow*" "new_window")
+    '("GossipChat*" "chat")
+  )
+)
+
+(define-method switch_to_chat
+  (of-object "GossipChatWindow")
+  (c-name "gossip_chat_window_switch_to_chat")
+  (return-type "none")
+  (parameters
+    '("GossipChat*" "chat")
+  )
+)
+
+(define-method has_focus
+  (of-object "GossipChatWindow")
+  (c-name "gossip_chat_window_has_focus")
+  (return-type "gboolean")
+)
+
+(define-function gossip_chat_window_find_chat
+  (c-name "gossip_chat_window_find_chat")
+  (return-type "GossipChat*")
+  (parameters
+    '("McAccount*" "account")
+    '("const-gchar*" "id")
+  )
+)
+
+
+
+;; From gossip-chat.h
+
+(define-function gossip_chat_get_type
+  (c-name "gossip_chat_get_type")
+  (return-type "GType")
+)
+
+(define-method get_view
+  (of-object "GossipChat")
+  (c-name "gossip_chat_get_view")
+  (return-type "GossipChatView*")
+)
+
+(define-method get_window
+  (of-object "GossipChat")
+  (c-name "gossip_chat_get_window")
+  (return-type "GossipChatWindow*")
+)
+
+(define-method set_window
+  (of-object "GossipChat")
+  (c-name "gossip_chat_set_window")
+  (return-type "none")
+  (parameters
+    '("GossipChatWindow*" "window")
+  )
+)
+
+(define-method present
+  (of-object "GossipChat")
+  (c-name "gossip_chat_present")
+  (return-type "none")
+)
+
+(define-method clear
+  (of-object "GossipChat")
+  (c-name "gossip_chat_clear")
+  (return-type "none")
+)
+
+(define-method scroll_down
+  (of-object "GossipChat")
+  (c-name "gossip_chat_scroll_down")
+  (return-type "none")
+)
+
+(define-method cut
+  (of-object "GossipChat")
+  (c-name "gossip_chat_cut")
+  (return-type "none")
+)
+
+(define-method copy
+  (of-object "GossipChat")
+  (c-name "gossip_chat_copy")
+  (return-type "none")
+)
+
+(define-method paste
+  (of-object "GossipChat")
+  (c-name "gossip_chat_paste")
+  (return-type "none")
+)
+
+(define-method get_name
+  (of-object "GossipChat")
+  (c-name "gossip_chat_get_name")
+  (return-type "const-gchar*")
+)
+
+(define-method get_tooltip
+  (of-object "GossipChat")
+  (c-name "gossip_chat_get_tooltip")
+  (return-type "gchar*")
+)
+
+(define-method get_status_icon_name
+  (of-object "GossipChat")
+  (c-name "gossip_chat_get_status_icon_name")
+  (return-type "const-gchar*")
+)
+
+(define-method get_widget
+  (of-object "GossipChat")
+  (c-name "gossip_chat_get_widget")
+  (return-type "GtkWidget*")
+)
+
+(define-method is_group_chat
+  (of-object "GossipChat")
+  (c-name "gossip_chat_is_group_chat")
+  (return-type "gboolean")
+)
+
+(define-method is_connected
+  (of-object "GossipChat")
+  (c-name "gossip_chat_is_connected")
+  (return-type "gboolean")
+)
+
+(define-method save_geometry
+  (of-object "GossipChat")
+  (c-name "gossip_chat_save_geometry")
+  (return-type "none")
+  (parameters
+    '("gint" "x")
+    '("gint" "y")
+    '("gint" "w")
+    '("gint" "h")
+  )
+)
+
+(define-method load_geometry
+  (of-object "GossipChat")
+  (c-name "gossip_chat_load_geometry")
+  (return-type "none")
+  (parameters
+    '("gint*" "x")
+    '("gint*" "y")
+    '("gint*" "w")
+    '("gint*" "h")
+  )
+)
+
+(define-method set_tp_chat
+  (of-object "GossipChat")
+  (c-name "gossip_chat_set_tp_chat")
+  (return-type "none")
+  (parameters
+    '("EmpathyTpChat*" "tp_chat")
+  )
+)
+
+(define-method get_id
+  (of-object "GossipChat")
+  (c-name "gossip_chat_get_id")
+  (return-type "const-gchar*")
+)
+
+(define-function gossip_chat_get_is_command
+  (c-name "gossip_chat_get_is_command")
+  (return-type "gboolean")
+  (parameters
+    '("const-gchar*" "str")
+  )
+)
+
+(define-method correct_word
+  (of-object "GossipChat")
+  (c-name "gossip_chat_correct_word")
+  (return-type "none")
+  (parameters
+    '("GtkTextIter" "start")
+    '("GtkTextIter" "end")
+    '("const-gchar*" "new_word")
+  )
+)
+
+(define-method should_play_sound
+  (of-object "GossipChat")
+  (c-name "gossip_chat_should_play_sound")
+  (return-type "gboolean")
+)
+
+(define-function gossip_chat_should_highlight_nick
+  (c-name "gossip_chat_should_highlight_nick")
+  (return-type "gboolean")
+  (parameters
+    '("GossipMessage*" "message")
+  )
+)
+
+
+
+;; From gossip-chatrooms-window.h
+
+(define-function gossip_chatrooms_window_show
+  (c-name "gossip_chatrooms_window_show")
+  (return-type "none")
+  (parameters
+    '("GtkWindow*" "parent")
+  )
+)
+
+
+
+;; From gossip-contact-groups.h
+
+(define-function gossip_contact_groups_get_all
+  (c-name "gossip_contact_groups_get_all")
+  (return-type "none")
+)
+
+(define-function gossip_contact_group_get_expanded
+  (c-name "gossip_contact_group_get_expanded")
+  (return-type "gboolean")
+  (parameters
+    '("const-gchar*" "group")
+  )
+)
+
+(define-function gossip_contact_group_set_expanded
+  (c-name "gossip_contact_group_set_expanded")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "group")
+    '("gboolean" "expanded")
+  )
+)
+
+
+
+;; From gossip-contact-list-store.h
+
+(define-function gossip_contact_list_store_sort_get_type
+  (c-name "gossip_contact_list_store_sort_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_contact_list_store_get_type
+  (c-name "gossip_contact_list_store_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_contact_list_store_new
+  (c-name "gossip_contact_list_store_new")
+  (is-constructor-of "GossipContactListStore")
+  (return-type "GossipContactListStore*")
+  (parameters
+    '("EmpathyContactList*" "list_iface")
+  )
+)
+
+(define-method get_list_iface
+  (of-object "GossipContactListStore")
+  (c-name "gossip_contact_list_store_get_list_iface")
+  (return-type "EmpathyContactList*")
+)
+
+(define-method get_show_offline
+  (of-object "GossipContactListStore")
+  (c-name "gossip_contact_list_store_get_show_offline")
+  (return-type "gboolean")
+)
+
+(define-method set_show_offline
+  (of-object "GossipContactListStore")
+  (c-name "gossip_contact_list_store_set_show_offline")
+  (return-type "none")
+  (parameters
+    '("gboolean" "show_offline")
+  )
+)
+
+(define-method get_show_avatars
+  (of-object "GossipContactListStore")
+  (c-name "gossip_contact_list_store_get_show_avatars")
+  (return-type "gboolean")
+)
+
+(define-method set_show_avatars
+  (of-object "GossipContactListStore")
+  (c-name "gossip_contact_list_store_set_show_avatars")
+  (return-type "none")
+  (parameters
+    '("gboolean" "show_avatars")
+  )
+)
+
+(define-method get_is_compact
+  (of-object "GossipContactListStore")
+  (c-name "gossip_contact_list_store_get_is_compact")
+  (return-type "gboolean")
+)
+
+(define-method set_is_compact
+  (of-object "GossipContactListStore")
+  (c-name "gossip_contact_list_store_set_is_compact")
+  (return-type "none")
+  (parameters
+    '("gboolean" "is_compact")
+  )
+)
+
+(define-method get_sort_criterium
+  (of-object "GossipContactListStore")
+  (c-name "gossip_contact_list_store_get_sort_criterium")
+  (return-type "GossipContactListStoreSort")
+)
+
+(define-method set_sort_criterium
+  (of-object "GossipContactListStore")
+  (c-name "gossip_contact_list_store_set_sort_criterium")
+  (return-type "none")
+  (parameters
+    '("GossipContactListStoreSort" "sort_criterium")
+  )
+)
+
+(define-function gossip_contact_list_store_row_separator_func
+  (c-name "gossip_contact_list_store_row_separator_func")
+  (return-type "gboolean")
+  (parameters
+    '("GtkTreeModel*" "model")
+    '("GtkTreeIter*" "iter")
+    '("gpointer" "data")
+  )
+)
+
+(define-function gossip_contact_list_store_get_parent_group
+  (c-name "gossip_contact_list_store_get_parent_group")
+  (return-type "gchar*")
+  (parameters
+    '("GtkTreeModel*" "model")
+    '("GtkTreePath*" "path")
+    '("gboolean*" "path_is_group")
+  )
+)
+
+(define-function gossip_contact_list_store_search_equal_func
+  (c-name "gossip_contact_list_store_search_equal_func")
+  (return-type "gboolean")
+  (parameters
+    '("GtkTreeModel*" "model")
+    '("gint" "column")
+    '("const-gchar*" "key")
+    '("GtkTreeIter*" "iter")
+    '("gpointer" "search_data")
+  )
+)
+
+(define-method set_contact_groups_func
+  (of-object "GossipContactListStore")
+  (c-name "gossip_contact_list_store_set_contact_groups_func")
+  (return-type "none")
+  (parameters
+    '("GossipContactGroupsFunc" "func")
+    '("gpointer" "user_data")
+  )
+)
+
+(define-method update_contact_groups
+  (of-object "GossipContactListStore")
+  (c-name "gossip_contact_list_store_update_contact_groups")
+  (return-type "none")
+  (parameters
+    '("GossipContact*" "contact")
+  )
+)
+
+
+
+;; From gossip-contact-list-view.h
+
+(define-function gossip_contact_list_view_get_type
+  (c-name "gossip_contact_list_view_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_contact_list_view_new
+  (c-name "gossip_contact_list_view_new")
+  (is-constructor-of "GossipContactListView")
+  (return-type "GossipContactListView*")
+  (parameters
+    '("GossipContactListStore*" "store")
+  )
+)
+
+(define-method get_selected
+  (of-object "GossipContactListView")
+  (c-name "gossip_contact_list_view_get_selected")
+  (return-type "GossipContact*")
+)
+
+(define-method get_selected_group
+  (of-object "GossipContactListView")
+  (c-name "gossip_contact_list_view_get_selected_group")
+  (return-type "gchar*")
+)
+
+(define-method get_contact_menu
+  (of-object "GossipContactListView")
+  (c-name "gossip_contact_list_view_get_contact_menu")
+  (return-type "GtkWidget*")
+  (parameters
+    '("GossipContact*" "contact")
+  )
+)
+
+(define-method get_group_menu
+  (of-object "GossipContactListView")
+  (c-name "gossip_contact_list_view_get_group_menu")
+  (return-type "GtkWidget*")
+)
+
+(define-method set_filter
+  (of-object "GossipContactListView")
+  (c-name "gossip_contact_list_view_set_filter")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "filter")
+  )
+)
+
+(define-method set_drag_received_func
+  (of-object "GossipContactListView")
+  (c-name "gossip_contact_list_view_set_drag_received_func")
+  (return-type "none")
+  (parameters
+    '("GossipContactListViewDragReceivedFunc" "func")
+    '("gpointer" "user_data")
+  )
+)
+
+
+
+;; From gossip-geometry.h
+
+(define-function gossip_geometry_save
+  (c-name "gossip_geometry_save")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "name")
+    '("gint" "x")
+    '("gint" "y")
+    '("gint" "w")
+    '("gint" "h")
+  )
+)
+
+(define-function gossip_geometry_load
+  (c-name "gossip_geometry_load")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "name")
+    '("gint*" "x")
+    '("gint*" "y")
+    '("gint*" "w")
+    '("gint*" "h")
+  )
+)
+
+
+
+;; From gossip-group-chat.h
+
+(define-function gossip_group_chat_get_type
+  (c-name "gossip_group_chat_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_group_chat_new
+  (c-name "gossip_group_chat_new")
+  (is-constructor-of "GossipGroupChat")
+  (return-type "GossipGroupChat*")
+  (parameters
+    '("McAccount*" "account")
+    '("TpChan*" "tp_chan")
+  )
+)
+
+(define-method get_show_contacts
+  (of-object "GossipGroupChat")
+  (c-name "gossip_group_chat_get_show_contacts")
+  (return-type "gboolean")
+)
+
+(define-method set_show_contacts
+  (of-object "GossipGroupChat")
+  (c-name "gossip_group_chat_set_show_contacts")
+  (return-type "none")
+  (parameters
+    '("gboolean" "show")
+  )
+)
+
+(define-method set_topic
+  (of-object "GossipGroupChat")
+  (c-name "gossip_group_chat_set_topic")
+  (return-type "none")
+)
+
+
+
+;; From gossip-new-chatroom-dialog.h
+
+(define-function gossip_new_chatroom_dialog_show
+  (c-name "gossip_new_chatroom_dialog_show")
+  (return-type "none")
+  (parameters
+    '("GtkWindow*" "parent")
+  )
+)
+
+
+
+;; From gossip-preferences.h
+
+(define-function gossip_preferences_show
+  (c-name "gossip_preferences_show")
+  (return-type "GtkWidget*")
+  (parameters
+    '("GtkWindow*" "parent")
+  )
+)
+
+
+
+;; From gossip-presence-chooser.h
+
+(define-function gossip_presence_chooser_get_type
+  (c-name "gossip_presence_chooser_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_presence_chooser_new
+  (c-name "gossip_presence_chooser_new")
+  (is-constructor-of "GossipPresenceChooser")
+  (return-type "GtkWidget*")
+)
+
+(define-function gossip_presence_chooser_create_menu
+  (c-name "gossip_presence_chooser_create_menu")
+  (return-type "GtkWidget*")
+)
+
+(define-method flash_start
+  (of-object "GossipPresenceChooser")
+  (c-name "gossip_presence_chooser_flash_start")
+  (return-type "none")
+  (parameters
+    '("McPresence" "state_1")
+    '("McPresence" "state_2")
+  )
+)
+
+(define-method flash_stop
+  (of-object "GossipPresenceChooser")
+  (c-name "gossip_presence_chooser_flash_stop")
+  (return-type "none")
+  (parameters
+    '("McPresence" "state")
+  )
+)
+
+(define-method is_flashing
+  (of-object "GossipPresenceChooser")
+  (c-name "gossip_presence_chooser_is_flashing")
+  (return-type "gboolean")
+)
+
+
+
+;; From gossip-private-chat.h
+
+(define-function gossip_private_chat_get_type
+  (c-name "gossip_private_chat_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_private_chat_new
+  (c-name "gossip_private_chat_new")
+  (is-constructor-of "GossipPrivateChat")
+  (return-type "GossipPrivateChat*")
+  (parameters
+    '("McAccount*" "account")
+    '("TpChan*" "tp_chan")
+  )
+)
+
+(define-function gossip_private_chat_new_with_contact
+  (c-name "gossip_private_chat_new_with_contact")
+  (return-type "GossipPrivateChat*")
+  (parameters
+    '("GossipContact*" "contact")
+  )
+)
+
+(define-method get_contact
+  (of-object "GossipPrivateChat")
+  (c-name "gossip_private_chat_get_contact")
+  (return-type "GossipContact*")
+)
+
+
+
+;; From gossip-profile-chooser.h
+
+(define-function gossip_profile_chooser_new
+  (c-name "gossip_profile_chooser_new")
+  (is-constructor-of "GossipProfileChooser")
+  (return-type "GtkWidget*")
+)
+
+(define-function gossip_profile_chooser_get_selected
+  (c-name "gossip_profile_chooser_get_selected")
+  (return-type "McProfile*")
+  (parameters
+    '("GtkWidget*" "widget")
+  )
+)
+
+
+
+;; From gossip-spell.h
+
+(define-function gossip_spell_supported
+  (c-name "gossip_spell_supported")
+  (return-type "gboolean")
+)
+
+(define-function gossip_spell_get_language_name
+  (c-name "gossip_spell_get_language_name")
+  (return-type "const-gchar*")
+  (parameters
+    '("const-gchar*" "code")
+  )
+)
+
+(define-function gossip_spell_get_language_codes
+  (c-name "gossip_spell_get_language_codes")
+  (return-type "GList*")
+)
+
+(define-function gossip_spell_free_language_codes
+  (c-name "gossip_spell_free_language_codes")
+  (return-type "none")
+  (parameters
+    '("GList*" "codes")
+  )
+)
+
+(define-function gossip_spell_check
+  (c-name "gossip_spell_check")
+  (return-type "gboolean")
+  (parameters
+    '("const-gchar*" "word")
+  )
+)
+
+(define-function gossip_spell_get_suggestions
+  (c-name "gossip_spell_get_suggestions")
+  (return-type "GList*")
+  (parameters
+    '("const-gchar*" "word")
+  )
+)
+
+(define-function gossip_spell_free_suggestions
+  (c-name "gossip_spell_free_suggestions")
+  (return-type "none")
+  (parameters
+    '("GList*" "suggestions")
+  )
+)
+
+
+
+;; From gossip-status-presets.h
+
+(define-function gossip_status_presets_get_all
+  (c-name "gossip_status_presets_get_all")
+  (return-type "none")
+)
+
+(define-function gossip_status_presets_get
+  (c-name "gossip_status_presets_get")
+  (return-type "GList*")
+  (parameters
+    '("McPresence" "state")
+    '("gint" "max_number")
+  )
+)
+
+(define-function gossip_status_presets_set_last
+  (c-name "gossip_status_presets_set_last")
+  (return-type "none")
+  (parameters
+    '("McPresence" "state")
+    '("const-gchar*" "status")
+  )
+)
+
+(define-function gossip_status_presets_reset
+  (c-name "gossip_status_presets_reset")
+  (return-type "none")
+)
+
+(define-function gossip_status_presets_get_default_state
+  (c-name "gossip_status_presets_get_default_state")
+  (return-type "McPresence")
+)
+
+(define-function gossip_status_presets_get_default_status
+  (c-name "gossip_status_presets_get_default_status")
+  (return-type "const-gchar*")
+)
+
+(define-function gossip_status_presets_set_default
+  (c-name "gossip_status_presets_set_default")
+  (return-type "none")
+  (parameters
+    '("McPresence" "state")
+    '("const-gchar*" "status")
+  )
+)
+
+(define-function gossip_status_presets_clear_default
+  (c-name "gossip_status_presets_clear_default")
+  (return-type "none")
+)
+
+
+
+;; From gossip-theme-manager.h
+
+(define-function gossip_theme_manager_get_type
+  (c-name "gossip_theme_manager_get_type")
+  (return-type "GType")
+)
+
+(define-function gossip_theme_manager_get
+  (c-name "gossip_theme_manager_get")
+  (return-type "GossipThemeManager*")
+)
+
+(define-function gossip_theme_manager_get_themes
+  (c-name "gossip_theme_manager_get_themes")
+  (return-type "const-gchar**")
+)
+
+(define-method apply
+  (of-object "GossipThemeManager")
+  (c-name "gossip_theme_manager_apply")
+  (return-type "none")
+  (parameters
+    '("GossipChatView*" "view")
+    '("const-gchar*" "theme")
+  )
+)
+
+(define-method apply_saved
+  (of-object "GossipThemeManager")
+  (c-name "gossip_theme_manager_apply_saved")
+  (return-type "none")
+  (parameters
+    '("GossipChatView*" "view")
+  )
+)
+
+(define-method update_show_avatars
+  (of-object "GossipThemeManager")
+  (c-name "gossip_theme_manager_update_show_avatars")
+  (return-type "none")
+  (parameters
+    '("GossipChatView*" "view")
+    '("gboolean" "show")
+  )
+)
+
+
+
+;; From gossip-ui-utils.h
+
+(define-function gossip_glade_get_file_simple
+  (c-name "gossip_glade_get_file_simple")
+  (return-type "none")
+  (parameters
+    '("const-gchar*" "filename")
+    '("const-gchar*" "root")
+    '("const-gchar*" "domain")
+    '("const-gchar*" "first_required_widget")
+  )
+  (varargs #t)
+)
+
+(define-function gossip_glade_get_file
+  (c-name "gossip_glade_get_file")
+  (return-type "GladeXML*")
+  (parameters
+    '("const-gchar*" "filename")
+    '("const-gchar*" "root")
+    '("const-gchar*" "domain")
+    '("const-gchar*" "first_required_widget")
+  )
+  (varargs #t)
+)
+
+(define-function gossip_glade_connect
+  (c-name "gossip_glade_connect")
+  (return-type "none")
+  (parameters
+    '("GladeXML*" "gui")
+    '("gpointer" "user_data")
+    '("gchar*" "first_widget")
+  )
+  (varargs #t)
+)
+
+(define-function gossip_glade_setup_size_group
+  (c-name "gossip_glade_setup_size_group")
+  (return-type "none")
+  (parameters
+    '("GladeXML*" "gui")
+    '("GtkSizeGroupMode" "mode")
+    '("gchar*" "first_widget")
+  )
+  (varargs #t)
+)
+
+(define-function gossip_pixbuf_from_icon_name
+  (c-name "gossip_pixbuf_from_icon_name")
+  (return-type "GdkPixbuf*")
+  (parameters
+    '("const-gchar*" "icon_name")
+    '("GtkIconSize" "icon_size")
+  )
+)
+
+(define-function gossip_pixbuf_from_smiley
+  (c-name "gossip_pixbuf_from_smiley")
+  (return-type "GdkPixbuf*")
+  (parameters
+    '("GossipSmiley" "type")
+    '("GtkIconSize" "icon_size")
+  )
+)
+
+(define-function gossip_icon_name_from_account
+  (c-name "gossip_icon_name_from_account")
+  (return-type "const-gchar*")
+  (parameters
+    '("McAccount*" "account")
+  )
+)
+
+(define-function gossip_icon_name_for_presence_state
+  (c-name "gossip_icon_name_for_presence_state")
+  (return-type "const-gchar*")
+  (parameters
+    '("McPresence" "state")
+  )
+)
+
+(define-function gossip_icon_name_for_presence
+  (c-name "gossip_icon_name_for_presence")
+  (return-type "const-gchar*")
+  (parameters
+    '("GossipPresence*" "presence")
+  )
+)
+
+(define-function gossip_icon_name_for_contact
+  (c-name "gossip_icon_name_for_contact")
+  (return-type "const-gchar*")
+  (parameters
+    '("GossipContact*" "contact")
+  )
+)
+
+(define-function gossip_pixbuf_from_avatar_scaled
+  (c-name "gossip_pixbuf_from_avatar_scaled")
+  (return-type "GdkPixbuf*")
+  (parameters
+    '("GossipAvatar*" "avatar")
+    '("gint" "width")
+    '("gint" "height")
+  )
+)
+
+(define-function gossip_pixbuf_avatar_from_contact
+  (c-name "gossip_pixbuf_avatar_from_contact")
+  (return-type "GdkPixbuf*")
+  (parameters
+    '("GossipContact*" "contact")
+  )
+)
+
+(define-function gossip_pixbuf_avatar_from_contact_scaled
+  (c-name "gossip_pixbuf_avatar_from_contact_scaled")
+  (return-type "GdkPixbuf*")
+  (parameters
+    '("GossipContact*" "contact")
+    '("gint" "width")
+    '("gint" "height")
+  )
+)
+
+(define-function gossip_text_iter_forward_search
+  (c-name "gossip_text_iter_forward_search")
+  (return-type "gboolean")
+  (parameters
+    '("const-GtkTextIter*" "iter")
+    '("const-gchar*" "str")
+    '("GtkTextIter*" "match_start")
+    '("GtkTextIter*" "match_end")
+    '("const-GtkTextIter*" "limit")
+  )
+)
+
+(define-function gossip_text_iter_backward_search
+  (c-name "gossip_text_iter_backward_search")
+  (return-type "gboolean")
+  (parameters
+    '("const-GtkTextIter*" "iter")
+    '("const-gchar*" "str")
+    '("GtkTextIter*" "match_start")
+    '("GtkTextIter*" "match_end")
+    '("const-GtkTextIter*" "limit")
+  )
+)
+
+(define-function gossip_window_get_is_visible
+  (c-name "gossip_window_get_is_visible")
+  (return-type "gboolean")
+  (parameters
+    '("GtkWindow*" "window")
+  )
+)
+
+(define-function gossip_window_present
+  (c-name "gossip_window_present")
+  (return-type "none")
+  (parameters
+    '("GtkWindow*" "window")
+    '("gboolean" "steal_focus")
+  )
+)
+
+(define-function gossip_get_toplevel_window
+  (c-name "gossip_get_toplevel_window")
+  (return-type "GtkWindow*")
+  (parameters
+    '("GtkWidget*" "widget")
+  )
+)
+
+(define-function gossip_url_show
+  (c-name "gossip_url_show")
+  (return-type "none")
+  (parameters
+    '("const-char*" "url")
+  )
+)
+
+(define-function gossip_toggle_button_set_state_quietly
+  (c-name "gossip_toggle_button_set_state_quietly")
+  (return-type "none")
+  (parameters
+    '("GtkWidget*" "widget")
+    '("GCallback" "callback")
+    '("gpointer" "user_data")
+    '("gboolean" "active")
+  )
+)
+
+(define-function gossip_link_button_new
+  (c-name "gossip_link_button_new")
+  (is-constructor-of "GossipLinkButton")
+  (return-type "GtkWidget*")
+  (parameters
+    '("const-gchar*" "url")
+    '("const-gchar*" "title")
+  )
+)
+
+
