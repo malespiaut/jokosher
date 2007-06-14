@@ -85,7 +85,6 @@ class PreferencesDialog:
 			self.playbackDevice.set_sensitive(False)
 
 		if Globals.settings.general["networkinstruments"]:
-			print Globals.settings.general["networkinstruments"]
 			self.enableNetworkInstruments.set_active(True)
 			self.accountsButton.set_sensitive(True)
 		
