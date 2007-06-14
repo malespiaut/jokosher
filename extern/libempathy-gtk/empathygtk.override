@@ -59,3 +59,19 @@ ignore
 	gossip_chat_view_set_margin
 	gossip_chat_get_view
 %%
+override gossip_pixbuf_avatar_from_contact kwargs
+static PyObject*
+_wrap_gossip_pixbuf_avatar_from_contact(PyGObject *self, PyObject *args, PyObject *kwargs) {
+	
+	PyObject *contact_pyobj;
+	GossipContact *contact;
+	static char *kwlist[] = {"contact", NULL};
+
+	if (!PyArg_ParseTupleAndKeywords(args, kwargs, "O:gossip_pixbuf_avatar_from_contact", kwlist, &contact_pyobj))
+		return NULL;
+
+	contact = GOSSIP_CONTACT(contact_pyobj);
+
+	return pygobject_new((GObject *) contact);
+
+}
