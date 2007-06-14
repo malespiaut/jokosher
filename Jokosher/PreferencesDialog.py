@@ -47,6 +47,7 @@ class PreferencesDialog:
 		self.signals = {
 			"on_Setting_changed" : self.OnSettingChanged,
 			"on_playbackSink_changed" : self.OnPlaybackSinkChanged,
+			"on_enableNetworkInstruments_toggled" : self.OnEnableNetworkInstrumentsToggled,
 			"on_accountsButton_clicked" : self.OnAccountsButtonClicked,
 			"on_Close_clicked" : self.OnClose,
 		}
@@ -62,6 +63,8 @@ class PreferencesDialog:
 		self.radioWelcome = self.res.get_widget("startupWelcomeDialog")
 		self.radioLastProject = self.res.get_widget("startupLastProject")
 		self.radioNothing = self.res.get_widget("startupNothing")
+		self.accountsButton = self.res.get_widget("accountsButton")
+		self.enableNetworkInstruments = self.res.get_widget("enableNetworkInstruments")
 		
 		#Load settings - set to True to make sure data isn't saved to file until everything is loaded
 		self.loadingSettings = True
@@ -80,6 +83,11 @@ class PreferencesDialog:
 			self.customSink.set_sensitive(True)
 			self.customSink.set_text(audioSinkSetting)
 			self.playbackDevice.set_sensitive(False)
+
+		if Globals.settings.general["networkinstruments"]:
+			print Globals.settings.general["networkinstruments"]
+			self.enableNetworkInstruments.set_active(True)
+			self.accountsButton.set_sensitive(True)
 		
 		#Find all ALSA devices
 		self.playbacks = [] #Map combobox entries to ALSA devices
@@ -186,6 +194,53 @@ class PreferencesDialog:
 
 	#_____________________________________________________________________
 
+	def OnEnableNetworkInstrumentsToggled(self, widget=None):
+		"""
+		Called when the user clicks on the "Enable network instruments" check box
+
+		Parameters:
+			widget -- reserved for GTK callbacks, don't use it explicitly.
+		"""
+		if self.enableNetworkInstruments.get_active():
+			missingModules = []
+			try:
+				import empathy
+			except:
+				missingModules.append("empathy")
+
+			try:
+				import empathygtk
+			except:
+				missingModules.append("empathygtk")
+
+			try:
+				import telepathy
+			except:
+				missingModules.append("telepathy")
+
+			if missingModules != []:
+				self.accountsButton.set_sensitive(False)
+				self.enableNetworkInstruments.set_active(False)
+				errDlg = gtk.MessageDialog(self.dlg,
+					gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
+					gtk.MESSAGE_INFO,
+					gtk.BUTTONS_CLOSE,
+					_("Sorry, you appear to be missing the following python modules: %s, these are required for the network instruments feature. Please visit the Jokosher website for details on where to find these modules for your distribution.") % str(missingModules)[1:-1])
+				errDlg.connect('response', lambda errDlg, response: errDlg.destroy())
+				errDlg.run()
+				Globals.settings.general["networkinstruments"] = False
+				Globals.settings.write()
+				return
+		
+
+		self.accountsButton.set_sensitive(self.enableNetworkInstruments.get_active())
+		Globals.settings.general["networkinstruments"] = self.enableNetworkInstruments.get_active()
+		Globals.settings.write()
+
+
+	#_____________________________________________________________________
+
+
 	def OnAccountsButtonClicked(self, button=None):
 		"""
 		Called when the user clicked on the "Configure Accounts" button for Network Instruments
@@ -193,11 +248,8 @@ class PreferencesDialog:
 		Parameters:
 			button -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		try:
-			import empathygtk
-			empathygtk.gossip_accounts_dialog_show().run()
-		except:
-			print "Empathy bindings unavailable"
+		import empathygtk
+		empathygtk.gossip_accounts_dialog_show(self.dlg).run()
 
 	#_____________________________________________________________________
 

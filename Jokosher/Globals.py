@@ -32,7 +32,8 @@ class Settings:
 				"startupaction" : "value",
 				"projectfolder" : "",
 				"windowheight" : 550,
-				"windowwidth" : 900
+				"windowwidth" : 900,
+				"networkinstruments" : False
 				}
 	
 	recording = {
