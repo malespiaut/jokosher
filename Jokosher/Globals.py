@@ -247,6 +247,25 @@ def _cacheInstrumentsGenerator(alreadyLoadedTypes=[]):
 				
 			yield (name, type, pixbuf, pixbufPath)
 
+	if settings.general["networkinstruments"]:
+		# get network instruments
+		import empathy
+		idle = empathy.Idle()
+		idle.set_status("Available")
+		cm = empathy.ContactManager()
+		cm.setup()
+
+		netinstrPixbufPath = os.path.join(INSTR_PATHS[0], "images", "nobody.png")
+		netinstrPixbuf = gtk.gdk.pixbuf_new_from_file(netinstrPixbufPath)
+		for member in cm.get_members():
+			name = member.get_name()
+			# Sanitize name
+			if "@" in name:
+				name = name.split("@")[0]
+			if "." in name:
+				name = name.replace(".", " ")
+			yield (name, member.get_name(), netinstrPixbuf, netinstrPixbufPath)
+
 #_____________________________________________________________________
 
 def getCachedInstruments(checkForNew=False):
@@ -312,7 +331,7 @@ def idleCacheInstruments():
 	return False
 
 #_____________________________________________________________________
-	
+
 def PopulateEncoders():
 	"""
 	Check if the hardcoded list of encoders is available on the system.
