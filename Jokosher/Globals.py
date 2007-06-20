@@ -244,8 +244,9 @@ def _cacheInstrumentsGenerator(alreadyLoadedTypes=[]):
 			# add instrument to defaults list if it's a defaults
 			if instr_path == INSTR_PATHS[0]:
 				DEFAULT_INSTRUMENTS.append(type)
-				
-			yield (name, type, pixbuf, pixbufPath)
+
+			groups = ["Instruments"]
+			yield (name, type, pixbuf, pixbufPath, groups, None)
 
 	if settings.general["networkinstruments"]:
 		# get network instruments
@@ -264,7 +265,8 @@ def _cacheInstrumentsGenerator(alreadyLoadedTypes=[]):
 				name = name.split("@")[0]
 			if "." in name:
 				name = name.replace(".", " ")
-			yield (name, member.get_name(), netinstrPixbuf, netinstrPixbufPath)
+			groups = ["Network Instruments"] + member.get_groups()
+			yield (name, "networkinstrument", netinstrPixbuf, netinstrPixbufPath, groups, member.get_id())
 
 #_____________________________________________________________________
 

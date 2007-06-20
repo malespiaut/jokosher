@@ -44,6 +44,7 @@ class AddInstrumentDialog:
 			"on_OK_clicked" : self.OnOK,
 			"on_Cancel_clicked" : self.OnCancel,
 			"on_instrument_search_changed" : self.OnSearchChange,
+			"on_Filter_changed" : self.OnFilter,
 		}
 		
 		self.res.signal_autoconnect(self.signals)
@@ -52,6 +53,7 @@ class AddInstrumentDialog:
 		self.tree = self.res.get_widget("Instruments")
 		self.search_entry = self.res.get_widget("instrument_search")
 		self.search_entry.set_activates_default(True)
+		self.filter = self.res.get_widget("Filter")
 		self.okbutton = self.res.get_widget("okButton")
 		self.okbutton.set_sensitive(False)
 		self.okbutton.set_flags(gtk.CAN_DEFAULT)
@@ -74,6 +76,8 @@ class AddInstrumentDialog:
 			lineList = [x.center(12) for x in textwrap.wrap(instr[0], 11)]
 			newList = "\n".join(lineList)
 			self.model.append((newList, instr[1], instr[2]))
+					
+		self.PopulateFilter()
 		
 		self.tree.set_model(self.model)
 			
@@ -103,6 +107,52 @@ class AddInstrumentDialog:
 			path -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		self.OnOK()
+
+	#_____________________________________________________________________
+
+	def OnFilter(self, filter=None):
+		"""
+		Filters which instruments are displayed
+
+		Parameters:
+			filter -- reserved for GTK callback, don't use it explicity.
+		"""
+		# Clear list
+		self.model = gtk.ListStore(str, str, gtk.gdk.Pixbuf)
+		filterStr = self.filter.get_active_text()
+		# Re-populate with only instruments conforming to filter
+		for instr in Globals.getCachedInstruments():
+			lineList = [x.center(12) for x in textwrap.wrap(instr[0], 11)]
+			newList = "\n".join(lineList)
+			groups = instr[4]
+			if filterStr in groups or filterStr == _("All"):
+				self.model.append((newList, instr[1], instr[2]))
+
+		self.tree.set_model(self.model)
+
+	#_____________________________________________________________________
+
+	def PopulateFilter(self):
+		"""
+		Populates the filter combobox with valid groups to filter by.
+		"""
+		allGroups = set()
+		for instr in Globals.getCachedInstruments():
+			groups = instr[4]
+			for group in groups:
+				allGroups.add(group)
+
+		self.filter.set_model(gtk.ListStore(str))
+		cell = gtk.CellRendererText()
+		self.filter.pack_start(cell, True)
+		self.filter.add_attribute(cell, 'text', 0)
+		self.filter.append_text(_("All"))
+		allGroups = list(allGroups)
+		allGroups.sort()
+		for group in allGroups:
+			self.filter.append_text(group)
+		self.filter.set_active(0)
+
 
 	#_____________________________________________________________________
 			

@@ -48,7 +48,7 @@ class Instrument(Monitored):
 	"""
 	LADSPA_ELEMENT_CAPS = "audio/x-raw-float, width=(int)32, rate=(int)[ 1, 2147483647 ], channels=(int)1, endianness=(int)1234"
 	
-	def __init__(self, project, name, type, pixbuf, id=None):
+	def __init__(self, project, name, type, pixbuf, net_id=None, id=None):
 		"""
 		Creates a new instance of Instrument.
 		
@@ -57,6 +57,7 @@ class Instrument(Monitored):
 			name -- name of the Instrument.
 			type -- type of the Instrument.
 			pixbuf -- image of the Instrument resource object.
+			net_id -- network instrument ID
 			id -- unique ID value for the Instrument.
 		"""
 		Monitored.__init__(self)
@@ -68,7 +69,8 @@ class Instrument(Monitored):
 		self.graveyard = []			# List of events that have been deleted (kept for undo)
 		self.effects = []				# List of GStreamer effect elements
 		
-		self.name = name			# Name of this instrument
+		self.net_id = net_id			# Network ID for this instrument (used for network instruments)
+		self.name = name			# Display name of this instrument
 		self.pixbuf = pixbuf			# The icon pixbuf resource
 		self.instrType = type		# The type of instrument
 		

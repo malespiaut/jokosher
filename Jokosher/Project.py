@@ -872,16 +872,17 @@ class Project(Monitored):
 		they are all appended to the undo stack as a single atomic action.
 		
 		Parameters:
-			instrTuples -- a list of tuples containing name, type and pixbuf
-					that will be passed to AddInstrument().
+			instrTuples -- a list of tuples containing name, type
+					pixbuf, groups and net_id that will be passed 
+					to AddInstrument().
 			
 		Returns:
 			A list of IDs of the added Instruments.
 		"""
 		
 		undoAction = self.NewAtomicUndoAction()
-		for name, type, pixbuf, path in instrTuples:
-			self.AddInstrument(name, type, pixbuf, _undoAction_=undoAction)
+		for name, type, pixbuf, path, groups, net_id in instrTuples:
+			self.AddInstrument(name, type, pixbuf, net_id, _undoAction_=undoAction)
 	
 	#_____________________________________________________________________
 	
@@ -902,7 +903,7 @@ class Project(Monitored):
 	#_____________________________________________________________________
 	
 	@UndoSystem.UndoCommand("DeleteInstrument", "temp")
-	def AddInstrument(self, name, type, pixbuf):
+	def AddInstrument(self, name, type, pixbuf, net_id=None):
 		"""
 		Adds a new instrument to the Project and returns the ID for that instrument.
 		
@@ -914,12 +915,13 @@ class Project(Monitored):
 			name -- name of the instrument.
 			type -- type of the instrument.
 			pixbuf -- image object corresponding to the instrument.
+			net_id -- network instrument id.
 			
 		Returns:
 			ID of the added Instrument.
 		"""
 			
-		instr = Instrument.Instrument(self, name, type, pixbuf)
+		instr = Instrument.Instrument(self, name, type, pixbuf, net_id)
 		if len(self.instruments) == 0:
 			#If this is the first instrument, arm it by default
 			instr.isArmed = True
@@ -1026,8 +1028,8 @@ class Project(Monitored):
 		if not undoAction:
 			undoAction = self.NewAtomicUndoAction()
 		
-		name, type, pixbuf, path = [x for x in Globals.getCachedInstruments() if x[1] == "audiofile"][0]
-		instr = self.AddInstrument(name, type, pixbuf, _undoAction_=undoAction)
+		id, name, type, pixbuf, path, groups = [x for x in Globals.getCachedInstruments() if x[1] == "audiofile"][0]
+		instr = self.AddInstrument(id, name, type, pixbuf, _undoAction_=undoAction)
 		instr.AddEventsFromList(0, fileList, copyFile, undoAction)
 	
 	#_____________________________________________________________________
