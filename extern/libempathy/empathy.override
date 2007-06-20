@@ -40,7 +40,7 @@ ignore
 	gossip_paths_get_sound_path
 %%
 override empathy_contact_list_get_members kwargs
-static PyObject*
+static PyObject *
 _wrap_empathy_contact_list_get_members(PyGObject *self, PyObject *args, PyObject *kwargs)
 {
 
@@ -55,5 +55,24 @@ _wrap_empathy_contact_list_get_members(PyGObject *self, PyObject *args, PyObject
 	}
 
 	return py_contacts;
+
+}
+%%
+override gossip_contact_get_groups kwargs
+static PyObject *
+_wrap_gossip_contact_get_groups(PyGObject *self, PyObject *args, PyObject *kwargs)
+{
+
+	GList *groups = gossip_contact_get_groups(GOSSIP_CONTACT(self->obj));
+	PyObject *py_groups = PyList_New(0);
+	GList *l;
+
+	for(l = groups; l; l = l->next) {
+		const gchar *group;
+		group = l->data;
+		PyList_Append(py_groups, PyString_FromString(group));
+	}
+
+	return py_groups;
 
 }
