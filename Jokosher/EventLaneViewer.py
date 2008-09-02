@@ -411,10 +411,13 @@ class EventLaneViewer(gtk.EventBox):
 			extraString -- a string specifying the extra action details. i.e. "stop-action"
 					means that the position changed because the user hit stop.
 		"""
+		pass
+		"""
 		x1 = round((self.project.transport.PrevPosition - self.project.viewStart) * self.project.viewScale)
 		x2 = round((self.project.transport.position - self.project.viewStart) * self.project.viewScale)
 		self.queue_draw_area(int(x1)-1, 0, 3, self.allocation.height)
 		self.queue_draw_area(int(x2)-1, 0, 3, self.allocation.height)
+		"""
 	
 	#_____________________________________________________________________
 	

@@ -54,7 +54,9 @@ class TimeView(gtk.EventBox):
 	def UpdateTime(self):
 		"""
 		Updates the time label.
-		"""		
+		"""
+		pass
+		"""
 		transport = self.project.transport
 		formatString = "<span font_desc='Sans Bold 15'>%s</span>"
 		if transport.mode == transport.MODE_BARS_BEATS:
@@ -64,6 +66,7 @@ class TimeView(gtk.EventBox):
 		elif transport.mode == transport.MODE_HOURS_MINS_SECS:
 			hours, mins, secs, millis = transport.GetPositionAsHoursMinutesSeconds()
 			self.timeViewLabel.set_markup(formatString%("%01d:%02d:%02d:%03d"%(hours, mins, secs, millis)))
+		"""
 			
 	#_____________________________________________________________________
 	

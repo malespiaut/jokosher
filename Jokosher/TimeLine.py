@@ -392,12 +392,13 @@ class TimeLine(gtk.DrawingArea):
 					#if playhead is beyond leftmost position then force scroll and quit
 					leftPos = max(0, leftPos - self.timelinebar.projectview.scrollRange.page_size)
 					self.timelinebar.projectview.SetViewPosition(leftPos)
-	
+	"""
 		x1 = round((self.project.transport.PrevPosition - self.project.viewStart) * self.project.viewScale)
 		x2 = round((self.project.transport.position - self.project.viewStart) * self.project.viewScale)
 	
 		self.queue_draw_area(int(x1)-1, 0, 3, self.get_allocation().height)
 		self.queue_draw_area(int(x2)-1, 0, 3, self.get_allocation().height)
+	"""
 	
 	#_____________________________________________________________________
 	
