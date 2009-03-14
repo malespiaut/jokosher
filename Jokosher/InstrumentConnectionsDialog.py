@@ -150,7 +150,7 @@ class InstrumentConnectionsDialog:
 					currentItem = 0
 					if instr.instrType == "voip":
 						for contact in self.voip_list.values():
-							if instr.input == contact.account and instr.inTrack == contact.handle:
+							if instr.input == contact.name:
 								combobox.set_active(currentItem)
 							currentItem += 1
 					else:
@@ -191,8 +191,12 @@ class InstrumentConnectionsDialog:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			instr -- Instrument to change the input device to.
 		"""
-		device, deviceName, inTrack = self.devices_list[widget.get_active()]
-		instr.SetInput(device, inTrack)
+		if instr.instrType == "voip":
+			contact = self.voip_list.values()[widget.get_active()]
+			instr.SetInput(contact.name, None)
+		else:
+			device, deviceName, inTrack = self.devices_list[widget.get_active()]
+			instr.SetInput(device, inTrack)
 			
 	#_____________________________________________________________________
 	

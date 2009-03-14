@@ -95,7 +95,7 @@ class TelepathyManager:
 
 		for handle, name, alias in zip(current, names, aliases):
 			Globals.debug("Received contact: %s" % alias)
-			self.contacts[handle] = TelepathyContact.TelepathyContact(conn, handle, alias, account)
+			self.contacts[handle] = TelepathyContact.TelepathyContact(conn, handle, name, alias, account)
 
 		presences = conn[CONNECTION_INTERFACE_SIMPLE_PRESENCE].GetPresences(current)
 		for handle, presence in presences.items():

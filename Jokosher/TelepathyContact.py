@@ -15,10 +15,11 @@ class TelepathyContact:
 
 	#_____________________________________________________________________
 
-	def __init__(self, conn, handle, alias, account):
+	def __init__(self, conn, handle, name, alias, account):
 		self.conn = conn
 		self.handle = handle
 		self.alias = alias
+		self.name = name
 		self.status = _("Status Unknown")
 		self.account = account
 
