@@ -1,0 +1,6 @@
+[core]
+icon = voip.png
+type = voip
+
+[i18n]
+en = VoIP

@@ -51,13 +51,13 @@ class InstrumentConnectionsDialog:
 
 		self.window = self.res.get_widget("InstrumentConnectionsDialog")
 		self.vbox = self.res.get_widget("vbox")
+		self.parent = parent
 		
 		if len(self.project.instruments) > 0:
 			self.Populate()
 		else:
 			self.res.get_widget("explainLabel").set_text(_("There are no instruments to connect"))
 
-		self.parent = parent
 		self.window.set_icon(self.parent.icon)
 		## centre the InstrumentConnectionsDialog on the main jokosher window
 		self.window.set_transient_for(self.parent.window)
@@ -115,6 +115,16 @@ class InstrumentConnectionsDialog:
 						display = deviceName
 					self.devices_list.append((device, deviceName, input))
 					liststore.append((display,))
+
+		if self.parent.telepathy:
+			self.voip_list = self.parent.telepathy.contacts
+		else:
+			self.voip_list = []
+
+		voipliststore = gtk.ListStore(gobject.TYPE_STRING)
+		for contact in self.voip_list.values():
+			display = "%s - %s" % (contact.alias, contact.status.capitalize())
+			voipliststore.append((display,))
 		
 		if self.devices_list:
 			for instr in self.project.instruments:
@@ -124,8 +134,11 @@ class InstrumentConnectionsDialog:
 				image = gtk.Image()
 				image.set_from_pixbuf(instrument.pixbuf)
 				label = gtk.Label(instrument.name)
-				
-				combobox = gtk.ComboBox(liststore)
+			
+				if instr.instrType == "voip":
+					combobox = gtk.ComboBox(voipliststore)
+				else:
+					combobox = gtk.ComboBox(liststore)
 				cell = gtk.CellRendererText()
 				combobox.pack_start(cell, True)
 				combobox.add_attribute(cell, 'text', 0)
@@ -135,10 +148,16 @@ class InstrumentConnectionsDialog:
 					combobox.set_active(0)
 				else:
 					currentItem = 0
-					for device, deviceName, input in self.devices_list:
-						if instr.input == device and input == instr.inTrack:
-							combobox.set_active(currentItem)
-						currentItem += 1
+					if instr.instrType == "voip":
+						for contact in self.voip_list.values():
+							if instr.input == contact.account and instr.inTrack == contact.handle:
+								combobox.set_active(currentItem)
+							currentItem += 1
+					else:
+						for device, deviceName, input in self.devices_list:
+							if instr.input == device and input == instr.inTrack:
+								combobox.set_active(currentItem)
+							currentItem += 1
 				
 				combobox.connect("changed", self.OnSelected, instr)
 				row.pack_start(combobox, True, True)

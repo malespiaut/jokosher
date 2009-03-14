@@ -27,6 +27,7 @@ import ProjectManager, Globals, WelcomeDialog
 import InstrumentConnectionsDialog, StatusBar
 import EffectPresets, Extension, ExtensionManager
 import Utils, AudioPreview, MixdownProfileDialog, MixdownActions
+import TelepathyManager
 
 #=========================================================================
 
@@ -70,6 +71,12 @@ class MainApp:
 
 		# create tooltips object
 		self.contextTooltips = gtk.Tooltips()
+
+		# create telepathy manager for voip recording and tubes collaboration
+		if TelepathyManager.TelepathySupported():
+			self.telepathy = TelepathyManager.TelepathyManager()
+		else:
+			self.telepathy = None
 		
 		self.wTree = gtk.glade.XML(Globals.GLADE_PATH, "MainWindow")
 		
@@ -341,6 +348,8 @@ class MainApp:
 		Globals.settings.write()
 		
 		if self.CloseProject() == 0:
+			if self.telepathy:
+				self.telepathy.Disconnect()
 			gtk.main_quit()
 		else:
 			return True #stop signal propogation
@@ -1353,7 +1362,7 @@ class MainApp:
 		
 	#_____________________________________________________________________
 	
-	def OnInstrumentConnectionsDialog(self, widget):
+	def OnInstrumentConnectionsDialog(self, widget = None):
 		"""
 		Creates and shows the "Instrument Connections Dialog".
 		

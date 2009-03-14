@@ -115,6 +115,7 @@ class AddInstrumentDialog:
 			button -- reserved for GTK callbacks, don't use it explicity.
 		"""
 		selectedItems = self.tree.get_selected_items()
+		voip = False
 		if not self.instr:
 			instrList = []
 			for i in selectedItems:
@@ -123,8 +124,12 @@ class AddInstrumentDialog:
 				#because the name has been wrapped in self.model and can't be used
 				name, type, pixbuf, path = [x for x in Globals.getCachedInstruments() if x[1] == item[1]][0]
 				instrList.append( (name, type) )
+				if type == "voip":
+					voip = True
 			
 			self.project.AddInstruments(instrList)
+			if voip:
+				self.parent.OnInstrumentConnectionsDialog()
 		else:
 			item = self.model[selectedItems[0][0]]
 			instrItem = [x for x in Globals.getCachedInstruments() if x[1] == item[1]][0]
