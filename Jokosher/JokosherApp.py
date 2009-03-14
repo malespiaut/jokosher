@@ -72,9 +72,9 @@ class MainApp:
 		# create tooltips object
 		self.contextTooltips = gtk.Tooltips()
 
-		# create telepathy manager for voip recording and tubes collaboration
+		# create telepathy manager singleton for voip recording and tubes collaboration
 		if TelepathyManager.TelepathySupported():
-			self.telepathy = TelepathyManager.TelepathyManager()
+			self.telepathy = TelepathyManager.TelepathyManagerSingleton()
 		else:
 			self.telepathy = None
 		

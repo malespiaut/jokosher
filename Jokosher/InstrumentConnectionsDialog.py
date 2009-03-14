@@ -15,6 +15,7 @@ import gst
 import Globals
 import AudioBackend
 import PreferencesDialog
+import TelepathyManager
 import gettext
 _ = gettext.gettext
 
@@ -116,8 +117,9 @@ class InstrumentConnectionsDialog:
 					self.devices_list.append((device, deviceName, input))
 					liststore.append((display,))
 
-		if self.parent.telepathy:
-			self.voip_list = self.parent.telepathy.contacts
+		if TelepathyManager.TelepathySupported():
+			telepathy = TelepathyManager.TelepathyManagerSingleton()
+			self.voip_list = telepathy.contacts
 		else:
 			self.voip_list = []
 
