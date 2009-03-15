@@ -834,6 +834,12 @@ class Instrument(gobject.GObject):
 		"""
 		Arms/Disarms the Instrument for recording.
 		"""
+		if TelepathyManager.TelepathySupported() and self.instrType == "voip" and not self.isArmed:
+			telepathy = TelepathyManager.TelepathyManagerSingleton()
+			contact = telepathy.GetContact(self.device)
+			if not contact.AvailableForVoIP():
+				raise UndoSystem.CancelUndoCommand()
+
 		self.isArmed = not self.isArmed
 		self.emit("arm")
 		

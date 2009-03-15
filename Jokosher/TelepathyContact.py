@@ -8,6 +8,7 @@
 
 import Globals
 import TelepathyContact
+from telepathy.constants import CONNECTION_PRESENCE_TYPE_OFFLINE
 
 #=========================================================================
 
@@ -27,3 +28,12 @@ class TelepathyContact:
 
 	def SetPresence(self, presence):
 		self.status = presence[1]
+
+	#_____________________________________________________________________
+
+	def AvailabeForVoIP(self):
+		if self.status == CONNECTION_PRESENCE_TYPE_OFFLINE:
+			return False
+
+#=========================================================================
+
