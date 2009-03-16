@@ -379,7 +379,13 @@ class Project(gobject.GObject):
 				event = instr.GetRecordingEvent()
 				
 				encodeString = Globals.settings.recording["fileformat"]
-				recordString = Globals.settings.recording["audiosrc"]
+				if instr.instrType == "voip":
+					telepathy = TelepathyManager.TelepathyManagerSingleton()
+					contact = telepathy.GetContact(instr.device)
+					contact.Call()
+					recordString = Globals.settings.recording["audiosrc"]
+				else :
+					recordString = Globals.settings.recording["audiosrc"]
 				
 				sampleRate = 0
 				try:
