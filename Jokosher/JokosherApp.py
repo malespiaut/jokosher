@@ -344,7 +344,9 @@ class MainApp:
 		Globals.settings.write()
 		
 		if self.CloseProject() == 0:
-			gtk.main_quit()
+			self.window.hide()
+			self.RunUndoClose()
+			return True
 		else:
 			return True #stop signal propogation
 		
@@ -2019,7 +2021,73 @@ class MainApp:
 		dialog.destroy()
 
 	#_____________________________________________________________________
+	
+	def RunUndoClose(self):
+		UndoCloseWindow(self.OnUndoClose)
+	
+	def OnUndoClose(self):
+		self.window.show()
+		
+	
 #=========================================================================
+
+class UndoCloseWindow:
+	def __init__(self, callback):
+		win = gtk.Window(gtk.WINDOW_POPUP)
+		win.set_name ("gtk-tooltip")
+		win.set_decorated(False)
+		win.set_position(gtk.WIN_POS_NONE)
+		win.set_border_width(6)
+		win.move(-1000, -1000)
+
+		label = gtk.Label()
+		label.set_markup("<b>Jokosher</b> has been closed.")
+		button = gtk.Button("Undo")
+		button.connect("clicked", self.on_undo_close)
+		button.set_flags(gtk.CAN_FOCUS | gtk.CAN_DEFAULT)
+		hbox = gtk.HBox()
+
+		hbox.add(label)
+		hbox.add(button)
+		hbox.set_spacing(12)
+
+		win.add(hbox)
+		win.show_all()
+
+		win.connect("map-event", self.on_map)
+		"""
+		w = gtk.Window(gtk.WINDOW_POPUP)
+		w.set_name ("gtk-tooltip")
+		w.ensure_style()
+		style = w.get_style()
+		win.set_style(style)
+		"""
+
+		self.win = win
+		self.label = label
+		self.button = button
+		self.callback = callback
+		self.cancel_quit = False
+
+	def on_map(self, widget, group_cycling):
+		width, height = self.win.get_size()
+		x = (gtk.gdk.screen_width()/2) - (width/2)
+		self.win.move(x, 0)
+		#self.win.present()
+		#self.button.grab_focus()
+		#self.button.grab_default()
+
+		gobject.timeout_add_seconds(5, self.on_timeline)
+
+	def on_timeline(self):
+		if not self.cancel_quit:
+			gtk.main_quit()
+		return False
+		
+	def on_undo_close(self, widget):
+		self.cancel_quit = True
+		self.win.destroy()
+		self.callback()
 
 def main():
 	"""
