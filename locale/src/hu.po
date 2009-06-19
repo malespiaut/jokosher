@@ -7,14 +7,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jokosher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2009-02-18 22:52-0500\n"
+"POT-Creation-Date: 2009-03-17 02:00+0000\n"
 "PO-Revision-Date: 2007-10-21 18:10+0000\n"
-"Last-Translator: Gergely Máté <gerymate@gmail.com>\n"
+"Last-Translator: Gergely Máté <fsf@sportember.eu>\n"
 "Language-Team: Hungarian <hu@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2009-02-18 04:36+0000\n"
+"X-Launchpad-Export-Date: 2009-05-30 01:36+0000\n"
 "X-Generator: Launchpad (build Unknown)\n"
 
 #: ../../Jokosher/Jokosher.glade.h:1
@@ -135,7 +135,6 @@ msgid "Add Audio _File..."
 msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:29
-#, fuzzy
 msgid "Add Instrument"
 msgstr "Hangszer hozzáadása"
 
@@ -194,7 +193,7 @@ msgstr ""
 #: ../../Jokosher/Jokosher.glade.h:43
 msgid ""
 "Audio production made simple.\n"
-"Version 0.11"
+"Version 0.11.1"
 msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:45
@@ -306,14 +305,12 @@ msgid "Delete the current selection"
 msgstr "A jelenlegi kijelölés törlése"
 
 #: ../../Jokosher/Jokosher.glade.h:72
-#, fuzzy
 msgid "Delete the currently active effects preset"
-msgstr "Aktuális effekt alapbeállítás törlése"
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:73
-#, fuzzy
 msgid "Delete the currently active preset"
-msgstr "Aktuális alapbeállítás törlése"
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:74
 msgid "Delete the selected project template"
@@ -698,14 +695,12 @@ msgid "Undo the last edit"
 msgstr "Az utolsó szerkesztés visszavonása"
 
 #: ../../Jokosher/Jokosher.glade.h:213
-#, fuzzy
 msgid "Use these effect settings"
-msgstr "Effektbeállítások elfogadása"
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:214
-#, fuzzy
 msgid "Use these effects"
-msgstr "Effektek használata"
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:215
 msgid "Use these settings"
@@ -724,9 +719,8 @@ msgid "Visit Jokosher's online forums"
 msgstr "Látogassunk el a Jokosher fórumaira"
 
 #: ../../Jokosher/Jokosher.glade.h:219
-#, fuzzy
 msgid "Welcome to Jokosher!"
-msgstr "Jó napot!"
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:220
 msgid "Writing code and features in Python."
@@ -753,9 +747,8 @@ msgid "_Change Instrument Type..."
 msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:226
-#, fuzzy
 msgid "_Contributing to Jokosher"
-msgstr "_Csatlakozom a Jokosherhez"
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:227
 msgid "_Create a New Project"
@@ -890,18 +883,17 @@ msgid "Change Instrument Type"
 msgstr "Hangszer típusának megváltoztatása"
 
 #: ../../Jokosher/AddInstrumentDialog.py:63
-#, fuzzy, python-format
+#, python-format
 msgid "Choose the new instrument type for %s"
-msgstr "Válasszunk ki új hangszertípust %s-nek"
+msgstr ""
 
-#: ../../Jokosher/CompactMixView.py:76
+#: ../../Jokosher/CompactMixView.py:86
 msgid "<b>Instruments Not Shown:</b>"
 msgstr "<b>Nem Látszó Hangszerek:</b>"
 
 #: ../../Jokosher/ControlsBox.py:42
-#, fuzzy
 msgid "Enable this instrument for recording"
-msgstr "Hangszer élesítése felvételhez"
+msgstr ""
 
 #: ../../Jokosher/ControlsBox.py:43
 msgid "Disable this instrument for recording"
@@ -1054,11 +1046,11 @@ msgid "Install"
 msgstr "Telepítés"
 
 #: ../../Jokosher/Extension.py:66
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "You already have a extension with the name %s installed; would you like to "
 "replace it?"
-msgstr "Már van egy %s nevű kiegészítő telepítve; kicseréljük erre?"
+msgstr ""
 
 #: ../../Jokosher/Extension.py:69
 msgid "Replace"
@@ -1089,80 +1081,84 @@ msgid ""
 "An error occurred when trying to launch the preferences for the extension"
 msgstr "Hiba merült fel a kiegészítő beállításainak megjelenítése közben"
 
-#: ../../Jokosher/Globals.py:493
+#: ../../Jokosher/Globals.py:495
 msgid "Broken"
 msgstr "Törött"
 
-#: ../../Jokosher/Globals.py:494
+#: ../../Jokosher/Globals.py:496
 msgid "Unclassified"
 msgstr "Nem-besorolt"
 
-#: ../../Jokosher/Globals.py:495
+#: ../../Jokosher/Globals.py:497
 msgid "Amplifiers"
 msgstr "Erősítők"
 
-#: ../../Jokosher/Globals.py:496
+#: ../../Jokosher/Globals.py:498
 msgid "Chorus"
 msgstr "Kórus"
 
-#: ../../Jokosher/Globals.py:497
+#: ../../Jokosher/Globals.py:499
 msgid "Compressors"
 msgstr "Kompresszorok"
 
-#: ../../Jokosher/Globals.py:498
+#: ../../Jokosher/Globals.py:500
 msgid "Delays"
 msgstr "Késleltetők"
 
-#: ../../Jokosher/Globals.py:499
+#: ../../Jokosher/Globals.py:501
 msgid "Distortions"
 msgstr "Torzítók"
 
-#: ../../Jokosher/Globals.py:500
+#: ../../Jokosher/Globals.py:502
 msgid "Equalizers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:501
+#: ../../Jokosher/Globals.py:503
 msgid "Filters"
 msgstr "Szűrők"
 
-#: ../../Jokosher/Globals.py:502
+#: ../../Jokosher/Globals.py:504
 msgid "Flangers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:503
+#: ../../Jokosher/Globals.py:505
 msgid "Miscellaneous"
 msgstr "Egyebek"
 
-#: ../../Jokosher/Globals.py:504
+#: ../../Jokosher/Globals.py:506
 msgid "Modulators"
 msgstr "Modulátorok"
 
-#: ../../Jokosher/Globals.py:505
+#: ../../Jokosher/Globals.py:507
 msgid "Oscillators"
 msgstr "Oszcillátorok"
 
-#: ../../Jokosher/Globals.py:506
+#: ../../Jokosher/Globals.py:508
 msgid "Phasers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:507
+#: ../../Jokosher/Globals.py:509
 msgid "Reverbs"
 msgstr "Zengetők"
 
-#: ../../Jokosher/Globals.py:508
+#: ../../Jokosher/Globals.py:510
 msgid "Simulators"
 msgstr "Szimulátorok"
 
-#: ../../Jokosher/Globals.py:701 ../../Jokosher/PreferencesDialog.py:113
+#: ../../Jokosher/Globals.py:703 ../../Jokosher/PreferencesDialog.py:113
 msgid "Autodetect"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:702
+#: ../../Jokosher/Globals.py:704
 msgid "Use GNOME Settings"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:710
+#: ../../Jokosher/Globals.py:712
 msgid "GNOME Settings"
+msgstr ""
+
+#: ../../Jokosher/Globals.py:728
+msgid "Jokosher Audio Editor"
 msgstr ""
 
 #: ../../Jokosher/IncrementalSave.py:29 ../../Jokosher/Instrument.py:488
@@ -1725,79 +1721,78 @@ msgstr ""
 msgid "Instrument Name"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:120
+#: ../../Jokosher/RecordingView.py:123
 msgid "Zoom the timeline - Right-Click to reset to the default level"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:129
+#: ../../Jokosher/RecordingView.py:132
 msgid "Zoom in timeline"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:136
+#: ../../Jokosher/RecordingView.py:139
 msgid "Zoom out timeline"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:180
+#: ../../Jokosher/RecordingView.py:183
 msgid "Would you like to restore the current project?"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:181
+#: ../../Jokosher/RecordingView.py:184
 msgid ""
 "A crash was detected and changes to your project were not saved.\n"
 "If you would like, you can attempt to recover these lost changes."
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:185
+#: ../../Jokosher/RecordingView.py:188
 msgid "_Restore Project"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:319
+#: ../../Jokosher/RecordingView.py:322
 msgid "A Gstreamer error has occurred"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:332
+#: ../../Jokosher/RecordingView.py:335
 msgid "A GStreamer error has occurred."
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:369
+#: ../../Jokosher/RecordingView.py:372
 #, python-format
 msgid "There are %(number)d more errors not shown."
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:372
+#: ../../Jokosher/RecordingView.py:375
 msgid ""
 "If this problem persists consider reporting a bug using the link in the help "
 "menu."
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:375
+#: ../../Jokosher/RecordingView.py:378
 msgid "_Close All"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:376
+#: ../../Jokosher/RecordingView.py:379
 msgid "_Show All"
 msgstr ""
 
-#: ../../Jokosher/TimeLine.py:512
+#: ../../Jokosher/TimeLine.py:566
 #, python-format
 msgid "Timeline, %(bars)d bars, %(beats)d beats and %(ticks)d ticks in"
 msgstr ""
 
-#: ../../Jokosher/TimeLine.py:516
+#: ../../Jokosher/TimeLine.py:570
 #, python-format
 msgid ""
 "Timeline, %(hours)d hours, %(mins)d minutes, %(secs)d seconds and %(millis)d "
 "milliseconds in"
 msgstr ""
 
-#: ../../Jokosher/TimeLineBar.py:66
+#: ../../Jokosher/TimeLineBar.py:64
 msgid "Adjust volume of click track"
 msgstr ""
 
-#: ../../Jokosher/TimeLineBar.py:71
-#, fuzzy
+#: ../../Jokosher/TimeLineBar.py:69
 msgid "Beats per minute"
-msgstr "Ritmus per perc"
+msgstr ""
 
 #: ../../Jokosher/TimeLineBar.py:89
 msgid "Time signature"
@@ -1813,30 +1808,29 @@ msgid ""
 "set the <b>slider</b> to 100%"
 msgstr ""
 
-#: ../../Jokosher/Jokosher:66
-#, fuzzy
+#: ../../Jokosher/Jokosher:73
 msgid "Print debug output to stdout"
-msgstr "Hibainformáció kiírása terminálba"
+msgstr ""
 
-#: ../../Jokosher/Jokosher:68
+#: ../../Jokosher/Jokosher:75
 msgid "Sent debug output to Gstreamer's debug system"
 msgstr "Hibainformáció küldése a Gstreamer hibajavító rendszerének"
 
-#: ../../Jokosher/Jokosher:70
+#: ../../Jokosher/Jokosher:77
 msgid "Don't load extensions or last project on startup (same as -ne)"
 msgstr ""
 "Ne töltsön be kiegészítőket vagy legutolsó projektet indításkor (ugyanaz "
 "mint a -ne)"
 
-#: ../../Jokosher/Jokosher:72
+#: ../../Jokosher/Jokosher:79
 msgid "Force the welcome dialog to show on startup"
 msgstr "Jelenítse meg az üdvözlőképernyőt indításkor"
 
-#: ../../Jokosher/Jokosher:74
+#: ../../Jokosher/Jokosher:81
 msgid "Force Jokosher to load without a welcome dialog or project"
 msgstr "Induljon a Jokosher üdvözlőképernyő vagy projekt nélkül"
 
-#: ../../Jokosher/Jokosher:76
+#: ../../Jokosher/Jokosher:83
 msgid "Do not load extensions on startup"
 msgstr "Ne töltsön be kiegészítőket induláskor"
 
@@ -1881,9 +1875,8 @@ msgid "Harmonica"
 msgstr "Harmónika"
 
 #: i18n.instr.h:11
-#, fuzzy
 msgid "Keyboard"
-msgstr "Szintetizátor"
+msgstr ""
 
 #: i18n.instr.h:12
 msgid "Other"
@@ -1913,111 +1906,113 @@ msgstr "Hegedű"
 msgid "Vocal"
 msgstr "Vokál"
 
-#~ msgid "<b>Audio Output Plugin</b>"
-#~ msgstr "<b>Audio kimenet bővítmény</b>"
+msgid "<b>Audio Output Plugin</b>"
+msgstr "<b>Audio kimenet bővítmény</b>"
 
-#~ msgid "<b>Recording Sample Rate</b>"
-#~ msgstr "<b>Mintavételezési Frekvencia a Felvételhez</b>"
+msgid "<b>Recording Sample Rate</b>"
+msgstr "<b>Mintavételezési Frekvencia a Felvételhez</b>"
 
-#~ msgid ""
-#~ "Autodetect\n"
-#~ "ALSA\n"
-#~ "Custom"
-#~ msgstr ""
-#~ "Automatikus\n"
-#~ "ALSA\n"
-#~ "Egyéni"
+msgid ""
+"Autodetect\n"
+"ALSA\n"
+"Custom"
+msgstr ""
+"Automatikus\n"
+"ALSA\n"
+"Egyéni"
 
+msgid "Argh! Something went wrong and a serious error occurred:"
+msgstr "Hű! Valami elromlott és komoly hiba merült fel:"
+
+#, fuzzy
+msgid "Mixdown as"
+msgstr "Lekeverés mint"
+
+msgid "Audio production made simple."
+msgstr "Hangstúdió egyszerűen"
+
+msgid "Beat value"
+msgstr "Ritmus érték"
+
+msgid "Device:"
+msgstr "Eszköz:"
+
+msgid "Don't open anything"
+msgstr "Ne nyisson meg semmit"
+
+msgid "FastForward"
+msgstr "Gyors Előretekerés"
+
+msgid "Output:"
+msgstr "Kimenet"
+
+#, fuzzy
+msgid "Pipeline:"
+msgstr "Láncolat"
+
+msgid "Preferences"
+msgstr "Beállítások"
+
+#, fuzzy
+msgid "Recording Workspace"
+msgstr "Felvételi Munkaterület"
+
+msgid "Search:"
+msgstr "Keresés:"
+
+msgid "Show welcome dialog"
+msgstr "Üdvözlőképernyő megjelenítése"
+
+msgid "Stop"
+msgstr "Stop"
+
+msgid "Switch to the Mixing workspace"
+msgstr "Váltás a keverőpultra"
+
+msgid "Switch to the Recording workspace"
+msgstr "Váltás a felvételi eszközökhöz"
+
+msgid "Workspaces"
+msgstr "Munkaterületek"
+
+msgid "version 0.9"
+msgstr "0.9 verzió"
+
+msgid "_Paste"
+msgstr "Beillesztés (_P)"
+
+msgid "Currently working in the Recording workspace"
+msgstr "Jelenleg a Felvételi Munkaterületen dolgozunk"
+
+msgid "Currently working in the Mixing workspace"
+msgstr "Jelenleg a Keverőpulton dolgozunk"
+
+#, fuzzy
+msgid "_Mixdown as"
+msgstr "Lekeverés _mint"
+
+msgid "Export file"
+msgstr "Fájl exportálása"
+
+msgid "Export as"
+msgstr "Exportálás mint"
+
+msgid "Run external script"
+msgstr "Külső szkript futtatása"
+
+msgid "Hz"
+msgstr "Hz"
+
+msgid "<b>Drag</b> the <b>slider</b> to alter volume levels"
+msgstr "<b>Állítsuk</b> a <b>csúszkát</b> a hangerőszintek változtatásához"
+
+#, fuzzy
 #~ msgid "_Project"
-#~ msgstr "_Projekt"
-
-#~ msgid "Argh! Something went wrong and a serious error occurred:"
-#~ msgstr "Hű! Valami elromlott és komoly hiba merült fel:"
+#~ msgstr "Új Projekt"
 
 #, fuzzy
-#~ msgid "Mixdown as"
-#~ msgstr "Lekeverés mint"
-
-#~ msgid "Audio production made simple."
-#~ msgstr "Hangstúdió egyszerűen"
-
-#~ msgid "Beat value"
-#~ msgstr "Ritmus érték"
-
-#~ msgid "Device:"
-#~ msgstr "Eszköz:"
-
-#~ msgid "Don't open anything"
-#~ msgstr "Ne nyisson meg semmit"
-
-#~ msgid "FastForward"
-#~ msgstr "Gyors Előretekerés"
-
-#~ msgid "Output:"
-#~ msgstr "Kimenet"
-
-#, fuzzy
-#~ msgid "Pipeline:"
-#~ msgstr "Láncolat"
-
-#~ msgid "Preferences"
-#~ msgstr "Beállítások"
-
-#, fuzzy
-#~ msgid "Recording Workspace"
-#~ msgstr "Felvételi Munkaterület"
-
-#~ msgid "Search:"
-#~ msgstr "Keresés:"
-
-#~ msgid "Show welcome dialog"
-#~ msgstr "Üdvözlőképernyő megjelenítése"
-
-#~ msgid "Stop"
-#~ msgstr "Stop"
-
-#~ msgid "Switch to the Mixing workspace"
-#~ msgstr "Váltás a keverőpultra"
-
-#~ msgid "Switch to the Recording workspace"
-#~ msgstr "Váltás a felvételi eszközökhöz"
-
-#~ msgid "Workspaces"
-#~ msgstr "Munkaterületek"
-
-#~ msgid "version 0.9"
-#~ msgstr "0.9 verzió"
-
-#~ msgid "_Paste"
-#~ msgstr "Beillesztés (_P)"
-
-#~ msgid "Currently working in the Recording workspace"
-#~ msgstr "Jelenleg a Felvételi Munkaterületen dolgozunk"
-
-#~ msgid "Currently working in the Mixing workspace"
-#~ msgstr "Jelenleg a Keverőpulton dolgozunk"
-
-#, fuzzy
-#~ msgid "_Mixdown as"
-#~ msgstr "Lekeverés _mint"
-
-#~ msgid "Export file"
-#~ msgstr "Fájl exportálása"
-
-#~ msgid "Export as"
-#~ msgstr "Exportálás mint"
-
-#~ msgid "Run external script"
-#~ msgstr "Külső szkript futtatása"
-
-#~ msgid "Hz"
-#~ msgstr "Hz"
-
-#~ msgid "<b>Drag</b> the <b>slider</b> to alter volume levels"
-#~ msgstr "<b>Állítsuk</b> a <b>csúszkát</b> a hangerőszintek változtatásához"
-
 #~ msgid "<b>Presets for:</b>"
-#~ msgstr "<b>Előre elkészített beállítások ehhez:</b>"
+#~ msgstr "<b>Aktív effektek ehhez:</b>"
 
 #, fuzzy
 #~ msgid "Add a new instrument"
@@ -2065,7 +2060,7 @@ msgstr "Vokál"
 
 #, fuzzy
 #~ msgid "Project Name"
-#~ msgstr "_Projekt"
+#~ msgstr "Új Projekt"
 
 #, fuzzy
 #~ msgid "Record"
@@ -2085,7 +2080,7 @@ msgstr "Vokál"
 
 #, fuzzy
 #~ msgid "_Add Instrument"
-#~ msgstr "Hangszer (_I)"
+#~ msgstr "Hangszer hozzáadása"
 
 #, fuzzy
 #~ msgid "_Manage Extensions"

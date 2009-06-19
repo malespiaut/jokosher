@@ -3,33 +3,31 @@
 # This file is distributed under the same license as the jokosher package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2006.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: jokosher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2009-02-18 22:52-0500\n"
+"POT-Creation-Date: 2009-03-17 02:00+0000\n"
 "PO-Revision-Date: 2006-12-27 18:03+0000\n"
 "Last-Translator: Андон Сикавица <sikavica@gmail.com>\n"
 "Language-Team: Macedonian <mk@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Rosetta-Export-Date: 2007-02-12 21:28+0000\n"
+"X-Launchpad-Export-Date: 2009-05-30 01:36+0000\n"
+"X-Generator: Launchpad (build Unknown)\n"
 
 #: ../../Jokosher/Jokosher.glade.h:1
 msgid "<b>Active effects for: </b>"
 msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:2
-#, fuzzy
 msgid "<b>Application Start-up</b>"
-msgstr "<b>Апликациско стартување</b>"
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:3
-#, fuzzy
 msgid "<b>Art</b>"
-msgstr "<b>Арт</b>"
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:4
 msgid "<b>Coding</b>"
@@ -195,7 +193,7 @@ msgstr ""
 #: ../../Jokosher/Jokosher.glade.h:43
 msgid ""
 "Audio production made simple.\n"
-"Version 0.11"
+"Version 0.11.1"
 msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:45
@@ -223,9 +221,8 @@ msgid "Change the timeline"
 msgstr "Промени ја временската линија"
 
 #: ../../Jokosher/Jokosher.glade.h:51
-#, fuzzy
 msgid "Change the timeline to show bars, beats and ticks"
-msgstr "Промени ја временската линија да покажува тактици, удари и отчукувања"
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:52
 msgid "Change the timeline to show hours, minutes and seconds"
@@ -252,14 +249,12 @@ msgid "Choose one or more instruments to add to your project."
 msgstr "Изберете еден или повќе инструменти за додавање на Вашиот проект."
 
 #: ../../Jokosher/Jokosher.glade.h:58
-#, fuzzy
 msgid "Click and hold to fast forward"
-msgstr "Кликнете и држете за брзо одење нанапред"
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:59
-#, fuzzy
 msgid "Click and hold to rewind"
-msgstr "Кликнете и држете за одење наназад"
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:60
 msgid "Close the current project"
@@ -346,9 +341,8 @@ msgid "Double-click on a recent project to open"
 msgstr "Двоен-клик на скорешниот проект за отварање"
 
 #: ../../Jokosher/Jokosher.glade.h:81
-#, fuzzy
 msgid "Drawing icons, images and other art."
-msgstr "Цртање на икони, слики и други творби."
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:82
 msgid "Edit Jokosher preferences"
@@ -479,9 +473,8 @@ msgid "Jokosher Errors"
 msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:159
-#, fuzzy
 msgid "Listen to these effects"
-msgstr "Слушнете ги овие ефекти"
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:160
 msgid "Manage instrument recording inputs"
@@ -532,9 +525,8 @@ msgid "P_ipeline:"
 msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:172
-#, fuzzy
 msgid "Paste the contents of the clipboard"
-msgstr "Вметни ја содржината од таблата за копирање"
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:173
 msgid ""
@@ -601,9 +593,8 @@ msgid "Save a copy of the current project"
 msgstr "Запамти копија од моменталниот проект"
 
 #: ../../Jokosher/Jokosher.glade.h:188 ../../Jokosher/JokosherApp.py:601
-#, fuzzy
 msgid "Save as file type:"
-msgstr "Запамти како тип на датотека:"
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:189
 msgid "Save preferences and close"
@@ -730,9 +721,8 @@ msgid "Welcome to Jokosher!"
 msgstr "Добредојдовте во Jokosher!"
 
 #: ../../Jokosher/Jokosher.glade.h:220
-#, fuzzy
 msgid "Writing code and features in Python."
-msgstr "Пишување на код во Python"
+msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:221
 msgid "Writing simple to read documentation."
@@ -895,7 +885,7 @@ msgstr "Промени тип на инструмент"
 msgid "Choose the new instrument type for %s"
 msgstr "Избери нов тип на инструмент за %s"
 
-#: ../../Jokosher/CompactMixView.py:76
+#: ../../Jokosher/CompactMixView.py:86
 msgid "<b>Instruments Not Shown:</b>"
 msgstr "<b>Неприкажани инструменти:</b>"
 
@@ -976,13 +966,10 @@ msgid "Recording..."
 msgstr ""
 
 #: ../../Jokosher/EventViewer.py:512
-#, fuzzy
 msgid ""
 "To <b>Split, Double-Click</b> the wave - To <b>Select, Shift-Click</b> and "
 "drag the mouse"
 msgstr ""
-"За <b>разделување, двоен-клик</b> на бранот - за <b>селектирање, shift-клик</"
-"b> и влечење на глувчето"
 
 #: ../../Jokosher/EventViewer.py:526
 msgid "<b>Drag</b> the red sliders to modify the volume fade."
@@ -1090,80 +1077,84 @@ msgid ""
 "An error occurred when trying to launch the preferences for the extension"
 msgstr "Настана грешка при стартување на подесувањата за проширувањето"
 
-#: ../../Jokosher/Globals.py:493
+#: ../../Jokosher/Globals.py:495
 msgid "Broken"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:494
+#: ../../Jokosher/Globals.py:496
 msgid "Unclassified"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:495
+#: ../../Jokosher/Globals.py:497
 msgid "Amplifiers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:496
+#: ../../Jokosher/Globals.py:498
 msgid "Chorus"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:497
+#: ../../Jokosher/Globals.py:499
 msgid "Compressors"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:498
+#: ../../Jokosher/Globals.py:500
 msgid "Delays"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:499
+#: ../../Jokosher/Globals.py:501
 msgid "Distortions"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:500
+#: ../../Jokosher/Globals.py:502
 msgid "Equalizers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:501
+#: ../../Jokosher/Globals.py:503
 msgid "Filters"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:502
+#: ../../Jokosher/Globals.py:504
 msgid "Flangers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:503
+#: ../../Jokosher/Globals.py:505
 msgid "Miscellaneous"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:504
+#: ../../Jokosher/Globals.py:506
 msgid "Modulators"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:505
+#: ../../Jokosher/Globals.py:507
 msgid "Oscillators"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:506
+#: ../../Jokosher/Globals.py:508
 msgid "Phasers"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:507
+#: ../../Jokosher/Globals.py:509
 msgid "Reverbs"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:508
+#: ../../Jokosher/Globals.py:510
 msgid "Simulators"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:701 ../../Jokosher/PreferencesDialog.py:113
+#: ../../Jokosher/Globals.py:703 ../../Jokosher/PreferencesDialog.py:113
 msgid "Autodetect"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:702
+#: ../../Jokosher/Globals.py:704
 msgid "Use GNOME Settings"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:710
+#: ../../Jokosher/Globals.py:712
 msgid "GNOME Settings"
+msgstr ""
+
+#: ../../Jokosher/Globals.py:728
+msgid "Jokosher Audio Editor"
 msgstr ""
 
 #: ../../Jokosher/IncrementalSave.py:29 ../../Jokosher/Instrument.py:488
@@ -1436,9 +1427,9 @@ msgid "The URI scheme '%s' is either invalid or not supported."
 msgstr "URI шемата '%s' е или невалидна или не е поддржана."
 
 #: ../../Jokosher/JokosherApp.py:1750
-#, fuzzy, python-format
+#, python-format
 msgid "Unable to unzip the project file %s"
-msgstr "Неможам да ја одзипувам датотеката на проектот %s"
+msgstr ""
 
 #: ../../Jokosher/JokosherApp.py:1752
 #, python-format
@@ -1726,76 +1717,76 @@ msgstr ""
 msgid "Instrument Name"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:120
+#: ../../Jokosher/RecordingView.py:123
 msgid "Zoom the timeline - Right-Click to reset to the default level"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:129
+#: ../../Jokosher/RecordingView.py:132
 msgid "Zoom in timeline"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:136
+#: ../../Jokosher/RecordingView.py:139
 msgid "Zoom out timeline"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:180
+#: ../../Jokosher/RecordingView.py:183
 msgid "Would you like to restore the current project?"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:181
+#: ../../Jokosher/RecordingView.py:184
 msgid ""
 "A crash was detected and changes to your project were not saved.\n"
 "If you would like, you can attempt to recover these lost changes."
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:185
+#: ../../Jokosher/RecordingView.py:188
 msgid "_Restore Project"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:319
+#: ../../Jokosher/RecordingView.py:322
 msgid "A Gstreamer error has occurred"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:332
+#: ../../Jokosher/RecordingView.py:335
 msgid "A GStreamer error has occurred."
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:369
+#: ../../Jokosher/RecordingView.py:372
 #, python-format
 msgid "There are %(number)d more errors not shown."
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:372
+#: ../../Jokosher/RecordingView.py:375
 msgid ""
 "If this problem persists consider reporting a bug using the link in the help "
 "menu."
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:375
+#: ../../Jokosher/RecordingView.py:378
 msgid "_Close All"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:376
+#: ../../Jokosher/RecordingView.py:379
 msgid "_Show All"
 msgstr ""
 
-#: ../../Jokosher/TimeLine.py:512
+#: ../../Jokosher/TimeLine.py:566
 #, python-format
 msgid "Timeline, %(bars)d bars, %(beats)d beats and %(ticks)d ticks in"
 msgstr ""
 
-#: ../../Jokosher/TimeLine.py:516
+#: ../../Jokosher/TimeLine.py:570
 #, python-format
 msgid ""
 "Timeline, %(hours)d hours, %(mins)d minutes, %(secs)d seconds and %(millis)d "
 "milliseconds in"
 msgstr ""
 
-#: ../../Jokosher/TimeLineBar.py:66
+#: ../../Jokosher/TimeLineBar.py:64
 msgid "Adjust volume of click track"
 msgstr ""
 
-#: ../../Jokosher/TimeLineBar.py:71
+#: ../../Jokosher/TimeLineBar.py:69
 msgid "Beats per minute"
 msgstr "Удари во минута"
 
@@ -1813,27 +1804,27 @@ msgid ""
 "set the <b>slider</b> to 100%"
 msgstr ""
 
-#: ../../Jokosher/Jokosher:66
+#: ../../Jokosher/Jokosher:73
 msgid "Print debug output to stdout"
 msgstr ""
 
-#: ../../Jokosher/Jokosher:68
+#: ../../Jokosher/Jokosher:75
 msgid "Sent debug output to Gstreamer's debug system"
 msgstr ""
 
-#: ../../Jokosher/Jokosher:70
+#: ../../Jokosher/Jokosher:77
 msgid "Don't load extensions or last project on startup (same as -ne)"
 msgstr ""
 
-#: ../../Jokosher/Jokosher:72
+#: ../../Jokosher/Jokosher:79
 msgid "Force the welcome dialog to show on startup"
 msgstr ""
 
-#: ../../Jokosher/Jokosher:74
+#: ../../Jokosher/Jokosher:81
 msgid "Force Jokosher to load without a welcome dialog or project"
 msgstr ""
 
-#: ../../Jokosher/Jokosher:76
+#: ../../Jokosher/Jokosher:83
 msgid "Do not load extensions on startup"
 msgstr ""
 
@@ -1878,9 +1869,8 @@ msgid "Harmonica"
 msgstr "Усна хармоника"
 
 #: i18n.instr.h:11
-#, fuzzy
 msgid "Keyboard"
-msgstr "Клавијатура"
+msgstr ""
 
 #: i18n.instr.h:12
 msgid "Other"
@@ -1911,87 +1901,97 @@ msgid "Vocal"
 msgstr "Вокал"
 
 #, fuzzy
-#~ msgid "<b>Recorded Audio Format</b>"
-#~ msgstr "<b>Аудио формат на снимање</b>"
+msgid "<b>Recorded Audio Format</b>"
+msgstr "<b>Аудио формат на снимање</b>"
 
-#~ msgid "_Project"
-#~ msgstr "_Проект"
+msgid ""
+"No channels capable of recording have been found, please attach a device and "
+"try again."
+msgstr ""
+"Не беше пронајден ниту еден канал способен за снимање. Ве молиме приклучете "
+"соодветен уред и пробајте повторно."
 
-#~ msgid ""
-#~ "No channels capable of recording have been found, please attach a device "
-#~ "and try again."
-#~ msgstr ""
-#~ "Не беше пронајден ниту еден канал способен за снимање. Ве молиме "
-#~ "приклучете соодветен уред и пробајте повторно."
-
-#~ msgid ""
-#~ "Your sound card isn't capable of recording from multiple sources at the "
-#~ "same time. Please disarm all but one instrument."
-#~ msgstr ""
-#~ "Вашата звучна картичка не е во можност да снима од повеќе извори "
-#~ "истоврмено. Ве молиме исклучете ги сите, освен еден инструмент."
+msgid ""
+"Your sound card isn't capable of recording from multiple sources at the same "
+"time. Please disarm all but one instrument."
+msgstr ""
+"Вашата звучна картичка не е во можност да снима од повеќе извори истоврмено. "
+"Ве молиме исклучете ги сите, освен еден инструмент."
 
 #, fuzzy
-#~ msgid "Audio production made simple."
-#~ msgstr "Аудио продукција со леснотија."
+msgid "Audio production made simple."
+msgstr "Аудио продукција со леснотија."
 
-#~ msgid "Recording"
-#~ msgstr "Снимање"
+msgid "Recording"
+msgstr "Снимање"
 
-#~ msgid "Switch to the Recording workspace"
-#~ msgstr "Промени работна околина во околина за снимање"
+msgid "Switch to the Recording workspace"
+msgstr "Промени работна околина во околина за снимање"
 
-#~ msgid "Workspaces"
-#~ msgstr "Работни околини"
+msgid "Workspaces"
+msgstr "Работни околини"
 
-#~ msgid "Currently working in the Recording workspace"
-#~ msgstr "Моментално работите во околината за снимање"
+msgid "Currently working in the Recording workspace"
+msgstr "Моментално работите во околината за снимање"
 
+msgid "<b>Drag</b> the <b>slider</b> to alter volume levels"
+msgstr "<b>Влечете</b> го <b>лизгачот</b> за менување на нивото на јачина"
+
+msgid "Don't open anything"
+msgstr "Не отварај ништо"
+
+msgid "Don't show this on start-up"
+msgstr "Не го прикажувај ова при стартување"
+
+msgid "Folder"
+msgstr "Директориум"
+
+msgid "Preferences"
+msgstr "Параметри"
+
+msgid "Search:"
+msgstr "Барај:"
+
+#, fuzzy
+msgid "Show welcome dialog"
+msgstr "Прикажи го почетниот дијалог"
+
+#, fuzzy
+#~ msgid "_Project"
+#~ msgstr "Нов проект"
+
+#, fuzzy
 #~ msgid "Zoom the timeline"
-#~ msgstr "Зумирај временска линија"
+#~ msgstr "Промени ја временската линија"
 
-#~ msgid "<b>Drag</b> the <b>slider</b> to alter volume levels"
-#~ msgstr "<b>Влечете</b> го <b>лизгачот</b> за менување на нивото на јачина"
-
+#, fuzzy
 #~ msgid "Add a new instrument"
-#~ msgstr "Додади нов инструмент"
+#~ msgstr "Додади инструмент"
 
+#, fuzzy
 #~ msgid "Author"
-#~ msgstr "Автор"
+#~ msgstr "Непознат автор"
 
+#, fuzzy
 #~ msgid "Browse for an Existing Project"
-#~ msgstr "Разгледај за веќе постоечки проект"
+#~ msgstr "Отвори веќе постоечки проект"
 
+#, fuzzy
 #~ msgid "Create a New Project"
 #~ msgstr "Креирај нов проект"
 
-#~ msgid "Don't open anything"
-#~ msgstr "Не отварај ништо"
-
-#~ msgid "Don't show this on start-up"
-#~ msgstr "Не го прикажувај ова при стартување"
-
-#~ msgid "Folder"
-#~ msgstr "Директориум"
-
+#, fuzzy
 #~ msgid "Open Selected Project"
-#~ msgstr "Отвори избран проект"
-
-#~ msgid "Open most recent project"
-#~ msgstr "Отвори најскорешен проект"
-
-#~ msgid "Preferences"
-#~ msgstr "Параметри"
-
-#~ msgid "Project Name"
-#~ msgstr "Име на проект"
-
-#~ msgid "Search:"
-#~ msgstr "Барај:"
+#~ msgstr "Отвори скорешен проект"
 
 #, fuzzy
-#~ msgid "Show welcome dialog"
-#~ msgstr "Прикажи го почетниот дијалог"
+#~ msgid "Open most recent project"
+#~ msgstr "Отвори скорешен проект"
 
+#, fuzzy
+#~ msgid "Project Name"
+#~ msgstr "Нов проект"
+
+#, fuzzy
 #~ msgid "_Manage Extensions"
-#~ msgstr "Уре_дување проширувања"
+#~ msgstr "Додади проширување"

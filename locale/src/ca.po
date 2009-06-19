@@ -7,14 +7,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jokosher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2009-02-18 22:52-0500\n"
+"POT-Creation-Date: 2009-03-17 02:00+0000\n"
 "PO-Revision-Date: 2008-09-21 17:21+0000\n"
 "Last-Translator: David Planella <Unknown>\n"
 "Language-Team: Ubuntu Catalan Translators <ubuntu-l10n-ca@lists.ubuntu.com>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2009-02-18 04:36+0000\n"
+"X-Launchpad-Export-Date: 2009-05-30 01:36+0000\n"
 "X-Generator: Launchpad (build Unknown)\n"
 
 #: ../../Jokosher/Jokosher.glade.h:1
@@ -193,7 +193,7 @@ msgstr "Mescladors d'àudio"
 #: ../../Jokosher/Jokosher.glade.h:43
 msgid ""
 "Audio production made simple.\n"
-"Version 0.11"
+"Version 0.11.1"
 msgstr ""
 
 #: ../../Jokosher/Jokosher.glade.h:45
@@ -950,7 +950,7 @@ msgstr "Canvia el tipus d'instrument"
 msgid "Choose the new instrument type for %s"
 msgstr "Escolliu el tipus d'instrument nou per a %s"
 
-#: ../../Jokosher/CompactMixView.py:76
+#: ../../Jokosher/CompactMixView.py:86
 msgid "<b>Instruments Not Shown:</b>"
 msgstr "<b>Instruments no mostrats:</b>"
 
@@ -1150,80 +1150,84 @@ msgid ""
 "An error occurred when trying to launch the preferences for the extension"
 msgstr "S'ha produït un error en iniciar les preferències per a l'extensió"
 
-#: ../../Jokosher/Globals.py:493
+#: ../../Jokosher/Globals.py:495
 msgid "Broken"
 msgstr "Trencat"
 
-#: ../../Jokosher/Globals.py:494
+#: ../../Jokosher/Globals.py:496
 msgid "Unclassified"
 msgstr "Sense classificar"
 
-#: ../../Jokosher/Globals.py:495
+#: ../../Jokosher/Globals.py:497
 msgid "Amplifiers"
 msgstr "Amplificadors"
 
-#: ../../Jokosher/Globals.py:496
+#: ../../Jokosher/Globals.py:498
 msgid "Chorus"
 msgstr "Cor"
 
-#: ../../Jokosher/Globals.py:497
+#: ../../Jokosher/Globals.py:499
 msgid "Compressors"
 msgstr "Compressors"
 
-#: ../../Jokosher/Globals.py:498
+#: ../../Jokosher/Globals.py:500
 msgid "Delays"
 msgstr "Retards"
 
-#: ../../Jokosher/Globals.py:499
+#: ../../Jokosher/Globals.py:501
 msgid "Distortions"
 msgstr "Distorsions"
 
-#: ../../Jokosher/Globals.py:500
+#: ../../Jokosher/Globals.py:502
 msgid "Equalizers"
 msgstr "Equalitzadors"
 
-#: ../../Jokosher/Globals.py:501
+#: ../../Jokosher/Globals.py:503
 msgid "Filters"
 msgstr "Filtres"
 
-#: ../../Jokosher/Globals.py:502
+#: ../../Jokosher/Globals.py:504
 msgid "Flangers"
 msgstr "Efectes de vorellat (flangers)"
 
-#: ../../Jokosher/Globals.py:503
+#: ../../Jokosher/Globals.py:505
 msgid "Miscellaneous"
 msgstr "Miscel·lània"
 
-#: ../../Jokosher/Globals.py:504
+#: ../../Jokosher/Globals.py:506
 msgid "Modulators"
 msgstr "Moduladors"
 
-#: ../../Jokosher/Globals.py:505
+#: ../../Jokosher/Globals.py:507
 msgid "Oscillators"
 msgstr "Oscil·ladors"
 
-#: ../../Jokosher/Globals.py:506
+#: ../../Jokosher/Globals.py:508
 msgid "Phasers"
 msgstr "Desfasadors"
 
-#: ../../Jokosher/Globals.py:507
+#: ../../Jokosher/Globals.py:509
 msgid "Reverbs"
 msgstr "Reverbers"
 
-#: ../../Jokosher/Globals.py:508
+#: ../../Jokosher/Globals.py:510
 msgid "Simulators"
 msgstr "Simuladors"
 
-#: ../../Jokosher/Globals.py:701 ../../Jokosher/PreferencesDialog.py:113
+#: ../../Jokosher/Globals.py:703 ../../Jokosher/PreferencesDialog.py:113
 msgid "Autodetect"
 msgstr "Detecció automàtica"
 
-#: ../../Jokosher/Globals.py:702
+#: ../../Jokosher/Globals.py:704
 msgid "Use GNOME Settings"
 msgstr ""
 
-#: ../../Jokosher/Globals.py:710
+#: ../../Jokosher/Globals.py:712
 msgid "GNOME Settings"
+msgstr ""
+
+#: ../../Jokosher/Globals.py:728
+msgid "Jokosher Audio Editor"
 msgstr ""
 
 #: ../../Jokosher/IncrementalSave.py:29 ../../Jokosher/Instrument.py:488
@@ -1814,66 +1818,66 @@ msgstr ""
 msgid "Instrument Name"
 msgstr "Nom de l'instrument"
 
-#: ../../Jokosher/RecordingView.py:120
+#: ../../Jokosher/RecordingView.py:123
 msgid "Zoom the timeline - Right-Click to reset to the default level"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:129
+#: ../../Jokosher/RecordingView.py:132
 msgid "Zoom in timeline"
 msgstr "Amplia la barra de temps"
 
-#: ../../Jokosher/RecordingView.py:136
+#: ../../Jokosher/RecordingView.py:139
 msgid "Zoom out timeline"
 msgstr "Redueix la barra de temps"
 
-#: ../../Jokosher/RecordingView.py:180
+#: ../../Jokosher/RecordingView.py:183
 msgid "Would you like to restore the current project?"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:181
+#: ../../Jokosher/RecordingView.py:184
 msgid ""
 "A crash was detected and changes to your project were not saved.\n"
 "If you would like, you can attempt to recover these lost changes."
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:185
+#: ../../Jokosher/RecordingView.py:188
 msgid "_Restore Project"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:319
+#: ../../Jokosher/RecordingView.py:322
 msgid "A Gstreamer error has occurred"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:332
+#: ../../Jokosher/RecordingView.py:335
 msgid "A GStreamer error has occurred."
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:369
+#: ../../Jokosher/RecordingView.py:372
 #, python-format
 msgid "There are %(number)d more errors not shown."
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:372
+#: ../../Jokosher/RecordingView.py:375
 msgid ""
 "If this problem persists consider reporting a bug using the link in the help "
 "menu."
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:375
+#: ../../Jokosher/RecordingView.py:378
 msgid "_Close All"
 msgstr ""
 
-#: ../../Jokosher/RecordingView.py:376
+#: ../../Jokosher/RecordingView.py:379
 msgid "_Show All"
 msgstr ""
 
-#: ../../Jokosher/TimeLine.py:512
+#: ../../Jokosher/TimeLine.py:566
 #, python-format
 msgid "Timeline, %(bars)d bars, %(beats)d beats and %(ticks)d ticks in"
 msgstr ""
 "Barra de temps, %(bars)d compassos, %(beats)d temps i %(ticks)d fraccions"
 
-#: ../../Jokosher/TimeLine.py:516
+#: ../../Jokosher/TimeLine.py:570
 #, python-format
 msgid ""
 "Timeline, %(hours)d hours, %(mins)d minutes, %(secs)d seconds and %(millis)d "
@@ -1882,11 +1886,11 @@ msgstr ""
 "Barra de temps, %(hours)d, %(mins)d minuts, %(secs)d segons i %(millis)d "
 "mil·lisegons"
 
-#: ../../Jokosher/TimeLineBar.py:66
+#: ../../Jokosher/TimeLineBar.py:64
 msgid "Adjust volume of click track"
 msgstr ""
 
-#: ../../Jokosher/TimeLineBar.py:71
+#: ../../Jokosher/TimeLineBar.py:69
 msgid "Beats per minute"
 msgstr "Compassos per minut"
 
@@ -1907,31 +1911,31 @@ msgstr ""
 "- <b>feu clic amb el botò secundari</b> per a establir el nivell del "
 "<b>lliscador</b> al 100%"
 
-#: ../../Jokosher/Jokosher:66
+#: ../../Jokosher/Jokosher:73
 msgid "Print debug output to stdout"
 msgstr ""
 "Escriu la sortida de depuració al dispositiu de sortida estàndard (stdout)"
 
-#: ../../Jokosher/Jokosher:68
+#: ../../Jokosher/Jokosher:75
 msgid "Sent debug output to Gstreamer's debug system"
 msgstr "Envia la sortida de depuració al sistema de depuració del Gstreamer"
 
-#: ../../Jokosher/Jokosher:70
+#: ../../Jokosher/Jokosher:77
 msgid "Don't load extensions or last project on startup (same as -ne)"
 msgstr ""
 "No carreguis les extensions o l'últim projecte a l'inici (igual que -ne)"
 
-#: ../../Jokosher/Jokosher:72
+#: ../../Jokosher/Jokosher:79
 msgid "Force the welcome dialog to show on startup"
 msgstr "Fes que es mostri el diàleg de benvinguda a l'inici"
 
-#: ../../Jokosher/Jokosher:74
+#: ../../Jokosher/Jokosher:81
 msgid "Force Jokosher to load without a welcome dialog or project"
 msgstr ""
 "Fes que el Jokosher s'iniciï sense el diàleg de benvinguda ni sense carregar "
 "cap projecte"
 
-#: ../../Jokosher/Jokosher:76
+#: ../../Jokosher/Jokosher:83
 msgid "Do not load extensions on startup"
 msgstr "No carreguis les extensions a l'inici"
 
@@ -2007,305 +2011,354 @@ msgstr "Violí"
 msgid "Vocal"
 msgstr "Veu"
 
-#~ msgid "<b>Audio Output Plugin</b>"
-#~ msgstr "<b>Connector de la sortida d'àudio</b>"
+msgid "<b>Audio Output Plugin</b>"
+msgstr "<b>Connector de la sortida d'àudio</b>"
 
+msgid "<b>Recording Sample Rate</b>"
+msgstr "<b>Freqüència de mostreig per a l'enregistrament</b>"
+
+msgid ""
+"Audio production made simple.\n"
+"Version 0.10"
+msgstr ""
+"Producció d'àudio feta simple.\n"
+"Versió 0.10"
+
+msgid "Create project template from instruments in current project"
+msgstr ""
+"Crea una plantilla de projecte a partir dels instruments del projecte actual"
+
+msgid "D_evice:"
+msgstr "_Dispositiu:"
+
+msgid "New..."
+msgstr "Nou..."
+
+msgid "O_utput:"
+msgstr "_Sortida:"
+
+msgid "Open..."
+msgstr "Obre..."
+
+msgid "Save As..."
+msgstr "Anomena i desa..."
+
+msgid "Restore"
+msgstr "Restaura"
+
+msgid "Are you sure you wish to delete the backup for %s?"
+msgstr "Esteu segur de voler suprimir la còpia de seguretat de %s?"
+
+msgid "%(device)s input %(input)d"
+msgstr "Entrada %(input)d del dispositiu %(device)s"
+
+msgid ""
+"The instruments '%(name1)s' and '%(name2)s' both have the same input "
+"selected (%(track)s). Please either disarm one, or connect it to a different "
+"input through 'Project -> Recording Inputs'"
+msgstr ""
+"Els instruments «%(name1)s» i «%(name2)s» tenen la mateixa entrada "
+"seleccionada (%(track)s). Hauríeu de desarmar-ne un dels dos o bé connectar-"
+"lo a una entrada diferent des de l'opció «Projecte -> Entrades "
+"d'enregistrament»"
+
+msgid ""
+"No channels capable of recording have been found, please attach a device and "
+"try again."
+msgstr ""
+"No s'ha trobat cap canal capaç d'enregistrar, proveu de connectar un "
+"dispositiu i intenteu-ho una altra vegada."
+
+msgid ""
+"Your sound card isn't capable of recording from multiple sources at the same "
+"time. Please disarm all but one instrument."
+msgstr ""
+"La vostra targeta de so no és capaç d'enregistrar des de múltiples fonts de "
+"manera simultània. Hauríeu d'armar un sol instrument."
+
+msgid ""
+"You require the GStreamer channel splitting element to be able to record "
+"from multiple input devices. This can be downloaded from http://www.jokosher."
+"org/download."
+msgstr ""
+"Necessiteu l'element de divisió de canals del Gstreamer per a poder "
+"enregistrar a partir de múltiples dispositius d'entrada. Podeu baixar-lo des "
+"de http://www.jokosher.org/download."
+
+msgid "Argh! Something went wrong and a serious error occurred:"
+msgstr "Ups! S'ha produït un error important:"
+
+msgid "Turn click track on"
+msgstr "Activa la pista de sincronització"
+
+msgid "Turn click track off"
+msgstr "Desactiva la pista de sincronització"
+
+msgid "Add this step to the current mixdown"
+msgstr "Afegeix aquest pas a la mescla actual"
+
+msgid "Audio production made simple."
+msgstr "Producció d'àudio feta simple."
+
+msgid "FastForward"
+msgstr "Avançament ràpid"
+
+msgid "Recording Workspace"
+msgstr "Espai de treball d'enregistrament"
+
+msgid "Stop"
+msgstr "Atura"
+
+msgid "Switch to the Mixing workspace"
+msgstr "Canvia a l'espai de treball de mescla"
+
+msgid "Switch to the Recording workspace"
+msgstr "Canvia a l'espai de treball d'enregistrament"
+
+msgid "Workspaces"
+msgstr "Espais de treball"
+
+#, fuzzy
+msgid "version 0.10"
+msgstr "versió 0.9"
+
+msgid "Currently working in the Recording workspace"
+msgstr "Sou a l'espai de treball d'enregistrament"
+
+msgid "Currently working in the Mixing workspace"
+msgstr "Sou a l'espai de treball de mescla"
+
+msgid "Edit this mixdown step settings"
+msgstr "Edita els paràmetres d'aquest pas de la mescla"
+
+msgid "Remove this mixdown step"
+msgstr "Suprimeix aquest pas de la mescla"
+
+msgid "Export to %(file)s as %(desc)s"
+msgstr "Exporta al fitxer %(file)s com a %(desc)s"
+
+msgid "Hz"
+msgstr "Hz"
+
+msgid "Device:"
+msgstr "Dispositiu:"
+
+msgid "Output:"
+msgstr "Sortida:"
+
+#, fuzzy
 #~ msgid "<b>Project Name</b>"
-#~ msgstr "<b>Nom del projecte</b>"
+#~ msgstr "<b>Nom de l'efecte</b>"
 
+#, fuzzy
 #~ msgid "<b>Recorded Audio Format</b>"
-#~ msgstr "<b>Format d'àudio per a l'enregistrament</b>"
+#~ msgstr "Àudio enregistrat"
 
-#~ msgid "<b>Recording Sample Rate</b>"
-#~ msgstr "<b>Freqüència de mostreig per a l'enregistrament</b>"
-
-#~ msgid ""
-#~ "Audio production made simple.\n"
-#~ "Version 0.10"
-#~ msgstr ""
-#~ "Producció d'àudio feta simple.\n"
-#~ "Versió 0.10"
-
+#, fuzzy
 #~ msgid ""
 #~ "Autodetect\n"
 #~ "ALSA\n"
 #~ "Custom"
-#~ msgstr ""
-#~ "Autodetecció\n"
-#~ "ALSA\n"
-#~ "Personalitzat"
-
-#~ msgid "Create project template from instruments in current project"
-#~ msgstr ""
-#~ "Crea una plantilla de projecte a partir dels instruments del projecte "
-#~ "actual"
-
-#~ msgid "D_evice:"
-#~ msgstr "_Dispositiu:"
-
-#~ msgid "New..."
-#~ msgstr "Nou..."
-
-#~ msgid "O_utput:"
-#~ msgstr "_Sortida:"
-
-#~ msgid "Open..."
-#~ msgstr "Obre..."
-
-#~ msgid "Save As..."
-#~ msgstr "Anomena i desa..."
-
-#~ msgid "_Add Instrument..."
-#~ msgstr "_Afegeix un instrument..."
-
-#~ msgid "_Create Project Template"
-#~ msgstr "_Crea una plantilla de projecte"
-
-#~ msgid "_Project"
-#~ msgstr "_Projecte"
-
-#~ msgid "_Recording Inputs..."
-#~ msgstr "Entrades d'_enregistrament..."
-
-#~ msgid "Restore"
-#~ msgstr "Restaura"
-
-#~ msgid "Are you sure you wish to delete the backup for %s?"
-#~ msgstr "Esteu segur de voler suprimir la còpia de seguretat de %s?"
-
-#~ msgid "%(device)s input %(input)d"
-#~ msgstr "Entrada %(input)d del dispositiu %(device)s"
-
-#~ msgid ""
-#~ "The instruments '%(name1)s' and '%(name2)s' both have the same input "
-#~ "selected (%(track)s). Please either disarm one, or connect it to a "
-#~ "different input through 'Project -> Recording Inputs'"
-#~ msgstr ""
-#~ "Els instruments «%(name1)s» i «%(name2)s» tenen la mateixa entrada "
-#~ "seleccionada (%(track)s). Hauríeu de desarmar-ne un dels dos o bé "
-#~ "connectar-lo a una entrada diferent des de l'opció «Projecte -> Entrades "
-#~ "d'enregistrament»"
-
-#~ msgid ""
-#~ "No channels capable of recording have been found, please attach a device "
-#~ "and try again."
-#~ msgstr ""
-#~ "No s'ha trobat cap canal capaç d'enregistrar, proveu de connectar un "
-#~ "dispositiu i intenteu-ho una altra vegada."
-
-#~ msgid ""
-#~ "Your sound card isn't capable of recording from multiple sources at the "
-#~ "same time. Please disarm all but one instrument."
-#~ msgstr ""
-#~ "La vostra targeta de so no és capaç d'enregistrar des de múltiples fonts "
-#~ "de manera simultània. Hauríeu d'armar un sol instrument."
-
-#~ msgid ""
-#~ "You require the GStreamer channel splitting element to be able to record "
-#~ "from multiple input devices. This can be downloaded from http://www."
-#~ "jokosher.org/download."
-#~ msgstr ""
-#~ "Necessiteu l'element de divisió de canals del Gstreamer per a poder "
-#~ "enregistrar a partir de múltiples dispositius d'entrada. Podeu baixar-lo "
-#~ "des de http://www.jokosher.org/download."
-
-#~ msgid "Argh! Something went wrong and a serious error occurred:"
-#~ msgstr "Ups! S'ha produït un error important:"
-
-#~ msgid "Mixdown as"
-#~ msgstr "Mescla com a"
-
-#~ msgid "Turn click track on"
-#~ msgstr "Activa la pista de sincronització"
-
-#~ msgid "Turn click track off"
-#~ msgstr "Desactiva la pista de sincronització"
-
-#~ msgid "Add a new step:"
-#~ msgstr "Afegeix un pas nou:"
-
-#~ msgid "Add this step to the current mixdown"
-#~ msgstr "Afegeix aquest pas a la mescla actual"
-
-#~ msgid "Audio production made simple."
-#~ msgstr "Producció d'àudio feta simple."
-
-#~ msgid "FastForward"
-#~ msgstr "Avançament ràpid"
-
-#~ msgid "Mixing"
-#~ msgstr "Mescla"
-
-#~ msgid "Mixing Workspace"
-#~ msgstr "Espai de treball de mescla"
-
-#~ msgid "Record"
-#~ msgstr "Enregistra"
-
-#~ msgid "Recording"
-#~ msgstr "Enregistrament"
-
-#~ msgid "Recording Workspace"
-#~ msgstr "Espai de treball d'enregistrament"
-
-#~ msgid "Rewind"
-#~ msgstr "Retrocedeix"
-
-#~ msgid "Save these mixdown settings"
-#~ msgstr "Desa aquests paràmetres de mescla"
-
-#~ msgid "Stop"
-#~ msgstr "Atura"
-
-#~ msgid "Switch to the Mixing workspace"
-#~ msgstr "Canvia a l'espai de treball de mescla"
-
-#~ msgid "Switch to the Recording workspace"
-#~ msgstr "Canvia a l'espai de treball d'enregistrament"
-
-#~ msgid "Workspaces"
-#~ msgstr "Espais de treball"
-
-#~ msgid "_Mixdown the project"
-#~ msgstr "_Mescla el projecte"
-
-#~ msgid "_Save these settings"
-#~ msgstr "De_sa aquesta configuració"
+#~ msgstr "Detecció automàtica"
 
 #, fuzzy
-#~ msgid "version 0.10"
-#~ msgstr "versió 0.9"
+#~ msgid "_Add Instrument..."
+#~ msgstr "Afegeix un instrument"
 
+#, fuzzy
+#~ msgid "_Create Project Template"
+#~ msgstr "Plantilles de projecte"
+
+#, fuzzy
+#~ msgid "_Project"
+#~ msgstr "Projecte nou"
+
+#, fuzzy
+#~ msgid "_Recording Inputs..."
+#~ msgstr "S'està enregistrant..."
+
+#, fuzzy
+#~ msgid "Mixdown as"
+#~ msgstr "_Mescla"
+
+#, fuzzy
+#~ msgid "Add a new step:"
+#~ msgstr "Afegeix un instrument"
+
+#, fuzzy
+#~ msgid "Mixing"
+#~ msgstr "Mescla del projecte"
+
+#, fuzzy
+#~ msgid "Mixing Workspace"
+#~ msgstr "Mescla del projecte"
+
+#, fuzzy
+#~ msgid "Record"
+#~ msgstr "S'està enregistrant..."
+
+#, fuzzy
+#~ msgid "Recording"
+#~ msgstr "S'està enregistrant..."
+
+#, fuzzy
+#~ msgid "Rewind"
+#~ msgstr "Refés"
+
+#, fuzzy
+#~ msgid "Save these mixdown settings"
+#~ msgstr "Utilitza aquests paràmetres"
+
+#, fuzzy
+#~ msgid "_Mixdown the project"
+#~ msgstr "Mescla el projecte"
+
+#, fuzzy
+#~ msgid "_Save these settings"
+#~ msgstr "Utilitza aquests paràmetres"
+
+#, fuzzy
 #~ msgid "_Paste"
-#~ msgstr "_Enganxa"
+#~ msgstr "Desfasadors"
 
-#~ msgid "Currently working in the Recording workspace"
-#~ msgstr "Sou a l'espai de treball d'enregistrament"
-
-#~ msgid "Currently working in the Mixing workspace"
-#~ msgstr "Sou a l'espai de treball de mescla"
-
+#, fuzzy
 #~ msgid "%(progress)d of %(total)d seconds completed"
-#~ msgstr "%(progress)d de %(total)d segons completat"
+#~ msgstr "%(progress)d%% de %(total)d segonds completat"
 
+#, fuzzy
 #~ msgid "_Mixdown as"
-#~ msgstr "_Mescla com a"
+#~ msgstr "_Mescla"
 
+#, fuzzy
 #~ msgid "_Mixdown Project"
-#~ msgstr "_Mescla el projecte"
+#~ msgstr "Mescla el projecte"
 
+#, fuzzy
 #~ msgid "<b>Steps to mixdown %(projectname)s</b>"
-#~ msgstr "<b>Passos per a mesclar el projecte %(projectname)s</b>"
+#~ msgstr "S'està preparant la mescla del projecte"
 
-#~ msgid "Edit this mixdown step settings"
-#~ msgstr "Edita els paràmetres d'aquest pas de la mescla"
-
-#~ msgid "Remove this mixdown step"
-#~ msgstr "Suprimeix aquest pas de la mescla"
-
+#, fuzzy
 #~ msgid "Don't save these mixdown settings"
-#~ msgstr "No desis aquests paràmetres de la mescla"
+#~ msgstr "Utilitza aquests paràmetres"
 
+#, fuzzy
 #~ msgid "Choose a name for this profile"
-#~ msgstr "Escolliu un nom per a aquest perfil"
+#~ msgstr "Escolliu un fitxer de projecte del Jokosher"
 
+#, fuzzy
 #~ msgid "Export file"
-#~ msgstr "Exporta el fitxer"
+#~ msgstr "Exporta a un fitxer"
 
+#, fuzzy
 #~ msgid "An unspecified MixdownAction"
-#~ msgstr "Acció de mescla (MixdownAction) no especificada"
+#~ msgstr "Afegeix una acció de mescla"
 
-#~ msgid "Export to %(file)s as %(desc)s"
-#~ msgstr "Exporta al fitxer %(file)s com a %(desc)s"
-
+#, fuzzy
 #~ msgid "Export as"
-#~ msgstr "Exporta com a"
+#~ msgstr "Exporta a un fitxer"
 
+#, fuzzy
 #~ msgid "Run script %s"
-#~ msgstr "Executa la seqüència %s"
+#~ msgstr "S'ha produït un error en la seqüència %s"
 
+#, fuzzy
 #~ msgid "Run external script"
-#~ msgstr "Executa una seqüència externa"
+#~ msgstr "Executa un script extern"
 
-#~ msgid "Hz"
-#~ msgstr "Hz"
-
+#, fuzzy
 #~ msgid "Zoom the timeline"
-#~ msgstr "Amplia o redueix la barra de temps"
+#~ msgstr "Redueix la barra de temps"
 
+#, fuzzy
 #~ msgid "<b>Drag</b> the <b>slider</b> to alter volume levels"
 #~ msgstr ""
-#~ "<b>Arrossegueu</b> el <b>control de lliscament</b> per a modificar els "
-#~ "nivells de volum"
+#~ "<b>Arrossegueu</b> els lliscadors vermells per a modificar l'esvaïment "
+#~ "del volum."
 
+#, fuzzy
 #~ msgid "<b>Presets for:</b>"
-#~ msgstr "<b>Configuracions predefinides per a:</b>"
+#~ msgstr "<b>Configuracions _predefinides per a:</b>"
 
+#, fuzzy
 #~ msgid "Add a new instrument"
-#~ msgstr "Afegeix un instrument nou"
+#~ msgstr "Afegeix un instrument"
 
+#, fuzzy
 #~ msgid "Author"
-#~ msgstr "Autor"
+#~ msgstr "_Autor:"
 
+#, fuzzy
 #~ msgid "Beat value"
-#~ msgstr "Valor del temps"
+#~ msgstr "_Valor del temps"
 
+#, fuzzy
 #~ msgid "Beats per measure"
-#~ msgstr "Temps per mesura"
+#~ msgstr "Temps per _compàs"
 
+#, fuzzy
 #~ msgid "Browse for an Existing Project"
 #~ msgstr "Obre un projecte existent"
 
+#, fuzzy
 #~ msgid "Create a New Project"
-#~ msgstr "Crea un projecte nou"
+#~ msgstr "_Crea un projecte nou"
 
-#~ msgid "Device:"
-#~ msgstr "Dispositiu:"
-
+#, fuzzy
 #~ msgid "Don't open anything"
-#~ msgstr "No obris res"
+#~ msgstr "_No obris res"
 
+#, fuzzy
 #~ msgid "Don't show this on start-up"
-#~ msgstr "No mostris això a l'inici"
+#~ msgstr "_No mostris això a l'inici"
 
+#, fuzzy
 #~ msgid "Folder"
-#~ msgstr "Carpeta"
+#~ msgstr "C_arpeta:"
 
+#, fuzzy
 #~ msgid "Open Selected Project"
-#~ msgstr "Obre el projecte seleccionat"
+#~ msgstr "_Obre el projecte seleccionat"
 
+#, fuzzy
 #~ msgid "Open most recent project"
-#~ msgstr "Obre el projecte més recent"
+#~ msgstr "_Obre el projecte més recent"
 
-#~ msgid "Output:"
-#~ msgstr "Sortida:"
-
+#, fuzzy
 #~ msgid "Pipeline:"
-#~ msgstr "Conducte:"
+#~ msgstr "_Conducte:"
 
+#, fuzzy
 #~ msgid "Preferences"
-#~ msgstr "Preferències"
+#~ msgstr "Preferè_ncies"
 
+#, fuzzy
 #~ msgid "Project Name"
-#~ msgstr "Nom del projecte"
+#~ msgstr "Nom del _projecte:"
 
+#, fuzzy
 #~ msgid "Remove Selected Instrument"
-#~ msgstr "Suprimeix l'instrument seleccionat"
+#~ msgstr "_Suprimeix l'instrument seleccionat"
 
+#, fuzzy
 #~ msgid "Search:"
-#~ msgstr "Cerca:"
+#~ msgstr "_Cerca:"
 
+#, fuzzy
 #~ msgid "Show welcome dialog"
-#~ msgstr "Mostra el diàleg de benvinguda"
+#~ msgstr "_Mostra el diàleg de benvinguda"
 
+#, fuzzy
 #~ msgid "_Add Instrument"
-#~ msgstr "_Afegeix un instrument"
+#~ msgstr "Afegeix un instrument"
 
+#, fuzzy
 #~ msgid "_Manage Extensions"
-#~ msgstr "_Gestiona les extensions"
+#~ msgstr "_Gestioneu les extensions..."
 
+#, fuzzy
 #~ msgid "_Recording Inputs"
-#~ msgstr "Ent_rades d'enregistrament"
+#~ msgstr "S'està enregistrant..."
 
+#, fuzzy
 #~ msgid "No such script %s"
-#~ msgstr "No s'ha trobat la seqüència %s"
+#~ msgstr "S'ha produït un error en la seqüència %s"
