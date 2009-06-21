@@ -59,28 +59,10 @@ class TelepathyContact:
 
 	#_____________________________________________________________________
 
-	def GetStreamEngine()
-		bus = dbus.Bus()
-		return bus.get_object('org.freedesktop.Telepathy.StreamEngine', '/org/freedesktop/Telepathy/StreamEngine')
-
-	#_____________________________________________________________________
-
 	def OnChannelReady(self, channel):
 		Globals.debug("Telepathy channel ready")
 		channel[CHANNEL_INTERFACE].connect_to_signal('Closed', self.OnClosed)
 		channel[CHANNEL_TYPE_STREAMED_MEDIA].connect_to_signal('StreamError', self.OnStreamError)
-		
-		stream_engine = GetStreamEngine()
-		handler = dbus.Interface(stream_engine, 'org.freedesktop.Telepathy.ChannelHandler')
-		handler.HandleChannel(
-				self.conn.service_name,
-				self.conn.object_path,
-				CHANNEL_TYPE_STREAMED_MEDIA,
-				channel.object_path,
-				self.chan_handle_type,
-				self.chan_handle)
-		
-		self.channel = channel
 		
 		try:
 			channel[CHANNEL_TYPE_STREAMED_MEDIA].RequestStreams(self.handle, [MEDIA_STREAM_TYPE_AUDIO]);
@@ -89,14 +71,36 @@ class TelepathyContact:
 
 	#_____________________________________________________________________
 
-	def OnStreamError(self, *error_params):
+	def OnStreamError(self, channel, *error_params):
         	Globals.debug("Telepathy stream error: %r" % (error_params,))
-		self.channel.close()
+		channel.close()
 
 	#_____________________________________________________________________
 
 	def OnClosed(self):
 		Globals.debug("Telepathy channel closed")
+
+	def OnRequestResource(self, stream, direction):
+		return True
+
+	def OnSrcPadAdded(self, stream, pad, codec):
+		sink = gst.element_factory_make ("autoaudiosink")
+		self.pipeline.add(sink)
+		pad.link(sink.get_pad("sink"))
+		sink.set_state(gst.STATE_PLAYING)
+
+	def StreamCreated(self, channel, stream):
+		type = stream.get_property ("media-type")
+		if type != farsight.MEDIA_TYPE_AUDIO:
+			return 
+		stream.connect ("src-pad-added", self.OnSrcPadAdded)
+		stream.connect ("request-resource", self.RequestResource)
+		srcpad = stream.get_property ("sink-pad")
+		
+		self.pipeline.add(src)
+		src.get_pad("src").link(srcpad)
+		src.set_state(gst.STATE_PLAYING)
+
 
 #=========================================================================
 
