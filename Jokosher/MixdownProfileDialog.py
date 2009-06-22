@@ -671,11 +671,7 @@ class AddMixdownActionDialog:
 		"""
 		actionList = []
 		for action in self.profileDialog.mainapp.registerMixdownActionAPI.ReturnAllActions():
-			# we have to pass Project to ExportAsFileType for it to work
-			if action.__name__ == "ExportAsFileType":
-				actionList.append( action(self.profileDialog.project) )
-			else:
-				actionList.append( action() )
+                        actionList.append( action(self.profileDialog.project) )
 		# a list of MixdownAction instances should be returned
 		return actionList
 

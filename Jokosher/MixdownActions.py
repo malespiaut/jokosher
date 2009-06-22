@@ -95,9 +95,11 @@ class MixdownAction(gobject.GObject):
 
 	#_____________________________________________________________________
 	
-	def __init__(self):
+	def __init__(self, project):
 		"""
 		Creates a new instance of MixdownAction.
+		Parameters:
+			project -- the current Jokosher Project.
 		"""
 		gobject.GObject.__init__(self)
 		
@@ -144,24 +146,16 @@ class ExportAsFileType(MixdownAction):
 	
 	def __init__(self, project):
 		"""
-		Special init function for this particular MixdownAction, which takes
-		a reference to the project as a parameter; this is so we can call back
-		into the project to do the export.
-		This means that the core code must special-case this action creation,
-		and if it's creating one of these then pass it a project.
-		
 		Parameters:
 			project -- the current Jokosher Project.
 		"""
-		MixdownAction.__init__(self)
+		MixdownAction.__init__(self, project)
 		self.name = _("Export File")
 		self.description = _("Export a file to the destination of your choosing.")
 		# stock gtk icon
 		self.iconPath = gtk.STOCK_JUMP_TO
 		
-		self.project = project # note: this is special to this action, and needs
-		                       # to be passed, so this action needs special handling
-		                       # in the core.
+		self.project = project 
 	
 	#_____________________________________________________________________
 	
@@ -481,11 +475,11 @@ class RunAScript(MixdownAction):
 	
 	#_____________________________________________________________________
 	
-	def __init__(self):
+	def __init__(self, project):
 		"""
 		See MixdownAction.__init__
 		"""
-		MixdownAction.__init__(self)
+		MixdownAction.__init__(self, project)
 		self.name = _("Run External Script")
 		self.description = _("Run an external script from the destination of your choosing.")
 		self.iconPath = os.path.join(Globals.IMAGE_PATH, "effect_miscellaneous.png")

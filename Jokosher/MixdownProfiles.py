@@ -291,8 +291,7 @@ class MixdownProfiles(gobject.GObject):
 		"""
 		Called when special cases such as ExportAsFileType need to be handled.
 		This method will take care of the loading of MixdownActions from MixdownActions.py,
-		passing the correct arguments to the MixdownAction classes,
-		e.g. ExportAsFileType requires Project to be passed to it's constructor.
+		passing the correct arguments to the MixdownAction classes
 		
 		Parameters:
 			actionObject -- reference to a MixdownAction object.
@@ -300,10 +299,7 @@ class MixdownProfiles(gobject.GObject):
 		Returns:
 			actionObject - a MixdownAction instance.
 		"""
-		if actionObject == MixdownActions.ExportAsFileType:
-			action = actionObject(self.manager.mixdownProfileDialog.project)
-		else:
-			action = actionObject()
+                action = actionObject(self.manager.mixdownProfileDialog.project)
 		return action
 		
 	#_____________________________________________________________________
