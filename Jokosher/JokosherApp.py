@@ -26,7 +26,7 @@ import PreferencesDialog, ExtensionManagerDialog, RecordingView, NewProjectDialo
 import ProjectManager, Globals, WelcomeDialog
 import InstrumentConnectionsDialog
 import EffectPresets, Extension, ExtensionManager
-import Utils, AudioPreview, MixdownProfileDialog, MixdownActions
+import Utils, AudioPreview
 import PlatformUtils
 import ui.StatusBar as StatusBar
 
@@ -245,13 +245,6 @@ class MainApp:
 		EffectPresets.EffectPresets()
 		Globals.PopulateEncoders()
 		Globals.PopulateAudioBackends()
-		
-		# seems like this is the best place to instantiate RegisterMixdownActionAPI
-		# as extensions and the mixdown profile dialog can use it through mainapp
-		self.registerMixdownActionAPI = MixdownActions.RegisterMixdownActionAPI()
-		
-		# register the default MixdownActions
-		self.registerMixdownActionAPI.RegisterMixdownActions((MixdownActions.RunAScript, MixdownActions.ExportAsFileType))
 		
 		if loadExtensions:
 			# Load extensions -- this should probably go somewhere more appropriate
@@ -564,70 +557,96 @@ class MainApp:
 		"""
 		self.project.transport.Forward(False)
 	
-	#_____________________________________________________________________
-	
-	def OnExport(self, widget=None, profile=None):
-		"""
-		Displays the Mixdown Profiles dialog, which allows the user to
-		(simply) export the project as ogg or mp3 (replacing the old
-		export dialog), or create a mixdown profile that does a set of
-		complicated things.
-		
-		Parameters:
-			widget -- reserved for GTK callbacks, don't use it explicitly.
-		"""
-		MixdownProfileDialog.MixdownProfileDialog(self, self.project, profile)
+
 		
 	#_____________________________________________________________________
 		
-	def OnExport_old(self, widget=None):
+	def OnExport(self, widget=None):
 		"""
 		Creates and shows a save file dialog which allows the user to export
-		the project as ogg or mp3.
+		the project as a selected File type
 		
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
+		#TODO: Sample Rate Combo Box and Sample Rate Selection.
+	
+	
 		buttons = (gtk.STOCK_CANCEL,gtk.RESPONSE_CANCEL,gtk.STOCK_SAVE,gtk.RESPONSE_OK)
+		
 		chooser = gtk.FileChooserDialog(_("Mixdown Project"), self.window, gtk.FILE_CHOOSER_ACTION_SAVE, buttons)
+	
 		if os.path.exists(Globals.settings.general["projectfolder"]):
+		
 			chooser.set_current_folder(Globals.settings.general["projectfolder"])
+	
 		else:
+		
 			chooser.set_current_folder(os.path.expanduser("~"))
+	
 		chooser.set_do_overwrite_confirmation(True)
-		chooser.set_default_response(gtk.RESPONSE_OK)
-		chooser.set_current_name(self.project.name)
-
+	
+	
+		chooser.set_current_name(self.project.name)	
+		
+		
 		saveLabel = gtk.Label(_("Save as file type:"))		
+		
 		typeCombo = gtk.combo_box_new_text()
 		
+	
 		for format in Globals.EXPORT_FORMATS:
+	
 			typeCombo.append_text("%s (.%s)" % (format["description"], format["extension"]))
+	
+		
+		
+
 		#Make the first item the default
+	
 		typeCombo.set_active(0)
 		
 		extraHBox = gtk.HBox()
-		extraHBox.pack_start(saveLabel, False)
+		
 		extraHBox.pack_end(typeCombo, False)
+		extraHBox.pack_end(saveLabel, False)
+		
 		extraHBox.show_all()
+	
 		chooser.set_extra_widget(extraHBox)
 		
 		response = chooser.run()
+		
 		if response == gtk.RESPONSE_OK:
+	
 			exportFilename = chooser.get_filename()
+		
 			Globals.settings.general["projectfolder"] = os.path.dirname(exportFilename)
+	
 			Globals.settings.write()
+
 			#If they haven't already appended the extension for the 
+		
 			#chosen file type, add it to the end of the file.
+
 			filetypeDict = Globals.EXPORT_FORMATS[typeCombo.get_active()]
+	
 			if not exportFilename.lower().endswith(filetypeDict["extension"]):
+		
 				exportFilename += "." + filetypeDict["extension"]
+
 		
+	
 			chooser.destroy()
+	
 			self.project.Export(exportFilename, filetypeDict["pipeline"])
+	
 		else:
+		
 			chooser.destroy()
 		
+		
+	
 	#_____________________________________________________________________
 	
 	def UpdateExportDialog(self):
@@ -1404,15 +1423,13 @@ class MainApp:
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		self.PopulateMixdownAsMenu()
+
 		if self.isRecording:
 			self.export.set_sensitive(False)
 			self.addInstrumentFileMenuItem.set_sensitive(False)
 			self.addAudioFileMenuItem.set_sensitive(False)
 			self.recordingInputsFileMenuItem.set_sensitive(False)
-			if self.mixdown_as_header:
-				self.mixdown_as_header.set_sensitive(False)
-			return
+			
 		
 		eventList = False
 		if self.project:
@@ -1424,8 +1441,7 @@ class MainApp:
 					eventList = True
 					break
 		self.export.set_sensitive(eventList)
-		if self.mixdown_as_header:
-			self.mixdown_as_header.set_sensitive(eventList)
+	
 			
 	#_____________________________________________________________________
 	
