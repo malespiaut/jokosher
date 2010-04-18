@@ -2320,7 +2320,7 @@ daave &lt;fan.d.liu@gmail.com&gt;
 		  </child>
 
 		  <child>
-		    <widget class="GtkLabel" id="label22">
+		    <widget class="GtkLabel" id="folder_label">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_Folder:</property>
 		      <property name="use_underline">True</property>

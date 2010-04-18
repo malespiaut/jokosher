@@ -9,7 +9,7 @@
 #
 #-------------------------------------------------------------------------------
 
-import gtk.glade
+import gtk.glade, atk
 import os
 import ProjectManager
 import PlatformUtils
@@ -87,7 +87,14 @@ class NewProjectDialog:
 		self.folder.set_action(gtk.FILE_CHOOSER_ACTION_SELECT_FOLDER)
 		self.res.get_widget("table5").attach(self.folder, 1, 2, 1, 2)
 		self.folder.show()
-		
+
+		# Set accessibility relationship between the folder label and the folder selection button
+		folder_label = self.res.get_widget("folder_label")
+		folder_label_accessible = folder_label.get_accessible()
+		folder_accessible = self.folder.get_accessible()
+		folder_label_accessible.add_relationship(atk.RELATION_LABEL_FOR, folder_accessible)
+		folder_accessible.add_relationship(atk.RELATION_LABELLED_BY, folder_label_accessible)
+
 		# Set the default folder of 'folder' (a FileChooserButton)
 		if os.path.exists(Globals.settings.general["projectfolder"]):
 			self.folder.set_current_folder(Globals.settings.general["projectfolder"])
