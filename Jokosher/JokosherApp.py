@@ -17,10 +17,14 @@ import pygst
 pygst.require("0.10")
 import gst
 from subprocess import Popen, PIPE
+import dbus
+import dbus.service
+import dbus.mainloop.glib
 
 import gettext
 _ = gettext.gettext
 
+import DBus
 import AddInstrumentDialog, TimeView, Workspace
 import PreferencesDialog, ExtensionManagerDialog, RecordingView, NewProjectDialog
 import ProjectManager, Globals, WelcomeDialog
@@ -281,6 +285,8 @@ class MainApp:
 		#if everything else bombs out resort to the welcome dialog
 		if self.project == None:
 			WelcomeDialog.WelcomeDialog(self)
+			
+
 
 	#_____________________________________________________________________
 	
@@ -2014,13 +2020,21 @@ class MainApp:
 		dialog.destroy()
 
 	#_____________________________________________________________________
+
 #=========================================================================
 
 def main():
 	"""
 	Main entry point for Jokosher.
 	"""	
-	MainApp()
+	main=MainApp()
+	##set up DBus -Andi
+	print 'setting up DBus' 
+	dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
+	session_bus = dbus.SessionBus()
+	name = dbus.service.BusName("org.gnome.audio.jokosher", session_bus)                
+	DBusProject = DBus.Project(session_bus, '/Project')
+	DBus.main = main
 	gobject.threads_init()
 	gtk.main()
 
