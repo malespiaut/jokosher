@@ -157,6 +157,7 @@ class RecordingView(gtk.Frame):
 		self.project.connect("instrument::reordered", self.OnInstrumentReordered)
 		self.project.connect("instrument::removed", self.OnInstrumentRemoved)
 		self.project.connect("view-start", self.OnViewStartChanged)
+		self.project.connect("no-telepathy-contacts", self.OnNoTelepathyContacts)
 		
 		self.vbox.drag_dest_set(	gtk.DEST_DEFAULT_DROP,
 									self.DRAG_TARGETS, 
@@ -322,7 +323,30 @@ class RecordingView(gtk.Frame):
 			self.vbox.pack_end(msg_area, False, False)
 			msg_area.show()
 			self.errorMessageArea = msg_area
+            
+    #_____________________________________________________________________
 	
+	def OnNoTelepathyContacts(self, project):
+		"""
+		Callback for when the project sends a message of lack of 
+        supported Telepathy accounts from the pipeline.
+		
+		Parameters:
+			project -- The project instance that send the signal.
+		"""
+		message = _("There is no VoIP accounts configured.")
+		info = _("Please, add any VoIP accounts using Empathy Messanging and VoIP Accounts dialog. Google Talk/Jabber currently supported.")
+		
+		msg_area = MessageArea.MessageArea()
+		msg_area.add_button(gtk.STOCK_CLOSE, gtk.RESPONSE_CLOSE)
+		msg_area.set_text_and_icon(gtk.STOCK_DIALOG_ERROR, message, info)
+		
+		msg_area.connect("response", self.OnMessageAreaReponse, msg_area)
+		msg_area.connect("close", self.OnMessageAreaClose, msg_area)
+		self.vbox.pack_end(msg_area, False, False)
+		msg_area.show()
+		self.errorMessageArea = msg_area
+            
 	#_____________________________________________________________________
 	
 	def CreateDefaultErrorPane(self, error, details):

@@ -13,6 +13,8 @@
 import gtk.glade
 import Globals
 import textwrap
+import TelepathyManager
+import ui.MessageArea as MessageArea
 import gettext
 _ = gettext.gettext
 
@@ -34,6 +36,7 @@ class AddInstrumentDialog:
 			parent -- parent window of the AddInstrumentDialog (JokosherApp).
 			instr -- if present, indicates the Instrument whose type wants to be changed.
 		"""
+		self.voip = False
 		self.parent = parent
 		self.project = project
 		self.instr = instr
@@ -120,7 +123,6 @@ class AddInstrumentDialog:
 			button -- reserved for GTK callbacks, don't use it explicity.
 		"""
 		selectedItems = self.tree.get_selected_items()
-		voip = False
 		if not self.instr:
 			instrList = []
 			for i in selectedItems:
@@ -130,11 +132,9 @@ class AddInstrumentDialog:
 				name, type, pixbuf, path = [x for x in Globals.getCachedInstruments() if x[1] == item[1]][0]
 				instrList.append( (name, type) )
 				if type == "voip":
-					voip = True
+					self.voip = True
 			
 			self.project.AddInstruments(instrList)
-			if voip:
-				self.parent.OnInstrumentConnectionsDialog()
 		else:
 			item = self.model[selectedItems[0][0]]
 			instrItem = [x for x in Globals.getCachedInstruments() if x[1] == item[1]][0]
@@ -224,7 +224,18 @@ class AddInstrumentDialog:
 		Globals.settings.general["addinstrumentwindowwidth"] = self.width
 		Globals.settings.general["addinstrumentwindowheight"] = self.height
 		Globals.settings.write()
-		
+		# See if we have voip instrument
+		if self.voip == True:
+			voip_list = []
+			# Let's create TelepathyManager's singleton first to get to Telepathy contacts
+			if TelepathyManager.TelepathySupported():
+				telepathy = TelepathyManager.TelepathyManagerSingleton()
+				voip_list = telepathy.contacts
+			# Check if there is any contacts. If they are, open Instrument Connections dialog
+			if len(voip_list) != 0:
+				self.parent.OnInstrumentConnectionsDialog()
+			else: # If not, issue error message in error pane
+				self.project.emit("no-telepathy-contacts")
 	#_____________________________________________________________________	
 
 

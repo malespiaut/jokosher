@@ -82,7 +82,8 @@ class Project(gobject.GObject):
 		"undo"			: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
 		"view-start"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
 		"volume"			: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"zoom"			: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () )
+		"zoom"			: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
+        "no-telepathy-contacts" : ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () )
 	}
 
 	#_____________________________________________________________________
