@@ -1,0 +1,295 @@
+<?xml version="1.0"?>
+<glade-interface>
+  <!-- interface-requires gtk+ 2.16 -->
+  <!-- interface-naming-policy project-wide -->
+  <widget class="GtkWindow" id="NoteSelector">
+    <child>
+      <widget class="GtkVBox" id="Container">
+        <property name="visible">True</property>
+        <child>
+          <widget class="GtkLabel" id="label1">
+            <property name="visible">True</property>
+            <property name="label" translatable="yes">Please select these only once</property>
+          </widget>
+          <packing>
+            <property name="position">0</property>
+          </packing>
+        </child>
+        <child>
+          <widget class="GtkVBox" id="HeaderCont">
+            <property name="visible">True</property>
+            <child>
+              <widget class="GtkHSeparator" id="hseparator1">
+                <property name="visible">True</property>
+              </widget>
+              <packing>
+                <property name="expand">False</property>
+                <property name="position">0</property>
+              </packing>
+            </child>
+            <child>
+              <widget class="GtkHBox" id="KeyCont">
+                <property name="visible">True</property>
+                <child>
+                  <widget class="GtkLabel" id="keylab">
+                    <property name="visible">True</property>
+                    <property name="label" translatable="yes">Please select a key</property>
+                  </widget>
+                  <packing>
+                    <property name="position">0</property>
+                  </packing>
+                </child>
+                <child>
+                  <widget class="GtkComboBox" id="keysel">
+                    <property name="visible">True</property>
+                    <property name="items" translatable="yes">A
+A#
+B
+C
+C#
+D
+D#
+E
+F
+F#
+G
+G#</property>
+                  </widget>
+                  <packing>
+                    <property name="position">1</property>
+                  </packing>
+                </child>
+              </widget>
+              <packing>
+                <property name="position">1</property>
+              </packing>
+            </child>
+            <child>
+              <widget class="GtkHBox" id="TimeCont">
+                <property name="visible">True</property>
+                <child>
+                  <widget class="GtkLabel" id="timesiglab">
+                    <property name="visible">True</property>
+                    <property name="label" translatable="yes">Please select a time signature</property>
+                  </widget>
+                  <packing>
+                    <property name="position">0</property>
+                  </packing>
+                </child>
+                <child>
+                  <widget class="GtkComboBox" id="timesigsel">
+                    <property name="visible">True</property>
+                    <property name="items" translatable="yes">3/4
+4/4
+5/4
+6/8</property>
+                  </widget>
+                  <packing>
+                    <property name="position">1</property>
+                  </packing>
+                </child>
+              </widget>
+              <packing>
+                <property name="position">2</property>
+              </packing>
+            </child>
+          </widget>
+          <packing>
+            <property name="position">1</property>
+          </packing>
+        </child>
+        <child>
+          <widget class="GtkLabel" id="label2">
+            <property name="visible">True</property>
+            <property name="label" translatable="yes">select these once per save</property>
+          </widget>
+          <packing>
+            <property name="position">2</property>
+          </packing>
+        </child>
+        <child>
+          <widget class="GtkHSeparator" id="hseparator2">
+            <property name="visible">True</property>
+          </widget>
+          <packing>
+            <property name="expand">False</property>
+            <property name="position">3</property>
+          </packing>
+        </child>
+        <child>
+          <widget class="GtkVBox" id="BodyCont">
+            <property name="visible">True</property>
+            <child>
+              <widget class="GtkHBox" id="NoteCont">
+                <property name="visible">True</property>
+                <child>
+                  <widget class="GtkLabel" id="notelab">
+                    <property name="visible">True</property>
+                    <property name="label" translatable="yes">Please select a note</property>
+                    <property name="justify">fill</property>
+                  </widget>
+                  <packing>
+                    <property name="position">0</property>
+                  </packing>
+                </child>
+                <child>
+                  <widget class="GtkComboBox" id="notesel">
+                    <property name="visible">True</property>
+                    <property name="button_sensitivity">on</property>
+                    <property name="items" translatable="yes">A
+A#
+B
+C
+C#
+D
+D#
+E
+F
+F#
+G
+G#</property>
+                  </widget>
+                  <packing>
+                    <property name="position">1</property>
+                  </packing>
+                </child>
+              </widget>
+              <packing>
+                <property name="position">0</property>
+              </packing>
+            </child>
+            <child>
+              <widget class="GtkHBox" id="TypeCont">
+                <property name="visible">True</property>
+                <child>
+                  <widget class="GtkLabel" id="notetypelab">
+                    <property name="visible">True</property>
+                    <property name="label" translatable="yes">Please select a note type</property>
+                  </widget>
+                  <packing>
+                    <property name="position">0</property>
+                  </packing>
+                </child>
+                <child>
+                  <widget class="GtkComboBox" id="notetypesel">
+                    <property name="visible">True</property>
+                    <property name="items" translatable="yes">whole-note
+half-note
+quarter-note
+8th-note
+16th-note
+32nd-note
+64th-note</property>
+                  </widget>
+                  <packing>
+                    <property name="position">1</property>
+                  </packing>
+                </child>
+              </widget>
+              <packing>
+                <property name="position">1</property>
+              </packing>
+            </child>
+            <child>
+              <widget class="GtkHBox" id="OctaveCont">
+                <property name="visible">True</property>
+                <child>
+                  <widget class="GtkLabel" id="noteoctlab">
+                    <property name="visible">True</property>
+                    <property name="label" translatable="yes">Please select the notes octave</property>
+                  </widget>
+                  <packing>
+                    <property name="position">0</property>
+                  </packing>
+                </child>
+                <child>
+                  <widget class="GtkComboBox" id="noteoctsel">
+                    <property name="visible">True</property>
+                    <property name="items" translatable="yes">0
+1
+2
+3
+4
+5
+6
+7
+8</property>
+                  </widget>
+                  <packing>
+                    <property name="position">1</property>
+                  </packing>
+                </child>
+              </widget>
+              <packing>
+                <property name="position">2</property>
+              </packing>
+            </child>
+          </widget>
+          <packing>
+            <property name="padding">1</property>
+            <property name="position">4</property>
+          </packing>
+        </child>
+        <child>
+          <widget class="GtkHBox" id="ButtonCont">
+            <property name="visible">True</property>
+            <child>
+              <widget class="GtkButton" id="Quit">
+                <property name="label" translatable="yes">Quit</property>
+                <property name="visible">True</property>
+                <property name="can_focus">True</property>
+                <property name="receives_default">True</property>
+                <signal name="clicked" handler="on_Quit_clicked"/>
+                <signal name="activate" handler="on_quitbtn_activate"/>
+              </widget>
+              <packing>
+                <property name="position">0</property>
+              </packing>
+            </child>
+            <child>
+              <widget class="GtkButton" id="Save">
+                <property name="label" translatable="yes">Save</property>
+                <property name="visible">True</property>
+                <property name="can_focus">True</property>
+                <property name="receives_default">True</property>
+                <signal name="clicked" handler="on_Save_clicked"/>
+                <signal name="activate" handler="on_savebttn_activate"/>
+              </widget>
+              <packing>
+                <property name="position">1</property>
+              </packing>
+            </child>
+            <child>
+              <widget class="GtkButton" id="Play">
+                <property name="label" translatable="yes">Play</property>
+                <property name="visible">True</property>
+                <property name="can_focus">True</property>
+                <property name="receives_default">True</property>
+                <signal name="clicked" handler="on_Play_clicked"/>
+                <signal name="activate" handler="on_playbtn_activate"/>
+              </widget>
+              <packing>
+                <property name="position">2</property>
+              </packing>
+            </child>
+            <child>
+              <widget class="GtkButton" id="Print">
+                <property name="label" translatable="yes">Print</property>
+                <property name="visible">True</property>
+                <property name="can_focus">True</property>
+                <property name="receives_default">True</property>
+                <signal name="clicked" handler="on_Print_clicked"/>
+              </widget>
+              <packing>
+                <property name="position">3</property>
+              </packing>
+            </child>
+          </widget>
+          <packing>
+            <property name="position">5</property>
+          </packing>
+        </child>
+      </widget>
+    </child>
+  </widget>
+</glade-interface>

@@ -30,7 +30,7 @@ class MusicXMLSource(gst.BaseSrc):
 	This class is the MusicXML Source element which is based on gst.BaseSrc (needed for it to be properly recognised).
 	"""
 
-	doc = xml.Document()
+
 	
 
 	""" Gives the source pad a template to work from """
@@ -53,7 +53,7 @@ class MusicXMLSource(gst.BaseSrc):
 		self.__gobject_init__()
 		self.curoffset = 0
 		self.set_name(name)
-
+		doc = xml.Document()
 	
 	def Set_Property(self,name,value):
 		"""
@@ -68,7 +68,7 @@ class MusicXMLSource(gst.BaseSrc):
 			self.doc = value
 			
 	# push out the buffer if the element is populated
-	def Create_Buffer(self,offset,size):
+	def do_create(self,offset,size):
 		"""
 		Creates the element buffer so that it can be passed down a pipeline
 		
@@ -76,12 +76,13 @@ class MusicXMLSource(gst.BaseSrc):
 			offset = the position in the DOM
 			size = the size of the document(Needed????)
 		"""
+		data = xml.Document()
 		if offset != self.curoffset:
 			pass
-		data = self.dom.toxml()
+		data = self.doc.toxml()
 		if data:
-			self.curoffset += len(data)
-			return gst.FLOW_OK, gst.Buffer(data)
+			if offset < size:
+				return gst.FLOW_OK, gst.Buffer(data)
 		else:
 			return gst.FLOW_UNEXPECTED, None
 """ Register the element with gobject"""

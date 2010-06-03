@@ -221,6 +221,6 @@ class MusicXMLGenerator:
 		parentNode = dom.firstChild
 		
 		node = parentNode.childNodes[0]
-		self.generatePartListChildren(node,dom,partnum,partnum)
+		self.GeneratePartListChildren(node,dom,partnum,partnum)
 		
 
