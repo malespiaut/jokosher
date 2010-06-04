@@ -9,6 +9,7 @@
 #		
 #	
 #-------------------------------------------------------------------------------
+import sys
 import pygst
 pygst.require('0.10')
 import gst
@@ -74,15 +75,16 @@ class MusicXMLSource(gst.BaseSrc):
 		
 		Parameters:
 			offset = the position in the DOM
-			size = the size of the document(Needed????)
+			size = the size of dom object
 		"""
-		data = xml.Document()
 		if offset != self.curoffset:
 			pass
 		data = self.doc.toxml()
+		size = sys.getsizeof(data)
+		print size
 		if data:
-			if offset < size:
-				return gst.FLOW_OK, gst.Buffer(data)
+				if offset < size:
+					return gst.FLOW_OK, gst.Buffer(data)
 		else:
 			return gst.FLOW_UNEXPECTED, None
 """ Register the element with gobject"""

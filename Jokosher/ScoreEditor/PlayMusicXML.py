@@ -28,6 +28,7 @@ class PlayMusicXML:
 
 		self.wTree.signal_autoconnect(signals)
 		self.window = self.wTree.get_widget("NoteSelector")
+		self.window.set_title("MusicXMLTestGUI")
 		self.window.show_all()
 		self.dom = xml.Document()
 
@@ -41,6 +42,9 @@ class PlayMusicXML:
 		self.pipeline.add(self.source,mxml,wildmidi,audioconv,autoaudio)
 		gst.element_link_many(self.source,mxml,wildmidi,audioconv,autoaudio)
 		
+		bus = self.pipeline.get_bus()
+		bus.add_signal_watch()
+		bus.connect("message", self.OnMessage)
 
 		
 	def OnPlay(self,widget):
@@ -87,7 +91,7 @@ class PlayMusicXML:
 			time = timesig.split('/')
 			xmlgen.GenerateAttributes(measureParent,self.dom,str(16), str(0),time[0], time[1],key,str(0)) 
 		notedur = self.duration[ntype]		
-		curdur += notedur		
+				
 		xmlgen.GenerateNote(measureParent,self.dom,note,octave,str(notedur),ntype)
 					
 		self.count = self.count + 1
@@ -95,6 +99,16 @@ class PlayMusicXML:
 	def OnPrint(self,widget):
 
 		print self.dom.toxml()
+
+	def OnMessage(self,bus,message):
+		if message.type == gst.MESSAGE_EOS:
+			self.pipeline.set_state(gst.STATE_NULL)
+
+#		elif message.type == gst.MESSAGE_ERROR:
+#			self.pipeline.set_state(gst.STATE_NULL)
+#			(err,debug) = message.parse_error()
+
+#			print "Error: %s" % err,debug
 PlayMusicXML()
 gtk.main()	
 			
