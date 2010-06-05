@@ -339,7 +339,7 @@ class RecordingView(gtk.Frame):
 		
 		msg_area = MessageArea.MessageArea()
 		msg_area.add_button(gtk.STOCK_CLOSE, gtk.RESPONSE_CLOSE)
-		msg_area.set_text_and_icon(gtk.STOCK_DIALOG_ERROR, message, info)
+		msg_area.set_text_and_icon(gtk.STOCK_DIALOG_INFO, message, info)
 		
 		msg_area.connect("response", self.OnMessageAreaReponse, msg_area)
 		msg_area.connect("close", self.OnMessageAreaClose, msg_area)
