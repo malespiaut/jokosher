@@ -9,8 +9,8 @@
 import Globals
 import dbus
 import TelepathyContact
-from telepathy.interfaces import CHANNEL_INTERFACE
-from telepathy.constants import CONNECTION_PRESENCE_TYPE_OFFLINE, CHANNEL_TYPE_STREAMED_MEDIA
+from telepathy.interfaces import (CHANNEL_INTERFACE, CHANNEL_TYPE_STREAMED_MEDIA)
+from telepathy.constants import (CONNECTION_PRESENCE_TYPE_OFFLINE)
 
 #=========================================================================
 

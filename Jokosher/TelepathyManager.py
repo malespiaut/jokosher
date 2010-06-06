@@ -7,16 +7,17 @@
 #
 #-------------------------------------------------------------------------------
 
+import Globals
+import gconf
+
 try:
-	import Globals
 	import TelepathyContact
-	import gconf
 	import dbus.glib, dbus
 	import telepathy, telepathy.client
-	from telepathy.interfaces import (CONN_MGR_INTERFACE, CONN_INTERFACE, CONN_INTERFACE_ALIASING,
-			CONNECTION_INTERFACE_SIMPLE_PRESENCE, CHANNEL_INTERFACE_GROUP, CHANNEL_TYPE_CONTACT_LIST)
+	from telepathy.interfaces import (CONN_MGR_INTERFACE, CONN_INTERFACE, CONN_INTERFACE_ALIASING, CONNECTION_INTERFACE_SIMPLE_PRESENCE, CHANNEL_INTERFACE_GROUP, CHANNEL_TYPE_CONTACT_LIST, ACCOUNT_MANAGER, ACCOUNT)
 	from telepathy.constants import (CONNECTION_HANDLE_TYPE_CONTACT, CONNECTION_HANDLE_TYPE_LIST)
 	telepathySupport = True
+
 except:
 	Globals.debug("Telepathy python modules are not available. Telepathy support will be disabled.")
 	telepathySupport = False
@@ -48,24 +49,26 @@ class TelepathyManagerSingleton:
 		#_____________________________________________________________________
 
 		def GetAccounts(self):
-			client = gconf.client_get_default()
-			account_dirs = client.all_dirs("/apps/telepathy/mc/accounts")
 			accounts = []
-			for account_path in account_dirs:
-				if not client.get_bool("%s/enabled" % account_path):
-					continue
-		
-				account = {}
-				account["display_name"] = client.get_string("%s/display_name" % account_path)
-				account["profile"] = client.get_string("%s/profile" % account_path)
-			
-				account["params"] = {}
-				if account["profile"] == "gtalk" or account["profile"] == "jabber" or account["profile"] == "msn-haze":
-					account["params"]["account"] = client.get_string("%s/param-account" % account_path)
-					account["params"]["password"] = client.get_string("%s/param-password" % account_path)
-				
-				accounts.append(account)
-
+			accmgr = telepathy.client.AccountManager()
+			account_objectpath_list = accmgr[dbus.PROPERTIES_IFACE].Get(ACCOUNT_MANAGER, "ValidAccounts")
+			for account_objectpath in account_objectpath_list:
+				if((str(account_objectpath)).find("/gabble/jabber") != -1): 
+					# append only if Jabber/Google Talk					
+					# empty entry for account
+					account = {}
+					# Let's get account from object d-bus path								
+					account_object = telepathy.client.Account(account_objectpath)
+					account["display_name"] = str(account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "DisplayName"))
+					account["profile"] = "jabber" # This is depricitated, for debbuging only
+					param_dict = account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "Parameters")
+					account["params"] = {}
+					account["params"]["account"] = str(param_dict["account"])
+					account["params"]["password"] = str(param_dict["password"])
+					accounts.append(account)
+					a = account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "RequestedPresence")
+					str(a)
+			print accounts
 			return accounts
 
 		#_____________________________________________________________________
@@ -80,14 +83,14 @@ class TelepathyManagerSingleton:
 					# Currently we only support XMPP, TODO: Add SIP support
 					continue
 			
-				reg = telepathy.client.ManagerRegistry()
-				reg.LoadManagers()
+				#reg = telepathy.client.ManagerRegistry()
+				#reg.LoadManagers()
 			
-				mgr = reg.GetManager(manager)
-				conn_bus_name, conn_object_path = mgr[CONN_MGR_INTERFACE].RequestConnection(protocol, account["params"])
-				conn = telepathy.client.Connection(conn_bus_name, conn_object_path, ready_handler=self.OnConnectionReady)
-				conn[CONN_INTERFACE].Connect()
-				self.connections[conn] = account
+				#mgr = reg.GetManager(manager)
+				#conn_bus_name, conn_object_path = mgr[CONN_MGR_INTERFACE].RequestConnection(protocol, account["params"])
+				#conn = telepathy.client.Connection(conn_bus_name, conn_object_path, ready_handler=self.OnConnectionReady)
+				#conn[CONN_INTERFACE].Connect()
+				#self.connections[conn] = account
 		
 		#_____________________________________________________________________
 
