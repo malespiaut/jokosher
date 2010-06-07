@@ -70,7 +70,7 @@ class Project(dbus.service.Object):
 		main.project.Play()
 		
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='')
-	def Play(self):
+	def Record(self):
 		"""
 		Takes no input
 		Starts recording the project
@@ -91,4 +91,22 @@ class Project(dbus.service.Object):
 		Takes no input
 		Pauses the project's playback
 		"""
-		main.project.pause()
+		main.project.Pause()
+		
+	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='')
+	def SaveProject(self):
+		"""
+		Takes no input
+		Saves the Project
+		"""
+		main.project.SaveProjectFile()
+		
+	@dbus.service.method("org.gnome.Jokosher",in_signature='s', out_signature='')
+	def SaveProjectFile(self, file):
+		"""
+		Takes no input
+		Saves the Project to a specific file
+		"""
+		main.project.SaveProjectFile(path=file)
+		
+	
