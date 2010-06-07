@@ -17,7 +17,7 @@ class Project(dbus.service.Object):
 	"""
 	
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='b')
-	def ProjectOpen(self):
+	def ProjectIsOpen(self):
 		"""
 		Takes no input
 		Returns a boolean indicating if a project is currently open
@@ -53,13 +53,29 @@ class Project(dbus.service.Object):
 			return str(main.project.author)
 		
 		
+	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='b')
+	def IsPlaying(self):
+		"""
+		Takes no input
+		Returns a Boolean indicating if the project is playing.
+		"""
+		return main.project.GetIsPlaying()
+
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='')
 	def Play(self):
 		"""
 		Takes no input
-		Starts the project;s playback
+		Starts the project's playback
 		"""
 		main.project.Play()
+		
+	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='')
+	def Play(self):
+		"""
+		Takes no input
+		Starts recording the project
+		"""
+		main.project.Record()
 	
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='')
 	def Stop(self):
