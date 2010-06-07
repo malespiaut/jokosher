@@ -16,7 +16,7 @@ class Project(dbus.service.Object):
 	Jokosher's main DBus object, it contains all DBus methods
 	"""
 	
-	@dbus.service.method("org.gnome.audio.jokosher",in_signature='', out_signature='b')
+	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='b')
 	def ProjectOpen(self):
 		"""
 		Takes no input
@@ -24,11 +24,11 @@ class Project(dbus.service.Object):
 		"""
 		
 		if main.project==None:
-			return false
+			return False
 		else:
-			return true
+			return True
 	
-	@dbus.service.method("org.gnome.audio.jokosher",in_signature='', out_signature='s')
+	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='s')
 	def ProjectName(self):
 		"""
 		Takes no input
@@ -39,3 +39,40 @@ class Project(dbus.service.Object):
 			return 'None'
 		else:
 			return str(main.project.name)
+	
+	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='s')
+	def ProjectAuthor(self):
+		"""
+		Takes no input
+		Returns the author of the currently running Project, if not, 'None'
+		"""
+		
+		if main.project.author==None:
+			return 'None'
+		else:
+			return str(main.project.author)
+		
+		
+	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='')
+	def Play(self):
+		"""
+		Takes no input
+		Starts the project;s playback
+		"""
+		main.project.Play()
+	
+	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='')
+	def Stop(self):
+		"""
+		Takes no input
+		Stops the project's playback
+		"""
+		main.project.Stop()
+		
+	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='')
+	def Pause(self):
+		"""
+		Takes no input
+		Pauses the project's playback
+		"""
+		main.project.pause()
