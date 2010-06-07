@@ -19,7 +19,6 @@ class Project(dbus.service.Object):
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='b')
 	def ProjectIsOpen(self):
 		"""
-		Takes no input
 		Returns a boolean indicating if a project is currently open
 		"""
 		
@@ -31,7 +30,6 @@ class Project(dbus.service.Object):
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='s')
 	def ProjectName(self):
 		"""
-		Takes no input
 		Returns the name of the currently running Project, if not, 'None'
 		"""
 		
@@ -43,7 +41,6 @@ class Project(dbus.service.Object):
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='s')
 	def ProjectAuthor(self):
 		"""
-		Takes no input
 		Returns the author of the currently running Project, if not, 'None'
 		"""
 		
@@ -56,7 +53,6 @@ class Project(dbus.service.Object):
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='b')
 	def IsPlaying(self):
 		"""
-		Takes no input
 		Returns a Boolean indicating if the project is playing.
 		"""
 		return main.project.GetIsPlaying()
@@ -64,7 +60,6 @@ class Project(dbus.service.Object):
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='')
 	def Play(self):
 		"""
-		Takes no input
 		Starts the project's playback
 		"""
 		main.project.Play()
@@ -72,7 +67,6 @@ class Project(dbus.service.Object):
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='')
 	def Record(self):
 		"""
-		Takes no input
 		Starts recording the project
 		"""
 		main.project.Record()
@@ -80,7 +74,6 @@ class Project(dbus.service.Object):
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='')
 	def Stop(self):
 		"""
-		Takes no input
 		Stops the project's playback
 		"""
 		main.project.Stop()
@@ -88,7 +81,6 @@ class Project(dbus.service.Object):
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='')
 	def Pause(self):
 		"""
-		Takes no input
 		Pauses the project's playback
 		"""
 		main.project.Pause()
@@ -96,17 +88,16 @@ class Project(dbus.service.Object):
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='')
 	def SaveProject(self):
 		"""
-		Takes no input
 		Saves the Project
 		"""
 		main.project.SaveProjectFile()
 		
 	@dbus.service.method("org.gnome.Jokosher",in_signature='s', out_signature='')
-	def SaveProjectFile(self, file):
+	def SaveProjectFile(self, path):
 		"""
-		Takes no input
+		Takes a path to save the file to
 		Saves the Project to a specific file
 		"""
-		main.project.SaveProjectFile(path=file)
+		main.project.SaveProjectFile(path=path)
 		
 	
