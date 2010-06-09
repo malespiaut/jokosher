@@ -9,7 +9,6 @@
 #		
 #	
 #-------------------------------------------------------------------------------
-import sys
 import pygst
 pygst.require('0.10')
 import gst
@@ -21,9 +20,8 @@ gobject.threads_init()
 
 """ 
 TODO: 
-1)Fix the loop to stop it constantly adding more and more xml into the buffer which causes an error as the xml becomes malformed.
-2)Remove the dependency on minidom 
-3)Make the DOM seekable for individual playback of notes
+1)Remove the dependency on minidom 
+2)Make the DOM seekable for individual playback of notes
 """
 
 class MusicXMLSource(gst.BaseSrc):
@@ -77,15 +75,19 @@ class MusicXMLSource(gst.BaseSrc):
 			offset = the position in the DOM
 			size = the size of dom object
 		"""
-		if offset != self.curoffset:
-			pass
+		
 		data = self.doc.toxml()
-		size = sys.getsizeof(data)
-		print size
-		if data:
-				if offset < size:
-					return gst.FLOW_OK, gst.Buffer(data)
+		
+
+
+		if self.doc:
+			if offset < len(data):
+
+				return gst.FLOW_OK,gst.Buffer(data)
+				doc = xml.Document()
+			
 		else:
 			return gst.FLOW_UNEXPECTED, None
+		
 """ Register the element with gobject"""
 gobject.type_register(MusicXMLSource)

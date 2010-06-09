@@ -7,6 +7,7 @@ import MusicXMLSource as mxmlsrc
 import MusicXMLGenerator as mxmlgen
 import gtk
 import gtk.glade
+import sys
 class PlayMusicXML:
 
 	duration = {'whole-note':64, 'half-note':32, 'quarter-note': 16, '8th-note':8, '16th-note':4, '32nd-note':2, '64th-note':1}
@@ -31,31 +32,29 @@ class PlayMusicXML:
 		self.window.set_title("MusicXMLTestGUI")
 		self.window.show_all()
 		self.dom = xml.Document()
-
-		self.pipeline = gst.Pipeline("MusicXMLPipe")
-		self.source = mxmlsrc.MusicXMLSource('source')
-		assert self.source
-		mxml = gst.element_factory_make("musicxml2midi", "mxml2midi")
-		wildmidi = gst.element_factory_make("wildmidi", "wildmidi")
-		audioconv = gst.element_factory_make("audioconvert", "audioconv")
-		autoaudio = gst.element_factory_make("autoaudiosink", "autoaudio")
-		self.pipeline.add(self.source,mxml,wildmidi,audioconv,autoaudio)
-		gst.element_link_many(self.source,mxml,wildmidi,audioconv,autoaudio)
 		
-		bus = self.pipeline.get_bus()
-		bus.add_signal_watch()
-		bus.connect("message", self.OnMessage)
-
+		
 		
 	def OnPlay(self,widget):
-		if self.dom:
+
 			
-			
+			self.pipeline = gst.Pipeline("MusicXMLPipe")
+			self.source = mxmlsrc.MusicXMLSource('source')
+			assert self.source
+			mxml = gst.element_factory_make("musicxml2midi", "mxml2midi")
+			wildmidi = gst.element_factory_make("wildmidi", "wildmidi")
+			audioconv = gst.element_factory_make("audioconvert", "audioconv")
+			autoaudio = gst.element_factory_make("autoaudiosink", "autoaudio")
+			self.pipeline.add(self.source,mxml,wildmidi,audioconv,autoaudio)
+			gst.element_link_many(self.source,mxml,wildmidi,audioconv,autoaudio)
 			self.source.Set_Property('docinstance', self.dom)
-			
+			bus = self.pipeline.get_bus()
+			bus.add_signal_watch()
+			bus.connect("message", self.OnMessage)
+
 			self.pipeline.set_state(gst.STATE_PLAYING)
-		else:
-			print "Document is Empty, please add data to the document"
+
+
 		
 	def OnQuit(self,widget):
 		gtk.main_quit()
@@ -63,13 +62,12 @@ class PlayMusicXML:
 	
 	def OnSave(self,widget):
 	
-
-		if self.count == 1:
-			self.GenerateXML(self.wTree,True)
+			if self.count == 1:
+				self.GenerateXML(self.wTree,True)
 		
-		else:	
-			self.GenerateXML(self.wTree,False)
-		
+			else:	
+				self.GenerateXML(self.wTree,False)
+	
 		
 	def GenerateXML(self,widget,flag):
 		
@@ -87,7 +85,7 @@ class PlayMusicXML:
 			self.partidParent = xmlgen.GeneratePartID(self.headerParent,self.dom,("P" + str(self.count)))
 		
 		measureParent = xmlgen.GenerateMeasure(self.partidParent,self.dom,str(self.count))
-		if(flag == True):
+		if flag == True:
 			time = timesig.split('/')
 			xmlgen.GenerateAttributes(measureParent,self.dom,str(16), str(0),time[0], time[1],key,str(0)) 
 		notedur = self.duration[ntype]		
@@ -104,11 +102,11 @@ class PlayMusicXML:
 		if message.type == gst.MESSAGE_EOS:
 			self.pipeline.set_state(gst.STATE_NULL)
 
-#		elif message.type == gst.MESSAGE_ERROR:
-#			self.pipeline.set_state(gst.STATE_NULL)
-#			(err,debug) = message.parse_error()
+		#elif message.type == gst.MESSAGE_ERROR:
+	#		self.pipeline.set_state(gst.STATE_NULL)
+		#	(err,debug) = message.parse_error()
 
-#			print "Error: %s" % err,debug
+		#	print "Error: %s" % err,debug
 PlayMusicXML()
 gtk.main()	
 			
