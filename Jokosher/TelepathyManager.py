@@ -65,9 +65,8 @@ class TelepathyManagerSingleton:
 					account["params"] = {}
 					account["params"]["account"] = str(param_dict["account"])
 					account["params"]["password"] = str(param_dict["password"])
+					account["object"] = account_object
 					accounts.append(account)
-					a = account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "RequestedPresence")
-					str(a)
 			print accounts
 			return accounts
 
@@ -75,14 +74,23 @@ class TelepathyManagerSingleton:
 
 		def Connect(self):
 			for account in self.GetAccounts():
-				if account["profile"] == "gtalk" or account["profile"] == "jabber":
-					manager =  "gabble"
-					protocol = "jabber"
-					Globals.debug("Connecting to an XMPP service (GTalk/Jabber)")
-				else:
-					# Currently we only support XMPP, TODO: Add SIP support
-					continue
-			
+				Globals.debug("Connecting to an XMPP service (GTalk/Jabber)")
+				# FIXME Get account_object, get Connection parameter from it, check it if it's online
+				account_object = account["object"]
+				connection = account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "Connection")
+				print connection
+				if(str(connection) == "/"):
+					simple_presence = dbus.Struct((dbus.UInt16(2), dbus.String("Available"), dbus.String("")), signature='uss')
+					account_object[dbus.PROPERTIES_IFACE].Set(ACCOUNT, "RequestedPresence", simple_presence)
+					#connection_object_path = account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "Connection")
+					#connection_dbus_name = object_path = '/' + service_name.replace('.', '/')
+					#conn = telepathy.client.Connection(, connection_object_path, ready_handler=self.OnConnectionReady)
+					#conn[CONN_INTERFACE].Connect()
+					#self.connections[conn] = account
+					#self.OnConnectionReady(conn)
+				# If it is not, RequestPresence
+				# If it is, do nothing?
+				
 				#reg = telepathy.client.ManagerRegistry()
 				#reg.LoadManagers()
 			
@@ -90,7 +98,7 @@ class TelepathyManagerSingleton:
 				#conn_bus_name, conn_object_path = mgr[CONN_MGR_INTERFACE].RequestConnection(protocol, account["params"])
 				#conn = telepathy.client.Connection(conn_bus_name, conn_object_path, ready_handler=self.OnConnectionReady)
 				#conn[CONN_INTERFACE].Connect()
-				#self.connections[conn] = account
+				#
 		
 		#_____________________________________________________________________
 
