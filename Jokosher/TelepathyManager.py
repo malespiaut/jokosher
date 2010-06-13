@@ -9,6 +9,7 @@
 
 import Globals
 import gconf
+import time
 
 try:
 	import TelepathyContact
@@ -67,7 +68,6 @@ class TelepathyManagerSingleton:
 					account["params"]["password"] = str(param_dict["password"])
 					account["object"] = account_object
 					accounts.append(account)
-			print accounts
 			return accounts
 
 		#_____________________________________________________________________
@@ -77,28 +77,19 @@ class TelepathyManagerSingleton:
 				Globals.debug("Connecting to an XMPP service (GTalk/Jabber)")
 				# FIXME Get account_object, get Connection parameter from it, check it if it's online
 				account_object = account["object"]
-				connection = account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "Connection")
-				print connection
-				if(str(connection) == "/"):
-					simple_presence = dbus.Struct((dbus.UInt16(2), dbus.String("Available"), dbus.String("")), signature='uss')
-					account_object[dbus.PROPERTIES_IFACE].Set(ACCOUNT, "RequestedPresence", simple_presence)
-					#connection_object_path = account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "Connection")
-					#connection_dbus_name = object_path = '/' + service_name.replace('.', '/')
-					#conn = telepathy.client.Connection(, connection_object_path, ready_handler=self.OnConnectionReady)
-					#conn[CONN_INTERFACE].Connect()
-					#self.connections[conn] = account
-					#self.OnConnectionReady(conn)
-				# If it is not, RequestPresence
-				# If it is, do nothing?
-				
-				#reg = telepathy.client.ManagerRegistry()
-				#reg.LoadManagers()
-			
-				#mgr = reg.GetManager(manager)
-				#conn_bus_name, conn_object_path = mgr[CONN_MGR_INTERFACE].RequestConnection(protocol, account["params"])
-				#conn = telepathy.client.Connection(conn_bus_name, conn_object_path, ready_handler=self.OnConnectionReady)
-				#conn[CONN_INTERFACE].Connect()
-				#
+				old_connection = account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "Connection")
+				simple_presence = dbus.Struct((dbus.UInt16(2), dbus.String("Available"), dbus.String("")), signature='uss')
+				account_object[dbus.PROPERTIES_IFACE].Set(ACCOUNT, "RequestedPresence", simple_presence)
+				# If new connection, put a sleep for 3 secs as connection's object gets created
+				# FIXME: this should be done more properly
+				if(str(old_connection) == "/"):
+					time.sleep(3)
+				connection_object_path = account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "Connection")
+				connection_dbus_name = connection_object_path.replace('/', '.')
+				connection_dbus_name = connection_dbus_name[1:]
+				conn = telepathy.client.Connection(connection_dbus_name, connection_object_path, ready_handler=self.OnConnectionReady)
+				# add connection to list
+				self.connections[conn] = account
 		
 		#_____________________________________________________________________
 
