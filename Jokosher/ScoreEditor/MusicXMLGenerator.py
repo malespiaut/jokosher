@@ -222,5 +222,13 @@ class MusicXMLGenerator:
 		
 		node = parentNode.childNodes[0]
 		self.GeneratePartListChildren(node,dom,partnum,partnum)
-		
+	def EditElement(self,dom,element,editText,flag):
+
+		edit = dom.getElementByID(element)
+		if flag = true:
+			edit.setTextNode(editText)
+
+		else:
+			edit.setAttribute(editText)
+
 
