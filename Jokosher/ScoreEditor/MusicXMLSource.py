@@ -75,10 +75,8 @@ class MusicXMLSource(gst.BaseSrc):
 			offset = the position in the DOM
 			size = the size of dom object
 		"""
+	
 		
-		data = self.doc.toxml()
-		
-
 
 		if self.doc:
 			if offset < len(data):

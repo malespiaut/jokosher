@@ -102,11 +102,11 @@ class PlayMusicXML:
 		if message.type == gst.MESSAGE_EOS:
 			self.pipeline.set_state(gst.STATE_NULL)
 
-		#elif message.type == gst.MESSAGE_ERROR:
-	#		self.pipeline.set_state(gst.STATE_NULL)
-		#	(err,debug) = message.parse_error()
+		elif message.type == gst.MESSAGE_ERROR:
+			#self.pipeline.set_state(gst.STATE_NULL)
+			(err,debug) = message.parse_error()
 
-		#	print "Error: %s" % err,debug
+			print "Error: %s" % err,debug
 PlayMusicXML()
 gtk.main()	
 			

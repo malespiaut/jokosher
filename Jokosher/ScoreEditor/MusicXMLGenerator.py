@@ -225,7 +225,7 @@ class MusicXMLGenerator:
 	def EditElement(self,dom,element,editText,flag):
 
 		edit = dom.getElementByID(element)
-		if flag = true:
+		if flag == true:
 			edit.setTextNode(editText)
 
 		else:
