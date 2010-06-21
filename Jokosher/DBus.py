@@ -15,7 +15,7 @@ class Project(dbus.service.Object):
 	"""
 	Jokosher's main DBus object, it contains all DBus methods
 	"""
-	
+		
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='b')
 	def ProjectIsOpen(self):
 		"""
@@ -85,6 +85,13 @@ class Project(dbus.service.Object):
 		"""
 		main.project.Pause()
 		
+	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='i')
+	def Position(self):
+		"""
+		Returns the current position of the pointer
+		"""
+		return main.project.transport.GetPosition()
+		
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='')
 	def SaveProject(self):
 		"""
@@ -100,4 +107,26 @@ class Project(dbus.service.Object):
 		"""
 		main.project.SaveProjectFile(path=path)
 		
-	
+	@dbus.service.method("org.gnome.Jokosher",in_signature='s', out_signature='')
+	def Export(self, filename):
+		"""
+		Takes a path to save the file to
+		Saves the Project as an mp3 in the given path
+		"""
+		main.project.Export(filename, "wavenc")
+		
+	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='i')
+	def ExportProgress(self):
+		"""
+		Returns a number out of 100 indicating the export progress
+		"""
+		done,total = main.project.GetExportProgress()
+		return (done/total)*100
+		
+	@dbus.service.method("org.gnome.Jokosher",in_signature='s', out_signature='')
+	def AddAudioFile(self, fileName):
+		"""
+		fileName: file location of an audio file
+		Adds an audio track and inserts the file
+		"""
+		main.project.AddInstrumentAndEvents([fileName])
