@@ -75,7 +75,6 @@ class EventLaneViewer(gtk.EventBox):
 		self.project.connect("zoom", self.OnProjectViewChange)
 		self.instrument.connect("event::added", self.OnEventAdded)
 		self.instrument.connect("event::removed", self.OnEventRemoved)
-		self.instrument.connect("score::added", self.OnScoreAdded)
 		
 		# This defines where the blue cursor indicator should be drawn (in pixels)
 		self.highlightCursor = None
@@ -372,14 +371,6 @@ class EventLaneViewer(gtk.EventBox):
 	
 	#_____________________________________________________________________
 	
-	def OnScoreAdded(self, instrument,event):
-		x = int(round((self.project.viewStart) * self.project.viewScale))
-		child = ScoreViewer(self.self.project,event,self.allocation.height,self.mainview,self.small)
-		self.fixed.put(child, x, 0)
-		child.show()
-		self.eventViewerList.append(child)
-
-
 	def OnEventRemoved(self, instrument, event):
 		"""
 		Callback for when an event is removed from our instrument.
