@@ -76,13 +76,13 @@ class MusicXMLSource(gst.BaseSrc):
 			size = the size of dom object
 		"""
 	
-		
+		data = self.doc.toxml()
 
 		if self.doc:
 			if offset < len(data):
 
 				return gst.FLOW_OK,gst.Buffer(data)
-				doc = xml.Document()
+			
 			
 		else:
 			return gst.FLOW_UNEXPECTED, None

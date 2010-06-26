@@ -328,6 +328,7 @@ class EventViewer(gtk.DrawingArea):
 		rect = gtk.gdk.Rectangle(exposeArea.x - exposeArea.width, exposeArea.y,
 		                         exposeArea.width*3, exposeArea.height)
 		
+		context = cairo.Context(self.sourceSmall)
 		#Check if our area to cache is outside the allocated area
 		if rect.x < 0:
 			rect.x = 0
