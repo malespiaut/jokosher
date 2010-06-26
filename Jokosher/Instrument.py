@@ -57,6 +57,8 @@ class Instrument(gobject.GObject):
 		"event" -- The events for this instrument have changed. The event ID will be passed as a parameter. See below:
 			"event::added" -- An event was added to this instrument.
 			"event::removed" -- An event was removed from this instrument.
+		"score" -- The events for a Score has changed
+			"score::added" -- The score has been added.
 		"image" -- The image for this instrument has changed.
 		"mute" -- This instrument has been muted or unmuted.
 		"name" -- The name of this instrument has changed.
@@ -70,6 +72,7 @@ class Instrument(gobject.GObject):
 		"arm"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
 		"effect"		: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_DETAILED, gobject.TYPE_NONE, () ),
 		"event"		: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_DETAILED, gobject.TYPE_NONE, (gobject.TYPE_PYOBJECT,) ),
+		"score" 	: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_DETAILED, gobject.TYPE_NONE, (gobject.TYPE_PYOBJECT,) ),
 		"image"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
 		"mute"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
 		"name"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
@@ -103,7 +106,7 @@ class Instrument(gobject.GObject):
 		self.pixbuf = pixbuf			# The icon pixbuf resource
 		self.instrType = type		# The type of instrument
 		
-		if instrType == "Score":
+		if self.instrType == "Score":
 			self.OnScoreAdded
 		
 		else:
@@ -1126,5 +1129,5 @@ class Instrument(gobject.GObject):
 
 	def OnScoreAdded(self):
 		
-		self.emit("event::added")
+		self.emit("score::added")
 #=========================================================================
