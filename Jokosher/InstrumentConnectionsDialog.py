@@ -125,7 +125,7 @@ class InstrumentConnectionsDialog:
 
 		voipliststore = gtk.ListStore(gobject.TYPE_STRING)
 		for contact in self.voip_list.values():
-			display = "%s - %s" % (contact.alias, contact.statusStr.capitalize())
+			display = "%s - %s" % (contact.name, contact.statusStr.capitalize())
 			voipliststore.append((display,))
 		
 		if self.devices_list:

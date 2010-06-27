@@ -44,8 +44,8 @@ class TelepathyManagerSingleton:
 	
 		def Disconnect(self):
 			Globals.debug("Disconnecting from telepathy accounts")
-			for conn in self.connections.keys():
-				conn.Disconnect()
+			# for conn in self.connections.keys():
+			#	conn.Disconnect()
 	
 		#_____________________________________________________________________
 
@@ -103,19 +103,21 @@ class TelepathyManagerSingleton:
 
 			for handle, name, alias in zip(current, names, aliases):
 				Globals.debug("Received contact: %s" % alias)
+				Globals.debug(str(handle) + " " + str(name) + " " + str(alias))
 				self.contacts[handle] = TelepathyContact.TelepathyContact(conn, handle, name, alias, account)
 
 			presences = conn[CONNECTION_INTERFACE_SIMPLE_PRESENCE].GetPresences(current)
 			for handle, presence in presences.items():
 				self.contacts[handle].SetPresence(presence)
-	
+				
 		#_____________________________________________________________________
 
 		def GetContact(self, name):
-			for contact in self.contacts:
-				if contact.name == name:
-					return contact
+			for contact_handle in self.contacts:
+				if self.contacts[contact_handle].name == name:
+					return self.contacts[contact_handle]
 			return None
+			
 		#_____________________________________________________________________
 
 		def _RequestListChannel(self, conn, name):

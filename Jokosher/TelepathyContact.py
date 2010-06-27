@@ -9,8 +9,12 @@
 import Globals
 import dbus
 import TelepathyContact
-from telepathy.interfaces import (CHANNEL_INTERFACE, CHANNEL_TYPE_STREAMED_MEDIA)
-from telepathy.constants import (CONNECTION_PRESENCE_TYPE_OFFLINE)
+import telepathy, telepathy.client
+from telepathy.interfaces import (CHANNEL_INTERFACE, CHANNEL_TYPE_STREAMED_MEDIA, CONNECTION_INTERFACE_REQUESTS, CHANNEL_INTERFACE_GROUP)
+from telepathy.constants import (CONNECTION_PRESENCE_TYPE_OFFLINE, CONNECTION_HANDLE_TYPE_CONTACT, MEDIA_STREAM_TYPE_AUDIO)
+import farsight, tpfarsight
+import gst
+import dbus, dbus.glib
 
 #=========================================================================
 
@@ -27,9 +31,18 @@ class TelepathyContact:
 		self.status = CONNECTION_PRESENCE_TYPE_OFFLINE
 		self.statusStr = _("Status Unknown")
 		self.account = account
+		self.pipeline = gst.Pipeline()
+		self.pipeline.get_bus().add_watch(self.AsyncHandler)
 
 	#_____________________________________________________________________
 
+	def AsyncHandler(self, bus, message):
+		if self.tfchannel != None:
+			self.tfchannel.bus_message(message)
+		return True
+		
+	#_____________________________________________________________________
+		
 	def SetPresence(self, presence):
 		self.status = presence[0]
 		self.statusStr = presence[1]
@@ -47,10 +60,9 @@ class TelepathyContact:
 			#TODO: Raise an exception
 			return
 		Globals.debug("Placing call to %s" % self.alias)
-		self.conn[CONN_INTERFACE].RequestChannel(
-				CHANNEL_TYPE_STREAMED_MEDIA, CONNECTION_HANDLE_TYPE_NONE,
-				self.handle, True,
-				error_handler=self.OnRequestChannelError)
+		channel_properties = {dbus.String('org.freedesktop.Telepathy.Channel.ChannelType'): CHANNEL_TYPE_STREAMED_MEDIA, dbus.String('org.freedesktop.Telepathy.Channel.TargetHandleType'): CONNECTION_HANDLE_TYPE_CONTACT, dbus.String('org.freedesktop.Telepathy.Channel.TargetHandle'): dbus.UInt32(self.handle), dbus.String('org.freedesktop.Telepathy.Channel.Type.StreamedMedia.InitialAudio'): dbus.Boolean(True)}
+		yours, channel_object, created_channel_properties = self.conn[CONNECTION_INTERFACE_REQUESTS].EnsureChannel(channel_properties)
+		self.conn[CONNECTION_INTERFACE_REQUESTS].connect_to_signal("NewChannels", self.NewChannel)
 		
 	#_____________________________________________________________________
 
@@ -59,16 +71,28 @@ class TelepathyContact:
 
 	#_____________________________________________________________________
 
-	def OnChannelReady(self, channel):
+	def NewChannel(self, channels):
 		Globals.debug("Telepathy channel ready")
-		channel[CHANNEL_INTERFACE].connect_to_signal('Closed', self.OnClosed)
-		channel[CHANNEL_TYPE_STREAMED_MEDIA].connect_to_signal('StreamError', self.OnStreamError)
+		channel_entry = channels[0]
+		channel_object_path = channel_entry[0]
+		channel = telepathy.client.Channel(self.conn.service_name, channel_object_path, ready_handler=self.OnChannelReady)
 		
-		try:
-			channel[CHANNEL_TYPE_STREAMED_MEDIA].RequestStreams(self.handle, [MEDIA_STREAM_TYPE_AUDIO]);
-		except dbus.DBusException, e:
-			Globals.debug("Failed to get audio stream: %s" % e)
-
+	def OnChannelReady(self, channel):
+		channel[CHANNEL_INTERFACE].connect_to_signal('Closed', self.OnClosed)
+		channel[CHANNEL_INTERFACE_GROUP].connect_to_signal('MembersChanged', self.members_changed_cb)
+		channel[CHANNEL_TYPE_STREAMED_MEDIA].connect_to_signal('StreamError', self.stream_error_cb)
+		
+		self.channel = channel
+		self.tfchannel = tpfarsight.Channel(self.conn.service_name, self.conn.object_path, channel.object_path)
+		self.tfchannel.connect ("stream-created", self.StreamCreated)
+		self.tfchannel.connect ("session-created", self.SessionCreated)
+	
+	def members_changed_cb(self, message, added, removed, local_pending, remote_pending, actor, reason):
+		print 'MembersChanged', (added, removed, local_pending, remote_pending, actor, reason)
+		
+	def stream_error_cb(self, *foo):
+		Globals.debug('error: %r' % (foo,))
+		self.channel.close()
 	#_____________________________________________________________________
 
 	def OnStreamError(self, channel, *error_params):
@@ -78,6 +102,8 @@ class TelepathyContact:
 	#_____________________________________________________________________
 
 	def OnClosed(self):
+		self.channel.close()
+		self.channel = None
 		Globals.debug("Telepathy channel closed")
 
 	def OnRequestResource(self, stream, direction):
@@ -94,13 +120,19 @@ class TelepathyContact:
 		if type != farsight.MEDIA_TYPE_AUDIO:
 			return 
 		stream.connect ("src-pad-added", self.OnSrcPadAdded)
-		stream.connect ("request-resource", self.RequestResource)
+		stream.connect ("request-resource", self.OnRequestResource)
 		srcpad = stream.get_property ("sink-pad")
+		src = gst.element_factory_make ("gconfaudiosrc")
 		
 		self.pipeline.add(src)
 		src.get_pad("src").link(srcpad)
 		src.set_state(gst.STATE_PLAYING)
 
+	def SessionCreated(self, channel, conference, participant):
+		self.pipeline.add(conference)
+		self.pipeline.set_state(gst.STATE_PLAYING)
+
+	
 
 #=========================================================================
 

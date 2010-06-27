@@ -28,6 +28,7 @@ import Utils
 import AudioBackend
 import ProjectManager
 import PlatformUtils
+import TelepathyManager, TelepathyContact
 
 #=========================================================================
 
@@ -311,10 +312,9 @@ class Project(gobject.GObject):
 				if instr.isArmed and (instr.input == device or device is None):
 					instr.RemoveAndUnlinkPlaybackbin()
 					devices[device].append(instr)
-				elif instr.isArmed and instr.input is None:
+				elif instr.isArmed and (instr.input is None or instr.input.find("@") != -1):
 					instr.RemoveAndUnlinkPlaybackbin()
 					devices[default_device].append(instr)
-		
 
 		recbin = 0
 		for device, recInstruments in devices.iteritems():
@@ -327,8 +327,8 @@ class Project(gobject.GObject):
 				#us to do device selection.
 				channelsNeeded = len(recInstruments)
 			else:
-				channelsNeeded = AudioBackend.GetChannelsOffered(device)
-
+				# channelsNeeded = AudioBackend.GetChannelsOffered(device)
+				channelsNeeded = 1
 			
 			if channelsNeeded > 1: #We're recording from a multi-input device
 				#Need multiple recording bins with unique names when we're
@@ -384,7 +384,7 @@ class Project(gobject.GObject):
 				encodeString = Globals.settings.recording["fileformat"]
 				if instr.instrType == "voip":
 					telepathy = TelepathyManager.TelepathyManagerSingleton()
-					contact = telepathy.GetContact(instr.device)
+					contact = telepathy.GetContact(instr.input)
 					contact.Call()
 					recordString = Globals.settings.recording["audiosrc"]
 				else :
