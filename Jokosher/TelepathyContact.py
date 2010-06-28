@@ -49,19 +49,20 @@ class TelepathyContact:
 
 	#_____________________________________________________________________
 
-	def AvailabeForVoIP(self):
+	def AvailableForVoIP(self):
 		if self.status == CONNECTION_PRESENCE_TYPE_OFFLINE:
 			return False
 
 	#_____________________________________________________________________
 
 	def Call(self):
-		if not self.AvailableForVoIP():
+		#if not self.AvailableForVoIP():
 			#TODO: Raise an exception
-			return
+		#	return
 		Globals.debug("Placing call to %s" % self.alias)
 		channel_properties = {dbus.String('org.freedesktop.Telepathy.Channel.ChannelType'): CHANNEL_TYPE_STREAMED_MEDIA, dbus.String('org.freedesktop.Telepathy.Channel.TargetHandleType'): CONNECTION_HANDLE_TYPE_CONTACT, dbus.String('org.freedesktop.Telepathy.Channel.TargetHandle'): dbus.UInt32(self.handle), dbus.String('org.freedesktop.Telepathy.Channel.Type.StreamedMedia.InitialAudio'): dbus.Boolean(True)}
-		yours, channel_object, created_channel_properties = self.conn[CONNECTION_INTERFACE_REQUESTS].EnsureChannel(channel_properties)
+		# yours,
+		channel_object, created_channel_properties = self.conn[CONNECTION_INTERFACE_REQUESTS].CreateChannel(channel_properties)
 		self.conn[CONNECTION_INTERFACE_REQUESTS].connect_to_signal("NewChannels", self.NewChannel)
 		
 	#_____________________________________________________________________
