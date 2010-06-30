@@ -103,7 +103,7 @@ class PlayMusicXML:
 			self.pipeline.set_state(gst.STATE_NULL)
 
 		elif message.type == gst.MESSAGE_ERROR:
-			#self.pipeline.set_state(gst.STATE_NULL)
+			self.pipeline.set_state(gst.STATE_NULL)
 			(err,debug) = message.parse_error()
 
 			print "Error: %s" % err,debug

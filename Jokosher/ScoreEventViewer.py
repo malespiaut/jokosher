@@ -21,7 +21,7 @@ _= gettext.gettext
 import Globals
 import itertools
 import EventViewer
-class ScoreViewer(EventViewer.EventViewer):
+class ScoreEventViewer(EventViewer.EventViewer):
 
 	"""
 	The ScoreViewer class handles displaying a single score event as part of an EventLaneViewer object.
@@ -31,36 +31,22 @@ class ScoreViewer(EventViewer.EventViewer):
 	_gtype_name__ = 'ScoreViewer'
 
 	def OnDraw(self,widget,event):
-
 		"""
-		Puts the Score Editor on the screen.
-		
+		Blits the waveform data onto the screen, and then draws the play
+		cursor over it.
+	
 		widget -- GTK widget to be drawn.
 		event -- GTK event associated to the widget.
-		
+	
 		Returns:
 			False -- stop propagating the GTK signal. *CHECK*
 		"""
-		if self.small:
-			cache = self.cachedDrawAreaSmall
-			source = self.sourceSmall
-		else:
-			cache = self.cachedDrawAreaLarge
-			source = self.sourceLarge
-		area = event.area
-		
-		#check if the expose area is within the already cached rectangle
-	
+
 		self.DrawScore(event.area)
-		if self.small:
-			cache = self.cachedDrawAreaSmall
-			source = self.sourceSmall
-		else:
-			cache = self.cachedDrawAreaLarge
-			source = self.sourceLarge
-	
+		
 		# Get a cairo surface for this drawing op
 		context = widget.window.cairo_create()
+
 
 		# Overlay an extra rect if we're selected
 		if self.event.isSelected:
@@ -96,13 +82,77 @@ class ScoreViewer(EventViewer.EventViewer):
 		if self.event.instrument.project.GetIsRecording():
 			return
 		
+		# Draw the highlight cursor if it's over us and we're not dragging a fadeMarker
+		if self.highlightCursor and not self.isDraggingFade and not self.event.isLoading:
+			context.move_to(self.highlightCursor, 0)
+			context.line_to(self.highlightCursor, self.allocation.height)
+			context.set_source_rgb(*self._HIGHLIGHT_POSITION_RGB)
+			context.set_dash([3,1],1)
+			context.stroke()
+			widget.window.draw_pixbuf(None, self.splitImg, 0, 0, int(self.highlightCursor) - int(self.splitImg.get_width() / 2) , 0)
+			
+		# Overlay an extra rect if there is a selection
+		self.fadeMarkersContext = None
+		if self.event.selection != [0,0]:
+			x1,x2 = self.GetSelectionAsPixels()
+			if x2 < x1:
+				x2,x1 = x1,x2
+			context.rectangle(x1, 0, x2 - x1, event.area.height)
+			context.set_source_rgba(*self._SELECTION_RGBA)
+			context.fill()
+			
+			#subtract fade marker height so that it is not drawn partially offscreen
+			padded_height = self.allocation.height - self._PIXY_FADEMARKER_HEIGHT
+			
+			# and overlay the fademarkers
+			context.set_source_rgba(*self._FADEMARKERS_RGBA)
+			
+			pixxFM_left = x1 + 1
+			
+			#if there is enough room on the left of the selection,
+			#place the fademarker outside the selection bounds.
+			if x1 + 1 >= self._PIXX_FADEMARKER_WIDTH:
+				pixxFM_left -= self._PIXX_FADEMARKER_WIDTH
+			pixyFM_left = int(padded_height * (100-self.fadeMarkers[0]) / 100.0)
+			context.rectangle(pixxFM_left, pixyFM_left,
+			                  self._PIXX_FADEMARKER_WIDTH , self._PIXY_FADEMARKER_HEIGHT)
+			
+			pixxFM_right = x2
+			
+			#if there is enough room on the right of the selection,
+			#place the fademarker outside the selection bounds.
+			if x2 + self._PIXX_FADEMARKER_WIDTH > event.area.width:
+				pixxFM_right -= self._PIXX_FADEMARKER_WIDTH
+			pixyFM_right = int(padded_height * (100-self.fadeMarkers[1]) / 100.0)
+			context.rectangle(pixxFM_right, pixyFM_right,
+			                  self._PIXX_FADEMARKER_WIDTH, self._PIXY_FADEMARKER_HEIGHT)
+			
+			context.fill()
+			
+			context.set_source_rgba(1,1,1,1)
+			context.move_to(pixxFM_left + 1, pixyFM_left + self._PIXY_FADEMARKER_HEIGHT - 1)
+			context.show_text("%s%%" % int(self.fadeMarkers[0]))
+			context.move_to(pixxFM_right + 1, pixyFM_right + self._PIXY_FADEMARKER_HEIGHT - 1)
+			context.show_text("%s%%"% int(self.fadeMarkers[1]))
+			context.stroke()
+			
+			# redo the rectangles so they're the path and we can in_fill() check later
+			context.rectangle(pixxFM_left, pixyFM_left,
+			                  self._PIXX_FADEMARKER_WIDTH, self._PIXY_FADEMARKER_HEIGHT)
+			context.rectangle(pixxFM_right, pixyFM_right,
+					          self._PIXX_FADEMARKER_WIDTH, self._PIXY_FADEMARKER_HEIGHT)
+			self.fadeMarkersContext = context
+
+		return False
+		
+		
 
 	def DrawScore(self, exposeArea):
 		
 		allocArea = self.get_allocation()
 
 		rect = gtk.gdk.Rectangle(exposeArea.x - exposeArea.width, exposeArea.y, exposeArea.width*3, exposeArea.height)
-
+		print "In Draw Score"
 		if rect.x < 0:
 			rect.x = 0
 		if rect.x + rect.width > allocArea.width:
@@ -124,7 +174,7 @@ class ScoreViewer(EventViewer.EventViewer):
 		context.set_source_rgb(*self._BACKGROUND_RGB)
 		context.fill()
 		context.set_source_rgb(0.0,0.0,0.0)
-		context.move_to(1, 0.2)
+		context.move_to(0, rect.height)
 		context.line_to(0,1)
 		context.move_to(1,0.4)
 		context.line_to(0,1)
@@ -137,5 +187,5 @@ class ScoreViewer(EventViewer.EventViewer):
 
 		context.move_to(1,0.2)
 		context.line_to(1,1)
-
+		context.stroke()
 

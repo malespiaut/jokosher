@@ -13,6 +13,7 @@
 
 import gtk
 from EventViewer import *
+from ScoreEventViewer import ScoreEventViewer
 import os.path
 import gettext
 import PlatformUtils
@@ -75,7 +76,7 @@ class EventLaneViewer(gtk.EventBox):
 		self.project.connect("zoom", self.OnProjectViewChange)
 		self.instrument.connect("event::added", self.OnEventAdded)
 		self.instrument.connect("event::removed", self.OnEventRemoved)
-		
+		self.instrument.connect("score::added", self.OnScoreAdded)
 		# This defines where the blue cursor indicator should be drawn (in pixels)
 		self.highlightCursor = None
 		
@@ -369,6 +370,24 @@ class EventLaneViewer(gtk.EventBox):
 		child.show()
 		self.eventViewerList.append(child)
 	
+	#_____________________________________________________________________
+	
+	def OnScoreAdded(self, instrument, event):
+		""" 
+		Callback for when a score is added.
+	
+		Parameters:
+			instrument -- the instrument instance that sent the signal.
+			event -- the event instance that was added.
+		"""
+		print "In Score Added"		
+		x = 50
+	
+		child = ScoreEventViewer(self,self.project,event,30,self.mainview,self.small)
+		
+		self.fixed.put(child, 15, 0)
+		child.show()
+		
 	#_____________________________________________________________________
 	
 	def OnEventRemoved(self, instrument, event):

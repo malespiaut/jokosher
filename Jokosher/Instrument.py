@@ -72,7 +72,7 @@ class Instrument(gobject.GObject):
 		"arm"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
 		"effect"		: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_DETAILED, gobject.TYPE_NONE, () ),
 		"event"		: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_DETAILED, gobject.TYPE_NONE, (gobject.TYPE_PYOBJECT,) ),
-		"score" 	: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_DETAILED, gobject.TYPE_NONE, (gobject.TYPE_PYOBJECT,) ),
+		"score" 	: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_DETAILED, gobject.TYPE_NONE, () ),
 		"image"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
 		"mute"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
 		"name"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
@@ -101,64 +101,65 @@ class Instrument(gobject.GObject):
 		self.events = []				# List of events attached to this instrument
 		self.graveyard = []			# List of events that have been deleted (kept for undo)
 		self.effects = []				# List of GStreamer effect elements
-		
 		self.name = name			# Name of this instrument
 		self.pixbuf = pixbuf			# The icon pixbuf resource
 		self.instrType = type		# The type of instrument
 		
-		if self.instrType == "Score":
-			self.OnScoreAdded
 		
+		
+		self.isArmed = False			# True if the instrument is armed for recording
+		self.isMuted = False			# True if the "mute" button is toggled on
+		self.actuallyIsMuted = False	# True if the instrument is muted (silent)
+		self.isSolo = False			# True if the instrument is solo'd (only instrument active)
+		self.isVisible = True			# True if the instrument should be displayed in the mixer views
+		self.isSelected = False		# True if the instrument is currently selected
+
+		self.level = 0.0				# Current audio level in range 0..1
+		self.volume = 1.0			# Gain of the current instrument in range 0..1
+		self.pan = 0.0				# pan number (between -100 and 100)
+		self.currentchainpreset = None	# current instrument wide chain preset
+		self.output = ""
+		self.recordingbin = None
+		self.id = project.GenerateUniqueID(id)	#check is id is already being used before setting
+
+		self.input = None	# the device to use for recording on this instrument.
+		self.inTrack = 0	# Input track to record from if device is multichannel.
+		
+		if self.instrType == "score":
+			self.emit("score::added")
+			print "Score Emitted"
 		else:
-			self.isArmed = False			# True if the instrument is armed for recording
-			self.isMuted = False			# True if the "mute" button is toggled on
-			self.actuallyIsMuted = False	# True if the instrument is muted (silent)
-			self.isSolo = False			# True if the instrument is solo'd (only instrument active)
-			self.isVisible = True			# True if the instrument should be displayed in the mixer views
-			self.isSelected = False		# True if the instrument is currently selected
-		
-			self.level = 0.0				# Current audio level in range 0..1
-			self.volume = 1.0			# Gain of the current instrument in range 0..1
-			self.pan = 0.0				# pan number (between -100 and 100)
-			self.currentchainpreset = None	# current instrument wide chain preset
-			self.output = ""
-			self.recordingbin = None
-			self.id = project.GenerateUniqueID(id)	#check is id is already being used before setting
-		
-			self.input = None	# the device to use for recording on this instrument.
-			self.inTrack = 0	# Input track to record from if device is multichannel.
-	
 			# CREATE GSTREAMER ELEMENTS #
 			self.playbackbin = gst.element_factory_make("bin", "Instrument_%d"%self.id)
 			self.volumeElement = gst.element_factory_make("volume", "Instrument_Volume_%d"%self.id)
 			self.levelElement = gst.element_factory_make("level", "Instrument_Level_%d"%self.id)
 			self.panElement = gst.element_factory_make("audiopanorama", "Instrument_Pan_%d"%self.id)
 			self.resample = gst.element_factory_make("audioresample")
-		
+
 			self.composition = gst.element_factory_make("gnlcomposition")
 			self.silentGnlSource = gst.element_factory_make("gnlsource")		# the default source that makes the silence between the tracks
 			self.silenceAudioSource = gst.element_factory_make("audiotestsrc")
-		
+
 			self.effectsBin = gst.element_factory_make("bin", "InstrumentEffects_%d"%self.id)
 			self.effectsBinConvert = gst.element_factory_make("audioconvert", "Start_Effects_Converter_%d"%self.id)
 			self.effectsBinCaps = gst.element_factory_make("capsfilter", "Effects_float_caps_%d"%self.id)
 			self.effectsBinCaps.set_property("caps", gst.Caps(self.LADSPA_ELEMENT_CAPS))
 			self.effectsBinEndConvert = gst.element_factory_make("audioconvert", "End_Effects_Converter_%d"%self.id)
-		
+
 			self.volumeFadeBin = gst.element_factory_make("bin", "Volume_fades_bin")
 			self.volumeFadeElement = gst.element_factory_make("volume", "Volume_Fade_Element")
 			self.volumeFadeStartConvert = gst.element_factory_make("audioconvert", "Start_fadebin_converter")	
 			self.volumeFadeEndConvert = gst.element_factory_make("audioconvert", "End_fadebin_converter")
 			self.volumeFadeOperation = gst.element_factory_make("gnloperation", "gnloperation")
 			self.volumeFadeController = gst.Controller(self.volumeFadeElement, "volume")
-		
+
 			# CREATE GHOSTPADS FOR BINS #
 			self.effectsBin.add(self.effectsBinConvert, self.effectsBinCaps, self.effectsBinEndConvert)
 			self.effectsBinSink = gst.GhostPad("sink", self.effectsBinConvert.get_pad("sink"))
 			self.effectsBin.add_pad(self.effectsBinSink)
 			self.effectsBinSrc = gst.GhostPad("src", self.effectsBinEndConvert.get_pad("src"))
 			self.effectsBin.add_pad(self.effectsBinSrc)
-		
+
 			self.volumeFadeBin.add(self.volumeFadeElement)
 			self.volumeFadeBin.add(self.volumeFadeStartConvert)
 			self.volumeFadeBin.add(self.volumeFadeEndConvert)
@@ -166,43 +167,43 @@ class Instrument(gobject.GObject):
 			self.volumeFadeBin.add_pad(volumeFadeBinSink)
 			volumeFadeBinSrc = gst.GhostPad("src", self.volumeFadeEndConvert.get_pad("src"))
 			self.volumeFadeBin.add_pad(volumeFadeBinSrc)
-		
+
 			# SET ELEMENT PROPERTIES #
 			self.levelElement.set_property("interval", gst.SECOND / 50)
 			self.levelElement.set_property("message", True)
 			self.levelElement.set_property("peak-ttl", 0)
 			self.levelElement.set_property("peak-falloff", 20)
-		
+
 			self.panElement.set_property("panorama", 0)
 
 			self.silenceAudioSource.set_property("wave", 4)	#4 is silence
-		
+
 			self.silentGnlSource.set_property("priority", 2 ** 32 - 1)
 			self.silentGnlSource.set_property("start", 0)
 			self.silentGnlSource.set_property("duration", 1000 * gst.SECOND)
 			self.silentGnlSource.set_property("media-start", 0)
 			self.silentGnlSource.set_property("media-duration", 1000 * gst.SECOND)
-		
+
 			self.volumeFadeOperation.set_property("start", long(0) * gst.SECOND)
 			self.volumeFadeOperation.set_property("duration", long(20) * gst.SECOND)
 			self.volumeFadeOperation.set_property("priority", 1)
-		
+
 			self.volumeFadeController.set_interpolation_mode("volume", gst.INTERPOLATE_LINEAR)
-		
+
 			# ADD ELEMENTS TO THE PIPELINE AND/OR THEIR BINS #
 			self.playbackbin.add(self.volumeElement, self.levelElement, self.panElement, self.resample)
 			self.playbackbin.add(self.composition)
 			self.playbackbin.add(self.effectsBin)
-		
+
 			self.volumeFadeOperation.add(self.volumeFadeBin)
 			self.silentGnlSource.add(self.silenceAudioSource)
 			self.composition.add(self.silentGnlSource)
 			self.composition.add(self.volumeFadeOperation)
-		
+
 			# LINK GSTREAMER ELEMENTS #
 			self.effectsBinConvert.link(self.effectsBinCaps)
 			self.effectsBinCaps.link(self.effectsBinEndConvert)
-		
+
 			self.effectsBin.link(self.volumeElement)
 			self.volumeElement.link(self.levelElement)
 			self.levelElement.link(self.panElement)	
@@ -210,15 +211,15 @@ class Instrument(gobject.GObject):
 
 			self.playghostpad = gst.GhostPad("src", self.resample.get_pad("src"))
 			self.playbackbin.add_pad(self.playghostpad)
-		
+
 			self.volumeFadeStartConvert.link(self.volumeFadeElement)
 			self.volumeFadeElement.link(self.volumeFadeEndConvert)
-		
+
 			self.AddAndLinkPlaybackbin()
 
 			self.composition.connect("pad-added", self.__PadAddedCb)
 			self.composition.connect("pad-removed", self.__PadRemovedCb)
-		
+
 			#mute this instrument if another one is solo
 			self.OnMute()
 			#set the volume element since it depends on the project's volume as well
@@ -1127,7 +1128,4 @@ class Instrument(gobject.GObject):
 	
 	#_____________________________________________________________________
 
-	def OnScoreAdded(self):
-		
-		self.emit("score::added")
 #=========================================================================

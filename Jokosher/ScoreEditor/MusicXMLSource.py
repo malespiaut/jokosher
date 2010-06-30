@@ -52,8 +52,8 @@ class MusicXMLSource(gst.BaseSrc):
 		self.__gobject_init__()
 		self.curoffset = 0
 		self.set_name(name)
-		doc = xml.Document()
-	
+		self.doc = xml.Document()
+		self.data = None	
 	def Set_Property(self,name,value):
 		"""
 		Set the property of the source element to our musicxml dom instance
@@ -72,18 +72,16 @@ class MusicXMLSource(gst.BaseSrc):
 		Creates the element buffer so that it can be passed down a pipeline
 		
 		Parameters:
-			offset = the position in the DOM
-			size = the size of dom object
+			offset -- the position in the DOM
+			size -- the requested size of stream
 		"""
 	
-		data = self.doc.toxml()
+		if self.data == None:
+			self.data = self.doc.toxml()
 
-		if self.doc:
-			if offset < len(data):
-
-				return gst.FLOW_OK,gst.Buffer(data)
-			
-			
+		if offset < len(self.data):
+			return gst.FLOW_OK,gst.Buffer(self.data[offset:offset+size])
+				
 		else:
 			return gst.FLOW_UNEXPECTED, None
 		
