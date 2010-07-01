@@ -200,7 +200,6 @@ class Project(gobject.GObject):
 		self.transport = TransportManager.TransportManager(self.transportMode, self)
 
 		self.PrepareClick()
-	
 	#_____________________________________________________________________
 	
 	def Play(self, newAudioState=None):

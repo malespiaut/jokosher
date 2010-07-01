@@ -135,7 +135,7 @@ class EventLaneViewer(gtk.EventBox):
 			self.OnEventAdded(self.instrument, event)
 		
 	#_____________________________________________________________________
-		
+	
 	def OnDraw(self, widget, event):
 		"""
 		Called everytime the window is drawn.
@@ -356,7 +356,7 @@ class EventLaneViewer(gtk.EventBox):
 		
 	#_____________________________________________________________________
 	
-	def OnEventAdded(self, instrument, event):
+	def OnEventAdded(self,instrument, event):
 		"""
 		Callback for when an event is added to our instrument.
 		
@@ -372,7 +372,7 @@ class EventLaneViewer(gtk.EventBox):
 	
 	#_____________________________________________________________________
 	
-	def OnScoreAdded(self, instrument, event):
+	def OnScoreAdded(self,instrument, event):
 		""" 
 		Callback for when a score is added.
 	
@@ -380,7 +380,7 @@ class EventLaneViewer(gtk.EventBox):
 			instrument -- the instrument instance that sent the signal.
 			event -- the event instance that was added.
 		"""
-		print "In Score Added"		
+		print event	
 		x = 50
 	
 		child = ScoreEventViewer(self,self.project,event,30,self.mainview,self.small)
