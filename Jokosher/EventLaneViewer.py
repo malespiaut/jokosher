@@ -372,7 +372,7 @@ class EventLaneViewer(gtk.EventBox):
 	
 	#_____________________________________________________________________
 	
-	def OnScoreAdded(self,instrument, event):
+	def OnScoreAdded(self, instrument, event):
 		""" 
 		Callback for when a score is added.
 	
@@ -380,8 +380,8 @@ class EventLaneViewer(gtk.EventBox):
 			instrument -- the instrument instance that sent the signal.
 			event -- the event instance that was added.
 		"""
-		print event	
-		x = 50
+		print "score added"
+		x = int(round((event.start - self.project.viewStart) * self.project.viewScale))
 	
 		child = ScoreEventViewer(self,self.project,event,30,self.mainview,self.small)
 		

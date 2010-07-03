@@ -82,7 +82,8 @@ class Project(gobject.GObject):
 		"undo"			: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
 		"view-start"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
 		"volume"			: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"zoom"			: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () )
+		"zoom"			: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
+		"score"			: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_DETAILED, gobject.TYPE_NONE, (gobject.TYPE_PYOBJECT,) )
 	}
 
 	#_____________________________________________________________________
@@ -1213,17 +1214,29 @@ class Project(gobject.GObject):
 		Returns:
 			The created Instrument object.
 		"""
-		pixbuf = Globals.getCachedInstrumentPixbuf(type)
-		instr = Instrument.Instrument(self, name, type, pixbuf)
-		if len(self.instruments) == 0:
-			#If this is the first instrument, arm it by default
-			instr.isArmed = True
+
+		if name == "Score":
+			pixbuf = Globals.getCachedInstrumentPixbuf(type)
+			instr = Instrument.Instrument(self,name,type,pixbuf)
+			event = instr.AddScoreEvent()
+			self.temp = instr.id
+			self.instruments.append(instr)
+			self.emit("instrument::added", instr)	
+
+			return instr
+		else:
+
+			pixbuf = Globals.getCachedInstrumentPixbuf(type)
+			instr = Instrument.Instrument(self, name, type, pixbuf)
+			if len(self.instruments) == 0:
+				#If this is the first instrument, arm it by default
+				instr.isArmed = True
 		
-		self.temp = instr.id
-		self.instruments.append(instr)
+			self.temp = instr.id
+			self.instruments.append(instr)
 		
-		self.emit("instrument::added", instr)
-		return instr
+			self.emit("instrument::added", instr)
+			return instr
 		
 	#_____________________________________________________________________	
 	

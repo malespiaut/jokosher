@@ -220,13 +220,6 @@ class Instrument(gobject.GObject):
 		self.OnMute()
 		#set the volume element since it depends on the project's volume as well
 		self.UpdateVolume()
-
-		
-		if type == "score":
-			ev = Event.Event(self)
-			ev.name = _("Score")
-			self.events.append(ev)
-			self.emit("score::added", ev)
 	#_____________________________________________________________________
 	
 	def __PadAddedCb(self, element, pad):
@@ -718,7 +711,25 @@ class Instrument(gobject.GObject):
 		return ev
 	
 	#_____________________________________________________________________
-	
+
+	def AddScoreEvent(self):
+		event = Event.Event(self)
+		event.start = self.project.transport.GetPosition()
+		event.name = _("Score")
+		
+		filename = "%s_%d.%s" % (Globals.FAT32SafeFilename(self.name), event.id, ".xml")
+		event.file = filename
+		
+		inc = IncrementalSave.NewEvent(self.id, filename, event.start, event.id, recording=False)
+		self.project.SaveIncrementalAction(inc)
+		
+		#must add it to the instrument's list so that an update of the event lane will not remove the widget
+		print event
+		self.events.append(event)
+		self.emit("score::added", event)
+		return event
+
+	#_____________________________________________________________________
 	@UndoSystem.UndoCommand("ResurrectEvent", "temp")
 	def DeleteEvent(self, eventid):
 		"""

@@ -157,6 +157,7 @@ class RecordingView(gtk.Frame):
 		self.project.connect("instrument::reordered", self.OnInstrumentReordered)
 		self.project.connect("instrument::removed", self.OnInstrumentRemoved)
 		self.project.connect("view-start", self.OnViewStartChanged)
+
 		
 		self.vbox.drag_dest_set(	gtk.DEST_DEFAULT_DROP,
 									self.DRAG_TARGETS, 
