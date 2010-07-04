@@ -714,7 +714,7 @@ class Instrument(gobject.GObject):
 
 	def AddScoreEvent(self):
 		event = Event.Event(self)
-		event.start = self.project.transport.GetPosition()
+		event.start = 0
 		event.name = _("Score")
 		
 		filename = "%s_%d.%s" % (Globals.FAT32SafeFilename(self.name), event.id, ".xml")
@@ -724,7 +724,6 @@ class Instrument(gobject.GObject):
 		self.project.SaveIncrementalAction(inc)
 		
 		#must add it to the instrument's list so that an update of the event lane will not remove the widget
-		print event
 		self.events.append(event)
 		self.emit("score::added", event)
 		return event

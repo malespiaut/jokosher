@@ -130,9 +130,9 @@ class EventLaneViewer(gtk.EventBox):
 		self.contextMenu.append(menuItem)
 		
 		self.messageID = None
-		
-		for event in self.instrument.events:
-			self.OnEventAdded(self.instrument, event)
+		if not type == "score":
+			for event in self.instrument.events:
+				self.OnEventAdded(self.instrument, event)
 		
 	#_____________________________________________________________________
 	
@@ -264,7 +264,7 @@ class EventLaneViewer(gtk.EventBox):
 		if not self.messageID: 
 			self.messageID = self.mainview.SetStatusBar(_("<b>Right-click</b> for more options."))
 		# TODO - we need to add code here to snap to beat/bar etc.
-		self.highlightCursor = mouse.x
+		self.higlightCursor = mouse.x
 		self.queue_draw()
 		
 	#_____________________________________________________________________
@@ -380,12 +380,11 @@ class EventLaneViewer(gtk.EventBox):
 			instrument -- the instrument instance that sent the signal.
 			event -- the event instance that was added.
 		"""
-		print "score added"
 		x = int(round((event.start - self.project.viewStart) * self.project.viewScale))
 	
-		child = ScoreEventViewer(self,self.project,event,30,self.mainview,self.small)
+		child = ScoreEventViewer(self,self.project,event,self.allocation.height,self.mainview,self.small)
 		
-		self.fixed.put(child, 15, 0)
+		self.fixed.put(child, x, 0)
 		child.show()
 		
 	#_____________________________________________________________________

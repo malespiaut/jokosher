@@ -42,8 +42,23 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			False -- stop propagating the GTK signal. *CHECK*
 		"""
 
-		self.DrawScore(event.area)
-		
+		if self.small:
+			cache = self.cachedDrawAreaSmall
+			source = self.sourceSmall
+		else:
+			cache = self.cachedDrawAreaLarge
+			source = self.sourceLarge
+		area = event.area
+
+		if area.x < cache.x or (area.x + area.width > cache.x + cache.width):
+			self.DrawScore(event.area)
+			if self.small:
+				cache = self.cachedDrawAreaSmall
+				source = self.sourceSmall
+			else:
+				cache = self.cachedDrawAreaLarge
+				source = self.sourceLarge
+
 		# Get a cairo surface for this drawing op
 		context = widget.window.cairo_create()
 
@@ -152,7 +167,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		allocArea = self.get_allocation()
 
 		rect = gtk.gdk.Rectangle(exposeArea.x - exposeArea.width, exposeArea.y, exposeArea.width*3, exposeArea.height)
-		print "In Draw Score"
+
 		if rect.x < 0:
 			rect.x = 0
 		if rect.x + rect.width > allocArea.width:
@@ -167,6 +182,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			self.sourceLarge = cairo.ImageSurface(cairo.FORMAT_ARGB32, 
 			                                      rect.width, rect.height)
 			context = cairo.Context(self.sourceLarge)
+		
 		context.set_line_width(2)
 		context.set_antialias(cairo.ANTIALIAS_SUBPIXEL)
 
@@ -174,18 +190,18 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		context.set_source_rgb(*self._BACKGROUND_RGB)
 		context.fill()
 		context.set_source_rgb(0.0,0.0,0.0)
-		context.move_to(0, rect.height)
-		context.line_to(0,1)
-		context.move_to(1,0.4)
-		context.line_to(0,1)
-		context.move_to(1,0.6)
-		context.line_to(0,1)
-		context.move_to(1,0.8)
-		context.line_to(0,1)
-		context.move_to(1,1)
-		context.line_to(0,1)
+		context.move_to(0,rect.height)
 
-		context.move_to(1,0.2)
-		context.line_to(1,1)
+		context.move_to(0,0.2)
+		context.line_to(0,10)
+		context.move_to(0,0.4)
+		context.line_to(0,1)
+		context.move_to(0,0.6)
+		context.line_to(0,1)
+		context.move_to(0,0.8)
+		context.line_to(0,1)
+		context.move_to(0,1)
+		context.line_to(0,1)
+		
 		context.stroke()
 

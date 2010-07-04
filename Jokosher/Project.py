@@ -1218,11 +1218,11 @@ class Project(gobject.GObject):
 		if name == "Score":
 			pixbuf = Globals.getCachedInstrumentPixbuf(type)
 			instr = Instrument.Instrument(self,name,type,pixbuf)
-			event = instr.AddScoreEvent()
+			
 			self.temp = instr.id
 			self.instruments.append(instr)
 			self.emit("instrument::added", instr)	
-
+			event = instr.AddScoreEvent()
 			return instr
 		else:
 
