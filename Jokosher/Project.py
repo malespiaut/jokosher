@@ -30,6 +30,8 @@ import ProjectManager
 import PlatformUtils
 import TelepathyManager, TelepathyContact
 
+import time
+
 #=========================================================================
 
 class Project(gobject.GObject):
@@ -386,7 +388,51 @@ class Project(gobject.GObject):
 					telepathy = TelepathyManager.TelepathyManagerSingleton()
 					contact = telepathy.GetContact(instr.input)
 					contact.Call()
+					# Keep waiting till stream gets created
+					#while (contact.streamCreated == False or contact.srcPadAdded == False or contact.sessionCreated == False):
+						# TODO: MessageArea with message about waiting when contact responds
+					#	print contact.streamCreated, contact.srcPadAdded, contact.sessionCreated
+					#	time.sleep(5)
+					# TODO: replace record string
+					# TODO: create pipe bin for recording
+					
+					# Local speaker - FIXME creating another instrument
+					#while (contact.sessionCreated == False):
+					#	print "Waiting for session to be created..."
+					time.sleep(5)
 					recordString = Globals.settings.recording["audiosrc"]
+					audiosrc = gst.element_factory_make (recordString)
+					tee = gst.element_factory_make("tee")
+					filesink = gst.element_factory_make("filesink")
+					
+					contact.pipeline.add(tee)
+					contact.pipeline.add(filesink)
+					contact.pipeline.add(audiosrc)
+					contact.pipeline.add(contact.sinkPad)
+					
+					filesink.set_property("location", "location.mp3")
+					audiosrc.link(tee.get_pad("sink"))
+					tee.get_request_pad("src").link(filesink.get_pad("sink"))
+					tee.get_request_pad("src").link(contact.sinkPad)
+					audiosrc.pipeline.set_state(gst.STATE_PLAYING)
+					
+					# Remote speaker
+					playbackString = Globals.settings.recording["audiosink"]
+					audiosink = gst.element_factory_make (playbackString)
+					tee2 = gst.element_factory_make("tee")
+					filesink2 = gst.element_factory_make("filesink")
+					
+					contact.pipeline.add(tee2)
+					contact.pipeline.add(filesink2)
+					contact.pipeline.add(audiosink)
+					contact.pipeline.add(contact.srcPad)
+					
+					filesink.set_property("location", "location2.mp3")
+					contact.srcPad.link(tee2.get_pad("sink"))
+					tee2.get_request_pad("src").link(filesink2.get_pad("sink"))
+					tee2.get_request_pad("src").link(audiosink.get_pad("sink"))
+					
+					# contact.pipeline.set_state(gst.STATE_PLAYING)
 				else :
 					recordString = Globals.settings.recording["audiosrc"]
 				
