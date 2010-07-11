@@ -15,14 +15,21 @@ from telepathy.constants import (CONNECTION_PRESENCE_TYPE_OFFLINE, CONNECTION_HA
 import farsight, tpfarsight
 import gst
 import dbus, dbus.glib
+import gobject
 
 #=========================================================================
 
-class TelepathyContact:
+class TelepathyContact(gobject.GObject):
 
+	
+	
+	__gsignals__ = {
+        "voip_ready" : ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () )
+	}
 	#_____________________________________________________________________
 
 	def __init__(self, conn, handle, name, alias, account):
+		gobject.GObject.__init__(self)
 		self.conn = conn
 		self.handle = handle
 		self.alias = alias
@@ -33,12 +40,8 @@ class TelepathyContact:
 		self.account = account
 		# Whole session/conference pipeline
 		self.pipeline = gst.Pipeline()
-		self.srcPad = None
-		self.sinkPad = None
-		# In the begining there's no TF channel & stream
-		self.srcPadAdded = False
-		self.streamCreated = False
-		self.sessionCreated = False
+		self.srcPadTee = None
+		self.sinkPadTee = None
 		# Link Telepathy and Farsight with Gstreamer bus so Farisight would know what to do
 		self.pipeline.get_bus().add_watch(self.AsyncHandler)
 
@@ -86,6 +89,7 @@ class TelepathyContact:
 		channel = telepathy.client.Channel(self.conn.service_name, channel_object_path, ready_handler=self.OnChannelReady)
 		
 	def OnChannelReady(self, channel):
+		Globals.debug("OnChannelReady")
 		channel[CHANNEL_INTERFACE].connect_to_signal('Closed', self.OnClosed)
 		channel[CHANNEL_INTERFACE_GROUP].connect_to_signal('MembersChanged', self.members_changed_cb)
 		channel[CHANNEL_TYPE_STREAMED_MEDIA].connect_to_signal('StreamError', self.stream_error_cb)
@@ -112,43 +116,60 @@ class TelepathyContact:
 	def OnClosed(self):
 		self.channel.close()
 		self.channel = None
-		self.srcPadAdded = False
-		self.streamCreated = False
-		self.sessionCreated = False
+		self.pipeline.set_state(gst.GST_STATE_NULL)
+		self.sinkPad.set_state(gst.GST_STATE_NULL)
 		Globals.debug("Telepathy channel closed")
 
 	def OnRequestResource(self, stream, direction):
 		return True
 
 	def OnSrcPadAdded(self, stream, pad, codec):
+		srcPad = pad
+		
+		playbackString = Globals.settings.playback["audiosink"]
+		self.srcAudioSink = gst.element_factory_make (playbackString)
+		self.srcPadTee = gst.element_factory_make("tee")
+				
+		self.pipeline.add(self.srcPadTee)
+		self.pipeline.add(self.srcAudioSink)
+		#self.pipeline.add(srcPad)
+					
+		srcPad.link(self.srcPadTee.get_pad("sink"))
+		self.srcPadTee.get_request_pad("src%d").link(self.srcAudioSink.get_pad("sink"))
+		self.srcAudioSink.set_state(gst.STATE_PLAYING)
 		Globals.debug("Farsight src pad created.")
-		#sink = gst.element_factory_make ("autoaudiosink")
-		#self.pipeline.add(sink)
-		self.srcPad = pad
-		self.pipeline.add(self.srcPad)
-		#pad.link(sink.get_pad("sink"))
-		#sink.set_state(gst.STATE_PLAYING)
-		self.srcPadAdded = True
+		# Emit signal when everything is prepeared
+		self.emit("voip_ready")
 
 	def StreamCreated(self, channel, stream):
-		Globals.debug("Farsight stream created.")
+		Globals.debug("Creating farsight stream...")
 		type = stream.get_property ("media-type")
 		if type != farsight.MEDIA_TYPE_AUDIO:
 			return 
 		stream.connect ("src-pad-added", self.OnSrcPadAdded)
 		stream.connect ("request-resource", self.OnRequestResource)
 		self.sinkPad = stream.get_property ("sink-pad")
-		self.pipeline.add(self.sinkPad)
-		# self.sinkPad.set_state(gst.STATE_PLAYING)
-		self.streamCreated = True
+		#self.pipeline.add(self.sinkPad)
+		
+		recordString = Globals.settings.recording["audiosrc"]
+		audioSrc = gst.element_factory_make (recordString)
+		self.sinkPadTee = gst.element_factory_make("tee")
+		
+		self.pipeline.add(self.sinkPadTee)
+		self.pipeline.add(audioSrc)
+		#self.pipeline.add(self.sinkPad)
+					
+		audioSrc.get_pad("src").link(self.sinkPadTee.get_pad("sink"))
+		sinkPadTeePad = self.sinkPadTee.get_request_pad("src%d")
+		sinkPadTeePad.link(self.sinkPad)
+		audioSrc.set_state(gst.STATE_PLAYING)
+		Globals.debug("Farsight stream created.")
 
 	def SessionCreated(self, channel, conference, participant):
-		Globals.debug("Farsight session created.")
 		self.pipeline.add(conference)
 		self.pipeline.set_state(gst.STATE_PLAYING)
 		self.sessionCreated = True
-
-	
+		Globals.debug("Farsight session created.")
 
 #=========================================================================
 

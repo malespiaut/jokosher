@@ -204,7 +204,7 @@ class Project(gobject.GObject):
 		self.transport = TransportManager.TransportManager(self.transportMode, self)
 
 		self.PrepareClick()
-	
+			
 	#_____________________________________________________________________
 	
 	def Play(self, newAudioState=None):
@@ -328,10 +328,11 @@ class Project(gobject.GObject):
 				# assume we are using a backend like JACK which does not allow
 				#us to do device selection.
 				channelsNeeded = len(recInstruments)
-			else:
-				# channelsNeeded = AudioBackend.GetChannelsOffered(device)
+			elif recInstruments[0].instrType == "voip":
 				channelsNeeded = 1
-			
+			else:
+				channelsNeeded = AudioBackend.GetChannelsOffered(device)
+
 			if channelsNeeded > 1: #We're recording from a multi-input device
 				#Need multiple recording bins with unique names when we're
 				#recording from multiple devices
@@ -381,108 +382,111 @@ class Project(gobject.GObject):
 				recbin += 1
 			else:
 				instr = recInstruments[0]
-				event = instr.GetRecordingEvent()
-				
-				encodeString = Globals.settings.recording["fileformat"]
 				if instr.instrType == "voip":
 					telepathy = TelepathyManager.TelepathyManagerSingleton()
-					contact = telepathy.GetContact(instr.input)
-					contact.Call()
-					# Keep waiting till stream gets created
-					#while (contact.streamCreated == False or contact.srcPadAdded == False or contact.sessionCreated == False):
-						# TODO: MessageArea with message about waiting when contact responds
-					#	print contact.streamCreated, contact.srcPadAdded, contact.sessionCreated
-					#	time.sleep(5)
-					# TODO: replace record string
-					# TODO: create pipe bin for recording
-					
-					# Local speaker - FIXME creating another instrument
-					#while (contact.sessionCreated == False):
-					#	print "Waiting for session to be created..."
-					time.sleep(5)
-					recordString = Globals.settings.recording["audiosrc"]
-					audiosrc = gst.element_factory_make (recordString)
-					tee = gst.element_factory_make("tee")
-					filesink = gst.element_factory_make("filesink")
-					
-					contact.pipeline.add(tee)
-					contact.pipeline.add(filesink)
-					contact.pipeline.add(audiosrc)
-					contact.pipeline.add(contact.sinkPad)
-					
-					filesink.set_property("location", "location.mp3")
-					audiosrc.link(tee.get_pad("sink"))
-					tee.get_request_pad("src").link(filesink.get_pad("sink"))
-					tee.get_request_pad("src").link(contact.sinkPad)
-					audiosrc.pipeline.set_state(gst.STATE_PLAYING)
-					
-					# Remote speaker
-					playbackString = Globals.settings.recording["audiosink"]
-					audiosink = gst.element_factory_make (playbackString)
-					tee2 = gst.element_factory_make("tee")
-					filesink2 = gst.element_factory_make("filesink")
-					
-					contact.pipeline.add(tee2)
-					contact.pipeline.add(filesink2)
-					contact.pipeline.add(audiosink)
-					contact.pipeline.add(contact.srcPad)
-					
-					filesink.set_property("location", "location2.mp3")
-					contact.srcPad.link(tee2.get_pad("sink"))
-					tee2.get_request_pad("src").link(filesink2.get_pad("sink"))
-					tee2.get_request_pad("src").link(audiosink.get_pad("sink"))
-					
-					# contact.pipeline.set_state(gst.STATE_PLAYING)
-				else :
-					recordString = Globals.settings.recording["audiosrc"]
-				
-				sampleRate = 0
-				try:
-					sampleRate = int( Globals.settings.recording["samplerate"] )
-				except ValueError:
-					pass
-				# 0 means for "autodetect", or more technically "don't use any caps".
-				if sampleRate > 0:
-					capsString = "audio/x-raw-int,rate=%s ! audioconvert" % sampleRate
+					self.contact = telepathy.GetContact(instr.input)
+					self.contact.connect("voip_ready", self.RecordVoIP, instr)
+					self.contact.Call()
 				else:
-					capsString = "audioconvert"
+					event = instr.GetRecordingEvent()
+					recordString = Globals.settings.recording["audiosrc"]
+					encodeString = Globals.settings.recording["fileformat"]
+					sampleRate = 0
+					try:
+						sampleRate = int( Globals.settings.recording["samplerate"] )
+					except ValueError:
+						pass
+					# 0 means for "autodetect", or more technically "don't use any caps".
+					if sampleRate > 0:
+						capsString = "audio/x-raw-int,rate=%s ! audioconvert" % sampleRate
+					else:
+						capsString = "audioconvert"
+						
+					# TODO: get rid of this entire string; do it manually
+					pipe = "%s ! %s ! level name=recordlevel ! audioconvert ! %s ! filesink name=sink"
+					pipe %= (recordString, capsString, encodeString)
 					
-				# TODO: get rid of this entire string; do it manually
-				pipe = "%s ! %s ! level name=recordlevel ! audioconvert ! %s ! filesink name=sink"
-				pipe %= (recordString, capsString, encodeString)
-				
-				Globals.debug("Using pipeline: %s" % pipe)
-				
-				recordingbin = gst.parse_bin_from_description(pipe, False)
-				
-				filesink = recordingbin.get_by_name("sink")
-				level = recordingbin.get_by_name("recordlevel")
-				
-				filesink.set_property("location", event.GetAbsFile())
-				level.set_property("interval", int(event.LEVEL_INTERVAL * gst.SECOND))
-				
-				#update the levels in real time
-				handle = self.bus.connect("message::element", event.recording_bus_level)
-				
-				try:
-					src_element = recordingbin.iterate_sources().next()
-				except StopIteration:
-					pass
-				else:
-					if hasattr(src_element.props, "device"):
-						src_element.set_property("device", device)
-				
-				self.recordingEvents[instr] = (event, recordingbin, handle)
-				
-				Globals.debug("Recording in single-input mode")
-				Globals.debug("Using input track: %s" % instr.inTrack)
-				
-				Globals.debug("adding recordingbin")
-				self.mainpipeline.add(recordingbin)
+					Globals.debug("Using pipeline: %s" % pipe)
+					
+					recordingbin = gst.parse_bin_from_description(pipe, False)
+					
+					filesink = recordingbin.get_by_name("sink")
+					level = recordingbin.get_by_name("recordlevel")
+					
+					filesink.set_property("location", event.GetAbsFile())
+					level.set_property("interval", int(event.LEVEL_INTERVAL * gst.SECOND))
+					
+					#update the levels in real time
+					handle = self.bus.connect("message::element", event.recording_bus_level)
+					
+					try:
+						src_element = recordingbin.iterate_sources().next()
+					except StopIteration:
+						pass
+					else:
+						if hasattr(src_element.props, "device"):
+							src_element.set_property("device", device)
+					
+					self.recordingEvents[instr] = (event, recordingbin, handle)
+					
+					Globals.debug("Recording in single-input mode")
+					Globals.debug("Using input track: %s" % instr.inTrack)
+					
+					Globals.debug("adding recordingbin")
+					self.mainpipeline.add(recordingbin)
 		
 		#start the pipeline!
 		self.Play(newAudioState=self.AUDIO_RECORDING)
+
+	#_____________________________________________________________________
 		
+	def RecordVoIP(self, contact, instr):
+		"""
+		Start recording VoIP instruments.
+		"""
+		
+		Globals.debug("RecordVoIP initialised...")
+		event = instr.GetRecordingEvent()
+		encodeString = Globals.settings.recording["fileformat"]
+		recordString = Globals.settings.recording["audiosrc"]
+		sampleRate = 0
+		try:
+			sampleRate = int( Globals.settings.recording["samplerate"] )
+		except ValueError:
+			pass
+		# 0 means for "autodetect", or more technically "don't use any caps".
+		if sampleRate > 0:
+			capsString = "audio/x-raw-int,rate=%s ! audioconvert" % sampleRate
+		else:
+			capsString = "audioconvert"
+			
+		# TODO: get rid of this entire string; do it manually
+		pipe = "%s ! level name=recordlevel ! audioconvert ! %s ! filesink name=sink"
+		pipe %= (capsString, encodeString)
+		
+		Globals.debug("Using pipeline: %s" % pipe)
+		
+		recordingbin = gst.parse_bin_from_description(pipe, False)
+		
+		filesink = recordingbin.get_by_name("sink")
+		level = recordingbin.get_by_name("recordlevel")
+		
+		filesink.set_property("location", event.GetAbsFile())
+		level.set_property("interval", int(event.LEVEL_INTERVAL * gst.SECOND))
+		
+		self.contact.pipeline.add(recordingbin)
+		
+		self.contact.sinkPadTee.get_request_pad("src%d").link(recordingbin)
+		self.contact.sinkPad.set_state(gst.STATE_PLAYING)
+		
+		#sinkPadFileSink = gst.element_factory_make("filesink")
+		#self.contact.pipeline.add(sinkPadFileSink)
+		#sinkPadFileSink.set_property("location", "location.mp3")
+		#self.contact.sinkPadTee.get_request_pad("src").link(filesink.get_pad("sink"))
+		self.contact.srcAudioSink.set_state(gst.STATE_PLAYING)
+		
+		# return
+	
 	#_____________________________________________________________________
 
 	def Export(self, filename, encodeBin):
