@@ -129,13 +129,16 @@ class TelepathyContact(gobject.GObject):
 		playbackString = Globals.settings.playback["audiosink"]
 		self.srcAudioSink = gst.element_factory_make (playbackString)
 		self.srcPadTee = gst.element_factory_make("tee")
-				
+		srcQueue = gst.element_factory_make("queue")
+		
 		self.pipeline.add(self.srcPadTee)
 		self.pipeline.add(self.srcAudioSink)
-		#self.pipeline.add(srcPad)
+		self.pipeline.add(srcQueue)
 					
 		srcPad.link(self.srcPadTee.get_pad("sink"))
-		self.srcPadTee.get_request_pad("src%d").link(self.srcAudioSink.get_pad("sink"))
+		self.srcPadTee.get_request_pad("src%d").link(srcQueue.get_pad("sink"))
+		self.srcAudioSink.get_pad("sink").link(srcQueue.get_pad("src"))
+		
 		self.srcAudioSink.set_state(gst.STATE_PLAYING)
 		Globals.debug("Farsight src pad created.")
 		# Emit signal when everything is prepeared
@@ -149,19 +152,19 @@ class TelepathyContact(gobject.GObject):
 		stream.connect ("src-pad-added", self.OnSrcPadAdded)
 		stream.connect ("request-resource", self.OnRequestResource)
 		self.sinkPad = stream.get_property ("sink-pad")
-		#self.pipeline.add(self.sinkPad)
 		
 		recordString = Globals.settings.recording["audiosrc"]
 		audioSrc = gst.element_factory_make (recordString)
+		streamQueue = gst.element_factory_make ("queue")
 		self.sinkPadTee = gst.element_factory_make("tee")
-		
+	
 		self.pipeline.add(self.sinkPadTee)
 		self.pipeline.add(audioSrc)
-		#self.pipeline.add(self.sinkPad)
+		self.pipeline.add(queue)
 					
 		audioSrc.get_pad("src").link(self.sinkPadTee.get_pad("sink"))
-		sinkPadTeePad = self.sinkPadTee.get_request_pad("src%d")
-		sinkPadTeePad.link(self.sinkPad)
+		self.sinkPadTee.get_request_pad("src%d").link(streamQueue.get_pad("sink"))
+		streamQueue.get_pad("src").link(self.sinkPad)
 		audioSrc.set_state(gst.STATE_PLAYING)
 		Globals.debug("Farsight stream created.")
 

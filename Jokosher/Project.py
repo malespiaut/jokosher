@@ -446,7 +446,7 @@ class Project(gobject.GObject):
 		"""
 		
 		Globals.debug("RecordVoIP initialised...")
-		Globals.debug("Recording Local speaker")
+		Globals.debug("Recording local speaker")
 		event = instr.GetRecordingEvent()
 		encodeString = Globals.settings.recording["fileformat"]
 		recordString = Globals.settings.recording["audiosrc"]
@@ -462,7 +462,7 @@ class Project(gobject.GObject):
 			capsString = "audioconvert"
 			
 		# TODO: get rid of this entire string; do it manually
-		pipe = "%s ! level name=recordlevel ! audioconvert ! %s ! filesink name=sink"
+		pipe = "queue name=queue ! %s ! level name=recordlevel ! audioconvert ! %s ! filesink name=sink"
 		pipe %= (capsString, encodeString)
 		
 		Globals.debug("Using pipeline: %s" % pipe)
@@ -471,14 +471,17 @@ class Project(gobject.GObject):
 		
 		filesink = recordingbin.get_by_name("sink")
 		level = recordingbin.get_by_name("recordlevel")
+		queue = recordingbin.get_by_name("queue")
 		
 		filesink.set_property("location", event.GetAbsFile())
 		level.set_property("interval", int(event.LEVEL_INTERVAL * gst.SECOND))
 		
 		self.contact.pipeline.add(recordingbin)
 		
-		self.contact.sinkPadTee.get_request_pad("src%d").link(recordingbin)
+		self.contact.sinkPadTee.get_request_pad("src%d").link(queue)
 		self.contact.sinkPad.set_state(gst.STATE_PLAYING)
+		
+		Globals.debug("Recording remote speaker")
 		
 		#sinkPadFileSink = gst.element_factory_make("filesink")
 		#self.contact.pipeline.add(sinkPadFileSink)
