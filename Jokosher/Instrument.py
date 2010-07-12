@@ -114,7 +114,7 @@ class Instrument(gobject.GObject):
 		self.isVisible = True			# True if the instrument should be displayed in the mixer views
 		self.isSelected = False		# True if the instrument is currently selected
 
-		self.level = 0.0				# Current audio level in range 0..1
+		self.level = 0.0
 		self.volume = 1.0			# Gain of the current instrument in range 0..1
 		self.pan = 0.0				# pan number (between -100 and 100)
 		self.currentchainpreset = None	# current instrument wide chain preset

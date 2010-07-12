@@ -13,6 +13,8 @@
 
 import gtk
 import cairo
+import pango
+import pangocairo
 from Project import Project
 import Utils
 import os,sys
@@ -21,6 +23,7 @@ _= gettext.gettext
 import Globals
 import itertools
 import EventViewer
+
 class ScoreEventViewer(EventViewer.EventViewer):
 
 	"""
@@ -42,15 +45,11 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			False -- stop propagating the GTK signal. *CHECK*
 		"""
 
-		if self.small:
-			cache = self.cachedDrawAreaSmall
-			source = self.sourceSmall
-		else:
-			cache = self.cachedDrawAreaLarge
-			source = self.sourceLarge
+		cache = self.cachedDrawAreaSmall
+		source = self.sourceLarge
 		area = event.area
 
-		if area.x < cache.x or (area.x + area.width > cache.x + cache.width):
+		if area.x < cache or (area.x + area.width > cache):
 			self.DrawScore(event.area)
 			if self.small:
 				cache = self.cachedDrawAreaSmall
@@ -62,6 +61,11 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		# Get a cairo surface for this drawing op
 		context = widget.window.cairo_create()
 
+		# Give it our waveform image as a source
+		context.set_source_surface(source, cache.x,cache.y)	
+
+		# Blit our waveform across
+		context.paint()
 
 		# Overlay an extra rect if we're selected
 		if self.event.isSelected:
@@ -163,15 +167,19 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		
 
 	def DrawScore(self, exposeArea):
-		
 		allocArea = self.get_allocation()
 
-		rect = gtk.gdk.Rectangle(exposeArea.x - exposeArea.width, exposeArea.y, exposeArea.width*3, exposeArea.height)
 
+		rect = gtk.gdk.Rectangle(exposeArea.x - exposeArea.width, exposeArea.y,
+		                         exposeArea.width*3, exposeArea.height)
+		context = cairo.Context(self.sourceSmall)
+		#Check if our area to cache is outside the allocated area
 		if rect.x < 0:
 			rect.x = 0
 		if rect.x + rect.width > allocArea.width:
 			rect.width = allocArea.width - rect.x
+			
+		#set area to record where the cached surface goes
 		if self.small:
 			self.cachedDrawAreaSmall = rect
 			self.sourceSmall = cairo.ImageSurface(cairo.FORMAT_ARGB32, 
@@ -182,26 +190,22 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			self.sourceLarge = cairo.ImageSurface(cairo.FORMAT_ARGB32, 
 			                                      rect.width, rect.height)
 			context = cairo.Context(self.sourceLarge)
-		
+
 		context.set_line_width(2)
 		context.set_antialias(cairo.ANTIALIAS_SUBPIXEL)
 
-		context.rectangle(0,0, rect.width, rect.height)
+		# Draw white background
+		context.rectangle(0, 0, rect.width, rect.height)
 		context.set_source_rgb(*self._BACKGROUND_RGB)
 		context.fill()
-		context.set_source_rgb(0.0,0.0,0.0)
-		context.move_to(0,rect.height)
 
-		context.move_to(0,0.2)
-		context.line_to(0,10)
-		context.move_to(0,0.4)
-		context.line_to(0,1)
-		context.move_to(0,0.6)
-		context.line_to(0,1)
-		context.move_to(0,0.8)
-		context.line_to(0,1)
-		context.move_to(0,1)
-		context.line_to(0,1)
 		
+		context.set_source_rgb(0.0,0.0,0.0)
+		
+		# Draw Staff Lines on the context.
+		for i in xrange(1,6):
+			heightdiv = rect.height/6 + 1
+			heightdiv = i * heightdiv
+			context.move_to(0,heightdiv)
+			context.line_to(rect.width,heightdiv)
 		context.stroke()
-
