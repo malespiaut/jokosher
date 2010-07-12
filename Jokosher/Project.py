@@ -446,6 +446,7 @@ class Project(gobject.GObject):
 		"""
 		
 		Globals.debug("RecordVoIP initialised...")
+		Globals.debug("Recording Local speaker")
 		event = instr.GetRecordingEvent()
 		encodeString = Globals.settings.recording["fileformat"]
 		recordString = Globals.settings.recording["audiosrc"]
