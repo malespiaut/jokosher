@@ -385,6 +385,7 @@ class Project(gobject.GObject):
 				if instr.instrType == "voip":
 					telepathy = TelepathyManager.TelepathyManagerSingleton()
 					self.contact = telepathy.GetContact(instr.input)
+					# FIXME - find "voip-local" instrument too
 					self.contact.connect("voip_ready", self.RecordVoIP, instr)
 					self.contact.Call()
 				else:

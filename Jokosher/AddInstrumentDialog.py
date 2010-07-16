@@ -133,7 +133,7 @@ class AddInstrumentDialog:
 				if type == "voip":
 				    self.voip = True
 				    instrList.append( (name, type) )
-				    instrList.appelnd( ("voip-local", "voip-local") )
+				    instrList.append( ("VoIP Local", "voip-local") )
 				else:
 				    instrList.append( (name, type) )
 			
