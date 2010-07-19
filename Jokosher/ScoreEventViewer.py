@@ -2,7 +2,7 @@
 #	THIS FILE IS PART OF THE JOKOSHER PROJECT AND LICENSED UNDER THE GPL. SEE
 #	THE 'COPYING' FILE FOR DETAILS
 #
-#	ScoreViewer.py
+#	ScoreEventViewer.py
 #	
 #	This module is the gui class that represents a score event. 
 #	It handles the drawing of the stave and placing the notes on the stave, and
@@ -23,7 +23,7 @@ _= gettext.gettext
 import Globals
 import itertools
 import EventViewer
-
+import ScoreControlBox
 class ScoreEventViewer(EventViewer.EventViewer):
 
 	"""
@@ -31,7 +31,17 @@ class ScoreEventViewer(EventViewer.EventViewer):
 	"""
 
 	""" GTK widget name """
-	_gtype_name__ = 'ScoreViewer'
+	_gtype_name__ = 'ScoreEventViewer'
+
+
+	def __init__(self, lane, project, event, height, mainview,  small=False):
+		EventViewer.EventViewer.__init__(self,lane, project, event, height, mainview,  small=False)
+		
+		self.drawer = gtk.HBox()
+		scoreControlBox = ScoreControlBox.ScoreControlBox()
+		self.drawer.add(scoreControlBox)
+		self.drawer.show()
+		self.UpdateDrawerPosition()
 
 	def OnDraw(self,widget,event):
 		"""
@@ -203,9 +213,61 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		context.set_source_rgb(0.0,0.0,0.0)
 		
 		# Draw Staff Lines on the context.
-		for i in xrange(1,6):
-			heightdiv = rect.height/6 + 1
+		for i in xrange(2,7):
+			heightdiv = rect.height/8 + 1
 			heightdiv = i * heightdiv
 			context.move_to(0,heightdiv)
 			context.line_to(rect.width,heightdiv)
 		context.stroke()
+
+
+	def do_size_request(self, requisition):
+		"""
+		This function has been overriden to avoid getting a 1x1 display size.
+		
+		Parameters:
+			requisition -- The size of the widget needed
+		"""
+		measureDuration = 60 / (self.project.bpm / self.project.meter_nom)
+
+		requisition.width = measureDuration * self.project.viewScale
+
+		if not (self.small):
+			requisition.height = 77
+		else:
+			requisition.height = 30
+
+	def UpdateDrawerPosition(self, reverseSelectionPoints=False):
+		"""
+		Updates the drawer position to the correct position when user
+		moves the mouse over the EventViewer.
+		
+		Parameters:
+			reverseSelectionPoints -- True if the selection points should
+										be reversed.
+		"""
+		
+		if reverseSelectionPoints:
+			selection = [self.event.selection[1], self.event.selection[0]]
+		else:
+			selection = self.event.selection[:]
+
+		x0 = self.project.viewScale * self.event.selection[0]	
+		x1 = (self.project.viewScale * self.event.selection[1]) - x0
+
+		if x0 < self.drawer.size_request()[0] and x1< self.drawer.size_request()[0]:
+			self.drawerAlignToLeft = True
+
+		eventx = int((self.event.start - self.project.viewStart) * self.project.viewScale)
+		if self.drawerAlignToLeft:
+			x = int(self.PixXFromSec(selection[0]))
+		else:
+			width = self.drawer.allocation.width
+			if width == 1:
+				width = 40  #fudge it because it has no width initially
+			x = int(self.PixXFromSec(selection[1]) - width)
+		
+		self.lane.PutDrawer(self.drawer, eventx + x)
+		#don't update the lane because it calls us and that might cause infinite loop
+
+

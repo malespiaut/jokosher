@@ -17,7 +17,6 @@ import pygst
 pygst.require("0.10")
 import gst
 from subprocess import Popen, PIPE
-
 import gettext
 _ = gettext.gettext
 
@@ -162,7 +161,6 @@ class MainApp:
 		self.workspace = None
 		self.instrNameEntry = None #the gtk.Entry when editing an instrument name
 		self.main_vbox = self.wTree.get_widget("main_vbox")
-		
 		self.statusbar = StatusBar.StatusBar()
 		self.main_vbox.pack_end(self.statusbar, False)
 		
