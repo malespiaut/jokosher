@@ -385,8 +385,16 @@ class Project(gobject.GObject):
 				if instr.instrType == "voip":
 					telepathy = TelepathyManager.TelepathyManagerSingleton()
 					self.contact = telepathy.GetContact(instr.input)
-					# FIXME - find "voip-local" instrument too
-					self.contact.connect("voip_ready", self.RecordVoIP, instr)
+					# Find "voip-local" instrument too
+					localInstr = None
+					for dev, recInst in devices.iteritems():
+						print dev
+						print recInst[0].instrType
+						print recInst[1].instrType
+						if(recInst[0].instrType == "voip-local"):
+							localInstr = recInst[0]
+							break
+					self.contact.connect("voip_ready", self.RecordVoIP, instr, localInstr)
 					self.contact.Call()
 				else:
 					event = instr.GetRecordingEvent()
@@ -441,7 +449,7 @@ class Project(gobject.GObject):
 
 	#_____________________________________________________________________
 		
-	def RecordVoIP(self, contact, instr):
+	def RecordVoIP(self, contact, instr, localInstr):
 		"""
 		Start recording VoIP instruments.
 		"""
@@ -480,14 +488,31 @@ class Project(gobject.GObject):
 		self.contact.pipeline.add(recordingbin)
 		
 		self.contact.sinkPadTee.get_request_pad("src%d").link(queue)
+		
 		self.contact.sinkPad.set_state(gst.STATE_PLAYING)
 		
 		Globals.debug("Recording remote speaker")
 		
-		#sinkPadFileSink = gst.element_factory_make("filesink")
-		#self.contact.pipeline.add(sinkPadFileSink)
-		#sinkPadFileSink.set_property("location", "location.mp3")
-		#self.contact.sinkPadTee.get_request_pad("src").link(filesink.get_pad("sink"))
+		localEvent = localInstr.GetRecordingEvent()
+		
+		localPipe = "queue name=queue ! %s ! level name=recordlevel ! audioconvert ! %s ! filesink name=sink"
+		localPipe %= (capsString, encodeString)
+		
+		Globals.debug("Using pipeline: %s" % pipe)
+		
+		localRecordingbin = gst.parse_bin_from_description(localPipe, False)
+		
+		localFilesink = localRecordingbin.get_by_name("sink")
+		localLevel = localRecordingbin.get_by_name("recordlevel")
+		localQueue = localRecordingbin.get_by_name("queue")
+		
+		localFilesink.set_property("location", localEvent.GetAbsFile())
+		localLevel.set_property("interval", int(event.LEVEL_INTERVAL * gst.SECOND))
+		
+		self.contact.pipeline.add(localRecordingbin)
+		
+		self.contact.srcPadTee.get_request_pad("src%d").link(localQueue)
+		
 		self.contact.srcAudioSink.set_state(gst.STATE_PLAYING)
 		
 		# return
