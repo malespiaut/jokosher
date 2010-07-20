@@ -387,12 +387,9 @@ class Project(gobject.GObject):
 					self.contact = telepathy.GetContact(instr.input)
 					# Find "voip-local" instrument too
 					localInstr = None
-					for dev, recInst in devices.iteritems():
-						print dev
-						print recInst[0].instrType
-						print recInst[1].instrType
-						if(recInst[0].instrType == "voip-local"):
-							localInstr = recInst[0]
+					for instr in self.instruments:
+						if(inst.instrType == "voip-local"):
+							localInstr = instr
 							break
 					self.contact.connect("voip_ready", self.RecordVoIP, instr, localInstr)
 					self.contact.Call()
