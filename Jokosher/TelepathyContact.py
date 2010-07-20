@@ -137,7 +137,7 @@ class TelepathyContact(gobject.GObject):
 					
 		srcPad.link(self.srcPadTee.get_pad("sink"))
 		self.srcPadTee.get_request_pad("src%d").link(srcQueue.get_pad("sink"))
-		self.srcAudioSink.get_pad("sink").link(srcQueue.get_pad("src"))
+		srcQueue.get_pad("src").link(self.srcAudioSink.get_pad("sink"))
 		
 		self.srcAudioSink.set_state(gst.STATE_PLAYING)
 		Globals.debug("Farsight src pad created.")
@@ -160,7 +160,7 @@ class TelepathyContact(gobject.GObject):
 	
 		self.pipeline.add(self.sinkPadTee)
 		self.pipeline.add(audioSrc)
-		self.pipeline.add(queue)
+		self.pipeline.add(streamQueue)
 					
 		audioSrc.get_pad("src").link(self.sinkPadTee.get_pad("sink"))
 		self.sinkPadTee.get_request_pad("src%d").link(streamQueue.get_pad("sink"))

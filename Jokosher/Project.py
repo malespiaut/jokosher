@@ -388,7 +388,7 @@ class Project(gobject.GObject):
 					# Find "voip-local" instrument too
 					localInstr = None
 					for instr in self.instruments:
-						if(inst.instrType == "voip-local"):
+						if(instr.instrType == "voip-local"):
 							localInstr = instr
 							break
 					self.contact.connect("voip_ready", self.RecordVoIP, instr, localInstr)
@@ -475,6 +475,8 @@ class Project(gobject.GObject):
 		
 		recordingbin = gst.parse_bin_from_description(pipe, False)
 		
+		
+
 		filesink = recordingbin.get_by_name("sink")
 		level = recordingbin.get_by_name("recordlevel")
 		queue = recordingbin.get_by_name("queue")
@@ -482,9 +484,13 @@ class Project(gobject.GObject):
 		filesink.set_property("location", event.GetAbsFile())
 		level.set_property("interval", int(event.LEVEL_INTERVAL * gst.SECOND))
 		
-		self.contact.pipeline.add(recordingbin)
+		pad = gst.gst_element_get_static_pad (queue, "sink")
+		gst.gst_element_add_pad(recordingbin, gst.gst_ghost_pad_new("sink", pad))
 		
-		self.contact.sinkPadTee.get_request_pad("src%d").link(queue)
+		#recordingbin.get_pad("sink").
+		self.contact.pipeline.add(recordingbin)
+	
+		self.contact.sinkPadTee.get_request_pad("src%d").link(queue.get_pad("sink"))
 		
 		self.contact.sinkPad.set_state(gst.STATE_PLAYING)
 		
@@ -508,7 +514,7 @@ class Project(gobject.GObject):
 		
 		self.contact.pipeline.add(localRecordingbin)
 		
-		self.contact.srcPadTee.get_request_pad("src%d").link(localQueue)
+		self.contact.srcPadTee.get_request_pad("src%d").link(localQueue.get_pad("sink"))
 		
 		self.contact.srcAudioSink.set_state(gst.STATE_PLAYING)
 		
