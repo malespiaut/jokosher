@@ -475,8 +475,6 @@ class Project(gobject.GObject):
 		
 		recordingbin = gst.parse_bin_from_description(pipe, False)
 		
-		
-
 		filesink = recordingbin.get_by_name("sink")
 		level = recordingbin.get_by_name("recordlevel")
 		queue = recordingbin.get_by_name("queue")
@@ -487,12 +485,11 @@ class Project(gobject.GObject):
 		pad = gst.gst_element_get_static_pad (queue, "sink")
 		gst.gst_element_add_pad(recordingbin, gst.gst_ghost_pad_new("sink", pad))
 		
-		#recordingbin.get_pad("sink").
 		self.contact.pipeline.add(recordingbin)
 	
-		self.contact.sinkPadTee.get_request_pad("src%d").link(queue.get_pad("sink"))
+		self.contact.sinkPadTee.get_request_pad("src%d").link(recordingbin.get_pad("sink"))
 		
-		self.contact.sinkPad.set_state(gst.STATE_PLAYING)
+		#self.contact.sinkPad.set_state(gst.STATE_PLAYING)
 		
 		Globals.debug("Recording remote speaker")
 		
@@ -512,11 +509,16 @@ class Project(gobject.GObject):
 		localFilesink.set_property("location", localEvent.GetAbsFile())
 		localLevel.set_property("interval", int(event.LEVEL_INTERVAL * gst.SECOND))
 		
+		pad = gst.gst_element_get_static_pad (localQueue, "sink")
+		gst.gst_element_add_pad(localRecordingbin, gst.gst_ghost_pad_new("sink", pad))
+		
 		self.contact.pipeline.add(localRecordingbin)
 		
-		self.contact.srcPadTee.get_request_pad("src%d").link(localQueue.get_pad("sink"))
+		self.contact.srcPadTee.get_request_pad("src%d").link(localRecordingbin.get_pad("sink"))
 		
-		self.contact.srcAudioSink.set_state(gst.STATE_PLAYING)
+		#self.contact.srcAudioSink.set_state(gst.STATE_PLAYING)
+		
+		self.contact.pipeline.set_state(gst.STATE_PLAYING)
 		
 		# return
 	

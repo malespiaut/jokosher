@@ -139,7 +139,7 @@ class TelepathyContact(gobject.GObject):
 		self.srcPadTee.get_request_pad("src%d").link(srcQueue.get_pad("sink"))
 		srcQueue.get_pad("src").link(self.srcAudioSink.get_pad("sink"))
 		
-		self.srcAudioSink.set_state(gst.STATE_PLAYING)
+		#self.srcAudioSink.set_state(gst.STATE_PLAYING)
 		Globals.debug("Farsight src pad created.")
 		# Emit signal when everything is prepeared
 		self.emit("voip_ready")
@@ -165,7 +165,7 @@ class TelepathyContact(gobject.GObject):
 		audioSrc.get_pad("src").link(self.sinkPadTee.get_pad("sink"))
 		self.sinkPadTee.get_request_pad("src%d").link(streamQueue.get_pad("sink"))
 		streamQueue.get_pad("src").link(self.sinkPad)
-		audioSrc.set_state(gst.STATE_PLAYING)
+		#audioSrc.set_state(gst.STATE_PLAYING)
 		Globals.debug("Farsight stream created.")
 
 	def SessionCreated(self, channel, conference, participant):
