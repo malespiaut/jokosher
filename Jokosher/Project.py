@@ -490,6 +490,7 @@ class Project(gobject.GObject):
 		self.contact.sinkPadTee.get_request_pad("src%d").link(recordingbin.get_pad("sink"))
 		
 		#self.contact.sinkPad.set_state(gst.STATE_PLAYING)
+		#self.contact.audioSrc.set_state(gst.STATE_PLAYING)
 		
 		Globals.debug("Recording remote speaker")
 		
@@ -510,16 +511,16 @@ class Project(gobject.GObject):
 		localLevel.set_property("interval", int(event.LEVEL_INTERVAL * gst.SECOND))
 		
 		localPad = localQueue.get_static_pad("sink")
-		localRecordingbin.add_pad(gst.GhostPad("sink", pad))
+		localRecordingbin.add_pad(gst.GhostPad("sink", localPad))
 		
 		self.contact.pipeline.add(localRecordingbin)
 		
 		self.contact.srcPadTee.get_request_pad("src%d").link(localRecordingbin.get_pad("sink"))
 		
 		#self.contact.srcAudioSink.set_state(gst.STATE_PLAYING)
-		
+		Globals.debug("Set state to STATE_PLAYING...")
 		self.contact.pipeline.set_state(gst.STATE_PLAYING)
-		
+		Globals.debug("Done.")
 		# return
 	
 	#_____________________________________________________________________

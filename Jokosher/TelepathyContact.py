@@ -154,18 +154,18 @@ class TelepathyContact(gobject.GObject):
 		self.sinkPad = stream.get_property ("sink-pad")
 		
 		recordString = Globals.settings.recording["audiosrc"]
-		audioSrc = gst.element_factory_make (recordString)
+		self.audioSrc = gst.element_factory_make (recordString)
 		streamQueue = gst.element_factory_make ("queue")
 		self.sinkPadTee = gst.element_factory_make("tee")
 	
 		self.pipeline.add(self.sinkPadTee)
-		self.pipeline.add(audioSrc)
+		self.pipeline.add(self.audioSrc)
 		self.pipeline.add(streamQueue)
 					
-		audioSrc.get_pad("src").link(self.sinkPadTee.get_pad("sink"))
+		self.audioSrc.get_pad("src").link(self.sinkPadTee.get_pad("sink"))
 		self.sinkPadTee.get_request_pad("src%d").link(streamQueue.get_pad("sink"))
 		streamQueue.get_pad("src").link(self.sinkPad)
-		#audioSrc.set_state(gst.STATE_PLAYING)
+		#self.audioSrc.set_state(gst.STATE_PLAYING)
 		Globals.debug("Farsight stream created.")
 
 	def SessionCreated(self, channel, conference, participant):
