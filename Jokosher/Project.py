@@ -482,8 +482,8 @@ class Project(gobject.GObject):
 		filesink.set_property("location", event.GetAbsFile())
 		level.set_property("interval", int(event.LEVEL_INTERVAL * gst.SECOND))
 		
-		pad = gst.gst_element_get_static_pad (queue, "sink")
-		gst.gst_element_add_pad(recordingbin, gst.gst_ghost_pad_new("sink", pad))
+		pad = queue.get_static_pad("sink")
+		recordingbin.add_pad(gst.GhostPad("sink", pad))
 		
 		self.contact.pipeline.add(recordingbin)
 	
@@ -509,8 +509,8 @@ class Project(gobject.GObject):
 		localFilesink.set_property("location", localEvent.GetAbsFile())
 		localLevel.set_property("interval", int(event.LEVEL_INTERVAL * gst.SECOND))
 		
-		pad = gst.gst_element_get_static_pad (localQueue, "sink")
-		gst.gst_element_add_pad(localRecordingbin, gst.gst_ghost_pad_new("sink", pad))
+		localPad = localQueue.get_static_pad("sink")
+		localRecordingbin.add_pad(gst.GhostPad("sink", pad))
 		
 		self.contact.pipeline.add(localRecordingbin)
 		
