@@ -148,6 +148,7 @@ class InstrumentConnectionsDialog:
 				if instr.input is None:
 					# None means default; default is first in combobox
 					combobox.set_active(0)
+					self.OnSelected(combobox, instr)
 				else:
 					currentItem = 0
 					if instr.instrType == "voip":

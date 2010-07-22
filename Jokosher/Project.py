@@ -393,7 +393,7 @@ class Project(gobject.GObject):
 							break
 					self.contact.connect("voip_ready", self.RecordVoIP, instr, localInstr)
 					self.contact.Call()
-				else:
+				elif instr.instrType != "voip-local":
 					event = instr.GetRecordingEvent()
 					recordString = Globals.settings.recording["audiosrc"]
 					encodeString = Globals.settings.recording["fileformat"]
@@ -508,7 +508,7 @@ class Project(gobject.GObject):
 		localQueue = localRecordingbin.get_by_name("queue")
 		
 		localFilesink.set_property("location", localEvent.GetAbsFile())
-		localLevel.set_property("interval", int(event.LEVEL_INTERVAL * gst.SECOND))
+		localLevel.set_property("interval", int(localEvent.LEVEL_INTERVAL * gst.SECOND))
 		
 		localPad = localQueue.get_static_pad("sink")
 		localRecordingbin.add_pad(gst.GhostPad("sink", localPad))
