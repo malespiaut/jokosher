@@ -5,30 +5,40 @@
 #
 #	ScoreControlBox.py
 #	
-#	This is the GUI class for the Note Selector Panel for Score Instruments. It will
-# 	take a selection and return the notes duration.
+#	This is the GUI class for the Note Selector Panel for Score Instruments.
 #
 #-------------------------------------------------------------------------------
 import pygtk
 pygtk.require("2.0")
 import gtk
 import pango
-
+import gobject
 
 class ScoreControlBox(gtk.HBox):
-	
-	# Had to use the unicode code points as \U000note doesn't work correctly.
+	"""
+	Class for ScoreControlBox, it's a widget based on gtk.HBox and autogenerates the buttons based on the noteUTF8 dict, this means it can be extended fairly easily.
+	It has to be encoded as utf-8 as unicode code points are used for the button labels.
+	"""	
+	# Had to use the unicode code points as \U000note doesn't split correctly.
 
 	noteUTF8 = {"whole":"𝅝", "half":"𝅗𝅥", "quarter":"𝅘𝅥", "8th":"𝅘𝅥𝅮", "16th":"𝅘𝅥𝅯", "32nd":"𝅘𝅥𝅰", "64th":"𝅘𝅥𝅱", "128th":"𝅘𝅥𝅲", "whole-rest": "𝄻", "half-rest": "𝄼", "quarter-rest": "𝄽", "8th-rest": "𝄾", "16th-rest": "𝄿", "32nd-rest": "𝅀", "64th-rest": "𝅁", "128th-rest": "𝅂"}
+	
+	
+	__gsignals__ = {
+			"note--added"		: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_DETAILED, gobject.TYPE_NONE, (gobject.TYPE_PYOBJECT,) )
+	}
 
 	#_____________________________________________________________________
 
 	def __init__(self):
+		"""
+		The ScoreControlBox is a container for the note edit buttons that will be placed in the drawer on Score events. 
+		"""
+
 		gtk.Container.__init__(self)
 		
-	
 		attr = pango.AttrList()
-		size = pango.AttrSize(20000,0,-1)
+		size = pango.AttrSize(18000,0,-1)
 		attr.insert(size)
 		pos = 0
 
@@ -43,11 +53,23 @@ class ScoreControlBox(gtk.HBox):
 			self.add(button)
 			pos += 1
 			button.connect("clicked", self.OnClick)
-	#_____________________________________________________________________
-	def OnClick(self,widget):
-		selDuration = widget.get_label()
 		
+	#_____________________________________________________________________
+
+	def OnClick(self,widget):
+		"""
+		Handler for when a button is clicked, it passes the details of the note selected to the signal emit
+
+		Parameters: 
+			widget -- the button that has been clicked.
+		"""
+
+		selDuration = widget.get_label()
+		temp = None
 		for key, value in self.noteUTF8.iteritems():
 			if selDuration == value:
-				print key
+				temp = key
+		noteDetails = (temp, selDuration)
+		self.emit("note--added", noteDetails)
 
+	#_____________________________________________________________________

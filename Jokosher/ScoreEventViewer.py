@@ -6,7 +6,7 @@
 #	
 #	This module is the gui class that represents a score event. 
 #	It handles the drawing of the stave and placing the notes on the stave, and
-#	anything else related to the score events.
+#	anything else related to the display of score events.
 #	
 #
 #-------------------------------------------------------------------------------
@@ -23,7 +23,8 @@ _= gettext.gettext
 import Globals
 import itertools
 import EventViewer
-import ScoreControlBox
+from ScoreControlBox import ScoreControlBox
+
 class ScoreEventViewer(EventViewer.EventViewer):
 
 	"""
@@ -35,13 +36,33 @@ class ScoreEventViewer(EventViewer.EventViewer):
 
 
 	def __init__(self, lane, project, event, height, mainview,  small=False):
+		""" 
+		Override of __init__ so that the drawer can be used for the note buttons in ScoreControlBox.
+		
+			Parameters:
+				lane -- parent EventLaneViewer for this instance.
+				project -- the currently active Project.
+				event -- Event drawn by this EventViewer.
+				height -- height in pixels for this EventViewer.
+				mainview -- the parent MainApp Jokosher window.
+				small - set to True if we want small edit views (i.e. for mixing view).
+		"""
 		EventViewer.EventViewer.__init__(self,lane, project, event, height, mainview,  small=False)
 		
 		self.drawer = gtk.HBox()
-		scoreControlBox = ScoreControlBox.ScoreControlBox()
-		self.drawer.add(scoreControlBox)
+		self.scoreControlBox = ScoreControlBox()
+		self.drawer.add(self.scoreControlBox)
 		self.drawer.show()
 		self.UpdateDrawerPosition()
+		self.scoreControlBox.connect("note--added", self.OnNoteAdded)
+
+
+		#This is to do with the drawing of notes.		
+		self.noteSelected = False
+		self.noteDuration = 0
+		self.noteType = None
+	
+	#_____________________________________________________________________
 
 	def OnDraw(self,widget,event):
 		"""
@@ -174,9 +195,15 @@ class ScoreEventViewer(EventViewer.EventViewer):
 
 		return False
 		
-		
+	#_____________________________________________________________________
 
 	def DrawScore(self, exposeArea):
+		"""
+		Draws the score into the cache.
+
+		Parameters: 
+			exposeArea -- 
+		"""
 		allocArea = self.get_allocation()
 
 
@@ -220,13 +247,14 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			context.line_to(rect.width,heightdiv)
 		context.stroke()
 
+	#_____________________________________________________________________
 
 	def do_size_request(self, requisition):
 		"""
 		This function has been overriden to avoid getting a 1x1 display size.
 		
 		Parameters:
-			requisition -- The size of the widget needed
+			requisition -- The size of the widget needed.
 		"""
 		measureDuration = 60 / (self.project.bpm / self.project.meter_nom)
 
@@ -236,6 +264,8 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			requisition.height = 77
 		else:
 			requisition.height = 30
+
+	#_____________________________________________________________________
 
 	def UpdateDrawerPosition(self, reverseSelectionPoints=False):
 		"""
@@ -270,4 +300,70 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		self.lane.PutDrawer(self.drawer, eventx + x)
 		#don't update the lane because it calls us and that might cause infinite loop
 
+	#_____________________________________________________________________
 
+	def OnNoteAdded(self,widget,duration):
+		"""
+		Handler for "note--added" signal
+		
+		Parameters:
+			widget -- reserved for GTK callbacks, don't use it explicitly.
+			duration -- a list of the current duration/UTF8 code point (taken from the button pressed).
+		"""
+		self.noteSelected = True
+		self.noteDuration = duration[0]
+		self.noteType = duration[1]
+
+	#_____________________________________________________________________
+
+	def DrawNote(self,x,y):
+		"""
+		Draws the Note onto the stave/staff using the cached area.
+
+		Parameters:
+			x -- Mouse X position.
+			y -- Mouse Y position.
+			
+		"""
+		source = self.sourceLarge
+	
+		cr = cairo.Context(source)
+		att = pango.AttrList()
+		size = pango.AttrSize(1000,0,-1)
+		att.insert(size)
+		cr.move_to(x,y)
+		pr = pangocairo.CairoContext(cr)
+		
+		layout = pr.create_layout()
+		layout.set_attributes(att)	
+		layout.set_text(self.noteType)
+		fontdesc = pango.FontDescription("sans bold 12")
+		layout.set_font_description(fontdesc)
+				
+		cr.set_source_rgb(0.0,0.0,1.0)	
+
+		pr.update_layout(layout)
+		pr.show_layout(layout)
+		cr.paint()
+		
+	#_____________________________________________________________________
+
+	def OnMouseMove(self, widget, mouse):
+		"""
+		Displays a note on a stave/staff after the user clicks an appropriate button and moves the mouse over the stave/staff. 
+		Ghost effect used until the user actually clicks.		
+		
+		Parameters:
+			widget -- reserved for GTK callbacks, don't use it explicitly.
+			mouse -- GTK mouse event that fired this method call.
+			
+		Returns:
+			True -- stop GTK signal propagation.
+		"""
+		if self.noteSelected:
+			self.DrawNote(mouse.x,mouse.y)
+			self.queue_draw()
+
+		return True
+
+	#_____________________________________________________________________

@@ -1215,7 +1215,7 @@ class Project(gobject.GObject):
 			The created Instrument object.
 		"""
 
-		if name == "Score":
+		if "score" in type:
 			pixbuf = Globals.getCachedInstrumentPixbuf(type)
 			instr = Instrument.Instrument(self,name,type,pixbuf)
 			

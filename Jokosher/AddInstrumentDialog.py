@@ -51,7 +51,9 @@ class AddInstrumentDialog:
 		self.res.signal_autoconnect(self.signals)
 		
 		self.dlg = self.res.get_widget("AddInstrumentDialog")
-		self.tree = self.res.get_widget("Instruments")
+		self.notebook = self.res.get_widget("TrackTypeSel")
+		self.audiotree = self.res.get_widget("Instruments")
+		self.miditree = self.res.get_widget("MidiInstruments")		
 		self.search_entry = self.res.get_widget("instrument_search")
 		self.search_entry.set_activates_default(True)
 		self.okbutton = self.res.get_widget("okButton")
@@ -65,30 +67,52 @@ class AddInstrumentDialog:
 					  _("Choose the new instrument type for %s") % self.instr.name)
 			self.okbutton.set_label("gtk-ok")
 
+		self.audiotree.connect("item-activated", self.OnSelected)
+		self.audiotree.connect("selection-changed", self.OnSelectionChanged)
 		
+		self.miditree.connect("item-activated", self.OnSelected)
+		self.miditree.connect("selection-changed", self.OnSelectionChanged)
 
-		self.tree.connect("item-activated", self.OnSelected)
-		self.tree.connect("selection-changed", self.OnSelectionChanged)
-
-		self.model = gtk.ListStore(str, str, gtk.gdk.Pixbuf)
-			
+		self.audiomodel = gtk.ListStore(str, str, gtk.gdk.Pixbuf)
+		self.midimodel = gtk.ListStore(str,str, gtk.gdk.Pixbuf)
+	
 		for instr in Globals.getCachedInstruments():
+			
 			lineList = [x.center(12) for x in textwrap.wrap(instr[0], 11)]
 			newList = "\n".join(lineList)
-			self.model.append((newList, instr[1], instr[2]))
+                      	check = "score"
+			if "score" in instr[1]:
+				self.midimodel.append((newList,instr[1], instr[2]))
+			else:
+
+				self.audiomodel.append((newList, instr[1], instr[2]))
+			
+		self.audiotree.set_model(self.audiomodel)
+			
+		self.audiotree.set_text_column(0)
+		self.audiotree.set_pixbuf_column(2)
+		self.audiotree.set_orientation(gtk.ORIENTATION_VERTICAL)
+
+		self.miditree.set_model(self.midimodel)
 		
-		self.tree.set_model(self.model)
-			
-		self.tree.set_text_column(0)
-		self.tree.set_pixbuf_column(2)
-		self.tree.set_orientation(gtk.ORIENTATION_VERTICAL)
+		self.miditree.set_text_column(0)
+		self.miditree.set_pixbuf_column(2)
+		self.miditree.set_orientation(gtk.ORIENTATION_VERTICAL)
+
+
 		if self.instr:
-			self.tree.set_selection_mode(gtk.SELECTION_SINGLE)
+			self.audiotree.set_selection_mode(gtk.SELECTION_SINGLE)
+			self.miditree.set_selection_mode(gtk.SELECTION_SINGLE)
 		else:
-			self.tree.set_selection_mode(gtk.SELECTION_MULTIPLE)
-			
-		self.tree.set_item_width(90)
-		self.tree.set_size_request(72, -1)
+			self.audiotree.set_selection_mode(gtk.SELECTION_MULTIPLE)
+			self.miditree.set_selection_mode(gtk.SELECTION_MULTIPLE)
+
+
+		self.audiotree.set_item_width(90)
+		self.audiotree.set_size_request(72, -1)
+
+		self.miditree.set_item_width(90)
+		self.miditree.set_size_request(72, -1)
 				
 		self.width = int(Globals.settings.general["addinstrumentwindowwidth"])
 		self.height = int(Globals.settings.general["addinstrumentwindowheight"])
@@ -119,7 +143,13 @@ class AddInstrumentDialog:
 		Parameters:
 			button -- reserved for GTK callbacks, don't use it explicity.
 		"""
-		selectedItems = self.tree.get_selected_items()
+		if self.miditree.get_selected_items():
+			selectedItems = self.miditree.get_selected_items()
+			self.model = self.midimodel
+		else:
+	
+			selectedItems = self.audiotree.get_selected_items()
+			self.model = self.audiomodel
 		if not self.instr:
 			instrList = []
 			for i in selectedItems:
@@ -160,7 +190,7 @@ class AddInstrumentDialog:
 		Parameters:
 			button -- reserved for GTK callbacks, dont't use it explicity.
 		"""
-		sel = self.tree.get_selected_items()
+		sel = self.audiotree.get_selected_items() or self.miditree.get_selected_items()
 
 		if len(sel) <= 0:
 			self.okbutton.set_sensitive(False)
@@ -175,16 +205,29 @@ class AddInstrumentDialog:
 		It will then update the search results accordingly.
 		
 		Parameters:
-			widget -- reserved for GTK callbacks, dont't use it explicity.
+			widget -- reserved for GTK callbacks, don't use it explicity.
 		"""
 		search_text = self.search_entry.get_text()
-		self.model = gtk.ListStore(str, str, gtk.gdk.Pixbuf)
+				
+
+		currentPage = self.notebook.get_current_page()
 		
+		self.audiomodel = gtk.ListStore(str, str, gtk.gdk.Pixbuf)
+		self.midimodel = gtk.ListStore(str,str,gtk.gdk.Pixbuf)
+
 		for instr in Globals.getCachedInstruments():
 			if search_text.lower() in instr[0].lower():
-				self.model.append((instr[0], instr[1], instr[2]))
+				if "score" in instr[1]:
+					self.midimodel.append((instr[0], instr[1], instr[2]))
+
+				else:
+					self.audiomodel.append((instr[0], instr[1], instr[2]))
 		
-		self.tree.set_model(self.model)
+		if currentPage == 1:
+			self.miditree.set_model(self.midimodel)
+		else:
+			self.audiotree.set_model(self.audiomodel)
+
 		
 	#_____________________________________________________________________
 
