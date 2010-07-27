@@ -1,0 +1,6 @@
+[core]
+icon = drumkit.png
+type = drumkit score
+
+[i18n]
+en = Drum Kit

@@ -1,0 +1,6 @@
+[core]
+icon = saxophone.png
+type = saxophone score
+
+[i18n]
+en = Saxophone

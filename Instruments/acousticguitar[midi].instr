@@ -1,0 +1,6 @@
+[core]
+icon = acousticguitar.png
+type = acoustic score
+
+[i18n]
+en = Acoustic Guitar

@@ -1,0 +1,6 @@
+[core]
+icon = cello.png
+type = cello score
+
+[i18n]
+en = Cello

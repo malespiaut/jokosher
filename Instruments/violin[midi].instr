@@ -1,0 +1,6 @@
+[core]
+icon = violin.png
+type = violin score
+
+[i18n]
+en = Violin

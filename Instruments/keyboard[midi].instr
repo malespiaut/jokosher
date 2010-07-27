@@ -1,0 +1,6 @@
+[core]
+icon = keyboard.png
+type = keyboard score
+
+[i18n]
+en = Keyboard

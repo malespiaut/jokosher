@@ -1,0 +1,6 @@
+[core]
+icon = trumpet.png
+type = trumpet score
+
+[i18n]
+en = Trumpet
