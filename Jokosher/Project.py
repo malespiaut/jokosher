@@ -465,10 +465,10 @@ class Project(gobject.GObject):
 		if sampleRate > 0:
 			capsString = "audio/x-raw-int,rate=%s ! audioconvert" % sampleRate
 		else:
-			capsString = "audioconvert"
+			capsString = "audio/x-raw-int,channels=1 ! audioconvert"
 			
 		# TODO: get rid of this entire string; do it manually
-		pipe = "queue name=queue ! %s ! level name=recordlevel ! audioconvert ! %s ! filesink name=sink"
+		pipe = "queue name=queue ! %s ! level name=recordlevel ! audiorate ! %s ! filesink name=sink"
 		pipe %= (capsString, encodeString)
 		
 		Globals.debug("Using pipeline: %s" % pipe)
@@ -496,7 +496,7 @@ class Project(gobject.GObject):
 		
 		localEvent = localInstr.GetRecordingEvent()
 		
-		localPipe = "queue name=queue ! %s ! level name=recordlevel ! audioconvert ! %s ! filesink name=sink"
+		localPipe = "queue name=queue ! %s ! level name=recordlevel ! audiorate ! %s ! filesink name=sink"
 		localPipe %= (capsString, encodeString)
 		
 		Globals.debug("Using pipeline: %s" % pipe)

@@ -91,7 +91,7 @@ class TelepathyContact(gobject.GObject):
 	def OnChannelReady(self, channel):
 		Globals.debug("OnChannelReady")
 		channel[CHANNEL_INTERFACE].connect_to_signal('Closed', self.OnClosed)
-		channel[CHANNEL_INTERFACE_GROUP].connect_to_signal('MembersChanged', self.members_changed_cb)
+		#channel[CHANNEL_INTERFACE_GROUP].connect_to_signal('MembersChanged', self.members_changed_cb)
 		channel[CHANNEL_TYPE_STREAMED_MEDIA].connect_to_signal('StreamError', self.stream_error_cb)
 		
 		self.channel = channel
