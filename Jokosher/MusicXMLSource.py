@@ -26,7 +26,7 @@ TODO:
 
 class MusicXMLSource(gst.BaseSrc):
 	""" 
-	This class is the MusicXML Source element which is based on gst.BaseSrc (needed for it to be properly recognised).
+	This class is the MusicXML Source element which is based on gst.BaseSrc.
 	"""
 
 

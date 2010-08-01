@@ -66,7 +66,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 
 	def OnDraw(self,widget,event):
 		"""
-		Blits the waveform data onto the screen, and then draws the play
+		Blits the score onto the screen, and then draws the play
 		cursor over it.
 	
 		widget -- GTK widget to be drawn.
@@ -316,7 +316,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 
 	#_____________________________________________________________________
 
-	def DrawNote(self,x,y):
+	def DrawNote(self,widget,x,y):
 		"""
 		Draws the Note onto the stave/staff using the cached area.
 
@@ -325,27 +325,26 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			y -- Mouse Y position.
 			
 		"""
-		source = self.sourceLarge
 	
-		cr = cairo.Context(source)
+		cr = widget.window.cairo_create()
+			
 		att = pango.AttrList()
-		size = pango.AttrSize(1000,0,-1)
+		size = pango.AttrSize(20000,0,-1)
 		att.insert(size)
-		cr.move_to(x,y)
 		pr = pangocairo.CairoContext(cr)
-		
+		cr.move_to(x,y-24)
 		layout = pr.create_layout()
-		layout.set_attributes(att)	
+		layout.set_attributes(att)
+			
 		layout.set_text(self.noteType)
 		fontdesc = pango.FontDescription("sans bold 12")
 		layout.set_font_description(fontdesc)
 				
-		cr.set_source_rgb(0.0,0.0,1.0)	
-
-		pr.update_layout(layout)
-		pr.show_layout(layout)
-		cr.paint()
+		pr.set_source_rgb(0.0,0.0,0.0)	
 		
+		pr.update_layout(layout)
+		pr.show_layout(layout)	
+				
 	#_____________________________________________________________________
 
 	def OnMouseMove(self, widget, mouse):
@@ -360,10 +359,67 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		Returns:
 			True -- stop GTK signal propagation.
 		"""
-		if self.noteSelected:
-			self.DrawNote(mouse.x,mouse.y)
-			self.queue_draw()
+		pass
+		
+		
 
+	#_____________________________________________________________________
+
+	def OnMouseDown(self, widget, mouse):
+		"""
+		Called when the user pressed a mouse button.
+		Possible click combinations to capture:
+			{L|R}MB: deselect all Events, remove any existing selection in
+					this Event then select this Event and begin moving the Event.
+			LMB+shift: remove any existing selection in this Event and begin
+					selecting part of this Event.
+			{L|R}MB+ctrl: select this Event without deselecting other Events.
+			RMB: display a context menu.
+			LMB double-click: split this Event here.
+			LMB over a fadeMarker: drag the correspondent marker.
+		
+		Parameters:
+			widget -- reserved for GTK callbacks, don't use it explicitly.
+			mouse -- GTK mouse event that fired this method call.
+			
+		Returns:
+			True -- continue GTK signal propagation. *CHECK*
+		"""		
+		#Don't allow moving, etc while recording!
+		if self.event.instrument.project.GetIsRecording():
+			return True #don't let the instrument viewer handle this click
+
+		self.grab_focus()
+		
+		
+		# RMB: context menu
+		if mouse.button == 3:
+			self.ContextMenu(mouse)
+		elif mouse.button == 1:
+			# check to see if the user clicked on the cancel button
+			if self.cancelButtonArea.x <= mouse.x <= self.cancelButtonArea.width+self.cancelButtonArea.x \
+				and self.cancelButtonArea.y <= mouse.y <= self.cancelButtonArea.height+self.cancelButtonArea.y \
+				and self.event.isLoading:
+				self.OnDelete()
+				return True
+		
+			
+			else:
+				if self.noteSelected:
+					self.DrawNote(widget,mouse.x,mouse.y)
+					self.GenerateNotePositions(mouse.y)
+					self.noteSelected = False
+				
+	
 		return True
 
 	#_____________________________________________________________________
+
+	def GenerateNotePositions(self, y):
+		self.TrebleNoteValues = {'c':70, 'd':65, 'e':60, 'f':55, 'g':50, 'a':45, 'b':40}
+		
+
+		for key, value in self.TrebleNoteValues.iteritems():
+			if y == value:
+			
+				print key
