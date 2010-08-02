@@ -2,7 +2,7 @@
 #	THIS FILE IS PART OF THE JOKOSHER PROJECT AND LICENSED UNDER THE GPL. SEE
 #	THE 'COPYING' FILE FOR DETAILS
 #
-#	MusicXMLGenerator.py
+#	ScoreModel.py
 #	
 #	Generates music xml based on the users input.
 #		
@@ -10,6 +10,7 @@
 #-------------------------------------------------------------------------------
 
 import xml.dom.minidom as xml
+from Note import *
 #=========================================================================
 
 """ 
@@ -19,10 +20,17 @@ TODO:
 3) more abstraction
 """
 
-class MusicXMLGenerator:
+class ScoreModel():
 	""" 
 	The model for music xml generation, it creates a dom instance that can then be passed to the musicxml source element.
 	"""
+	def __init__(self):
+		self.noteList = []
+	def AddNote(self,note,noteX,noteY,octave,duration,symbol):
+		newNote = Note(note,duration,noteX,noteY,octave,symbol)
+		self.noteList.append(newNote)
+
+
 	def GenerateHeader(self,dom):
 		""" 
 		Generates the Document Element for the MusicXML file and returns this base

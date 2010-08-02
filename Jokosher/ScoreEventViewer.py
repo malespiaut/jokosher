@@ -24,7 +24,7 @@ import Globals
 import itertools
 import EventViewer
 from ScoreControlBox import ScoreControlBox
-
+from ScoreModel import *
 class ScoreEventViewer(EventViewer.EventViewer):
 
 	"""
@@ -61,9 +61,11 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		self.noteSelected = False
 		self.noteDuration = 0
 		self.noteType = None
-	
+		self.noteY = 0
+		self.noteX = 0
+		self.scoreModel = ScoreModel()
 	#_____________________________________________________________________
-
+	
 	def OnDraw(self,widget,event):
 		"""
 		Blits the score onto the screen, and then draws the play
@@ -247,6 +249,8 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			context.line_to(rect.width,heightdiv)
 		context.stroke()
 
+		for note in self.scoreModel.noteList:
+			self.DrawNote(context,note.noteX,note.noteY,note.noteSymbol)
 	#_____________________________________________________________________
 
 	def do_size_request(self, requisition):
@@ -316,7 +320,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 
 	#_____________________________________________________________________
 
-	def DrawNote(self,widget,x,y):
+	def DrawNote(self,context,x,y,noteType):
 		"""
 		Draws the Note onto the stave/staff using the cached area.
 
@@ -325,26 +329,25 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			y -- Mouse Y position.
 			
 		"""
-	
-		cr = widget.window.cairo_create()
-			
+		
 		att = pango.AttrList()
-		size = pango.AttrSize(20000,0,-1)
+		size = pango.AttrSize(25000,0,-1)
+		weight = pango.AttrWeight(pango.WEIGHT_ULTRALIGHT,0,-1)
 		att.insert(size)
-		pr = pangocairo.CairoContext(cr)
-		cr.move_to(x,y-24)
+		att.insert(weight)
+		pr = pangocairo.CairoContext(context)
+		context.move_to(x,y-23)
 		layout = pr.create_layout()
 		layout.set_attributes(att)
 			
-		layout.set_text(self.noteType)
+		layout.set_text(noteType)
 		fontdesc = pango.FontDescription("sans bold 12")
 		layout.set_font_description(fontdesc)
 				
 		pr.set_source_rgb(0.0,0.0,0.0)	
 		
 		pr.update_layout(layout)
-		pr.show_layout(layout)	
-				
+		pr.show_layout(layout)		
 	#_____________________________________________________________________
 
 	def OnMouseMove(self, widget, mouse):
@@ -388,10 +391,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		#Don't allow moving, etc while recording!
 		if self.event.instrument.project.GetIsRecording():
 			return True #don't let the instrument viewer handle this click
-
 		self.grab_focus()
-		
-		
 		# RMB: context menu
 		if mouse.button == 3:
 			self.ContextMenu(mouse)
@@ -406,20 +406,29 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			
 			else:
 				if self.noteSelected:
-					self.DrawNote(widget,mouse.x,mouse.y)
-					self.GenerateNotePositions(mouse.y)
-					self.noteSelected = False
-				
-	
+					self.noteY = mouse.y
+					self.noteX = mouse.x
+					trebleNoteValues = {'c3':70, 'd3':65, 'e3':60, 'f3':55, 'g3':50, 'a3':45, 'b3':40,'c4':35,'d4':30, 'e4':25, 'f4':20,'g4':15, 'a4':10,'b4':5}
+					self.GenerateNotePositions(trebleNoteValues)
+					
+		
 		return True
-
 	#_____________________________________________________________________
 
-	def GenerateNotePositions(self, y):
-		self.TrebleNoteValues = {'c':70, 'd':65, 'e':60, 'f':55, 'g':50, 'a':45, 'b':40}
-		
+	def GenerateNotePositions(self,noteDict):
+	
+		temp = []
+		dictList = noteDict.values()
+		dictList.sort()
+		for i in dictList:
+			temp.append(abs(i - self.noteY))
+						
+		ind = temp.index(min(temp))
+		self.noteY = dictList[ind]
 
-		for key, value in self.TrebleNoteValues.iteritems():
-			if y == value:
+		for k, v in noteDict.iteritems():
+			if self.noteY == v:
+				self.note = k[0]
+				self.noteOctave = k[1]
+				self.scoreModel.AddNote(self.note,self.noteX,self.noteY,self.noteOctave, self.noteDuration,self.noteType)
 			
-				print key
