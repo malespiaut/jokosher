@@ -307,14 +307,14 @@ class Project(gobject.GObject):
 			capture_devices = ((None,None),)
 		
 		default_device = capture_devices[0][0]
-		
+		voip_added = False
 		for device, deviceName in capture_devices:
 			devices[device] = []
 			for instr in self.instruments:
 				if instr.isArmed and (instr.input == device or device is None):
 					instr.RemoveAndUnlinkPlaybackbin()
 					devices[device].append(instr)
-				elif instr.isArmed and (instr.input is None or instr.input.find("@") != -1):
+				elif instr.isArmed and (instr.input is None or (instr.input.find("@") != -1 and voip_added == False)):
 					instr.RemoveAndUnlinkPlaybackbin()
 					devices[default_device].append(instr)
 
@@ -387,9 +387,9 @@ class Project(gobject.GObject):
 					self.contact = telepathy.GetContact(instr.input)
 					# Find "voip-local" instrument too
 					localInstr = None
-					for instr in self.instruments:
-						if(instr.instrType == "voip-local"):
-							localInstr = instr
+					for inst in self.instruments:
+						if(inst.instrType == "voip-local"):
+							localInstr = inst
 							break
 					self.contact.connect("voip_ready", self.RecordVoIP, instr, localInstr)
 					self.contact.Call()
