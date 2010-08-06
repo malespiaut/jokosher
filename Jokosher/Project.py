@@ -468,8 +468,8 @@ class Project(gobject.GObject):
 			capsString = "audio/x-raw-int,channels=1 ! audioconvert"
 			
 		# TODO: get rid of this entire string; do it manually
-		pipe = "queue name=queue ! %s ! level name=recordlevel ! audiorate ! %s ! filesink name=sink"
-		pipe %= (capsString, encodeString)
+		pipe = "queue name=queue ! level name=recordlevel ! audioconvert ! flacenc ! filesink name=sink"
+		#pipe %= (capsString, encodeString)
 		
 		Globals.debug("Using pipeline: %s" % pipe)
 		
@@ -496,16 +496,16 @@ class Project(gobject.GObject):
 		
 		localEvent = localInstr.GetRecordingEvent()
 		
-		localPipe = "queue name=queue ! %s ! level name=recordlevel ! audiorate ! %s ! filesink name=sink"
-		localPipe %= (capsString, encodeString)
+		localPipe = "queue name=localqueue ! level name=localrecordlevel ! audiorate ! flacenc ! filesink name=localsink"
+		#localPipe %= (capsString, encodeString)
 		
 		Globals.debug("Using pipeline: %s" % pipe)
 		
 		localRecordingbin = gst.parse_bin_from_description(localPipe, False)
 		
-		localFilesink = localRecordingbin.get_by_name("sink")
-		localLevel = localRecordingbin.get_by_name("recordlevel")
-		localQueue = localRecordingbin.get_by_name("queue")
+		localFilesink = localRecordingbin.get_by_name("localsink")
+		localLevel = localRecordingbin.get_by_name("localrecordlevel")
+		localQueue = localRecordingbin.get_by_name("localqueue")
 		
 		localFilesink.set_property("location", localEvent.GetAbsFile())
 		localLevel.set_property("interval", int(localEvent.LEVEL_INTERVAL * gst.SECOND))
