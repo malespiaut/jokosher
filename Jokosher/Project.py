@@ -317,6 +317,8 @@ class Project(gobject.GObject):
 				elif instr.isArmed and (instr.input is None or (instr.input.find("@") != -1 and voip_added == False)):
 					instr.RemoveAndUnlinkPlaybackbin()
 					devices[default_device].append(instr)
+					if(instr.input.find("@") != -1 and voip_added == False):
+						voip_added = True
 
 		recbin = 0
 		for device, recInstruments in devices.iteritems():
@@ -442,7 +444,7 @@ class Project(gobject.GObject):
 					self.mainpipeline.add(recordingbin)
 		
 		#start the pipeline!
-		self.Play(newAudioState=self.AUDIO_RECORDING)
+		#self.Play(newAudioState=self.AUDIO_RECORDING)
 
 	#_____________________________________________________________________
 		
@@ -452,8 +454,7 @@ class Project(gobject.GObject):
 		"""
 		
 		Globals.debug("RecordVoIP initialised...")
-		Globals.debug("Recording local speaker")
-		event = instr.GetRecordingEvent()
+		
 		encodeString = Globals.settings.recording["fileformat"]
 		recordString = Globals.settings.recording["audiosrc"]
 		sampleRate = 0
@@ -465,61 +466,69 @@ class Project(gobject.GObject):
 		if sampleRate > 0:
 			capsString = "audio/x-raw-int,rate=%s ! audioconvert" % sampleRate
 		else:
-			capsString = "audio/x-raw-int,channels=1 ! audioconvert"
-			
-		# TODO: get rid of this entire string; do it manually
-		pipe = "queue name=queue ! level name=recordlevel ! audioconvert ! flacenc ! filesink name=sink"
-		#pipe %= (capsString, encodeString)
+			capsString = "audioconvert"
 		
-		Globals.debug("Using pipeline: %s" % pipe)
-		
-		recordingbin = gst.parse_bin_from_description(pipe, False)
-		
-		filesink = recordingbin.get_by_name("sink")
-		level = recordingbin.get_by_name("recordlevel")
-		queue = recordingbin.get_by_name("queue")
-		
-		filesink.set_property("location", event.GetAbsFile())
-		level.set_property("interval", int(event.LEVEL_INTERVAL * gst.SECOND))
-		
-		pad = queue.get_static_pad("sink")
-		recordingbin.add_pad(gst.GhostPad("sink", pad))
-		
-		self.contact.pipeline.add(recordingbin)
+		Globals.debug("Recording local speaker")
+		localEvent = localInstr.GetRecordingEvent()
 	
-		self.contact.sinkPadTee.get_request_pad("src%d").link(recordingbin.get_pad("sink"))
+		# TODO: get rid of this entire string; do it manually
+		localPipe = "queue name=localqueue ! %s ! level name=localrecordlevel ! %s ! filesink name=localfilesink"
+		localPipe %= (capsString, encodeString)
 		
-		#self.contact.sinkPad.set_state(gst.STATE_PLAYING)
-		#self.contact.audioSrc.set_state(gst.STATE_PLAYING)
+		Globals.debug("Using pipeline: %s" % localPipe)
+		
+		localRecordingBin = gst.parse_bin_from_description(localPipe, False)
+		
+		localFileSink = localRecordingBin.get_by_name("localfilesink")
+		#localLevel = localRecordingBin.get_by_name("localrecordlevel")
+		localQueue = localRecordingBin.get_by_name("localqueue")
+		
+		localFileSink.set_property("location", localEvent.GetAbsFile())
+		#localLevel.set_property("interval", int(localEvent.LEVEL_INTERVAL * gst.SECOND))
+		
+		localPad = localQueue.get_static_pad("sink")
+		localRecordingBin.add_pad(gst.GhostPad("sink", localPad))
+		
+		self.contact.pipeline.add(localRecordingBin)
+	
+		self.contact.sinkPadTee.get_request_pad("src%d").link(localRecordingBin.get_pad("sink"))
 		
 		Globals.debug("Recording remote speaker")
 		
-		localEvent = localInstr.GetRecordingEvent()
+		remoteEvent = instr.GetRecordingEvent()
 		
-		localPipe = "queue name=localqueue ! level name=localrecordlevel ! audiorate ! flacenc ! filesink name=localsink"
-		#localPipe %= (capsString, encodeString)
+		remotePipe = "queue name=remotequeue ! level name=remoterecordlevel ! %s ! filesink name=remotefilesink"
+		remotePipe %= (encodeString)
 		
-		Globals.debug("Using pipeline: %s" % pipe)
+		Globals.debug("Using pipeline: %s" % remotePipe)
 		
-		localRecordingbin = gst.parse_bin_from_description(localPipe, False)
+		remoteRecordingBin = gst.parse_bin_from_description(remotePipe, False)
 		
-		localFilesink = localRecordingbin.get_by_name("localsink")
-		localLevel = localRecordingbin.get_by_name("localrecordlevel")
-		localQueue = localRecordingbin.get_by_name("localqueue")
+		remoteFilesink = remoteRecordingBin.get_by_name("remotefilesink")
+		remoteLevel = remoteRecordingBin.get_by_name("remoterecordlevel")
+		remoteQueue = remoteRecordingBin.get_by_name("remotequeue")
 		
-		localFilesink.set_property("location", localEvent.GetAbsFile())
-		localLevel.set_property("interval", int(localEvent.LEVEL_INTERVAL * gst.SECOND))
+		remoteFilesink.set_property("location", remoteEvent.GetAbsFile())
+		remoteLevel.set_property("interval", int(remoteEvent.LEVEL_INTERVAL * gst.SECOND))
 		
-		localPad = localQueue.get_static_pad("sink")
-		localRecordingbin.add_pad(gst.GhostPad("sink", localPad))
+		remotePad = remoteQueue.get_static_pad("sink")
+		remoteRecordingBin.add_pad(gst.GhostPad("sink", remotePad))
 		
-		self.contact.pipeline.add(localRecordingbin)
+		self.contact.pipeline.add(remoteRecordingBin)
 		
-		self.contact.srcPadTee.get_request_pad("src%d").link(localRecordingbin.get_pad("sink"))
+		self.contact.srcPadTee.get_request_pad("src%d").link(remoteRecordingBin.get_pad("sink"))
 		
-		#self.contact.srcAudioSink.set_state(gst.STATE_PLAYING)
+		
+		#name = "tests"
+		#gst.DEBUG_BIN_TO_DOT_FILE_WITH_TS(self.contact.pipeline, gst.DEBUG_GRAPH_SHOW_ALL, name)
+		#Globals.debug("Dumped pipeline to DOT file:", name)
+		#Globals.debug("Command to render DOT file: dot -Tsvg -o pipeline.svg <file>")
+		
 		Globals.debug("Set state to STATE_PLAYING...")
-		self.contact.pipeline.set_state(gst.STATE_PLAYING)
+		#self.contact.pipeline.set_state(gst.STATE_PLAYING)
+		self.contact.audioSrc.set_state(gst.STATE_PLAYING)
+		# FIXME Is this right? In example call.py they play bin, but i have tee...
+		self.contact.srcPadTee.set_state(gst.STATE_PLAYING)
 		Globals.debug("Done.")
 		# return
 	
