@@ -64,6 +64,9 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		self.noteY = 0
 		self.noteX = 0
 		self.scoreModel = ScoreModel()
+		self.clicked = False
+		self.trebleNoteValues = {'c3':70, 'd3':65, 'e3':60, 'f3':55, 'g3':50, 'a3':45, 'b3':40,'c4':35,'d4':30, 'e4':25, 'f4':20,'g4':15, 'a4':10,'b4':5}
+		self.measureDuration = 0
 	#_____________________________________________________________________
 	
 	def OnDraw(self,widget,event):
@@ -230,7 +233,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			                                      rect.width, rect.height)
 			context = cairo.Context(self.sourceLarge)
 
-		context.set_line_width(2)
+		context.set_line_width(1)
 		context.set_antialias(cairo.ANTIALIAS_SUBPIXEL)
 
 		# Draw white background
@@ -260,9 +263,9 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		Parameters:
 			requisition -- The size of the widget needed.
 		"""
-		measureDuration = 60 / (self.project.bpm / self.project.meter_nom)
+		self.measureDuration = 60 / (self.project.bpm / self.project.meter_nom)
 
-		requisition.width = measureDuration * self.project.viewScale
+		requisition.width = self.measureDuration * self.project.viewScale
 
 		if not (self.small):
 			requisition.height = 77
@@ -350,25 +353,9 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		pr.show_layout(layout)		
 	#_____________________________________________________________________
 
-	def OnMouseMove(self, widget, mouse):
-		"""
-		Displays a note on a stave/staff after the user clicks an appropriate button and moves the mouse over the stave/staff. 
-		Ghost effect used until the user actually clicks.		
-		
-		Parameters:
-			widget -- reserved for GTK callbacks, don't use it explicitly.
-			mouse -- GTK mouse event that fired this method call.
-			
-		Returns:
-			True -- stop GTK signal propagation.
-		"""
-		pass
-		
-		
-
 	#_____________________________________________________________________
 
-	def OnMouseDown(self, widget, mouse):
+	def OnMouseUp(self, widget, mouse):
 		"""
 		Called when the user pressed a mouse button.
 		Possible click combinations to capture:
@@ -388,44 +375,72 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		Returns:
 			True -- continue GTK signal propagation. *CHECK*
 		"""		
-		#Don't allow moving, etc while recording!
-		if self.event.instrument.project.GetIsRecording():
-			return True #don't let the instrument viewer handle this click
-		self.grab_focus()
-		# RMB: context menu
-		if mouse.button == 3:
-			self.ContextMenu(mouse)
-		elif mouse.button == 1:
-			# check to see if the user clicked on the cancel button
-			if self.cancelButtonArea.x <= mouse.x <= self.cancelButtonArea.width+self.cancelButtonArea.x \
-				and self.cancelButtonArea.y <= mouse.y <= self.cancelButtonArea.height+self.cancelButtonArea.y \
-				and self.event.isLoading:
-				self.OnDelete()
-				return True
-		
+	
+		if self.noteSelected:
+			self.noteY = mouse.y
+			self.noteX = mouse.x
 			
-			else:
-				if self.noteSelected:
-					self.noteY = mouse.y
-					self.noteX = mouse.x
-					trebleNoteValues = {'c3':70, 'd3':65, 'e3':60, 'f3':55, 'g3':50, 'a3':45, 'b3':40,'c4':35,'d4':30, 'e4':25, 'f4':20,'g4':15, 'a4':10,'b4':5}
-					self.GenerateNotePositions(trebleNoteValues)
-					
+			self.noteY = self.NormalizeY(self.trebleNoteValues,self.noteY)
+			self.NormalizeX(self.noteX, self.noteDuration)
+			self.AppendNote(self.trebleNoteValues,self.noteY)
+			self.clicked = False
+			self.noteSelected = False	
 		
-		return True
+		return False
 	#_____________________________________________________________________
 
-	def GenerateNotePositions(self,noteDict):
+	def OnMouseDown(self,widget,mouse):
+		""" Draw on MouseDown so we can simulate drag and drop"""
+		y = self.NormalizeY(self.trebleNoteValues,mouse.y)
+		for i in self.scoreModel.noteList:
+			 if y == i.noteY:
+				self.noteType = i.noteSymbol
+				self.scoreModel.Delete(i.noteX, i.noteY)
+				self.clicked = True
+				self.noteSelected = True
+
+		if self.noteSelected:
+			self.clicked = True
+
+	def OnMouseMove(self,widget,mouse):
+		if self.clicked:
+			context = widget.window.cairo_create()
+			self.DrawNote(context,mouse.x,mouse.y,self.noteType)
+
+	def NormalizeY(self,noteDict,y):
 	
 		temp = []
 		dictList = noteDict.values()
 		dictList.sort()
 		for i in dictList:
-			temp.append(abs(i - self.noteY))
+			temp.append(abs(i - y))
 						
 		ind = temp.index(min(temp))
-		self.noteY = dictList[ind]
+		y = dictList[ind]
 
+		return y
+
+	def NormalizeX(self,x, duration):
+		temp = duration.split('-')
+		if 'whole' in temp:
+			noteWidth = 1
+		elif 'half' in temp:
+			noteWidth = 2
+		elif 'quarter' in temp:
+			noteWidth = 4
+
+		elif '32nd' in temp:
+			noteWidth = 32
+			
+		else:
+			temp2 = temp[0].split('th')
+			noteWidth = int(temp2[0])
+		noteWidthList = []
+		fullMeasureDuration = (self.measureDuration *self.project.viewScale)
+		noteXNorm = fullMeasureDuration / noteWidth
+		
+		
+	def AppendNote(self,noteDict,y):
 		for k, v in noteDict.iteritems():
 			if self.noteY == v:
 				self.note = k[0]
