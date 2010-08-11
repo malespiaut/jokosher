@@ -55,18 +55,21 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		self.drawer.show()
 		self.UpdateDrawerPosition()
 		self.scoreControlBox.connect("note--added", self.OnNoteAdded)
-
+		self.project.connect("zoom", self.OnScaleChanged)
 
 		#This is to do with the drawing of notes.		
 		self.noteSelected = False
-		self.noteDuration = 0
+		self.noteDurationString = None 
+		self.noteDurationInt = 0
 		self.noteType = None
-		self.noteY = 0
-		self.noteX = 0
 		self.scoreModel = ScoreModel()
 		self.clicked = False
 		self.trebleNoteValues = {'c3':70, 'd3':65, 'e3':60, 'f3':55, 'g3':50, 'a3':45, 'b3':40,'c4':35,'d4':30, 'e4':25, 'f4':20,'g4':15, 'a4':10,'b4':5}
-		self.measureDuration = 0
+		self.measureFill = 0
+		self.fullMeasureDuration = 0
+		self.noteDivision = 0
+		self.width = 0
+
 	#_____________________________________________________________________
 	
 	def OnDraw(self,widget,event):
@@ -241,20 +244,26 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		context.set_source_rgb(*self._BACKGROUND_RGB)
 		context.fill()
 
-		
+	
+		self.DrawMeasure(context,rect,self.width)
+	
+		for note in self.scoreModel.noteList:
+
+			self.DrawNote(context,note.noteX,note.noteY,note.noteSymbol)
+	#_____________________________________________________________________
+
+	def DrawMeasure(self,context,rect,width):
+		"""
+		Draws a Measure onto the Context
+		"""
+
 		context.set_source_rgb(0.0,0.0,0.0)
-		
-		# Draw Staff Lines on the context.
 		for i in xrange(2,7):
 			heightdiv = rect.height/8 + 1
 			heightdiv = i * heightdiv
-			context.move_to(0,heightdiv)
+			context.move_to(width,heightdiv)
 			context.line_to(rect.width,heightdiv)
 		context.stroke()
-
-		for note in self.scoreModel.noteList:
-			self.DrawNote(context,note.noteX,note.noteY,note.noteSymbol)
-	#_____________________________________________________________________
 
 	def do_size_request(self, requisition):
 		"""
@@ -263,10 +272,15 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		Parameters:
 			requisition -- The size of the widget needed.
 		"""
-		self.measureDuration = 60 / (self.project.bpm / self.project.meter_nom)
+		
+		
+		measureDuration = 60 / (self.project.bpm / self.project.meter_nom)
 
-		requisition.width = self.measureDuration * self.project.viewScale
-
+		self.fullMeasureDuration = measureDuration * self.project.viewScale
+		self.event.duration = self.fullMeasureDuration /self.project.viewScale
+	
+		if self.event.duration > 0:
+			requisition.width = self.event.duration * self.project.viewScale		
 		if not (self.small):
 			requisition.height = 77
 		else:
@@ -318,11 +332,32 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			duration -- a list of the current duration/UTF8 code point (taken from the button pressed).
 		"""
 		self.noteSelected = True
-		self.noteDuration = duration[0]
+		self.noteDurationString = duration[0]
 		self.noteType = duration[1]
+		self.GetDurationInt() 	
 
 	#_____________________________________________________________________
 
+	def GetDurationInt(self):
+		temp = self.noteDurationString.split('-')
+
+		if 'whole' in temp[0]:
+			self.noteDurationInt = 64
+
+		elif 'half' in temp[0]:
+			self.noteDurationInt = 32
+
+		elif 'quarter' in temp[0]:
+			self.noteDurationInt = 16
+
+		else:
+			if '32nd' in temp[0]:
+				self.noteDurationInt = 2
+			else:
+				temp2 = temp[0].split('th')
+				
+				self.noteDurationInt = 64 / int(temp2[0]) 
+	
 	def DrawNote(self,context,x,y,noteType):
 		"""
 		Draws the Note onto the stave/staff using the cached area.
@@ -334,25 +369,25 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		"""
 		
 		att = pango.AttrList()
-		size = pango.AttrSize(25000,0,-1)
+		size = pango.AttrSize(20000,0,-1)
 		weight = pango.AttrWeight(pango.WEIGHT_ULTRALIGHT,0,-1)
 		att.insert(size)
 		att.insert(weight)
 		pr = pangocairo.CairoContext(context)
-		context.move_to(x,y-23)
+		context.move_to(x,y-25)
 		layout = pr.create_layout()
 		layout.set_attributes(att)
 			
 		layout.set_text(noteType)
 		fontdesc = pango.FontDescription("sans bold 12")
 		layout.set_font_description(fontdesc)
-				
-		pr.set_source_rgb(0.0,0.0,0.0)	
+		if self.clicked:
+			pr.set_source_rgb(0.0,0.0,1.0)
+		else:		
+			pr.set_source_rgb(0.0,0.0,0.0)	
 		
 		pr.update_layout(layout)
 		pr.show_layout(layout)		
-	#_____________________________________________________________________
-
 	#_____________________________________________________________________
 
 	def OnMouseUp(self, widget, mouse):
@@ -377,38 +412,87 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		"""		
 	
 		if self.noteSelected:
-			self.noteY = mouse.y
-			self.noteX = mouse.x
-			
-			self.noteY = self.NormalizeY(self.trebleNoteValues,self.noteY)
-			self.NormalizeX(self.noteX, self.noteDuration)
-			self.AppendNote(self.trebleNoteValues,self.noteY)
+
+			x = self.NormalizeX(mouse.x, self.noteDurationString,True)			
+			y = self.NormalizeY(self.trebleNoteValues,mouse.y)
+		
+			self.AppendNote(self.trebleNoteValues,x,y)
 			self.clicked = False
 			self.noteSelected = False	
+			if self.measureFill >= self.fullMeasureDuration + 1:
+				self.event.duration += self.fullMeasureDuration / self.project.viewScale
+				self.width += self.fullMeasureDuration	
+				self.measureFill = 0
+				self.queue_resize()
+				self.queue_draw()
+
 		
 		return False
 	#_____________________________________________________________________
 
 	def OnMouseDown(self,widget,mouse):
 		""" Draw on MouseDown so we can simulate drag and drop"""
-		y = self.NormalizeY(self.trebleNoteValues,mouse.y)
+
+		if self.measureFill > 0:
+			y = self.NormalizeY(self.trebleNoteValues,mouse.y)
+			self.GetNoteDurationFromClick(mouse.x,y)
+			x = self.NormalizeX(mouse.x,self.noteDurationString,False)	
+
+			for i in self.scoreModel.noteList:
+				 if y == i.noteY and x == i.noteX and self.noteDurationString == i.duration:
+					self.noteType = i.noteSymbol
+					self.scoreModel.Delete(i.noteX, i.noteY)
+					self.clicked = True
+					self.noteSelected = True
+			
+
+	#_____________________________________________________________________
+
+	def GetNoteDurationFromClick(self,x,y):
+		"""
+		Get note duration from a click on a note that is already drawn on the Stave/staff.
+	
+		Parameters:
+			x -- x value of the click.
+			y -- y value of the click.
+		"""
+
 		for i in self.scoreModel.noteList:
-			 if y == i.noteY:
-				self.noteType = i.noteSymbol
-				self.scoreModel.Delete(i.noteX, i.noteY)
-				self.clicked = True
-				self.noteSelected = True
+			if y == i.noteY and x > i.noteX - 1 and x < i.noteX + 1:
+						
+				self.noteDurationString = i.duration
+				self.GetDurationInt()
+	#_____________________________________________________________________
+			
+	def OnMouseMove(self,widget,mouse):
+		"""
+		Called when the mouse is moved over the widget.
+		Used for drag and drop if the user clicks on a note/selects a note.
+
+		Parameters:
+
+			widget -- reserved for GTK callbacks, don't use it explicitly.
+			mouse -- GTK mouse event that fired this method call.
+		"""
 
 		if self.noteSelected:
-			self.clicked = True
-
-	def OnMouseMove(self,widget,mouse):
-		if self.clicked:
 			context = widget.window.cairo_create()
 			self.DrawNote(context,mouse.x,mouse.y,self.noteType)
-
-	def NormalizeY(self,noteDict,y):
+				
+	#_____________________________________________________________________
 	
+	def NormalizeY(self,noteDict,y):
+		"""
+		Takes Y and adjusts it to a value that is uniform (For getting the Note).
+		
+		Parameters:
+			noteDict -- A dictionary of notes with their coresponding Y co-ordinates.
+			y -- the Y Position of the note.
+
+		Returns: 
+			y -- the new Y Position.
+
+		"""
 		temp = []
 		dictList = noteDict.values()
 		dictList.sort()
@@ -420,30 +504,107 @@ class ScoreEventViewer(EventViewer.EventViewer):
 
 		return y
 
-	def NormalizeX(self,x, duration):
+	#_____________________________________________________________________
+
+	def NormalizeX(self,x, duration,flag):
+		"""
+		Takes x and adjusts it to a point that is uniform it also adds to self.measureFill so
+		we can keep track of how many notes are allowed in a measure.
+		
+		Parameters:
+			x -- the X Position of the note.
+			duration -- String duration of the Note.
+
+		Returns: 
+			x -- The new X Position
+		"""
+
 		temp = duration.split('-')
 		if 'whole' in temp:
-			noteWidth = 1
-		elif 'half' in temp:
-			noteWidth = 2
-		elif 'quarter' in temp:
-			noteWidth = 4
+			x = self.fullMeasureDuration / 2
 
-		elif '32nd' in temp:
-			noteWidth = 32
+			if flag:
+				self.measureFill = self.fullMeasureDuration
+			
+		elif 'half' in temp:
+			if x < self.fullMeasureDuration / 2 :
+				x = 10
+			else:
+				x = self.fullMeasureDuration - 10
+			
+			if flag:
+				self.measureFill += self.fullMeasureDuration / 2
 			
 		else:
-			temp2 = temp[0].split('th')
-			noteWidth = int(temp2[0])
-		noteWidthList = []
-		fullMeasureDuration = (self.measureDuration *self.project.viewScale)
-		noteXNorm = fullMeasureDuration / noteWidth
+			if 'quarter' in temp:
+				self.noteDivision = 4		
+			elif '32nd' in temp:
+				self.noteDivision = 32
+			else:
+				temp2 = temp[0].split('th')
+				self.noteDivision = int(temp2[0])
+
+			
+			noteXStep = int(self.fullMeasureDuration / self.noteDivision)	
+
+			newXList = []
+			for i in self.frange(10,self.fullMeasureDuration - 10,noteXStep):
+				newXList.append(i)
+	
+			minValueList= []
+			for i in newXList:
+				minValueList.append(abs(i - x))
+	
+			ind = minValueList.index(min(minValueList))
+			x = newXList[ind]
+			
+			if flag:
+				self.measureFill += self.fullMeasureDuration / self.noteDivision 
+			
+
+		return x
+
+	#_____________________________________________________________________
+
+	def frange(self,start, stop, step):
+		"""
+		Floating point range() for NormalizeX, needed as the step had to be a floating point.
 		
+		Parameters: 
+			start -- the starting value for the range.
+			stop -- the end value for the range.
+			step -- the Step of the range
+		"""	
 		
-	def AppendNote(self,noteDict,y):
+		frange = start
+		while frange < stop:
+			yield frange
+			frange += step
+
+	#_____________________________________________________________________
+
+	def AppendNote(self,noteDict,x,y):
+		"""
+		Appends the Note to the list in ScoreModel based on the selections made.
+
+		Parameters:
+			noteDict -- The dictionary that contains the Notes + Y positions.
+			y -- The normalized y value.
+		"""
 		for k, v in noteDict.iteritems():
-			if self.noteY == v:
+			if y == v:
 				self.note = k[0]
 				self.noteOctave = k[1]
-				self.scoreModel.AddNote(self.note,self.noteX,self.noteY,self.noteOctave, self.noteDuration,self.noteType)
+				self.scoreModel.AddNote(self.note,x,y,self.noteOctave, self.noteDurationString,self.noteType)
+
+	def OnScaleChanged(self):
+		pass
 			
+	def OnCut(self):
+		pass
+	
+	def OnPaste(self):
+		pass
+
+	def OnDelete(self):
+		pass

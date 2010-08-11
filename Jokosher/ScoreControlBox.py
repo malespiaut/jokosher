@@ -21,7 +21,7 @@ class ScoreControlBox(gtk.HBox):
 	"""	
 	# Had to use the unicode code points as \U000note doesn't split correctly.
 
-	noteUTF8 = {"whole":"𝅝", "half":"𝅗𝅥", "quarter":"𝅘𝅥", "8th":"𝅘𝅥𝅮", "16th":"𝅘𝅥𝅯", "32nd":"𝅘𝅥𝅰", "64th":"𝅘𝅥𝅱", "128th":"𝅘𝅥𝅲", "whole-rest": "𝄻", "half-rest": "𝄼", "quarter-rest": "𝄽", "8th-rest": "𝄾", "16th-rest": "𝄿", "32nd-rest": "𝅀", "64th-rest": "𝅁", "128th-rest": "𝅂"}
+	noteUTF8 = {"whole":"𝅝", "half":"𝅗𝅥", "quarter":"𝅘𝅥", "8th":"𝅘𝅥𝅮", "16th":"𝅘𝅥𝅯", "32nd":"𝅘𝅥𝅰", "64th":"𝅘𝅥𝅱", "whole-rest": "𝄻", "half-rest": "𝄼", "quarter-rest": "𝄽", "8th-rest": "𝄾", "16th-rest": "𝄿", "32nd-rest": "𝅀", "64th-rest": "𝅁"}
 	
 	
 	__gsignals__ = {
@@ -45,7 +45,7 @@ class ScoreControlBox(gtk.HBox):
 		dictValues = self.noteUTF8.values()
 		dictValues.sort()
 
-		for i in range(16):
+		for i in range(14):
 			temp = dictValues[pos]
 			button = gtk.Button(temp)
 			label = button.child
