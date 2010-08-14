@@ -116,12 +116,11 @@ class ScoreModel():
 		
 	
 		for i in self.noteList:
-			print i.measure
 			currentmeasure = i.measure
 			if i.measure == currentmeasure:
 				measureParent = self.mxml.GenerateMeasure(partidParent,dom,i.measure)
 				self.mxml.GenerateAttributes(measureParent,dom,str(16), str(0),meterNom, meterDenom,"G",str(3)) 			
 						
-		print dom.toxml()
+
 	
 

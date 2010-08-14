@@ -73,8 +73,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		self.width = 0
 		self.noteX = 0
 		self.noteY = 0
-		self.measureCount = []
-		self.upperBoundary = 0
+		self.measureCount = {}
 		self.measureNumber = 0
 		
 
@@ -164,8 +163,8 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		self.fullMeasureDuration = measureDuration * self.project.viewScale
 		self.event.duration += self.fullMeasureDuration / self.project.viewScale
 		if len(self.measureCount) == 0:
-			self.measureCount.append(0)
-		self.measureCount.append(int((self.event.duration * self.project.viewScale) / self.fullMeasureDuration))
+			self.measureCount[0] = []
+		self.measureCount[(int((self.event.duration * self.project.viewScale) / self.fullMeasureDuration))] = []
 
 		# Assign the first measure
 		self.AssignMeasure()
@@ -269,7 +268,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		att.insert(size)
 		att.insert(weight)
 		pr = pangocairo.CairoContext(context)
-		context.move_to(x,y-25)
+		context.move_to(x,y-26)
 		layout = pr.create_layout()
 		layout.set_attributes(att)
 			
@@ -307,13 +306,11 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			self.AppendNote(self.trebleNoteValues,x,y)
 			self.clicked = False
 			self.noteSelected = False	
-			if self.measureFill + self.noteDurationInt >= self.fullMeasureDuration:
+			if self.measureFill + (self.noteDurationInt / self.fullMeasureDuration) >= self.fullMeasureDuration:
 				self.width = self.event.duration * self.project.viewScale
 				self.measureFill = 0
 				self.queue_resize()
 				self.queue_draw()
-			dom = xml.Document()
-			self.scoreModel.GenerateMusicXML(dom,str(4),str(4))
 
 		return False
 	#_____________________________________________________________________
@@ -327,19 +324,20 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			mouse -- GTK mouse event that fired this method call
 		"""
 
-		if self.measureFill > 0:
-			y = self.NormalizeY(self.trebleNoteValues,mouse.y)
-			self.GetNoteDurationFromClick(mouse.x,y)
-			x = self.NormalizeX(mouse.x,self.noteDurationString,False)	
+		y = self.NormalizeY(self.trebleNoteValues,mouse.y)
+		self.GetNoteDurationFromClick(mouse.x,y)
+		x = self.NormalizeX(mouse.x,self.noteDurationString,False)
 
-			for i in self.scoreModel.noteList:
-				 if y == i.noteY and x == i.noteX and self.noteDurationString == i.duration:
-					self.noteType = i.noteSymbol
-					self.scoreModel.Delete(i.noteX, i.noteY)
-					self.clicked = True
-					self.noteSelected = True		
-
-	#_____________________________________________________________________
+	
+		for k,v in self.measureCount.items():
+			if len(v) != 0:
+				if self.measureNumber == k:
+					for i in self.scoreModel.noteList:
+						if y == i.noteY and x == i.noteX and self.noteDurationString == i.duration:
+							self.scoreModel.Delete(x,y)
+							self.clicked = True	
+							self.noteSelected = True
+		#_____________________________________________________________________
 
 	def GetNoteDurationFromClick(self,x,y):
 		"""
@@ -349,12 +347,20 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			x -- x value of the click.
 			y -- y value of the click.
 		"""
-
+		for k,v in self.measureCount.items():
+			if len(v) != 0:
+				if x > v[0] and x < v[1]:	
+					self.measureNumber = k
+					
 		for i in self.scoreModel.noteList:
-			if y == i.noteY and x > i.noteX - 1 and x < i.noteX + 1:
-						
-				self.noteDurationString = i.duration
-				self.GetDurationInt()
+			if self.measureNumber == i.measure:
+				if y == i.noteY:
+					self.measureFill = self.measureCount[self.measureNumber][2]
+					self.noteDurationString = i.duration
+					self.noteDurationInt = i.durationInt	
+					self.noteType = i.noteSymbol
+					self.measureFill -= self.fullMeasureDuration / i.durationInt
+					self.measureCount[self.measureNumber][2] = self.measureFill
 
 	#_____________________________________________________________________
 			
@@ -369,7 +375,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			mouse -- GTK mouse event that fired this method call.
 		"""
 
-		if self.noteSelected:
+		if self.clicked:
 			context = widget.window.cairo_create()
 			self.DrawNote(context,mouse.x,mouse.y,self.noteType)
 			self.noteX = mouse.x
@@ -409,8 +415,8 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		"""
 		
 		self.measureBoundaryList = []
-		for i in self.measureCount:
-			upperBoundary = self.fullMeasureDuration * i			
+		for k,v in self.measureCount.items():
+			upperBoundary = self.fullMeasureDuration * int(k)			
 						
 			self.measureBoundaryList.append(upperBoundary)
 
@@ -481,7 +487,8 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			if flag:
 				self.measureFill += self.fullMeasureDuration / self.noteDivision 
 			
-
+		self.measureCount[self.measureNumber] = [lowerBoundary, upperBoundary,self.measureFill]
+	
 		return x
 
 	#_____________________________________________________________________
@@ -516,13 +523,10 @@ class ScoreEventViewer(EventViewer.EventViewer):
 				self.note = k[0]
 				self.noteOctave = k[1]
 				self.scoreModel.AddNote(self.note,x,y,self.noteOctave, self.noteDurationString,self.noteDurationInt,self.noteType,self.measureNumber)
+				self.redrawEvent = True
 				
 	def RefillMeasure(self,measureNum):
-		self.measureFill = 0
-		for i in self.scoreModel.noteList:
-			if i.measure == measureNum:
-				self.measureFill += int(i.durationInt / self.fullMeasureDuration)
-				
+		pass	
 
 	def OnScaleChanged(self,change):
 		pass

@@ -106,7 +106,7 @@ class EventViewer(gtk.DrawingArea):
 		self.isDraggingFade = False		# True if the user is dragging a fade marker
 		self.lane = lane				# The parent lane for this object
 		self.currentScale = 0			# Tracks if the project viewScale has changed
-		self.redrawWaveform = False		# Force redraw the cached waveform on next expose event
+		self.redrawEvent = False		# Force redraw the cached waveform on next expose event
 		#boolean; if the drawer should be at the left of current selection
 		#otherwise it will be put on the right
 		self.drawerAlignToLeft = True		
@@ -199,7 +199,7 @@ class EventViewer(gtk.DrawingArea):
 		area = event.area
 		
 		#check if the expose area is within the already cached rectangle
-		if area.x < cache.x or (area.x + area.width > cache.x + cache.width) or self.redrawWaveform:
+		if area.x < cache.x or (area.x + area.width > cache.x + cache.width) or self.redrawEvent:
 			self.DrawEvent(event.area)
 			if self.small:
 				cache = self.cachedDrawAreaSmall
@@ -465,7 +465,7 @@ class EventViewer(gtk.DrawingArea):
 				#Draw event name
 				context.show_text(self.event.name)
 		
-		self.redrawWaveform = False
+		self.redrawEvent = False
 
 	#_____________________________________________________________________
 	
@@ -1156,7 +1156,7 @@ class EventViewer(gtk.DrawingArea):
 		"""
 		Callback function for when the waveform of the event changes.
 		"""
-		self.redrawWaveform = True
+		self.redrawEvent = True
 		self.UpdateFadeMarkers()
 		self.queue_draw()
 		
@@ -1175,7 +1175,7 @@ class EventViewer(gtk.DrawingArea):
 		"""
 		Callback function for when the length of the event changes.
 		"""
-		self.redrawWaveform = True
+		self.redrawEvent = True
 		self.SetAccessibleName()
 		self.queue_resize()
 		self.queue_draw()
@@ -1218,7 +1218,7 @@ class EventViewer(gtk.DrawingArea):
 			project -- The project instance that send the signal.
 		"""
 		if self.currentScale != self.project.viewScale:
-			self.redrawWaveform = True
+			self.redrawEvent = True
 			self.queue_resize()
 			self.currentScale = self.project.viewScale
 			self.queue_draw()
