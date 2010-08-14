@@ -25,6 +25,8 @@ import itertools
 import EventViewer
 from ScoreControlBox import ScoreControlBox
 from ScoreModel import *
+import xml.dom.minidom as xml
+
 class ScoreEventViewer(EventViewer.EventViewer):
 
 	"""
@@ -69,143 +71,16 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		self.fullMeasureDuration = 0
 		self.noteDivision = 0
 		self.width = 0
+		self.noteX = 0
+		self.noteY = 0
+		self.measureCount = []
+		self.upperBoundary = 0
+		self.measureNumber = 0
+		
 
 	#_____________________________________________________________________
 	
-	def OnDraw(self,widget,event):
-		"""
-		Blits the score onto the screen, and then draws the play
-		cursor over it.
-	
-		widget -- GTK widget to be drawn.
-		event -- GTK event associated to the widget.
-	
-		Returns:
-			False -- stop propagating the GTK signal. *CHECK*
-		"""
-
-		cache = self.cachedDrawAreaSmall
-		source = self.sourceLarge
-		area = event.area
-
-		if area.x < cache or (area.x + area.width > cache):
-			self.DrawScore(event.area)
-			if self.small:
-				cache = self.cachedDrawAreaSmall
-				source = self.sourceSmall
-			else:
-				cache = self.cachedDrawAreaLarge
-				source = self.sourceLarge
-
-		# Get a cairo surface for this drawing op
-		context = widget.window.cairo_create()
-
-		# Give it our waveform image as a source
-		context.set_source_surface(source, cache.x,cache.y)	
-
-		# Blit our waveform across
-		context.paint()
-
-		# Overlay an extra rect if we're selected
-		if self.event.isSelected:
-			context.rectangle(event.area.x, event.area.y,
-							  event.area.width, event.area.height)
-			context.set_source_rgba(*self._SELECTED_RGBA)
-			context.fill()
-			
-
-		bx, by, bwidth, bheight = self.get_allocation()
-		context.rectangle(0, 0, bwidth, bheight)
-		# Draw the border
-		if self.is_focus():
-			# Highlight the border if we have focus
-			context.set_source_rgb(*self._BORDER_HIGHLIGHT_RGB)
-		else:
-			context.set_source_rgb(*self._BORDER_RGB)
-		context.stroke()
-		context.set_line_width(2)
-		
-		#Draw play position
-		# TODO: don't calculate pixel position based on self.event.start, it will have rounding errros
-		# instead determine the pixel position of the start of our widget and subtract that from GetPixelPosition().
-		x = self.project.transport.GetPixelPosition(self.event.start)
-		context.set_line_width(1)
-		context.set_antialias(cairo.ANTIALIAS_NONE)
-		context.move_to(x+0.5, 0)
-		context.line_to(x+0.5, self.allocation.height)
-		context.set_source_rgb(*self._PLAY_POSITION_RGB)
-		context.stroke()
-		
-		#Don't draw any cut markers, cause we cant cut while recording!
-		if self.event.instrument.project.GetIsRecording():
-			return
-		
-		# Draw the highlight cursor if it's over us and we're not dragging a fadeMarker
-		if self.highlightCursor and not self.isDraggingFade and not self.event.isLoading:
-			context.move_to(self.highlightCursor, 0)
-			context.line_to(self.highlightCursor, self.allocation.height)
-			context.set_source_rgb(*self._HIGHLIGHT_POSITION_RGB)
-			context.set_dash([3,1],1)
-			context.stroke()
-			widget.window.draw_pixbuf(None, self.splitImg, 0, 0, int(self.highlightCursor) - int(self.splitImg.get_width() / 2) , 0)
-			
-		# Overlay an extra rect if there is a selection
-		self.fadeMarkersContext = None
-		if self.event.selection != [0,0]:
-			x1,x2 = self.GetSelectionAsPixels()
-			if x2 < x1:
-				x2,x1 = x1,x2
-			context.rectangle(x1, 0, x2 - x1, event.area.height)
-			context.set_source_rgba(*self._SELECTION_RGBA)
-			context.fill()
-			
-			#subtract fade marker height so that it is not drawn partially offscreen
-			padded_height = self.allocation.height - self._PIXY_FADEMARKER_HEIGHT
-			
-			# and overlay the fademarkers
-			context.set_source_rgba(*self._FADEMARKERS_RGBA)
-			
-			pixxFM_left = x1 + 1
-			
-			#if there is enough room on the left of the selection,
-			#place the fademarker outside the selection bounds.
-			if x1 + 1 >= self._PIXX_FADEMARKER_WIDTH:
-				pixxFM_left -= self._PIXX_FADEMARKER_WIDTH
-			pixyFM_left = int(padded_height * (100-self.fadeMarkers[0]) / 100.0)
-			context.rectangle(pixxFM_left, pixyFM_left,
-			                  self._PIXX_FADEMARKER_WIDTH , self._PIXY_FADEMARKER_HEIGHT)
-			
-			pixxFM_right = x2
-			
-			#if there is enough room on the right of the selection,
-			#place the fademarker outside the selection bounds.
-			if x2 + self._PIXX_FADEMARKER_WIDTH > event.area.width:
-				pixxFM_right -= self._PIXX_FADEMARKER_WIDTH
-			pixyFM_right = int(padded_height * (100-self.fadeMarkers[1]) / 100.0)
-			context.rectangle(pixxFM_right, pixyFM_right,
-			                  self._PIXX_FADEMARKER_WIDTH, self._PIXY_FADEMARKER_HEIGHT)
-			
-			context.fill()
-			
-			context.set_source_rgba(1,1,1,1)
-			context.move_to(pixxFM_left + 1, pixyFM_left + self._PIXY_FADEMARKER_HEIGHT - 1)
-			context.show_text("%s%%" % int(self.fadeMarkers[0]))
-			context.move_to(pixxFM_right + 1, pixyFM_right + self._PIXY_FADEMARKER_HEIGHT - 1)
-			context.show_text("%s%%"% int(self.fadeMarkers[1]))
-			context.stroke()
-			
-			# redo the rectangles so they're the path and we can in_fill() check later
-			context.rectangle(pixxFM_left, pixyFM_left,
-			                  self._PIXX_FADEMARKER_WIDTH, self._PIXY_FADEMARKER_HEIGHT)
-			context.rectangle(pixxFM_right, pixyFM_right,
-					          self._PIXX_FADEMARKER_WIDTH, self._PIXY_FADEMARKER_HEIGHT)
-			self.fadeMarkersContext = context
-
-		return False
-		
-	#_____________________________________________________________________
-
-	def DrawScore(self, exposeArea):
+	def DrawEvent(self, exposeArea):
 		"""
 		Draws the score into the cache.
 
@@ -250,6 +125,9 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		for note in self.scoreModel.noteList:
 
 			self.DrawNote(context,note.noteX,note.noteY,note.noteSymbol)
+			
+		if self.clicked:
+			self.DrawNote(context,self.noteX,self.noteY,self.noteType)
 	#_____________________________________________________________________
 
 	def DrawMeasure(self,context,rect,width):
@@ -261,9 +139,16 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		for i in xrange(2,7):
 			heightdiv = rect.height/8 + 1
 			heightdiv = i * heightdiv
-			context.move_to(width,heightdiv)
+			context.move_to(0,heightdiv)
 			context.line_to(rect.width,heightdiv)
 		context.stroke()
+
+		for i in self.measureBoundaryList:
+			context.move_to(i,0)
+			context.line_to(i,rect.height)
+		context.stroke()
+
+	#_____________________________________________________________________
 
 	def do_size_request(self, requisition):
 		"""
@@ -277,8 +162,13 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		measureDuration = 60 / (self.project.bpm / self.project.meter_nom)
 
 		self.fullMeasureDuration = measureDuration * self.project.viewScale
-		self.event.duration = self.fullMeasureDuration /self.project.viewScale
-	
+		self.event.duration += self.fullMeasureDuration / self.project.viewScale
+		if len(self.measureCount) == 0:
+			self.measureCount.append(0)
+		self.measureCount.append(int((self.event.duration * self.project.viewScale) / self.fullMeasureDuration))
+
+		# Assign the first measure
+		self.AssignMeasure()
 		if self.event.duration > 0:
 			requisition.width = self.event.duration * self.project.viewScale		
 		if not (self.small):
@@ -339,6 +229,9 @@ class ScoreEventViewer(EventViewer.EventViewer):
 	#_____________________________________________________________________
 
 	def GetDurationInt(self):
+		"""
+		Convert the Note Duration from a string into an int.
+		"""
 		temp = self.noteDurationString.split('-')
 
 		if 'whole' in temp[0]:
@@ -358,9 +251,11 @@ class ScoreEventViewer(EventViewer.EventViewer):
 				
 				self.noteDurationInt = 64 / int(temp2[0]) 
 	
+	#_____________________________________________________________________
+
 	def DrawNote(self,context,x,y,noteType):
 		"""
-		Draws the Note onto the stave/staff using the cached area.
+		Draws the Note onto the stave/staff.
 
 		Parameters:
 			x -- Mouse X position.
@@ -381,28 +276,21 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		layout.set_text(noteType)
 		fontdesc = pango.FontDescription("sans bold 12")
 		layout.set_font_description(fontdesc)
-		if self.clicked:
-			pr.set_source_rgb(0.0,0.0,1.0)
-		else:		
-			pr.set_source_rgb(0.0,0.0,0.0)	
+
+		pr.set_source_rgb(0.0,0.0,0.0)	
 		
 		pr.update_layout(layout)
 		pr.show_layout(layout)		
+	
 	#_____________________________________________________________________
 
 	def OnMouseUp(self, widget, mouse):
 		"""
-		Called when the user pressed a mouse button.
-		Possible click combinations to capture:
-			{L|R}MB: deselect all Events, remove any existing selection in
-					this Event then select this Event and begin moving the Event.
-			LMB+shift: remove any existing selection in this Event and begin
-					selecting part of this Event.
-			{L|R}MB+ctrl: select this Event without deselecting other Events.
-			RMB: display a context menu.
-			LMB double-click: split this Event here.
-			LMB over a fadeMarker: drag the correspondent marker.
-		
+		Called when the user lets go of the mouse button, it'll draw a permanent note
+		and add it to the model noteList. It'll also add new measures when the current measure
+		has filled.
+
+	
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			mouse -- GTK mouse event that fired this method call.
@@ -419,19 +307,25 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			self.AppendNote(self.trebleNoteValues,x,y)
 			self.clicked = False
 			self.noteSelected = False	
-			if self.measureFill >= self.fullMeasureDuration + 1:
-				self.event.duration += self.fullMeasureDuration / self.project.viewScale
-				self.width += self.fullMeasureDuration	
+			if self.measureFill + self.noteDurationInt >= self.fullMeasureDuration:
+				self.width = self.event.duration * self.project.viewScale
 				self.measureFill = 0
 				self.queue_resize()
 				self.queue_draw()
+			dom = xml.Document()
+			self.scoreModel.GenerateMusicXML(dom,str(4),str(4))
 
-		
 		return False
 	#_____________________________________________________________________
 
 	def OnMouseDown(self,widget,mouse):
-		""" Draw on MouseDown so we can simulate drag and drop"""
+		""" 
+		Drag and Drop for Notes
+		
+		Parameters:
+			widget -- reserved for GTK callbacks, don't use it explicitly.
+			mouse -- GTK mouse event that fired this method call
+		"""
 
 		if self.measureFill > 0:
 			y = self.NormalizeY(self.trebleNoteValues,mouse.y)
@@ -443,8 +337,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 					self.noteType = i.noteSymbol
 					self.scoreModel.Delete(i.noteX, i.noteY)
 					self.clicked = True
-					self.noteSelected = True
-			
+					self.noteSelected = True		
 
 	#_____________________________________________________________________
 
@@ -462,6 +355,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 						
 				self.noteDurationString = i.duration
 				self.GetDurationInt()
+
 	#_____________________________________________________________________
 			
 	def OnMouseMove(self,widget,mouse):
@@ -478,7 +372,9 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		if self.noteSelected:
 			context = widget.window.cairo_create()
 			self.DrawNote(context,mouse.x,mouse.y,self.noteType)
-				
+			self.noteX = mouse.x
+			self.noteY = mouse.y	
+
 	#_____________________________________________________________________
 	
 	def NormalizeY(self,noteDict,y):
@@ -506,10 +402,25 @@ class ScoreEventViewer(EventViewer.EventViewer):
 
 	#_____________________________________________________________________
 
+	def AssignMeasure(self):
+		""" 
+		Generates a list of Upper Boundary variables that correlate to the amount of measures that exist
+		in the current event.
+		"""
+		
+		self.measureBoundaryList = []
+		for i in self.measureCount:
+			upperBoundary = self.fullMeasureDuration * i			
+						
+			self.measureBoundaryList.append(upperBoundary)
+
+	#_____________________________________________________________________
+
 	def NormalizeX(self,x, duration,flag):
 		"""
 		Takes x and adjusts it to a point that is uniform it also adds to self.measureFill so
-		we can keep track of how many notes are allowed in a measure.
+		we can keep track of how many notes are allowed in a measure and assigns the correct measure
+		to the note.
 		
 		Parameters:
 			x -- the X Position of the note.
@@ -518,20 +429,29 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		Returns: 
 			x -- The new X Position
 		"""
-
+		j = 0
+		for i in self.measureBoundaryList:
+			lowerBoundary = self.measureBoundaryList[j]
+			if x in self.frange(lowerBoundary,self.measureBoundaryList[j+1],1):
+				self.measureNumber = j + 1
+				upperBoundary = self.measureBoundaryList[j + 1]
+				break
+			j += 1		
+	
+								
 		temp = duration.split('-')
 		if 'whole' in temp:
-			x = self.fullMeasureDuration / 2
+			x = (lowerBoundary + upperBoundary) / 2
 
 			if flag:
 				self.measureFill = self.fullMeasureDuration
 			
 		elif 'half' in temp:
-			if x < self.fullMeasureDuration / 2 :
-				x = 10
+			if x < (lowerBoundary + upperBoundary)  / 2:
+				x = lowerBoundary + 10
 			else:
-				x = self.fullMeasureDuration - 10
-			
+				x = upperBoundary - 10
+
 			if flag:
 				self.measureFill += self.fullMeasureDuration / 2
 			
@@ -548,7 +468,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			noteXStep = int(self.fullMeasureDuration / self.noteDivision)	
 
 			newXList = []
-			for i in self.frange(10,self.fullMeasureDuration - 10,noteXStep):
+			for i in self.frange(lowerBoundary,upperBoundary,noteXStep):
 				newXList.append(i)
 	
 			minValueList= []
@@ -595,9 +515,16 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			if y == v:
 				self.note = k[0]
 				self.noteOctave = k[1]
-				self.scoreModel.AddNote(self.note,x,y,self.noteOctave, self.noteDurationString,self.noteType)
+				self.scoreModel.AddNote(self.note,x,y,self.noteOctave, self.noteDurationString,self.noteDurationInt,self.noteType,self.measureNumber)
+				
+	def RefillMeasure(self,measureNum):
+		self.measureFill = 0
+		for i in self.scoreModel.noteList:
+			if i.measure == measureNum:
+				self.measureFill += int(i.durationInt / self.fullMeasureDuration)
+				
 
-	def OnScaleChanged(self):
+	def OnScaleChanged(self,change):
 		pass
 			
 	def OnCut(self):
@@ -607,4 +534,4 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		pass
 
 	def OnDelete(self):
-		pass
+		pass	

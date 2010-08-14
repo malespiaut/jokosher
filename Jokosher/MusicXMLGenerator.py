@@ -14,8 +14,6 @@ import xml.dom.minidom as xml
 
 class MusicXMLGenerator:
 
-
-
 	def GenerateHeader(self,dom):
 		""" 
 		Generates the Document Element for the MusicXML file and returns this base

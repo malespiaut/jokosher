@@ -200,7 +200,7 @@ class EventViewer(gtk.DrawingArea):
 		
 		#check if the expose area is within the already cached rectangle
 		if area.x < cache.x or (area.x + area.width > cache.x + cache.width) or self.redrawWaveform:
-			self.DrawWaveform(event.area)
+			self.DrawEvent(event.area)
 			if self.small:
 				cache = self.cachedDrawAreaSmall
 				source = self.sourceSmall
@@ -316,7 +316,7 @@ class EventViewer(gtk.DrawingArea):
 		
 	#_____________________________________________________________________
 
-	def DrawWaveform(self, exposeArea):
+	def DrawEvent(self, exposeArea):
 		"""
 		Uses Cairo to draw the waveform level information onto a canvas in memory.
 		
