@@ -17,6 +17,20 @@ class Session(dbus.service.Object):
 	Jokosher's main DBus object, it contains all DBus methods
 	"""
 		
+	@dbus.service.method("org.gnome.Jokosher",in_signature='as', out_signature='')
+	def CreateProject(self, arguments):
+		"""
+		Creates a new Jokosher Project
+		Takes an array of 3 strings:
+		Array[0] - Folder to save in
+		Array[1] - Name of Project
+		Array[2] - Name of Author
+		"""
+		args=map(str,arguments) #turn back into standard python strings
+		import ProjectManager
+		main.SetProject( ProjectManager.CreateNewProject(args[0],args[1],args[2]))
+	
+	
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='b')
 	def ProjectIsOpen(self):
 		"""

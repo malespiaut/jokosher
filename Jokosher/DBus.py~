@@ -17,6 +17,16 @@ class Session(dbus.service.Object):
 	Jokosher's main DBus object, it contains all DBus methods
 	"""
 		
+	@dbus.service.method("org.gnome.Jokosher",in_signature='as', out_signature='')
+	def CreateProject(self, arguments):
+		"""
+		Creates a new Jokosher Project with a given folder and name
+		"""
+		args=map(str,arguments) #turn back into standard python strings
+		import ProjectManager
+		main.SetProject( ProjectManager.CreateNewProject(args[0],args[1],args[2]))
+	
+	
 	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='b')
 	def ProjectIsOpen(self):
 		"""
@@ -142,4 +152,5 @@ class Session(dbus.service.Object):
 		path="/".join(path)+"/" #rejoin with slashes and add trailing slash
 		path=path+str(main.project.name)+".wav" #add on the project name, and a file extention
 		main.project.Export(path, "wavenc") #export a wav to the target path
+		return path
 		
