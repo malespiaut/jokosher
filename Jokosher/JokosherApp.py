@@ -2033,7 +2033,7 @@ def main():
 	dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
 	session_bus = dbus.SessionBus()
 	name = dbus.service.BusName("org.gnome.Jokosher", session_bus)                
-	DBusProject = DBus.Project(session_bus, '/Project')
+	DBusSession = DBus.Session(session_bus, '/org/gnome/Jokosher')
 	DBus.main = main
 	##back to normal
 	gobject.threads_init()

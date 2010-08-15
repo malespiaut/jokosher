@@ -8,10 +8,11 @@
 
 import dbus
 import dbus.service
+import time
 
 main = None
 
-class Project(dbus.service.Object):
+class Session(dbus.service.Object):
 	"""
 	Jokosher's main DBus object, it contains all DBus methods
 	"""
@@ -130,3 +131,16 @@ class Project(dbus.service.Object):
 		Adds an audio track and inserts the file
 		"""
 		main.project.AddInstrumentAndEvents([fileName])
+		
+	@dbus.service.method("org.gnome.Jokosher",in_signature='', out_signature='s')
+	def StartSync(self):
+		"""
+		Exports an audio file in a sensible place
+		Returns String indicating the file's address
+		"""
+		path=main.project.projectfile.split("/")[:-1] #separate by slashes, and remove the filename
+		path="/".join(path)+"/" #rejoin with slashes and add trailing slash
+		path=path+str(main.project.name)+".wav" #add on the project name, and a file extention
+		main.project.Export(path, "wavenc") #export a wav to the target path
+		return path
+		
