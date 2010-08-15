@@ -261,6 +261,14 @@ class MainApp:
 			# Load extensions -- this should probably go somewhere more appropriate
 			self.extensionManager = ExtensionManager.ExtensionManager(self)
 
+		#DBus
+		##set up DBus -Andi
+		print 'setting up DBus' 
+		dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
+		session_bus = dbus.SessionBus()
+		name = dbus.service.BusName("org.gnome.Jokosher", session_bus)                
+		DBusSession = DBus.Session(session_bus, '/org/gnome/Jokosher')
+		DBus.main = self
 		## Setup is complete so start up the GUI and perhaps load a project
 		## any new setup code needs to go above here
 		
@@ -2023,19 +2031,13 @@ class MainApp:
 
 #=========================================================================
 
+
+
 def main():
 	"""
 	Main entry point for Jokosher.
 	"""	
 	main=MainApp()
-	##set up DBus -Andi
-	print 'setting up DBus' 
-	dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
-	session_bus = dbus.SessionBus()
-	name = dbus.service.BusName("org.gnome.Jokosher", session_bus)                
-	DBusSession = DBus.Session(session_bus, '/org/gnome/Jokosher')
-	DBus.main = main
-	##back to normal
 	gobject.threads_init()
 	gtk.main()
 
