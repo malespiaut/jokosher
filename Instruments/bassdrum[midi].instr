@@ -1,6 +1,7 @@
 [core]
 icon = bassdrum.png
 type = bassdrum score
-
+instrument = bass drum
+cleff = bass
 [i18n]
 en = Bass Drum

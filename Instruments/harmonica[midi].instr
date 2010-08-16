@@ -1,6 +1,8 @@
 [core]
 icon = harmonica.png
 type = harmonica score
+instrument = harmonica
+cleff = treble,treble
 
 [i18n]
 en = Harmonica

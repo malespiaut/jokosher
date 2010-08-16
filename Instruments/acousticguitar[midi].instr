@@ -1,6 +1,7 @@
 [core]
 icon = acousticguitar.png
 type = acoustic score
-
+instrument = acoustic guitar
+cleffs = treble,bass
 [i18n]
 en = Acoustic Guitar

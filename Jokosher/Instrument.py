@@ -19,10 +19,10 @@ import PlatformUtils
 import os, time, shutil
 import urlparse # To split up URI's
 import gobject
-import Event
+import Event,ScoreEvent
 import UndoSystem, IncrementalSave
 import Utils
-import MusicXMLSource as mxml
+import MusicXMLSource as mxmlsrc
 
 import Globals
 import gettext
@@ -132,7 +132,7 @@ class Instrument(gobject.GObject):
 		self.levelElement = gst.element_factory_make("level", "Instrument_Level_%d"%self.id)
 		self.panElement = gst.element_factory_make("audiopanorama", "Instrument_Pan_%d"%self.id)
 		self.resample = gst.element_factory_make("audioresample")
-		
+			
 
 		self.composition = gst.element_factory_make("gnlcomposition")
 		self.silentGnlSource = gst.element_factory_make("gnlsource")		# the default source that makes the silence between the tracks
@@ -151,6 +151,12 @@ class Instrument(gobject.GObject):
 		self.volumeFadeOperation = gst.element_factory_make("gnloperation", "gnloperation")
 		self.volumeFadeController = gst.Controller(self.volumeFadeElement, "volume")
 		
+		if 'score' in self.instrType:	
+			musicxml2midi = gst.element_factory_make("musicxml2midi")
+			wildmidi = gst.element_factory_make("wildmidi")
+			gst.element_link_many(musicxml2midi,wildmidi)
+			self.playbackbin.add(musicxml2midi,wildmidi)
+
 		# CREATE GHOSTPADS FOR BINS #
 		self.effectsBin.add(self.effectsBinConvert, self.effectsBinCaps, self.effectsBinEndConvert)
 		self.effectsBinSink = gst.GhostPad("sink", self.effectsBinConvert.get_pad("sink"))
@@ -187,7 +193,7 @@ class Instrument(gobject.GObject):
 		self.volumeFadeOperation.set_property("priority", 1)
 
 		self.volumeFadeController.set_interpolation_mode("volume", gst.INTERPOLATE_LINEAR)
-
+	
 		# ADD ELEMENTS TO THE PIPELINE AND/OR THEIR BINS #
 		self.playbackbin.add(self.volumeElement, self.levelElement, self.panElement, self.resample)
 		self.playbackbin.add(self.composition)
@@ -198,16 +204,6 @@ class Instrument(gobject.GObject):
 		self.composition.add(self.silentGnlSource)
 		self.composition.add(self.volumeFadeOperation)
 		
-		if self.instrType =="score":
-			self.scorebin = gst.element_factory_make("bin", "instrument_%d"%self.id)
-			source = mxmlsrc.MusicXMLSource('source')
-			mxml = gst.element_factory_make("musicxml2midi", "mxml2midi")
-			wildmidi = gst.element_factory_make("wildmidi", "wildmidi")
-			audioconv = gst.element_factory_make("audioconvert", "audioconv")
-			autoaudio = gst.element_factory_make("autoaudiosink", "autoaudio")
-			scorebin.add(source,mxml,wildmidi,audioconv,autoaudio)
-			gst.element_link_many(source,mxml,wildmidi,audioconv,autoaudio)
-			self.composition.add(self.scorebin)
 	
 		# LINK GSTREAMER ELEMENTS #
 		self.effectsBinConvert.link(self.effectsBinCaps)
@@ -726,11 +722,11 @@ class Instrument(gobject.GObject):
 	#_____________________________________________________________________
 
 	def AddScoreEvent(self):
-		event = Event.Event(self)
+		event = ScoreEvent.ScoreEvent(self)
 		event.start = 0
 		event.name = _("Score")
 		
-		filename = "%s_%d.%s" % (Globals.FAT32SafeFilename(self.name), event.id, ".xml")
+		filename = "%s_%d.%s" % (Globals.FAT32SafeFilename(self.name), event.id, "xml")
 		event.file = filename
 		
 		inc = IncrementalSave.NewEvent(self.id, filename, event.start, event.id, recording=False)

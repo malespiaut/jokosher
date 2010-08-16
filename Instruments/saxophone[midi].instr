@@ -1,6 +1,8 @@
 [core]
 icon = saxophone.png
 type = saxophone score
+instrument = saxophone
+cleff = treble
 
 [i18n]
 en = Saxophone

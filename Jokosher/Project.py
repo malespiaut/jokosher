@@ -214,10 +214,11 @@ class Project(gobject.GObject):
 			recording -- determines if the Project should only playback or playback and record:
 						True = playback and record.
 						False = playback only.
-		"""
+		"""		
+
 		if not newAudioState:
 			newAudioState = self.AUDIO_PLAYING
-		
+
 		Globals.debug("play() in Project.py")
 		Globals.debug("current state:", self.mainpipeline.get_state(0)[1].value_name)
 

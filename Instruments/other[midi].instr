@@ -1,6 +1,8 @@
 [core]
 icon = other.png
 type = other score
+instrument = piano
+cleff = treble,bass
 
 [i18n]
 en = Other

@@ -1,6 +1,8 @@
 [core]
 icon = tomtom.png
 type = tomtom score
+instrument = tomtom
+cleff = bass
 
 [i18n]
 en = Tom Tom

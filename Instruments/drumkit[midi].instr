@@ -1,6 +1,8 @@
 [core]
 icon = drumkit.png
 type = drumkit score
+instrument = drumkit
+cleff = treble,bass
 
 [i18n]
 en = Drum Kit

@@ -1,6 +1,8 @@
 [core]
 icon = snare.png
 type = snare score
+instrument = snare
+cleff = treble
 
 [i18n]
 en = Snare

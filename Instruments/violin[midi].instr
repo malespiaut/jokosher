@@ -1,6 +1,8 @@
 [core]
 icon = violin.png
 type = violin score
+instrument = violin
+cleff = treble
 
 [i18n]
 en = Violin

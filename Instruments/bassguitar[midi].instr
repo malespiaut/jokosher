@@ -1,6 +1,8 @@
 [core]
 icon = bassguitar.png
 type = bassguitar score
+instrument = bass guitar
+cleffs = bass
 
 [i18n]
 en = Bass Guitar

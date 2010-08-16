@@ -1,6 +1,8 @@
 [core]
 icon = keyboard.png
 type = keyboard score
+instrument = piano
+cleff = treble,bass
 
 [i18n]
 en = Keyboard

@@ -18,19 +18,10 @@ gobject.threads_init()
 
 #=========================================================================
 
-""" 
-TODO: 
-1)Remove the dependency on minidom 
-2)Make the DOM seekable for individual playback of notes
-"""
-
 class MusicXMLSource(gst.BaseSrc):
 	""" 
 	This class is the MusicXML Source element which is based on gst.BaseSrc.
 	"""
-
-
-	
 
 	""" Gives the source pad a template to work from """
 	__gsttemplates__ = (
@@ -53,7 +44,8 @@ class MusicXMLSource(gst.BaseSrc):
 		self.curoffset = 0
 		self.set_name(name)
 		self.doc = xml.Document()
-		self.data = None	
+		self.data = None
+	
 	def Set_Property(self,name,value):
 		"""
 		Set the property of the source element to our musicxml dom instance
@@ -66,7 +58,6 @@ class MusicXMLSource(gst.BaseSrc):
 		if name == 'docinstance':
 			self.doc = value
 			
-	# push out the buffer if the element is populated
 	def do_create(self,offset,size):
 		"""
 		Creates the element buffer so that it can be passed down a pipeline

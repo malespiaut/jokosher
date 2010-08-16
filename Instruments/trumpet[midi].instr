@@ -1,6 +1,9 @@
 [core]
 icon = trumpet.png
 type = trumpet score
+instrument = trumpet
+cleff = treble
+
 
 [i18n]
 en = Trumpet

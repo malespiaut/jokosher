@@ -25,7 +25,8 @@ class ScoreControlBox(gtk.HBox):
 	
 	
 	__gsignals__ = {
-			"note--added"		: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_DETAILED, gobject.TYPE_NONE, (gobject.TYPE_PYOBJECT,) )
+			"note--selected"		: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_DETAILED, gobject.TYPE_NONE, (gobject.TYPE_PYOBJECT,) ),
+			"note--deselected"   	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
 	}
 
 	#_____________________________________________________________________
@@ -47,29 +48,29 @@ class ScoreControlBox(gtk.HBox):
 
 		for i in range(14):
 			temp = dictValues[pos]
-			button = gtk.Button(temp)
+			button = gtk.ToggleButton(temp)
 			label = button.child
 			label.set_attributes(attr)
 			self.add(button)
 			pos += 1
-			button.connect("clicked", self.OnClick)
+			button.connect("toggled", self.OnToggle)
 		
 	#_____________________________________________________________________
 
-	def OnClick(self,widget):
+	def OnToggle(self,widget):
 		"""
 		Handler for when a button is clicked, it passes the details of the note selected to the signal emit
 
 		Parameters: 
 			widget -- the button that has been clicked.
 		"""
-
-		selDuration = widget.get_label()
-		temp = None
-		for key, value in self.noteUTF8.iteritems():
-			if selDuration == value:
-				temp = key
-		noteDetails = (temp, selDuration)
-		self.emit("note--added", noteDetails)
-
-	#_____________________________________________________________________
+		if widget.get_active():
+			selDuration = widget.get_label()
+			temp = None
+			for key, value in self.noteUTF8.iteritems():
+				if selDuration == value:
+					temp = key
+			noteDetails = (temp, selDuration)
+			self.emit("note--selected", noteDetails)
+		else:
+			self.emit("note--deselected")

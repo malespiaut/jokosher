@@ -4,7 +4,8 @@
 #
 #	ScoreModel.py
 #	
-#	Generates music xml based on the users input.
+#	This class is the non-gui representation of notes in an instrument.
+#	It also generates MusicXML based on the note selections made.
 #		
 #	
 #-------------------------------------------------------------------------------
@@ -16,7 +17,7 @@ from Note import *
 
 class ScoreModel():
 	""" 
-	The model for music xml generation
+	The model for note storage and MusicXML generation.
 	"""
 	def __init__(self):
 		self.noteList = []
@@ -25,7 +26,7 @@ class ScoreModel():
 
 	#_____________________________________________________________________
 
-	def AddNote(self,note,noteX,noteY,octave,duration,durationInt,symbol,measure):
+	def AddNote(self,note,noteX,noteY,octave,duration,durationInt,symbol,measure,division):
 		"""
 		Add a Note to the noteList.
 		
@@ -39,7 +40,8 @@ class ScoreModel():
 			symbol -- the UTF-8 code point associated with the notes duration.
 			measure -- the measure that the note is assigned to.
 		"""
-		newNote = Note(note,duration,durationInt,noteX,noteY,octave,symbol,measure)
+
+		newNote = Note(note,duration,durationInt,noteX,noteY,octave,symbol,measure,division)
 		self.noteList.append(newNote)
 
 	#_____________________________________________________________________
@@ -108,19 +110,28 @@ class ScoreModel():
 	#_____________________________________________________________________
 
 	def GenerateMusicXML(self,dom,meterNom,meterDenom):
+		"""
+		Generates MusicXML from the NoteList.
+		
+		Parameters:	
+			dom -- the XML document.
+			meterNom -- beats in a bar.
+			meterdenom -- beat.
+		"""
 
 		headerParent = self.mxml.GenerateHeader(dom)		
 		partListParent = self.mxml.GeneratePartList(headerParent,dom)
 		self.mxml.GeneratePartListChildren(partListParent,dom,"P1", "P1")
 		partidParent = self.mxml.GeneratePartID(headerParent,dom,"P1")
-		
-	
+	 
+		f = 1
 		for i in self.noteList:
-			currentmeasure = i.measure
-			if i.measure == currentmeasure:
-				measureParent = self.mxml.GenerateMeasure(partidParent,dom,i.measure)
-				self.mxml.GenerateAttributes(measureParent,dom,str(16), str(0),meterNom, meterDenom,"G",str(3)) 			
-						
-
-	
-
+			currentMeasure = i.measure
+			if f == currentMeasure:		
+				
+				measureParent = self.mxml.GenerateMeasure(partidParent,dom,str(i.measure))
+				self.mxml.GenerateAttributes(measureParent,dom,str(16), str(0),meterNom, meterDenom,"G",str(3))
+				f += 1
+			
+			self.mxml.GenerateNote(measureParent,dom,i.note,i.octave,str(i.durationInt),i.duration)
+					

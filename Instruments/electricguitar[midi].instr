@@ -1,6 +1,8 @@
 [core]
 icon = electricguitar.png
 type = electricguitar score
+instrument = electric guitar
+cleff = treble,bass
 
 [i18n]
 en = Electric Guitar

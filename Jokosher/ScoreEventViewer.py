@@ -18,14 +18,15 @@ import pangocairo
 from Project import Project
 import Utils
 import os,sys
-import gettext
-_= gettext.gettext
 import Globals
 import itertools
 import EventViewer
 from ScoreControlBox import ScoreControlBox
 from ScoreModel import *
 import xml.dom.minidom as xml
+import gettext
+_= gettext.gettext
+#=========================================================================
 
 class ScoreEventViewer(EventViewer.EventViewer):
 
@@ -56,7 +57,9 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		self.drawer.add(self.scoreControlBox)
 		self.drawer.show()
 		self.UpdateDrawerPosition()
-		self.scoreControlBox.connect("note--added", self.OnNoteAdded)
+		# Using note::added doesn't work
+		self.scoreControlBox.connect("note--selected", self.OnNoteAdded)
+		self.scoreControlBox.connect("note--deselected", self.OnNoteStopped)
 		self.project.connect("zoom", self.OnScaleChanged)
 
 		#This is to do with the drawing of notes.		
@@ -66,7 +69,14 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		self.noteType = None
 		self.scoreModel = ScoreModel()
 		self.clicked = False
+		self.scale = self.project.viewScale	
+
+		# Pango sizes
+		self.pangoSize = 22000
+		self.fontAdjust = 26
+
 		self.trebleNoteValues = {'c3':70, 'd3':65, 'e3':60, 'f3':55, 'g3':50, 'a3':45, 'b3':40,'c4':35,'d4':30, 'e4':25, 'f4':20,'g4':15, 'a4':10,'b4':5}
+		self.bassNoteValues = {'c2':70, 'd2':65, 'e2':60,'f2':55,'g2':50,'a2':45,'b2':40,'c3':35,'d3':30,'e3':25,'f3':20,'g3':15,'a3':10,'b3':5}
 		self.measureFill = 0
 		self.fullMeasureDuration = 0
 		self.noteDivision = 0
@@ -75,7 +85,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		self.noteY = 0
 		self.measureCount = {}
 		self.measureNumber = 0
-		
+		self.measureCount[0] = []
 
 	#_____________________________________________________________________
 	
@@ -84,7 +94,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		Draws the score into the cache.
 
 		Parameters: 
-			exposeArea -- 
+			exposeArea -- The area that has been exposed.
 		"""
 		allocArea = self.get_allocation()
 
@@ -110,9 +120,6 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			                                      rect.width, rect.height)
 			context = cairo.Context(self.sourceLarge)
 
-		context.set_line_width(1)
-		context.set_antialias(cairo.ANTIALIAS_SUBPIXEL)
-
 		# Draw white background
 		context.rectangle(0, 0, rect.width, rect.height)
 		context.set_source_rgb(*self._BACKGROUND_RGB)
@@ -125,14 +132,22 @@ class ScoreEventViewer(EventViewer.EventViewer):
 
 			self.DrawNote(context,note.noteX,note.noteY,note.noteSymbol)
 			
-		if self.clicked:
+		if self.noteSelected:
 			self.DrawNote(context,self.noteX,self.noteY,self.noteType)
 	#_____________________________________________________________________
 
 	def DrawMeasure(self,context,rect,width):
 		"""
-		Draws a Measure onto the Context
+		Draws a Measure onto the Context, and includes stave lines.
+		
+		Parameters:
+			context -- the cairo context associated with the widget.
+			rect -- the rect associated with the contex.
+			width -- the width of the event.
 		"""
+
+		context.set_line_width(0.45)
+		context.set_antialias(cairo.ANTIALIAS_SUBPIXEL)
 
 		context.set_source_rgb(0.0,0.0,0.0)
 		for i in xrange(2,7):
@@ -141,7 +156,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			context.move_to(0,heightdiv)
 			context.line_to(rect.width,heightdiv)
 		context.stroke()
-
+		context.set_line_width(1.5)
 		for i in self.measureBoundaryList:
 			context.move_to(i,0)
 			context.line_to(i,rect.height)
@@ -149,32 +164,35 @@ class ScoreEventViewer(EventViewer.EventViewer):
 
 	#_____________________________________________________________________
 
-	def do_size_request(self, requisition):
+	def DrawNote(self,context,x,y,noteType):
 		"""
-		This function has been overriden to avoid getting a 1x1 display size.
-		
+		Draws the Note onto the stave/staff.
+
 		Parameters:
-			requisition -- The size of the widget needed.
+			x -- Mouse X position.
+			y -- Mouse Y position.
+			
 		"""
 		
+		att = pango.AttrList()
+		size = pango.AttrSize(self.pangoSize,0,-1)
+		weight = pango.AttrWeight(pango.WEIGHT_ULTRALIGHT,0,-1)
+		att.insert(size)
+		att.insert(weight)
+		pr = pangocairo.CairoContext(context)
+		context.move_to(x,y-self.fontAdjust)
+		layout = pr.create_layout()
+		layout.set_attributes(att)
+			
+		layout.set_text(noteType)
+		fontdesc = pango.FontDescription("sans bold 12")
+		layout.set_font_description(fontdesc)
+
+		pr.set_source_rgb(0.0,0.0,0.0)	
 		
-		measureDuration = 60 / (self.project.bpm / self.project.meter_nom)
-
-		self.fullMeasureDuration = measureDuration * self.project.viewScale
-		self.event.duration += self.fullMeasureDuration / self.project.viewScale
-		if len(self.measureCount) == 0:
-			self.measureCount[0] = []
-		self.measureCount[(int((self.event.duration * self.project.viewScale) / self.fullMeasureDuration))] = []
-
-		# Assign the first measure
-		self.AssignMeasure()
-		if self.event.duration > 0:
-			requisition.width = self.event.duration * self.project.viewScale		
-		if not (self.small):
-			requisition.height = 77
-		else:
-			requisition.height = 30
-
+		pr.update_layout(layout)
+		pr.show_layout(layout)		
+	
 	#_____________________________________________________________________
 
 	def UpdateDrawerPosition(self, reverseSelectionPoints=False):
@@ -214,7 +232,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 
 	def OnNoteAdded(self,widget,duration):
 		"""
-		Handler for "note--added" signal
+		Handler for "note--selected" signal
 		
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
@@ -225,6 +243,18 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		self.noteType = duration[1]
 		self.GetDurationInt() 	
 
+	#_____________________________________________________________________
+
+	def OnNoteStopped(self,widget):
+		"""
+		Handler for "note--deselected" signal
+		
+		Parameters:
+			widget -- reserved for GTK callbacks, don't use it explicitly.
+		"""
+
+		self.noteSelected = False
+	
 	#_____________________________________________________________________
 
 	def GetDurationInt(self):
@@ -251,67 +281,51 @@ class ScoreEventViewer(EventViewer.EventViewer):
 				self.noteDurationInt = 64 / int(temp2[0]) 
 	
 	#_____________________________________________________________________
-
-	def DrawNote(self,context,x,y,noteType):
-		"""
-		Draws the Note onto the stave/staff.
-
-		Parameters:
-			x -- Mouse X position.
-			y -- Mouse Y position.
-			
-		"""
-		
-		att = pango.AttrList()
-		size = pango.AttrSize(20000,0,-1)
-		weight = pango.AttrWeight(pango.WEIGHT_ULTRALIGHT,0,-1)
-		att.insert(size)
-		att.insert(weight)
-		pr = pangocairo.CairoContext(context)
-		context.move_to(x,y-26)
-		layout = pr.create_layout()
-		layout.set_attributes(att)
-			
-		layout.set_text(noteType)
-		fontdesc = pango.FontDescription("sans bold 12")
-		layout.set_font_description(fontdesc)
-
-		pr.set_source_rgb(0.0,0.0,0.0)	
-		
-		pr.update_layout(layout)
-		pr.show_layout(layout)		
 	
-	#_____________________________________________________________________
-
 	def OnMouseUp(self, widget, mouse):
+	
 		"""
 		Called when the user lets go of the mouse button, it'll draw a permanent note
 		and add it to the model noteList. It'll also add new measures when the current measure
 		has filled.
-
 	
 		Parameters:
-			widget -- reserved for GTK callbacks, don't use it explicitly.
+			widget -- reserved for GTK callbacks, don't use it explicitly.	
 			mouse -- GTK mouse event that fired this method call.
-			
+	
 		Returns:
-			True -- continue GTK signal propagation. *CHECK*
+			False -- end GTK signal propagation. *CHECK*
 		"""		
 	
-		if self.noteSelected:
-
-			x = self.NormalizeX(mouse.x, self.noteDurationString,True)			
-			y = self.NormalizeY(self.trebleNoteValues,mouse.y)
+	
 		
+		if self.noteSelected:		
+			x = self.NormalizeX(mouse.x, self.noteDurationString,True)
+			y = self.NormalizeY(self.trebleNoteValues,mouse.y)
+			for i in self.scoreModel.noteList:
+				if i.noteX == x and i.noteY == y:
+					self.scoreModel.Delete(x,y)
+					self.measureFill -= self.fullMeasureDuration / self.project.viewScale
+
+			if not self.clicked:
+						
+				if self.measureFill == self.fullMeasureDuration:
+					self.measureFill = 0
+					
+					self.width = self.event.duration * self.project.viewScale
+					
+	
+				
+					self.queue_resize()
+					self.queue_draw()										
+
 			self.AppendNote(self.trebleNoteValues,x,y)
 			self.clicked = False
-			self.noteSelected = False	
-			if self.measureFill + (self.noteDurationInt / self.fullMeasureDuration) >= self.fullMeasureDuration:
-				self.width = self.event.duration * self.project.viewScale
-				self.measureFill = 0
-				self.queue_resize()
-				self.queue_draw()
-
+			dom = xml.Document()
+			self.scoreModel.GenerateMusicXML(dom,str(4),str(4))
+			self.event.file = dom
+			self.event.CreateFilesource()
+			
 		return False
 	#_____________________________________________________________________
 
@@ -322,45 +336,33 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			mouse -- GTK mouse event that fired this method call
-		"""
-
-		y = self.NormalizeY(self.trebleNoteValues,mouse.y)
-		self.GetNoteDurationFromClick(mouse.x,y)
-		x = self.NormalizeX(mouse.x,self.noteDurationString,False)
-
+		"""			
 	
-		for k,v in self.measureCount.items():
-			if len(v) != 0:
-				if self.measureNumber == k:
-					for i in self.scoreModel.noteList:
-						if y == i.noteY and x == i.noteX and self.noteDurationString == i.duration:
-							self.scoreModel.Delete(x,y)
-							self.clicked = True	
-							self.noteSelected = True
-		#_____________________________________________________________________
+		if not self.noteSelected:
 
-	def GetNoteDurationFromClick(self,x,y):
-		"""
-		Get note duration from a click on a note that is already drawn on the Stave/staff.
-	
-		Parameters:
-			x -- x value of the click.
-			y -- y value of the click.
-		"""
-		for k,v in self.measureCount.items():
-			if len(v) != 0:
-				if x > v[0] and x < v[1]:	
-					self.measureNumber = k
-					
-		for i in self.scoreModel.noteList:
-			if self.measureNumber == i.measure:
-				if y == i.noteY:
-					self.measureFill = self.measureCount[self.measureNumber][2]
-					self.noteDurationString = i.duration
-					self.noteDurationInt = i.durationInt	
-					self.noteType = i.noteSymbol
-					self.measureFill -= self.fullMeasureDuration / i.durationInt
-					self.measureCount[self.measureNumber][2] = self.measureFill
+			temp = []
+			temp2 = []	
+			for i in self.scoreModel.noteList:
+
+				temp.append(int(abs(i.noteX - mouse.x)))
+				temp2.append((int(abs(i.noteY - mouse.y))))
+			if len(temp) and len(temp2) > 0:
+				indX = temp.index(min(temp))
+				indY = temp2.index(min(temp2))
+
+				x = self.scoreModel.noteList[indX].noteX
+				y = self.scoreModel.noteList[indY].noteY
+				
+				self.noteDurationInt = self.scoreModel.noteList[indX].durationInt
+				self.noteDurationString = self.scoreModel.noteList[indX].duration
+				self.noteDivision = self.scoreModel.noteList[indX].noteDivision
+				self.measureFill = self.measureCount[self.scoreModel.noteList[indX].measure][2]
+				self.noteType = self.scoreModel.noteList[indX].noteSymbol
+				self.scoreModel.Delete(x,y)
+				self.clicked = True
+				self.noteSelected = True
+				self.measureFill -= self.fullMeasureDuration / self.noteDivision
+				
 
 	#_____________________________________________________________________
 			
@@ -375,7 +377,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			mouse -- GTK mouse event that fired this method call.
 		"""
 
-		if self.clicked:
+		if self.noteSelected:
 			context = widget.window.cairo_create()
 			self.DrawNote(context,mouse.x,mouse.y,self.noteType)
 			self.noteX = mouse.x
@@ -408,20 +410,6 @@ class ScoreEventViewer(EventViewer.EventViewer):
 
 	#_____________________________________________________________________
 
-	def AssignMeasure(self):
-		""" 
-		Generates a list of Upper Boundary variables that correlate to the amount of measures that exist
-		in the current event.
-		"""
-		
-		self.measureBoundaryList = []
-		for k,v in self.measureCount.items():
-			upperBoundary = self.fullMeasureDuration * int(k)			
-						
-			self.measureBoundaryList.append(upperBoundary)
-
-	#_____________________________________________________________________
-
 	def NormalizeX(self,x, duration,flag):
 		"""
 		Takes x and adjusts it to a point that is uniform it also adds to self.measureFill so
@@ -449,8 +437,8 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		if 'whole' in temp:
 			x = (lowerBoundary + upperBoundary) / 2
 
-			if flag:
-				self.measureFill = self.fullMeasureDuration
+			self.noteDivision = 1
+			self.measureFill =  self.fullMeasureDuration / self.noteDivision 
 			
 		elif 'half' in temp:
 			if x < (lowerBoundary + upperBoundary)  / 2:
@@ -458,9 +446,8 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			else:
 				x = upperBoundary - 10
 
-			if flag:
-				self.measureFill += self.fullMeasureDuration / 2
-			
+			self.noteDivision = 2
+			self.measureFill += self.fullMeasureDuration / self.noteDivision			
 		else:
 			if 'quarter' in temp:
 				self.noteDivision = 4		
@@ -485,10 +472,11 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			x = newXList[ind]
 			
 			if flag:
+			
 				self.measureFill += self.fullMeasureDuration / self.noteDivision 
 			
 		self.measureCount[self.measureNumber] = [lowerBoundary, upperBoundary,self.measureFill]
-	
+
 		return x
 
 	#_____________________________________________________________________
@@ -522,20 +510,83 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			if y == v:
 				self.note = k[0]
 				self.noteOctave = k[1]
-				self.scoreModel.AddNote(self.note,x,y,self.noteOctave, self.noteDurationString,self.noteDurationInt,self.noteType,self.measureNumber)
+				self.scoreModel.AddNote(self.note,x,y,self.noteOctave, self.noteDurationString,self.noteDurationInt,self.noteType,self.measureNumber,self.noteDivision)
 				self.redrawEvent = True
-				
-	def RefillMeasure(self,measureNum):
-		pass	
+
+	#_____________________________________________________________________	
+
+	def AssignMeasure(self):
+		""" 
+		Generates a list of Upper Boundary variables that correlate to the amount of measures that exist
+		in the current event.
+		"""
+	
+		self.measureBoundaryList = []
+		for k,v in self.measureCount.items():
+			upperBoundary = self.fullMeasureDuration * int(k)			
+					
+			self.measureBoundaryList.append(upperBoundary)
+
+	#_____________________________________________________________________
 
 	def OnScaleChanged(self,change):
-		pass
-			
-	def OnCut(self):
-		pass
-	
-	def OnPaste(self):
-		pass
+		"""
+		If the scale slider is moved decrement the events duration from itself
+		or it'll add a lot of new measures automatically.
+		
+		Parameters:
+			change -- project object???
+		"""
+		
+		self.event.duration -= self.event.duration		
 
-	def OnDelete(self):
-		pass	
+	#_____________________________________________________________________
+
+	def ScaleChanged(self):
+		"""
+		If the scale has been changed re-normalize all the notes to
+		the new scale and change Pango's font size to match.
+		"""	
+
+		f = 1		
+		self.measureFill = 0
+		for i in self.scoreModel.noteList:
+			if i.measure == f:
+				self.NormalizeX(i.noteX,i.duration,True)
+
+		
+		self.pangoSize = 30000
+		self.fontAdjust = 31
+	#_____________________________________________________________________
+
+	def do_size_request(self, requisition):
+		"""
+		This function has been overriden to control the event duration and to 
+		avoid getting a 1x1 display size.
+	
+		Parameters:
+			requisition -- The size of the widget needed.
+		"""
+
+		measureDuration = 60 / (self.project.bpm / self.project.meter_nom)
+
+		self.fullMeasureDuration = measureDuration * self.project.viewScale
+		self.event.duration += self.fullMeasureDuration / self.project.viewScale
+
+		# Append the current measure to measureCount.
+		self.measureCount[(int((self.event.duration * self.project.viewScale) / self.fullMeasureDuration))] = []
+		
+		# Assign the first measure
+		self.AssignMeasure()
+		if self.event.duration > 0:
+			requisition.width = self.event.duration * self.project.viewScale		
+		if not (self.small):
+			requisition.height = 77
+		else:
+			requisition.height = 30
+
+		# if the viewScale has changed redo the measure calculations
+
+		if self.scale != self.project.viewScale:
+			self.ScaleChanged()
+

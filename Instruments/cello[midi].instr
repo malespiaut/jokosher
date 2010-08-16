@@ -1,6 +1,8 @@
 [core]
 icon = cello.png
 type = cello score
+instrument = cello
+cleff = treble
 
 [i18n]
 en = Cello

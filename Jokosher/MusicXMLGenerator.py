@@ -11,7 +11,6 @@
 
 import xml.dom.minidom as xml
 
-
 class MusicXMLGenerator:
 
 	def GenerateHeader(self,dom):
@@ -199,25 +198,4 @@ class MusicXMLGenerator:
 		nTypetxt = dom.createTextNode(noteType)
 		nType.appendChild(nTypetxt)
 		note.appendChild(nType)
-	
 
-
-	def PartListExpander(self,dom,partnum):
-		"""
-		Expands the partList with new parts if they're required(harcoded at the minute)
-		
-		Parameters:
-			dom = the document instance
-		"""
-		parentNode = dom.firstChild
-		
-		node = parentNode.childNodes[0]
-		self.GeneratePartListChildren(node,dom,partnum,partnum)
-	def EditElement(self,dom,element,editText,flag):
-
-		edit = dom.getElementByID(element)
-		if flag == true:
-			edit.setTextNode(editText)
-
-		else:
-			edit.setAttribute(editText)

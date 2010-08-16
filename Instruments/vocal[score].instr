@@ -1,6 +1,8 @@
 [core]
 icon = vocal.png
 type = vocal score
+instrument = voice
+cleff = treble,bass
 
 [i18n]
 en = Vocal

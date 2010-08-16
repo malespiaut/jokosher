@@ -1,6 +1,8 @@
 [core]
 icon = cymbal.png
 type = cymbal score
+instrument = cymbal
+cleff = treble
 
 [i18n]
 en = Cymbal
