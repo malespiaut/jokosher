@@ -220,7 +220,7 @@ class Project(gobject.GObject):
 						False = playback only.
 		"""
 		if not newAudioState:
-		newAudioState = self.AUDIO_PLAYING
+			newAudioState = self.AUDIO_PLAYING
 		
 		Globals.debug("play() in Project.py")
 		Globals.debug("current state:", self.mainpipeline.get_state(0)[1].value_name)
@@ -266,6 +266,11 @@ class Project(gobject.GObject):
 
 		self.TerminateRecording()
 		
+		# This is a hack for stopping self.contact.pipeline for VoIP recording
+		if self.voip_call == True:
+			self.contact.pipeline.set_state(gst.STATE_NULL)
+			self.voip_call = False
+		
 	#_____________________________________________________________________
 
 	def TerminateRecording(self):
@@ -307,6 +312,8 @@ class Project(gobject.GObject):
 			capture_devices = ((None,None),)
 		
 		default_device = capture_devices[0][0]
+		# This variable is a hack for Stop method so it can find that self.contact.pipeline is running and would stop it
+		self.voip_call = False
 		voip_added = False
 		for device, deviceName in capture_devices:
 			devices[device] = []
@@ -395,6 +402,7 @@ class Project(gobject.GObject):
 							break
 					self.contact.connect("voip_ready", self.RecordVoIP, instr, localInstr)
 					self.contact.Call()
+					self.voip_call = True
 				elif instr.instrType != "voip-local":
 					event = instr.GetRecordingEvent()
 					recordString = Globals.settings.recording["audiosrc"]
@@ -506,6 +514,9 @@ class Project(gobject.GObject):
 		localFileSink.set_property("location", localEvent.GetAbsFile())
 		localLevel.set_property("interval", int(localEvent.LEVEL_INTERVAL * gst.SECOND))
 		
+		localHandle = self.bus.connect("message::element", localEvent.recording_bus_level)
+		self.recordingEvents[localInstr] = (localEvent, localRecordingBin, localHandle)
+		
 		localPad = localQueue.get_static_pad("sink")
 		localRecordingBin.add_pad(gst.GhostPad("sink", localPad))
 		
@@ -550,6 +561,9 @@ class Project(gobject.GObject):
 		
 		remoteFilesink.set_property("location", remoteEvent.GetAbsFile())
 		remoteLevel.set_property("interval", int(remoteEvent.LEVEL_INTERVAL * gst.SECOND))
+		
+		remoteHandle = self.bus.connect("message::element", remoteEvent.recording_bus_level)
+		self.recordingEvents[instr] = (remoteEvent, remoteRecordingBin, remoteHandle)
 		
 		remotePad = remoteQueue.get_static_pad("sink")
 		remoteRecordingBin.add_pad(gst.GhostPad("sink", remotePad))
