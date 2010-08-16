@@ -224,7 +224,7 @@ class Project(gobject.GObject):
 
 		for ins in self.instruments:
 			ins.PrepareController()
-		
+
 		if not self.GetIsPlaying():
 			# Connect the state changed handler
 			self.state_id = self.bus.connect("message::state-changed", self.__PlaybackStateChangedCb, newAudioState)

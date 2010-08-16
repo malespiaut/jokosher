@@ -112,7 +112,6 @@ class Event(gobject.GObject):
 		self.lastEnd = 0 			# The last length of the loading file - used to minimise redraws
 		self.loadingPipeline = None	# The Gstreamer pipeline used to load the waveform
 		self.bus = None			# The bus to monitor messages on the loadingPipeline
-		self.bin = None
 		self.CreateFilesource()
 
 		# a private dictionary containing the audio fade point times as keys

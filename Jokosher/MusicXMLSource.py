@@ -28,9 +28,9 @@ class MusicXMLSource(gst.BaseSrc):
 		gst.PadTemplate("src",
 				gst.PAD_SRC,
 				gst.PAD_ALWAYS,
-				gst.caps_new_any()),
+				gst.Caps("application/xml")
 		)
-
+	)
 
 	def __init__(self, name):
 		""" 

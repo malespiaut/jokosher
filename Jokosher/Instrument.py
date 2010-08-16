@@ -150,12 +150,6 @@ class Instrument(gobject.GObject):
 		self.volumeFadeEndConvert = gst.element_factory_make("audioconvert", "End_fadebin_converter")
 		self.volumeFadeOperation = gst.element_factory_make("gnloperation", "gnloperation")
 		self.volumeFadeController = gst.Controller(self.volumeFadeElement, "volume")
-		
-		if 'score' in self.instrType:	
-			musicxml2midi = gst.element_factory_make("musicxml2midi")
-			wildmidi = gst.element_factory_make("wildmidi")
-			gst.element_link_many(musicxml2midi,wildmidi)
-			self.playbackbin.add(musicxml2midi,wildmidi)
 
 		# CREATE GHOSTPADS FOR BINS #
 		self.effectsBin.add(self.effectsBinConvert, self.effectsBinCaps, self.effectsBinEndConvert)

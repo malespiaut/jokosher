@@ -134,6 +134,7 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			
 		if self.noteSelected:
 			self.DrawNote(context,self.noteX,self.noteY,self.noteType)
+
 	#_____________________________________________________________________
 
 	def DrawMeasure(self,context,rect,width):
@@ -193,41 +194,6 @@ class ScoreEventViewer(EventViewer.EventViewer):
 		pr.update_layout(layout)
 		pr.show_layout(layout)		
 	
-	#_____________________________________________________________________
-
-	def UpdateDrawerPosition(self, reverseSelectionPoints=False):
-		"""
-		Updates the drawer position to the correct position when user
-		moves the mouse over the EventViewer.
-		
-		Parameters:
-			reverseSelectionPoints -- True if the selection points should
-										be reversed.
-		"""
-		
-		if reverseSelectionPoints:
-			selection = [self.event.selection[1], self.event.selection[0]]
-		else:
-			selection = self.event.selection[:]
-
-		x0 = self.project.viewScale * self.event.selection[0]	
-		x1 = (self.project.viewScale * self.event.selection[1]) - x0
-
-		if x0 < self.drawer.size_request()[0] and x1< self.drawer.size_request()[0]:
-			self.drawerAlignToLeft = True
-
-		eventx = int((self.event.start - self.project.viewStart) * self.project.viewScale)
-		if self.drawerAlignToLeft:
-			x = int(self.PixXFromSec(selection[0]))
-		else:
-			width = self.drawer.allocation.width
-			if width == 1:
-				width = 40  #fudge it because it has no width initially
-			x = int(self.PixXFromSec(selection[1]) - width)
-		
-		self.lane.PutDrawer(self.drawer, eventx + x)
-		#don't update the lane because it calls us and that might cause infinite loop
-
 	#_____________________________________________________________________
 
 	def OnNoteAdded(self,widget,duration):
@@ -310,28 +276,21 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			if not self.clicked:
 						
 				if self.measureFill == self.fullMeasureDuration:
-					self.measureFill = 0
-					
+					self.measureFill = 0	
 					self.width = self.event.duration * self.project.viewScale
-					
-	
-				
 					self.queue_resize()
 					self.queue_draw()										
 
 			self.AppendNote(self.trebleNoteValues,x,y)
 			self.clicked = False
-			dom = xml.Document()
-			self.scoreModel.GenerateMusicXML(dom,str(4),str(4))
-			self.event.file = dom
-			self.event.CreateFilesource()
+			self.GenerateMusicXML()
 			
 		return False
 	#_____________________________________________________________________
 
 	def OnMouseDown(self,widget,mouse):
 		""" 
-		Drag and Drop for Notes
+		Drag and Drop for Notes.
 		
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
@@ -526,6 +485,17 @@ class ScoreEventViewer(EventViewer.EventViewer):
 			upperBoundary = self.fullMeasureDuration * int(k)			
 					
 			self.measureBoundaryList.append(upperBoundary)
+
+	#_____________________________________________________________________
+
+	def GenerateMusicXML(self):
+		""" 	
+		Generate MusicXML and add it to the gnlsrc in ScoreEvent.
+		"""
+		dom = xml.Document()
+		self.scoreModel.GenerateMusicXML(dom,str(4),str(4))
+		self.event.file = dom
+		self.event.CreateFilesource()
 
 	#_____________________________________________________________________
 
