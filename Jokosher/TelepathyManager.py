@@ -56,18 +56,20 @@ class TelepathyManagerSingleton:
 			for account_objectpath in account_objectpath_list:
 				if((str(account_objectpath)).find("/gabble/jabber") != -1): 
 					# append only if Jabber/Google Talk					
-					# empty entry for account
-					account = {}
 					# Let's get account from object d-bus path								
 					account_object = telepathy.client.Account(account_objectpath)
-					account["display_name"] = str(account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "DisplayName"))
-					account["profile"] = "jabber" # This is depricitated, for debbuging only
-					param_dict = account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "Parameters")
-					account["params"] = {}
-					account["params"]["account"] = str(param_dict["account"])
-					account["params"]["password"] = str(param_dict["password"])
-					account["object"] = account_object
-					accounts.append(account)
+					# See first if it's enabled
+					if(int(account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "Enabled")) != 0):
+						# empty entry for account
+						account = {}
+						account["display_name"] = str(account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "DisplayName"))
+						account["profile"] = "jabber" # This is depricitated, for debbuging only
+						param_dict = account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "Parameters")
+						account["params"] = {}
+						account["params"]["account"] = str(param_dict["account"])
+						account["params"]["password"] = str(param_dict["password"])
+						account["object"] = account_object
+						accounts.append(account)
 			return accounts
 
 		#_____________________________________________________________________

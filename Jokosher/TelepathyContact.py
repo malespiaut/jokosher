@@ -71,9 +71,9 @@ class TelepathyContact(gobject.GObject):
 			#TODO: Raise an exception
 		#	return
 		Globals.debug("Placing call to %s" % self.alias)
+		self.conn[CONNECTION_INTERFACE_REQUESTS].connect_to_signal("NewChannels", self.NewChannel)
 		channel_properties = {dbus.String('org.freedesktop.Telepathy.Channel.ChannelType'): CHANNEL_TYPE_STREAMED_MEDIA, dbus.String('org.freedesktop.Telepathy.Channel.TargetHandleType'): CONNECTION_HANDLE_TYPE_CONTACT, dbus.String('org.freedesktop.Telepathy.Channel.TargetHandle'): dbus.UInt32(self.handle), dbus.String('org.freedesktop.Telepathy.Channel.Type.StreamedMedia.InitialAudio'): dbus.Boolean(True)}
 		channel_object, created_channel_properties = self.conn[CONNECTION_INTERFACE_REQUESTS].CreateChannel(channel_properties)
-		self.conn[CONNECTION_INTERFACE_REQUESTS].connect_to_signal("NewChannels", self.NewChannel)
 		
 	#_____________________________________________________________________
 
@@ -118,14 +118,14 @@ class TelepathyContact(gobject.GObject):
 	def OnClosed(self):
 		self.channel[CHANNEL_INTERFACE].Close()
 		self.channel = None
+		self.pipeline.set_state(gst.STATE_NULL)
 		Globals.debug("Telepathy channel closed")
 
 	def OnRequestResource(self, stream, direction):
 		return True
 
 	def OnSrcPadAdded(self, stream, pad, codec):
-		srcPad = pad
-		#self.srcAudioSink.set_state(gst.STATE_PLAYING)
+		self.srcPad = pad
 		Globals.debug("Farsight src pad created.")
 		# Emit signal when everything is prepeared
 		self.emit("voip_ready")
@@ -138,7 +138,6 @@ class TelepathyContact(gobject.GObject):
 		stream.connect ("src-pad-added", self.OnSrcPadAdded)
 		stream.connect ("request-resource", self.OnRequestResource)
 		self.sinkPad = stream.get_property ("sink-pad")
-		#self.audioSrc.set_state(gst.STATE_PLAYING)
 		Globals.debug("Farsight stream created.")
 
 	def SessionCreated(self, channel, conference, participant):

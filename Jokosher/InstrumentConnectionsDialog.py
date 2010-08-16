@@ -125,8 +125,10 @@ class InstrumentConnectionsDialog:
 
 		voipliststore = gtk.ListStore(gobject.TYPE_STRING)
 		for contact in self.voip_list.values():
-			display = "%s - %s" % (contact.name, contact.statusStr.capitalize())
-			voipliststore.append((display,))
+			# FIXME connect signal to method which updates contact list (also this list)
+			if(contact.statusStr != "offline"):
+				display = "%s - %s" % (contact.alias, contact.statusStr.capitalize())
+				voipliststore.append((display,))
 		
 		if self.devices_list:
 			for instr in self.project.instruments:

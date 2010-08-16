@@ -220,7 +220,7 @@ class Project(gobject.GObject):
 						False = playback only.
 		"""
 		if not newAudioState:
-			newAudioState = self.AUDIO_PLAYING
+		newAudioState = self.AUDIO_PLAYING
 		
 		Globals.debug("play() in Project.py")
 		Globals.debug("current state:", self.mainpipeline.get_state(0)[1].value_name)
@@ -444,7 +444,7 @@ class Project(gobject.GObject):
 					self.mainpipeline.add(recordingbin)
 		
 		#start the pipeline!
-		#self.Play(newAudioState=self.AUDIO_RECORDING)
+		self.Play(newAudioState=self.AUDIO_RECORDING)
 
 	#_____________________________________________________________________
 		
@@ -531,13 +531,9 @@ class Project(gobject.GObject):
 		srcAudioSink.set_state(gst.STATE_PLAYING)
 		self.contact.pipeline.add(srcQueue)
 		srcQueue.set_state(gst.STATE_PLAYING)
-		#self.contact.pipeline.add(srcAudioConvert)
-		#srcAudioConvert.set_state(gst.STATE_PLAYING)
 					
 		srcPadTee.get_request_pad("src%d").link(srcQueue.get_pad("sink"))
-		#srcQueue.get_pad("src").link(srcAudioConvert.get_pad("sink"))
 		srcQueue.get_pad("src").link(srcAudioSink.get_pad("sink"))
-		#srcAudioConvert.get_pad("src").link(srcAudioSink.get_pad("sink"))
 		
 		remoteEvent = instr.GetRecordingEvent()
 		
@@ -570,19 +566,13 @@ class Project(gobject.GObject):
 		# link it with sinkPad in the end
 		streamQueue.get_pad("src").link(self.contact.sinkPad)
 		
-		name = "tests"
-		gst.DEBUG_BIN_TO_DOT_FILE_WITH_TS(self.contact.pipeline, gst.DEBUG_GRAPH_SHOW_ALL, name)
+		#name = "tests"
+		#gst.DEBUG_BIN_TO_DOT_FILE_WITH_TS(self.contact.pipeline, gst.DEBUG_GRAPH_SHOW_ALL, name)
 		#Globals.debug("Dumped pipeline to DOT file:", name)
 		#Globals.debug("Command to render DOT file: dot -Tsvg -o pipeline.svg <file>")
 		
-		#Globals.debug("Set state to STATE_PLAYING...")
-		#self.contact.pipeline.set_state(gst.STATE_PLAYING)
-		#self.contact.audioSrc.set_state(gst.STATE_PLAYING)
-		# FIXME Is this right? In example call.py they play bin, but i have tee...
-		#self.contact.srcPadTee.set_state(gst.STATE_PLAYING)
 		Globals.debug("Done.")
-		# return
-	
+		return
 	#_____________________________________________________________________
 
 	def Export(self, filename, encodeBin):
