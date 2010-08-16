@@ -124,11 +124,13 @@ class InstrumentConnectionsDialog:
 			self.voip_list = []
 
 		voipliststore = gtk.ListStore(gobject.TYPE_STRING)
+		self.voip_list_added = []
 		for contact in self.voip_list.values():
 			# FIXME connect signal to method which updates contact list (also this list)
 			if(contact.statusStr != "offline"):
 				display = "%s - %s" % (contact.alias, contact.statusStr.capitalize())
 				voipliststore.append((display,))
+				self.voip_list_added.append(str(contact.name))
 		
 		if self.devices_list:
 			for instr in self.project.instruments:
@@ -197,8 +199,9 @@ class InstrumentConnectionsDialog:
 			instr -- Instrument to change the input device to.
 		"""
 		if instr.instrType == "voip":
-			contact = self.voip_list.values()[widget.get_active()]
-			instr.SetInput(contact.name, None)
+			contact = self.voip_list_added[widget.get_active()]
+			print contact
+			instr.SetInput(contact, None)
 		else:
 			device, deviceName, inTrack = self.devices_list[widget.get_active()]
 			instr.SetInput(device, inTrack)

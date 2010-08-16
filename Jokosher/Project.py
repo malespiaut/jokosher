@@ -202,7 +202,10 @@ class Project(gobject.GObject):
 		#initialize the transport mode
 		self.transportMode = TransportManager.TransportManager.MODE_BARS_BEATS
 		self.transport = TransportManager.TransportManager(self.transportMode, self)
-
+	
+		# VoIP stuff
+		self.voip_call = False
+		
 		self.PrepareClick()
 			
 	#_____________________________________________________________________
