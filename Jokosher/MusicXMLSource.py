@@ -29,7 +29,8 @@ class MusicXMLSource(gst.BaseSrc):
 				gst.PAD_SRC,
 				gst.PAD_ALWAYS,
 				gst.Caps("application/xml")
-		)
+				#gst.caps_new_any()		
+	)
 	)
 
 	def __init__(self, name):
@@ -46,6 +47,7 @@ class MusicXMLSource(gst.BaseSrc):
 		self.doc = xml.Document()
 		self.data = None
 	
+		self.set_format(gst.FORMAT_TIME)
 	def Set_Property(self,name,value):
 		"""
 		Set the property of the source element to our musicxml dom instance

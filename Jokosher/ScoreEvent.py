@@ -5,7 +5,7 @@
 #	ScoreEvent.py
 #	
 #	Override of Event.py so that the file sources can be set to a score
-#	instrments Document.
+#	instruments dom.
 #
 #-------------------------------------------------------------------------------
 
@@ -45,8 +45,7 @@ class ScoreEvent(Event.Event):
 			self.musicxsrc = mxmlsrc.MusicXMLSource('score')
 			self.musicxsrc.Set_Property('docinstance',self.file)
 			self.gnlsrc.add(self.musicxsrc)
-			
-
+		
 		Globals.debug("setting event properties:")
 		propsDict = {
 				"start" : long(self.start * gst.SECOND),
