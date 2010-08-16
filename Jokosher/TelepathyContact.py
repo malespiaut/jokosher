@@ -108,7 +108,7 @@ class TelepathyContact(gobject.GObject):
 	#_____________________________________________________________________
 
 	def OnStreamError(self, channel, *error_params):
-        	Globals.debug("Telepathy stream error: %r" % (error_params,))
+        Globals.debug("Telepathy stream error: %r" % (error_params,))
 		self.channel[CHANNEL_INTERFACE].Close()
 		self.channel = None
 		Globals.debug("Telepathy channel closed")
@@ -118,7 +118,6 @@ class TelepathyContact(gobject.GObject):
 	def OnClosed(self):
 		self.channel[CHANNEL_INTERFACE].Close()
 		self.channel = None
-		self.pipeline.set_state(gst.STATE_NULL)
 		Globals.debug("Telepathy channel closed")
 
 	def OnRequestResource(self, stream, direction):
