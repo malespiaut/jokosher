@@ -23,7 +23,7 @@ import itertools
 
 #=========================================================================
 
-class EventViewer(gtk.DrawingArea):
+class EventViewer(Gtk.DrawingArea):
 	"""
 	The EventViewer class handles displaying a single event as part
 	of an EventLaneViewer object.
@@ -78,13 +78,13 @@ class EventViewer(gtk.DrawingArea):
 		"""
 		self.small = small
 		
-		gtk.DrawingArea.__init__(self)
+		Gtk.DrawingArea.__init__(self)
 
-		self.set_events(gtk.gdk.POINTER_MOTION_MASK |
-		                gtk.gdk.BUTTON_RELEASE_MASK |
-		                gtk.gdk.BUTTON_PRESS_MASK |
-		                gtk.gdk.LEAVE_NOTIFY_MASK |
-		                gtk.gdk.KEY_PRESS_MASK)
+		self.set_events(Gdk.EventMask.POINTER_MOTION_MASK |
+		                Gdk.EventMask.BUTTON_RELEASE_MASK |
+		                Gdk.EventMask.BUTTON_PRESS_MASK |
+		                Gdk.EventMask.LEAVE_NOTIFY_MASK |
+		                Gdk.EventMask.KEY_PRESS_MASK)
 		
 		self.connect("expose_event",self.OnDraw)
 		self.connect("motion_notify_event", self.OnMouseMove)
@@ -138,14 +138,14 @@ class EventViewer(gtk.DrawingArea):
 		self.highlightCursor = None
 		self.fadeMarkersContext = None
 		
-		self.splitImg = gtk.gdk.pixbuf_new_from_file(os.path.join(Globals.IMAGE_PATH, "icon_split.png"))
+		self.splitImg = GdkPixbuf.Pixbuf.new_from_file(os.path.join(Globals.IMAGE_PATH, "icon_split.png"))
 		self.cancelImg = cairo.ImageSurface.create_from_png(os.path.join(Globals.IMAGE_PATH, "icon_cancel.png"))
 		self.cancelButtonArea = gtk.gdk.Rectangle(85, 3, self.cancelImg.get_width(), self.cancelImg.get_height())
 		
 		# drawer: this will probably be its own object in time
-		self.drawer = gtk.HBox()
-		trimButton = gtk.Button()
-		trimimg = gtk.Image()
+		self.drawer = Gtk.HBox()
+		trimButton = Gtk.Button()
+		trimimg = Gtk.Image()
 		trimimg.set_from_file(os.path.join(Globals.IMAGE_PATH, "icon_trim.png"))
 		trimButton.set_image(trimimg)
 		trimButton.set_tooltip_text(_("Trim"))
@@ -153,16 +153,16 @@ class EventViewer(gtk.DrawingArea):
 		self.drawer.add(trimButton)
 		trimButton.connect("clicked", self.TrimToSelection)
 		
-		delFPButton = gtk.Button()
-		delimg = gtk.Image()
+		delFPButton = Gtk.Button()
+		delimg = Gtk.Image()
 		delimg.set_from_file(os.path.join(Globals.IMAGE_PATH, "icon_fpdelete.png"))
 		delFPButton.set_image(delimg)
 		self.drawer.add(delFPButton)
 		delFPButton.connect("clicked", self.DeleteSelectedFadePoints)
 		delFPButton.set_tooltip_text(_("Delete Fade Points"))
 		
-		snapFPButton = gtk.Button()
-		snapimg = gtk.Image()
+		snapFPButton = Gtk.Button()
+		snapimg = Gtk.Image()
 		snapimg.set_from_file(os.path.join(Globals.IMAGE_PATH, "icon_fpsnap.png"))
 		snapFPButton.set_image(snapimg)
 		self.drawer.add(snapFPButton)
@@ -531,7 +531,7 @@ class EventViewer(gtk.DrawingArea):
 			return True
 			
 		if self.isDragging:
-			ptr = gtk.gdk.display_get_default().get_pointer()
+			ptr = Gdk.Display.get_default().get_pointer()
 			x = ptr[1]
 			y = ptr[2]
 			dx = float(x - self.mouseAnchor[0]) / self.project.viewScale
@@ -665,7 +665,7 @@ class EventViewer(gtk.DrawingArea):
 				self.isDragging = True
 				
 				self.eventStart = self.event.start
-				ptr = gtk.gdk.display_get_default().get_pointer()
+				ptr = Gdk.Display.get_default().get_pointer()
 				self.mouseAnchor = [ptr[1], ptr[2]]
 	
 		return True
@@ -895,25 +895,25 @@ class EventViewer(gtk.DrawingArea):
 		Parameters:
 			mouse -- GTK mouse event that fired this method call.
 		"""
-		menu = gtk.Menu()
+		menu = Gtk.Menu()
 		
-		splitImg = gtk.Image()
+		splitImg = Gtk.Image()
 		splitImg.set_from_file(os.path.join(Globals.IMAGE_PATH, "icon_split.png"))
 		items = [	(_("_Split"), self.OnSplit, True, splitImg, mouse.x),
 					("---", None, None, None, None),
-					(_("Cu_t"), self.OnCut, True, gtk.image_new_from_stock(gtk.STOCK_CUT, gtk.ICON_SIZE_MENU), None),
-					(_("_Copy"), self.OnCopy, True, gtk.image_new_from_stock(gtk.STOCK_COPY, gtk.ICON_SIZE_MENU), None),
-					(_("_Delete"), self.OnDelete, False, gtk.image_new_from_stock(gtk.STOCK_DELETE, gtk.ICON_SIZE_MENU), None)
+					(_("Cu_t"), self.OnCut, True, Gtk.Image.new_from_stock(Gtk.STOCK_CUT, Gtk.ICON_SIZE_MENU), None),
+					(_("_Copy"), self.OnCopy, True, Gtk.Image.new_from_stock(Gtk.STOCK_COPY, Gtk.ICON_SIZE_MENU), None),
+					(_("_Delete"), self.OnDelete, False, Gtk.image.new_from_stock(Gtk.STOCK_DELETE, Gtk.ICON_SIZE_MENU), None)
 					] 
 
 		for label, callback, sometimes, image, param in items: 
 			if label == "---":
-				menuItem = gtk.SeparatorMenuItem()
+				menuItem = Gtk.SeparatorMenuItem()
 			elif image:
-				menuItem = gtk.ImageMenuItem(label, True)
+				menuItem = Gtk.ImageMenuItem(label, True)
 				menuItem.set_image(image)
 			else:
-				menuItem = gtk.MenuItem(label=label)
+				menuItem = Gtk.MenuItem(label=label)
 			
 			if self.event.isLoading and sometimes:
 				menuItem.set_sensitive(False)
@@ -1198,10 +1198,10 @@ class EventViewer(gtk.DrawingArea):
 			
 		outputtext = "\n\n".join((message, error))
 		
-		dlg = gtk.MessageDialog(None,
-			gtk.DIALOG_MODAL,
-			gtk.MESSAGE_ERROR,
-			gtk.BUTTONS_CLOSE,
+		dlg = Gtk.MessageDialog(None,
+			Gtk.DialogFlags.MODAL,
+			Gtk.MessageType.ERROR,
+			Gtk.ButtonsType.CLOSE,
 			outputtext)
 		dlg.connect('response', lambda dlg, response: dlg.destroy())
 		dlg.show()
