@@ -242,7 +242,7 @@ class MainApp:
 		try:
 			pixbuf = icon_theme.load_icon("jokosher", 48, 0)
 			self.window.set_icon(pixbuf)
-		except gobject.GError, exc:
+		except GObject.GError, exc:
 			self.window.set_icon_from_file(os.path.join(Globals.IMAGE_PATH, "jokosher.png"))
 		# make icon available to others
 		self.window.realize()
@@ -1013,7 +1013,7 @@ class MainApp:
 		
 		self.exportprogress = gtk_builder.get_object("progressBar")
 		
-		gobject.timeout_add(100, self.UpdateExportDialog)
+		GObject.timeout_add(100, self.UpdateExportDialog)
 		
 	#_____________________________________________________________________
 	
@@ -2088,7 +2088,7 @@ def main():
 	Main entry point for Jokosher.
 	"""	
 	MainApp()
-	gobject.threads_init()
+	GObject.threads_init()
 	gtk.main()
 
 if __name__ == "__main__":

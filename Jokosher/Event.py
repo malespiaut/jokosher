@@ -28,7 +28,7 @@ _ = gettext.gettext
 
 #=========================================================================
 
-class Event(gobject.GObject):
+class Event(GObject.GObject):
 	"""
 	This class handles maintaing the information for a single audio 
 	event, normally, a fragment of a recorded file.
@@ -42,12 +42,12 @@ class Event(gobject.GObject):
 
 	"""
 	__gsignals__ = {
-		"waveform" 	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"position" 	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"length" 		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"corrupt" 	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, (gobject.TYPE_STRING,)),
-		"loading" 	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"selected" 	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () )
+		"waveform" 	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"position" 	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"length" 		: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"corrupt" 	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, (GObject.TYPE_STRING,)),
+		"loading" 	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"selected" 	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () )
 	}
 
 	""" The level sample interval in seconds """
@@ -67,7 +67,7 @@ class Event(gobject.GObject):
 			filelabel -- label to print in error messages.
 						It can be different	from the file parameter.
 		"""
-		gobject.GObject.__init__(self)
+		GObject.GObject.__init__(self)
 		
 		self.id = instrument.project.GenerateUniqueID(id)  #check is id is already taken, then set it.
 		self.start = 0.0			# Time in seconds at which the event begins

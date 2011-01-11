@@ -75,7 +75,7 @@ def GetIconThatMayBeMissing(iconName, iconSize, returnGtkImage=True):
 	pixbuf = None
 	try:
 		pixbuf = gtk.icon_theme_get_default().load_icon(iconName, iconSize, 0)
-	except gobject.GError:
+	except GObject.GError:
 		path = os.path.join(Globals.IMAGE_PATH, "%s.png" % iconName)
 		try:
 			pixbuf = gtk.gdk.pixbuf_new_from_file(path)

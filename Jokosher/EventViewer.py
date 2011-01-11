@@ -472,7 +472,7 @@ class EventViewer(gtk.DrawingArea):
 		"""
 		Called when the EventViewer gets destroyed.
 		It also destroys any child widget and disconnects itself from any
-		gobject signals.
+		GObject signals.
 		"""
 		self.project.disconnect_by_func(self.OnProjectZoom)
 		self.event.disconnect_by_func(self.OnEventSelected)

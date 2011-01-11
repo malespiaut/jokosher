@@ -265,7 +265,7 @@ class CompactMixView(gtk.Frame):
 		when the play button is pressed.
 		"""
 		if not self.UpdateTimeout:
-			gobject.timeout_add(int(1000 / self.FPS), self.OnUpdateTimeout, priority = gobject.PRIORITY_LOW)
+			GObject.timeout_add(int(1000 / self.FPS), self.OnUpdateTimeout, priority = GObject.PRIORITY_LOW)
 			self.UpdateTimeout = True
 	
 #=========================================================================

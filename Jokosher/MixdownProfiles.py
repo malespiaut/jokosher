@@ -9,7 +9,6 @@
 
 from gi.repository import GObject
 
-import gobject
 import xml.dom.minidom as xml
 
 import MixdownActions
@@ -18,7 +17,7 @@ import Utils
 
 #=========================================================================
 
-class MixdownProfiles(gobject.GObject):
+class MixdownProfiles(GObject.GObject):
 	"""
 	Represents a mixdown profile, used for doing complex mixdown operations.
 	"""
@@ -33,8 +32,8 @@ class MixdownProfiles(gobject.GObject):
 	"""
 	
 	__gsignals__ = {
-		"profile-update" : ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, (gobject.TYPE_STRING,) ),
-		"error-occurred" : ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, (gobject.TYPE_STRING, gobject.TYPE_STRING) )
+		"profile-update" : ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, (GObject.TYPE_STRING,) ),
+		"error-occurred" : ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, (GObject.TYPE_STRING, GObject.TYPE_STRING) )
 	}
 	
 	#_____________________________________________________________________
@@ -56,7 +55,7 @@ class MixdownProfiles(gobject.GObject):
 		# loaded extensions, see the __LoadMixdownActionFromAssociatedExtension method for more details.
 		self.manager = manager
 		
-		gobject.GObject.__init__(self)
+		GObject.GObject.__init__(self)
 		
 	#_____________________________________________________________________
 	
@@ -276,7 +275,7 @@ class MixdownProfiles(gobject.GObject):
 	def __RaiseMixdownActionLoadingError(self, actionName, extensionName):
 		"""
 		Called when an error has occured while loading MixdownActions.
-		This method will emit an error-occurred gobject signal, this signal
+		This method will emit an error-occurred GObject signal, this signal
 		will show a dialog, informing the user that a MixdownAction could not
 		be loaded.
 		

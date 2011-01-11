@@ -260,13 +260,13 @@ class MixerStrip(gtk.Frame):
 		"""
 		# clear any existing status bar messages
 		if self.statusbarMsgID is not None:
-			gobject.timeout_add(2000, self.mainview.ClearStatusBar, self.statusbarMsgID)
+			GObject.timeout_add(2000, self.mainview.ClearStatusBar, self.statusbarMsgID)
 			self.statusbarMsgID = None
 	
 	#_____________________________________________________________________
 #=========================================================================
 
 #create signal to be emitted by MixerStrip
-gobject.signal_new("minimise", MixerStrip, gobject.SIGNAL_RUN_FIRST, gobject.TYPE_NONE, ())
+GObject.signal_new("minimise", MixerStrip, GObject.SIGNAL_RUN_FIRST, GObject.TYPE_NONE, ())
 
 #=========================================================================

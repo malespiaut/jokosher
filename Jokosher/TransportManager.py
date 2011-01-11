@@ -43,8 +43,8 @@ class TransportManager(GObject.GObject):
 	"""
 	
 	__gsignals__ = {
-		"position"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, (gobject.TYPE_STRING,) ),
-		"transport-mode"	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, (gobject.TYPE_INT,) )
+		"position"		: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, (GObject.TYPE_STRING,) ),
+		"transport-mode"	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, (GObject.TYPE_INT,) )
 	}
 
 	#_____________________________________________________________________
@@ -60,7 +60,7 @@ class TransportManager(GObject.GObject):
 						MODE_BARS_BEATS
 			project -- reference to the current Project.
 		"""
-		gobject.GObject.__init__(self)
+		GObject.GObject.__init__(self)
 		
 		self.project = project
 		self.pipeline = self.project.mainpipeline
@@ -313,7 +313,7 @@ class TransportManager(GObject.GObject):
 		Starts the timeout that will control the playhead display.
 		"""
 		if not self.UpdateTimeout:
-			gobject.timeout_add(int(1000/self.FPS), self.OnUpdate)
+			GObject.timeout_add(int(1000/self.FPS), self.OnUpdate)
 			self.UpdateTimeout = True
 	
 	#_____________________________________________________________________

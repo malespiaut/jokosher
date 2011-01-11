@@ -4,8 +4,8 @@ from gi.repository import Gtk, Gdk, GObject
 class MessageArea(Gtk.HBox):
 
 	__gsignals__ = {
-		"response" 	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, (gobject.TYPE_INT,) ),
-		"close" 	: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_ACTION, gobject.TYPE_NONE, () )
+		"response" 	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, (GObject.TYPE_INT,) ),
+		"close" 	: ( GObject.SIGNAL_RUN_LAST | GObject.SIGNAL_ACTION, GObject.TYPE_NONE, () )
 	}
 	
 	def __init__(self):

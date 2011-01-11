@@ -5,7 +5,7 @@ from gi.repository import Gtk, GObject, cairo
 
 class EventLaneHSeparator(Gtk.HSeparator):
 	def __init__(self, project, transport):
-		gobject.GObject.__init__(self)
+		GObject.GObject.__init__(self)
 		
 		self.x_pos = 0
 		self.prev_x_pos = 0
@@ -45,4 +45,4 @@ class EventLaneHSeparator(Gtk.HSeparator):
 	
 #=========================================================================
 
-gobject.type_register(EventLaneHSeparator)
+GObject.type_register(EventLaneHSeparator)

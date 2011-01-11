@@ -27,7 +27,7 @@ _ = gettext.gettext
 
 #=========================================================================	
 
-class Instrument(gobject.GObject):
+class Instrument(GObject.GObject):
 	"""
 	This module is the non-gui class the represents Instruments. Instruments
 	represent a track of audio that can contain many different sources in sequence.
@@ -65,17 +65,17 @@ class Instrument(gobject.GObject):
 	"""
 	
 	__gsignals__ = {
-		"arm"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"effect"		: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_DETAILED, gobject.TYPE_NONE, () ),
-		"event"		: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_DETAILED, gobject.TYPE_NONE, (gobject.TYPE_PYOBJECT,) ),
-		"image"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"mute"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"name"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"recording-done"	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"selected"	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"solo"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"visible"	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"volume"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () )
+		"arm"		: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"effect"		: ( GObject.SIGNAL_RUN_LAST | GObject.SIGNAL_DETAILED, GObject.TYPE_NONE, () ),
+		"event"		: ( GObject.SIGNAL_RUN_LAST | GObject.SIGNAL_DETAILED, GObject.TYPE_NONE, (GObject.TYPE_PYOBJECT,) ),
+		"image"		: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"mute"		: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"name"		: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"recording-done"	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"selected"	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"solo"		: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"visible"	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"volume"		: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () )
 	}
 	
 	def __init__(self, project, name, type, pixbuf, id=None):
@@ -89,7 +89,7 @@ class Instrument(gobject.GObject):
 			pixbuf -- image of the Instrument resource object.
 			id -- unique ID value for the Instrument.
 		"""
-		gobject.GObject.__init__(self)
+		GObject.GObject.__init__(self)
 		
 		self.project = project
 		
@@ -289,8 +289,8 @@ class Instrument(gobject.GObject):
 			ins.appendChild(globaleffect)
 		
 			propsdict = {}
-			for prop in gobject.list_properties(effect):
-				if prop.flags & gobject.PARAM_WRITABLE:
+			for prop in GObject.list_properties(effect):
+				if prop.flags & GObject.PARAM_WRITABLE:
 					propsdict[prop.name] = effect.get_property(prop.name)
 			
 			Utils.StoreDictionaryToXML(doc, globaleffect, propsdict)

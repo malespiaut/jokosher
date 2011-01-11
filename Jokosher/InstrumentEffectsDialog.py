@@ -677,7 +677,7 @@ class InstrumentEffectsDialog:
 		self.settingswindow.set_transient_for(self.window)
 		
 		# grab a list of properties from the effect
-		proplist = gobject.list_properties(self.instrument.effects[self.effectpos])
+		proplist = GObject.list_properties(self.instrument.effects[self.effectpos])
 		
 		# set the effect name and icon
 		self.effectLabel.set_label("<b>%s</b>" % self.modelActiveEffects[selection[1]][2])
@@ -692,7 +692,7 @@ class InstrumentEffectsDialog:
 		# and show it where needed
 		for property in proplist:
 			# non readable params
-			if not(property.flags & gobject.PARAM_READABLE):
+			if not(property.flags & GObject.PARAM_READABLE):
 				# create and attach a property name label to the settings table
 				label = gtk.Label(property.name)
 				label.set_alignment(1, 0.5)
@@ -702,7 +702,7 @@ class InstrumentEffectsDialog:
 				self.settingstable.attach(rlabel, 1, 2, count, count+1)
 
 			# just display non-writable param values
-			elif not(property.flags & gobject.PARAM_WRITABLE):
+			elif not(property.flags & GObject.PARAM_WRITABLE):
 				# create and attach a property name label to the settings table
 				label = gtk.Label(property.name)
 				label.set_alignment(1, 0.5)
@@ -746,8 +746,8 @@ class InstrumentEffectsDialog:
 				adj.step_increment = max(adj.step_increment, 1.0 / (10 ** hscale.get_digits()))
 				
 				# check for ints and change digits
-				if not((property.value_type == gobject.TYPE_FLOAT) or
-					   (property.value_type == gobject.TYPE_DOUBLE)):
+				if not((property.value_type == GObject.TYPE_FLOAT) or
+					   (property.value_type == GObject.TYPE_DOUBLE)):
 					hscale.set_digits(0)
 
 				# add the slider to the settings table (with tooltips)
@@ -819,8 +819,8 @@ class InstrumentEffectsDialog:
 			property -- property being set.
 		"""
 		# grab the slider setting
-		if not((property.value_type == gobject.TYPE_FLOAT) or
-			   (property.value_type == gobject.TYPE_DOUBLE)):
+		if not((property.value_type == GObject.TYPE_FLOAT) or
+			   (property.value_type == GObject.TYPE_DOUBLE)):
 			value = int(slider.get_value())
 		else:
 			value = slider.get_value()
@@ -849,7 +849,7 @@ class InstrumentEffectsDialog:
 		effect = self.instrument.effects[self.effectpos]
 		effectelement = effect.get_factory().get_name()
 		
-		proplist = gobject.list_properties(effect)
+		proplist = GObject.list_properties(effect)
 		
 		# for each property in proplist, add it to the effectdict dictionary
 		for property in proplist:
@@ -898,7 +898,7 @@ class InstrumentEffectsDialog:
 			effectdict = {}
 			effectsettings = {}
 
-			proplist = gobject.list_properties(effect)
+			proplist = GObject.list_properties(effect)
 		
 			for property in proplist:
 				effectsettings[property.name] = effect.get_property(property.name)

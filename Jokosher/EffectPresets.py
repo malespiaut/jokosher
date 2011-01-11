@@ -28,7 +28,7 @@ import string
 
 #=========================================================================
 
-class EffectPresets(gobject.GObject):
+class EffectPresets(GObject.GObject):
 	"""
 	This class implements support for effects presets. These presets are used
 	to store settings for single effects and multiple effects strung together
@@ -40,8 +40,8 @@ class EffectPresets(gobject.GObject):
 
 	"""
 	__gsignals__ = {
-		"single-preset" 	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"chain-preset" 	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () )
+		"single-preset" 	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"chain-preset" 	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () )
 	}
 	
 	#_____________________________________________________________________	
@@ -51,7 +51,7 @@ class EffectPresets(gobject.GObject):
 		Creates a new instance of EffectsPresets. If needed, it populates the
 		LADSPA and effect presets registries.
 		"""
-		gobject.GObject.__init__(self)
+		GObject.GObject.__init__(self)
 		
 		# Version of the preset files xml format
 		Globals.EFFECT_PRESETS_VERSION = "0.2"

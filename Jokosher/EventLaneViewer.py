@@ -178,7 +178,7 @@ class EventLaneViewer(gtk.EventBox):
 		"""
 		Called when the EventLaneViewer gets destroyed.
 		It also destroys any child widget and disconnects itself from any
-		gobject signals.
+		GObject signals.
 		"""
 		self.project.transport.disconnect_by_func(self.OnTransportPosition)
 		self.project.disconnect_by_func(self.OnProjectViewChange)

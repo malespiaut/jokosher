@@ -89,7 +89,7 @@ class InstrumentConnectionsDialog:
 		"""
 		
 		self.devices_list = []
-		liststore = gtk.ListStore(gobject.TYPE_STRING)
+		liststore = gtk.ListStore(GObject.TYPE_STRING)
 	
 		#Find out how many channels a device offers
 		for device, deviceName in AudioBackend.ListCaptureDevices():

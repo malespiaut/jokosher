@@ -78,7 +78,7 @@ class RegisterMixdownActionAPI:
 
 #=========================================================================
 
-class MixdownAction(gobject.GObject):
+class MixdownAction(GObject.GObject):
 	"""
 	Represents a mixdown action, used as a building block for mixdown profiles.
 	"""
@@ -89,7 +89,7 @@ class MixdownAction(gobject.GObject):
 	"""
 	
 	__gsignals__ = {
-		"action-configured" 	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () )
+		"action-configured" 	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () )
 	}
 
 	#_____________________________________________________________________
@@ -98,7 +98,7 @@ class MixdownAction(gobject.GObject):
 		"""
 		Creates a new instance of MixdownAction.
 		"""
-		gobject.GObject.__init__(self)
+		GObject.GObject.__init__(self)
 		
 		# A MixdownAction object has a name, description and icon path.
 		self.name = None

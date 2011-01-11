@@ -29,7 +29,7 @@ import PlatformUtils
 
 #=========================================================================
 
-class Project(gobject.GObject):
+class Project(GObject.GObject):
 	"""
 	This class maintains all of the information required about single Project. It also
 	saves and loads Project files.
@@ -70,18 +70,18 @@ class Project(gobject.GObject):
 	"""
 	
 	__gsignals__ = {
-		"audio-state"		: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_DETAILED, gobject.TYPE_NONE, () ),
-		"bpm"			: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"click-track"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, (gobject.TYPE_DOUBLE,) ),
-		"gst-bus-error"	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, (gobject.TYPE_STRING, gobject.TYPE_STRING) ),
-		"incremental-save" : ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"instrument"		: ( gobject.SIGNAL_RUN_LAST | gobject.SIGNAL_DETAILED, gobject.TYPE_NONE, (gobject.TYPE_PYOBJECT,) ),
-		"name"			: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, (gobject.TYPE_STRING,) ),
-		"time-signature"	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"undo"			: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"view-start"		: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"volume"			: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () ),
-		"zoom"			: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () )
+		"audio-state"		: ( GObject.SIGNAL_RUN_LAST | GObject.SIGNAL_DETAILED, GObject.TYPE_NONE, () ),
+		"bpm"			: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"click-track"		: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, (GObject.TYPE_DOUBLE,) ),
+		"gst-bus-error"	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, (GObject.TYPE_STRING, GObject.TYPE_STRING) ),
+		"incremental-save" : ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"instrument"		: ( GObject.SIGNAL_RUN_LAST | GObject.SIGNAL_DETAILED, GObject.TYPE_NONE, (GObject.TYPE_PYOBJECT,) ),
+		"name"			: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, (GObject.TYPE_STRING,) ),
+		"time-signature"	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"undo"			: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"view-start"		: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"volume"			: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () ),
+		"zoom"			: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () )
 	}
 
 	#_____________________________________________________________________
@@ -90,7 +90,7 @@ class Project(gobject.GObject):
 		"""
 		Creates a new instance of Project with default values.
 		"""
-		gobject.GObject.__init__(self)
+		GObject.GObject.__init__(self)
 		
 		self.author = ""			#user specified author of this project
 		self.name = ""				#the name of this project
@@ -448,7 +448,7 @@ class Project(gobject.GObject):
 		#try to create encoder/muxer first, before modifying the main pipeline.
 		try:
 			self.encodebin = gst.parse_bin_from_description(encodeBin, True)
-		except gobject.GError, e:
+		except GObject.GError, e:
 			if e.code == gst.PARSE_ERROR_NO_SUCH_ELEMENT:
 				error_no = ProjectManager.ProjectExportException.MISSING_ELEMENT
 			else:
@@ -1597,7 +1597,7 @@ class Project(gobject.GObject):
 		
 		try:
 			sinkBin = gst.parse_bin_from_description(sinkString, True)
-		except gobject.GError:
+		except GObject.GError:
 			Globals.debug("Parsing failed: %s" % sinkString)
 			# autoaudiosink is our last resort
 			sinkBin = gst.element_factory_make("autoaudiosink")

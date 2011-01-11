@@ -686,14 +686,14 @@ class ExtensionAPI:
 		
 		try:
 			pixbuf = gtk.gdk.pixbuf_new_from_file(imagePath)
-		except (gobject.GError, TypeError):
+		except (GObject.GError, TypeError):
 			return 2
 		if pixbuf.get_width() != 48 or pixbuf.get_height() != 48:
 			pb = pixbuf.scale_simple(48, 48, gtk.gdk.INTERP_BILINEAR)
 			pixbuf = pb
 		try:
 			pixbuf.save(Globals.INSTR_PATHS[1] + "/images/" + typeString + ".png", "png")
-		except gobject.GError:
+		except GObject.GError:
 			return 3
 		
 		Globals.debug("Creating new instrument type")
@@ -793,7 +793,7 @@ class ExtensionAPI:
 			try:
 				bin = gst.parse_bin_from_description("audioconvert ! %s" % encodeBin, True)
 				del bin
-			except gobject.GError:
+			except GObject.GError:
 				return 3
 		
 		propslist = (description, extension, encodeBin)
@@ -874,7 +874,7 @@ class ExtensionAPI:
 		"""
 		self.mainapp.window.hide()
 		if timeout:
-			gobject.timeout_add(timeout, self.show_main_window)
+			GObject.timeout_add(timeout, self.show_main_window)
 	
 	#_____________________________________________________________________
 	
@@ -887,7 +887,7 @@ class ExtensionAPI:
 			False -- stop calling the callback on a timeout_add.
 		"""
 		self.mainapp.window.show()
-		#in case we we're called by gobject.timeout_add
+		#in case we we're called by GObject.timeout_add
 		return False
 	
 	#_____________________________________________________________________

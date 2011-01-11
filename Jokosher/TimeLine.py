@@ -463,7 +463,7 @@ class TimeLine(Gtk.DrawingArea):
 				self.current_autoscroll_diff = xpos * self._AUTOSCROLL_SPEED
 			
 			if old_diff == 0:
-				gobject.timeout_add(self._AUTOSCROLL_UPDATE_INTERVAL, self.onUpdateAutoscroll)
+				GObject.timeout_add(self._AUTOSCROLL_UPDATE_INTERVAL, self.onUpdateAutoscroll)
 		
 	#_____________________________________________________________________
 	
