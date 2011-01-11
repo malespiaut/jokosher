@@ -10,14 +10,11 @@
 #
 #-------------------------------------------------------------------------------
 
-import pygst
-pygst.require("0.10")
-import gst
-import gobject
+from gi.repository import GObject, Gst
 
 #=========================================================================
 
-class TransportManager(gobject.GObject):
+class TransportManager(GObject.GObject):
 	"""
 	This class handles the current cursor position and the gstreamer
 	bits for rewinding, fast forwarding and seeking.

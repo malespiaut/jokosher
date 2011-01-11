@@ -4,12 +4,12 @@
 #
 #	Workspace.py
 #	
-#	A sub-class of gtk.VPaned containing the the varous views of the project
+#	A sub-class of Gtk.VPaned containing the the varous views of the project
 #
 #-------------------------------------------------------------------------------
 
-import gtk
-import gobject
+from gi.repository import Gtk, GObject
+
 import os.path
 import Globals
 import RecordingView
@@ -17,7 +17,7 @@ import CompactMixView
 
 #=========================================================================
 
-class Workspace(gtk.VPaned):
+class Workspace(Gtk.VPaned):
 	"""
 	This class implements the workspace view.
 	"""

@@ -8,12 +8,11 @@
 #
 #-------------------------------------------------------------------------------
 
-import gtk
+from gi.repository import Gtk, Gst
+
 import Globals
 import AudioBackend
-import pygst
-pygst.require("0.10")
-import gst
+
 import gettext
 _ = gettext.gettext
 

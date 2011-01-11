@@ -8,17 +8,14 @@
 #
 #-------------------------------------------------------------------------------
 
-import gtk
-import pango
-import cairo
-import gobject
+from gi.repository import Gtk, Gdk, GObject, Pango, cairo
 
 import gettext
 _ = gettext.gettext
 
 #=========================================================================
 
-class TimeLine(gtk.DrawingArea):
+class TimeLine(Gtk.DrawingArea):
 	"""
 	This class handles drawing the time line display. The time line is part of the
 	TimeLineBar. TimeLine displays the time in minutes/seconds (MODE_HOURS_MINS_SECS)

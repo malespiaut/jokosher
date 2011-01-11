@@ -17,10 +17,8 @@
 #
 #-------------------------------------------------------------------------------
 
-import pygst
-pygst.require("0.10")
-import gst
-import gobject
+from gi.repository import Gtk, GObject, Gst
+
 import xml.dom.minidom as xml
 import os
 import Globals

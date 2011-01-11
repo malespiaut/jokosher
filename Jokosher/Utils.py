@@ -9,15 +9,15 @@
 #
 #-------------------------------------------------------------------------------
 
+from gi.repository import Gtk, GObject, Gst
+
 import xml.dom.minidom as xml
 import math, os.path, sys
-import gtk, gobject
 import webbrowser
 import Globals
 
-import gst
 try:	
-	import gst.pbutils
+	from gi.repository import GstPbutils
 	have_pbutils = True
 except:
 	have_pbutils = False

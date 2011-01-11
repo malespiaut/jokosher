@@ -12,12 +12,8 @@
 #
 #-------------------------------------------------------------------------------
 
-import gtk
-import gobject
-import cairo
-import pygst
-pygst.require("0.10")
-import gst
+from gi.repository import Gtk, Gdk, GObject, Gst, cairo`
+
 import os
 import Globals
 import EffectPresets
@@ -110,8 +106,8 @@ class InstrumentEffectsDialog:
 		self.window.set_icon(self.windowIcon)
 		
 		# set single selection for the list views
-		self.listEffects.get_selection().set_mode(gtk.SELECTION_SINGLE)
-		self.listActiveEffects.get_selection().set_mode(gtk.SELECTION_SINGLE)
+		self.listEffects.get_selection().set_mode(Gtk.SelectionMode.SINGLE)
+		self.listActiveEffects.get_selection().set_mode(Gtk.SelectionMode.SINGLE)
 
 		# create and pack the header image
 		self.headerCairoImage = CairoDialogHeaderImage(_("Instrument Effects"))

@@ -9,17 +9,14 @@
 #
 #-------------------------------------------------------------------------------
 
-import pygtk
-pygtk.require("2.0")
-import gtk
-import cairo
+from gi.repository import Gtk, Gdk, GObject, cairo
 
 import gettext
 _ = gettext.gettext
 
 #=========================================================================
 
-class VUWidget(gtk.DrawingArea):
+class VUWidget(Gtk.DrawingArea):
 	"""
 	Draws the gradient volume levels and is used by MixerStrip.py
 	to show the volume levels in Jokosher's mix view.

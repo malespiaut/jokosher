@@ -10,12 +10,11 @@
 #
 #-------------------------------------------------------------------------------
 
-import gtk
-import gst
+from gi.repository import Gtk, GObject, Gst
 
 #=========================================================================
 
-class AudioPreview(gtk.ToggleButton):
+class AudioPreview(Gtk.ToggleButton):
 	"""
 	A button, added to the load-a-clip-from-a-file open dialog,
 	which previews the selected sound.

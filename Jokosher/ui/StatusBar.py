@@ -9,12 +9,11 @@
 #
 #-------------------------------------------------------------------------------
 
-import gtk
-import pango
+from gi.repository import Gtk, GObject, Pango
 
 #=========================================================================
 
-class StatusBar(gtk.Statusbar):
+class StatusBar(Gtk.Statusbar):
 	"""
 	Implements an improved status bar which allows pango markup styles (bold, italics, etc).
 	"""

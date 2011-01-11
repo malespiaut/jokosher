@@ -7,11 +7,8 @@
 #
 #-------------------------------------------------------------------------------
 
-import gtk
-import gobject
-import pygst
-pygst.require("0.10")
-import gst
+from gi.repository import Gtk, GObject, Gst
+
 import Globals
 import AudioBackend
 import PreferencesDialog

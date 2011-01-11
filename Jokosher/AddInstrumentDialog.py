@@ -10,7 +10,8 @@
 #
 #-------------------------------------------------------------------------------
 
-import gtk
+from gi.repository import Gdk
+from gi.repository import Gtk
 import Globals
 import textwrap
 import gettext

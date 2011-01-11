@@ -4,12 +4,13 @@
 #
 #	RecordingView.py
 #	
-#	A sub-class of gtk.Frame containing the visual layout of instrument
+#	A sub-class of Gtk.Frame containing the visual layout of instrument
 #	tracks, timeline, and horizontal scrollbars.
 #
 #-------------------------------------------------------------------------------
 
-import gtk
+from gi.repository import Gtk, GObject, Gdk
+
 import InstrumentViewer
 import TimeLineBar
 import Globals

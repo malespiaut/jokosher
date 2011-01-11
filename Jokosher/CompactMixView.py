@@ -4,12 +4,12 @@
 #
 #	CompactMixView.py
 #	
-#	A sub-class of gtk.Frame containing the mixing view of the project
+#	A sub-class of Gtk.Frame containing the mixing view of the project
 #
 #-------------------------------------------------------------------------------
 
-import gtk
-import gobject
+from gi.repository import Gtk, Gdk, GObject
+
 import RecordingView
 from MixerStrip import *
 from MasterMixerStrip import *

@@ -8,12 +8,14 @@
 #	responsible for controlling extensions to Jokosher
 #
 #-------------------------------------------------------------------------------
+
+from gi.repository import Gtk
+
 import Globals
 import Extension
 import pkg_resources
 import os.path
 import imp
-import gtk
 import shutil
 
 #=========================================================================

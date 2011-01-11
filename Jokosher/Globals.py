@@ -10,12 +10,11 @@
 #
 #-------------------------------------------------------------------------------
 
+from gi.repository import GObject, Gtk, Gst
+
 import ConfigParser
 import os, errno
 import locale, gettext
-import pygtk
-pygtk.require("2.0")
-import gobject, gtk
 import xdg.BaseDirectory
 import shutil
 import PlatformUtils
@@ -139,12 +138,6 @@ def debug(*listToPrint):
 	Parameters:
 		*listToPrint -- list of elements to append to the debugging output.
 	"""
-	#HACK: we can't import gst at the top of Globals.py because
-	#if we do, gstreamer will get to the sys.args and print it's own
-	#message instead of ours. This will be fixed once we can use
-	#GOption when we depend on pygobject 2.12.
-	import gst
-	
 	message = " ".join( [ str(x) for x in listToPrint ] )
 	
 	if DEBUG_STDOUT:
@@ -321,12 +314,7 @@ def PopulateEncoders():
 #_____________________________________________________________________
 
 def VerifyAllElements(bin_desc):
-	#HACK: we can't import gst at the top of Globals.py because
-	#if we do, gstreamer will get to the sys.args and print it's own
-	#message instead of ours. This will be fixed once we can use
-	#GOption when we depend on pygobject 2.12.
-	import gst
-	
+
 	all_elements_exist = True
 	for element in bin_desc.split("!"):
 		exists = gst.default_registry_check_feature_version(element.strip(), 0, 10, 0)
@@ -741,12 +729,12 @@ DEFAULT_INSTRUMENTS = []
 settings = Settings()
 
 """ Cache Instruments """
-gobject.idle_add(idleCacheInstruments)
+GObject.idle_add(idleCacheInstruments)
 
 
-gobject.set_application_name(_("Jokosher Audio Editor"))
-gobject.set_prgname(LOCALE_APP)
-gtk.window_set_default_icon_name("jokosher")
+GObject.set_application_name(_("Jokosher Audio Editor"))
+GObject.set_prgname(LOCALE_APP)
+Gtk.Window.set_default_icon_name("jokosher")
 # environment variable for pulseaudio type
 os.environ["PULSE_PROP_media.role"] = "production"
 

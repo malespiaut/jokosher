@@ -1,8 +1,7 @@
 
-import gtk
-import gobject
+from gi.repository import Gtk, Gdk, GObject
 
-class MessageArea(gtk.HBox):
+class MessageArea(Gtk.HBox):
 
 	__gsignals__ = {
 		"response" 	: ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, (gobject.TYPE_INT,) ),

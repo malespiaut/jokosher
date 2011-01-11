@@ -7,10 +7,9 @@
 #
 #-------------------------------------------------------------------------------
 
-import os
-import gtk
-import gobject
+from gi.repository import Gtk, GObject, Gdk
 
+import os
 import Globals
 import ProjectManager
 

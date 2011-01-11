@@ -1,13 +1,11 @@
 
-import gtk
-import gobject
-import cairo
+from gi.repository import Gtk, GObject, cairo
 
 #=========================================================================
 
-class EventLaneHSeparator(gtk.HSeparator):
+class EventLaneHSeparator(Gtk.HSeparator):
 	def __init__(self, project, transport):
-		gtk.HSeparator.__init__(self)
+		gobject.GObject.__init__(self)
 		
 		self.x_pos = 0
 		self.prev_x_pos = 0

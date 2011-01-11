@@ -4,14 +4,13 @@
 #
 #	TimeLineBar.py
 #	
-#	This module is the gtk.Frame which sits above the instruments and
+#	This module is the Gtk.Frame which sits above the instruments and
 #	holds the TImeLine as well as the click track button and the bpm label.
 #
 #-------------------------------------------------------------------------------
 
-import gtk
-import gobject
-import gettext
+from gi.repository import Gtk, Gdk, GObject
+
 import os
 import TimeLine
 import Globals
@@ -20,6 +19,7 @@ import ui.EventLaneHSeparator as EventLaneHSeparator
 # for the time signature combo
 from math import log
 
+import gettext
 _=gettext.gettext
 
 class TimeLineBar(gtk.HBox):

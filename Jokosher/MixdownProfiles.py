@@ -7,7 +7,8 @@
 #
 #-------------------------------------------------------------------------------
 
-import os
+from gi.repository import GObject
+
 import gobject
 import xml.dom.minidom as xml
 

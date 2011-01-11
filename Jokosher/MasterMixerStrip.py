@@ -5,9 +5,8 @@
 #	Contains a master VU widget and levels for all Instruments.
 #
 #-------------------------------------------------------------------------------
-import pygtk
-pygtk.require("2.0")
-import gtk
+
+from gi.repository import Gtk, GObject
 
 from VUWidget import *
 import gettext

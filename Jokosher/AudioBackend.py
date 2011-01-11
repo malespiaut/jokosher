@@ -10,7 +10,8 @@
 #
 #-------------------------------------------------------------------------------
 
-import gst, gtk, gobject
+from gi.repository import Gtk, GObject, Gst
+
 import time
 import Globals
 

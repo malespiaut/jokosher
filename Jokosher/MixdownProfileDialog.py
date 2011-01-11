@@ -7,8 +7,7 @@
 #
 #-------------------------------------------------------------------------------
 
-import gtk
-import gobject
+from gi.repository import Gtk, GObject, Gdk
 
 import Globals
 import MixdownProfileManager

@@ -12,11 +12,10 @@
 #
 #-------------------------------------------------------------------------------
 
+from gi.repository import GObject, Gst
+
 import xml.dom.minidom as xml
 import os, sys, os.path
-import pygst
-pygst.require("0.10")
-import gst, gobject
 import Utils, LevelsList
 import UndoSystem, IncrementalSave
 import Globals

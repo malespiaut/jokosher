@@ -4,18 +4,19 @@
 #
 #	TimeView.py
 #	
-#	This module holds and updates the gtk.Label which displays
+#	This module holds and updates the Gtk.Label which displays
 #	the current time position.
 #
 #-------------------------------------------------------------------------------
 
-import gtk
+from gi.repository import Gtk, Gdk, GObject
+
 import gettext
 _ = gettext.gettext
 
 #=========================================================================
 
-class TimeView(gtk.EventBox):
+class TimeView(Gtk.EventBox):
 	"""
 	This class updates the time label which displays the time position of a loaded project.
 	"""

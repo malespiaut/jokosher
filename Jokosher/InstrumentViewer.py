@@ -8,8 +8,8 @@
 #
 #-------------------------------------------------------------------------------
 
-import gtk
-import pango
+from gi.repository import Gtk, Gdk, GObject, Pango
+
 from EventLaneViewer import *
 import Globals
 import AddInstrumentDialog

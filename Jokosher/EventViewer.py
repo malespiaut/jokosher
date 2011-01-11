@@ -11,8 +11,8 @@
 #
 #-------------------------------------------------------------------------------
 
-import gtk
-import cairo
+from gi.repository import Gtk, Gdk, GObject, cairo
+
 from Project import Project
 import Utils
 import os, sys

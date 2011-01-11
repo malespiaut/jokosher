@@ -11,10 +11,8 @@
 #
 #-------------------------------------------------------------------------------
 
-import pygst
-pygst.require("0.10")
-import gst
-import gobject
+from gi.repository import GObject, Gst
+
 import os, os.path
 import gzip
 import re

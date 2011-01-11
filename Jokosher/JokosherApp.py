@@ -8,14 +8,11 @@
 #
 #-------------------------------------------------------------------------------
 
-import pygtk
-pygtk.require("2.0")
-import gobject, gtk
+
+from gi.repository import Gtk, GObject, Gst
+
 import sys
 import os.path
-import pygst
-pygst.require("0.10")
-import gst
 from subprocess import Popen, PIPE
 
 import gettext

@@ -12,13 +12,11 @@
 #
 #-------------------------------------------------------------------------------
 
-import pygst
-pygst.require("0.10")
-import gst
+from gi.repository import GObject, Gst
+
 import PlatformUtils
 import os, time, shutil
 import urlparse # To split up URI's
-import gobject
 import Event
 import UndoSystem, IncrementalSave
 import Utils

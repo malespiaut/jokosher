@@ -8,9 +8,8 @@
 #
 #-------------------------------------------------------------------------------
 
-import pygtk
-pygtk.require("2.0")
-import gtk
+from gi.repository import Gtk, Gdk, GObject
+
 import os.path
 import Globals
 import Utils

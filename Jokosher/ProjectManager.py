@@ -9,14 +9,15 @@
 #
 #=========================================================================
 
-import urlparse, os, gzip, shutil, gst
+from gi.repository import Gio
+
+import urlparse, os, gzip, shutil
 import itertools, datetime, errno
 import Globals, Utils, UndoSystem, LevelsList, IncrementalSave
 import Project, Instrument, Event
 import xml.dom.minidom as xml
 import traceback
 import PlatformUtils
-import gio
 
 #_____________________________________________________________________
 

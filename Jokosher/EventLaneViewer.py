@@ -11,7 +11,8 @@
 #
 #-------------------------------------------------------------------------------
 
-import gtk
+from gi.repository import Gtk, Gdk, GObject
+
 from EventViewer import *
 import os.path
 import gettext

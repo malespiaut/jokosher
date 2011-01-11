@@ -7,7 +7,8 @@
 #
 #-------------------------------------------------------------------------------
 
-import gtk, pango
+from gi.repository import Gtk, Pango
+
 import Globals, Extension
 import gettext
 import os
