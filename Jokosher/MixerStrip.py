@@ -118,7 +118,7 @@ class MixerStrip(Gtk.Frame):
 		self.instrument.connect("name", self.OnInstrumentName)
 		self.instrument.connect("image", self.OnInstrumentImage)
 		
-		self.vbox.pack_end(hb, False, False)
+		self.vbox.pack_end(hb, False, False, 0)
 		self.vbox.show_all()
 		self.show_all()
 		

@@ -112,7 +112,7 @@ class InstrumentEffectsDialog:
 		# create and pack the header image
 		self.headerCairoImage = CairoDialogHeaderImage(_("Instrument Effects"))
 		self.headerCairoImage.set_size_request(self.window.allocation.width, 60)
-		self.mainvbox.pack_start(self.headerCairoImage, False, False)
+		self.mainvbox.pack_start(self.headerCairoImage, False, False, 0)
 		self.headerCairoImage.show()
 		
 		# set the instrument name and image from self.instrument
@@ -147,15 +147,15 @@ class InstrumentEffectsDialog:
 		textRenderer = Gtk.CellRendererText()
 		self.comboCategories.clear()					# all combos by default have one textRenderer. Remove it
 														# before adding the pixRenderer.
-		self.comboCategories.pack_start(pixRenderer, expand=False)
-		self.comboCategories.pack_start(textRenderer)
+		self.comboCategories.pack_start(pixRenderer, False)
+		self.comboCategories.pack_start(textRenderer, True)
 		self.comboCategories.add_attribute(pixRenderer, "pixbuf", 0)
 		self.comboCategories.add_attribute(textRenderer, "text", 1)
 		
 		# presets combo
 		self.comboPresets.clear()
 		textRenderer = Gtk.CellRendererText()
-		self.comboPresets.pack_start(textRenderer)
+		self.comboPresets.pack_start(textRenderer, True)
 		self.comboPresets.add_attribute(textRenderer, "text", 0)
 		
 		# create a copy of the categories list to avoid errors in the for's
@@ -669,7 +669,7 @@ class InstrumentEffectsDialog:
 		
 		self.settingsHeaderCairoImage = CairoDialogHeaderImage(_("Effect Settings"))
 		self.settingsHeaderCairoImage.set_size_request(450, 60)
-		self.settingsvbox.pack_start(self.settingsHeaderCairoImage, expand=False, fill=True)
+		self.settingsvbox.pack_start(self.settingsHeaderCairoImage, False, False, 0)
 		self.settingsHeaderCairoImage.show()
 		
 		# set the window icon and parent (for correct modal mode)

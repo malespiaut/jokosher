@@ -185,7 +185,7 @@ class ExtensionAPI:
 		if isinstance(menu_item_name, Gtk.MenuItem):
 			new_menu_item = menu_item_name
 		else:
-			new_menu_item = Gtk.MenuItem(menu_item_name)
+			new_menu_item = Gtk.MenuItem(label=menu_item_name)
 		
 		new_menu_item.connect("activate", callback_function)
 		extensions_menu.prepend(new_menu_item)

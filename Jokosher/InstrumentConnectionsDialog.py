@@ -138,9 +138,9 @@ class InstrumentConnectionsDialog:
 						currentItem += 1
 				
 				combobox.connect("changed", self.OnSelected, instr)
-				row.pack_start(combobox, True, True)
-				row.pack_start(image, False, False)
-				row.pack_start(label, False, False)
+				row.pack_start(combobox, True, True, 0)
+				row.pack_start(image, False, False, 0)
+				row.pack_start(label, False, False, 0)
 				
 				self.vbox.add(row)
 		else:

@@ -95,8 +95,8 @@ class RecordingView(Gtk.Frame):
 		self.hb = Gtk.HBox()
 		self.hb.set_spacing(6)
 		self.hb.set_border_width(6)
-		self.vbox.pack_end(self.hb, False, False)
-		self.vbox.pack_end(Gtk.HSeparator(), False, False)
+		self.vbox.pack_end(self.hb, False, False, 0)
+		self.vbox.pack_end(Gtk.HSeparator(), False, False, 0)
 		
 		self.zoom_hb = Gtk.HBox()
 		self.zoom_hb.set_spacing(6)
@@ -189,7 +189,7 @@ class RecordingView(Gtk.Frame):
 			msg_area.connect("response", self.OnRestoreMessageAreaResponse, msg_area)
 			msg_area.connect("close", self.OnRestoreMessageAreaClose, msg_area)
 			
-			self.vbox.pack_end(msg_area, False, False)
+			self.vbox.pack_end(msg_area, False, False, 0)
 			msg_area.show()
 			self.restoreMessageArea = msg_area
 		elif self.project.name_is_unset:
@@ -323,7 +323,7 @@ class RecordingView(Gtk.Frame):
 		
 		if not self.errorMessageArea:
 			msg_area = self.CreateDefaultErrorPane(error, debug)
-			self.vbox.pack_end(msg_area, False, False)
+			self.vbox.pack_end(msg_area, False, False, 0)
 			msg_area.show()
 			self.errorMessageArea = msg_area
 	
@@ -607,7 +607,7 @@ class RecordingView(Gtk.Frame):
 		msg_area.connect("response", self.OnUnsetNameMessageAreaResponse, msg_area)
 		msg_area.connect("close", self.OnUnsetNameMessageAreaClose, msg_area)
 		
-		self.vbox.pack_end(msg_area, False, False)
+		self.vbox.pack_end(msg_area, False, False, 0)
 		msg_area.show()
 		self.unsetNameMessageArea = msg_area
 		

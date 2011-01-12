@@ -23,7 +23,7 @@ class MessageArea(Gtk.HBox):
 		self.action_area = Gtk.VBox(True, 3) # FIXME: use style properties */
 		self.action_area.show()
 		
-		self.main_hbox.pack_end(self.action_area, False, True)
+		self.main_hbox.pack_end(self.action_area, False, False, 0)
 		self.pack_start(self.main_hbox, True, True)
 	
 		self.set_app_paintable(True)
@@ -99,9 +99,9 @@ class MessageArea(Gtk.HBox):
 			#g_warning ("Only 'activatable' widgets can be packed into the action area of a GeditMessageArea");
 	
 		if response_id != Gtk.ResponseType.HELP:
-			self.action_area.pack_end(child, False, False)
+			self.action_area.pack_end(child, False, False, 0)
 		else:
-			self.action_area.pack_start(child, False, False)
+			self.action_area.pack_start(child, False, False, 0)
 			
 			
 	def add_button (self, text, response_id):

@@ -62,8 +62,8 @@ class EventLaneViewer(Gtk.EventBox):
 		self.fixed = Gtk.Fixed()
 
 		self.separator = EventLaneHSeparator.EventLaneHSeparator(project, project.transport)
-		self.vbox.pack_start(self.fixed, True, True)
-		self.vbox.pack_start(self.separator, False, False)
+		self.vbox.pack_start(self.fixed, True, True, 0)
+		self.vbox.pack_start(self.separator, False, False, 0)
 
 		self.vbox.show_all()
 		self.add(self.vbox)

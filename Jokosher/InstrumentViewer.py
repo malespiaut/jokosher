@@ -86,8 +86,8 @@ class InstrumentViewer(Gtk.EventBox):
 		self.headerEventBox.add(self.headerBox)
 		self.eventLane = EventLaneViewer(project, instrument, self, mainview, self.small)
 		
-		self.mainBox.pack_start(self.headerEventBox, False, False)
-		self.mainBox.pack_end(self.eventLane, True, True)
+		self.mainBox.pack_start(self.headerEventBox, False, False, 0)
+		self.mainBox.pack_end(self.eventLane, True, True, 0)
 
 		# create track header bits
 		self.labelbox = Gtk.HBox()
@@ -129,14 +129,14 @@ class InstrumentViewer(Gtk.EventBox):
 			pb = self.instrument.pixbuf.scale_simple(20, 20, GdkPixbuf.InterpType.BILINEAR)
 			self.image.set_from_pixbuf(pb)
 		
-		self.labelbox.pack_start(self.image, False)
-		self.labelbox.pack_end(self.labeleventbox)
-		self.headerBox.pack_start(self.labelbox)
+		self.labelbox.pack_start(self.image, False, False, 0)
+		self.labelbox.pack_end(self.labeleventbox, True, True, 0)
+		self.headerBox.pack_start(self.labelbox, True, True, 0)
 		self.controlsBox = ControlsBox.ControlsBox(project,mainview,instrument,includeEffects=True)
-		self.headerBox.pack_start(self.controlsBox, False)
+		self.headerBox.pack_start(self.controlsBox, False, False, 0)
 		
 		self.separator = Gtk.HSeparator()
-		self.headerBox.pack_end(self.separator, False, True)
+		self.headerBox.pack_end(self.separator, False, False, 0)
 		self.instrument.isSelected = False
 		
 		# Begin Drag and Drop code
@@ -228,7 +228,7 @@ class InstrumentViewer(Gtk.EventBox):
 			self.editlabel.show()
 			
 			self.labelbox.remove(self.labeleventbox)
-			self.labelbox.pack_end(self.editlabel)
+			self.labelbox.pack_end(self.editlabel, True, True, 0)
 			
 			self.editlabel.grab_add()
 			self.editlabel.grab_focus()
@@ -293,7 +293,7 @@ class InstrumentViewer(Gtk.EventBox):
 			self.labelbox.remove(self.editlabel)
 			self.editlabelPacked = False
 			self.mainview.instrNameEntry = None
-			self.labelbox.pack_end(self.labeleventbox)
+			self.labelbox.pack_end(self.labeleventbox, True, True, 0)
 			
 			if name != "" and name != self.instrument.name:
 				#this must be done last because it triggers update

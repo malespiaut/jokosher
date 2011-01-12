@@ -228,8 +228,8 @@ class MainApp:
 		tvcolumn.pack_start(cellpb, False)
 		tvcolumn.pack_start(cell, True)
 		
-		tvcolumn.set_attributes(cellpb, stock_id=0)
-		tvcolumn.set_attributes(cell, text=2)
+		tvcolumn.add_attribute(cellpb, 'stock_id', 0)
+		tvcolumn.add_attribute(cell, 'text', 2)
 		
 		self.recent_projects_tree.append_column(tvcolumn)
 		self.recent_projects_tree.connect("row-activated", self.OnRecentProjectSelected)
@@ -647,8 +647,8 @@ class MainApp:
 		typeCombo.set_active(0)
 		
 		extraHBox = Gtk.HBox()
-		extraHBox.pack_start(saveLabel, False)
-		extraHBox.pack_end(typeCombo, False)
+		extraHBox.pack_start(saveLabel, False, False, 0)
+		extraHBox.pack_end(typeCombo, False, False, 0)
 		extraHBox.show_all()
 		chooser.set_extra_widget(extraHBox)
 		
@@ -1118,7 +1118,7 @@ class MainApp:
 		if self.project_database_list:
 			ordered_project_items = self.project_database_list.GetOrderedItems()
 			for item in ordered_project_items[:MAX_PROJECTS_SHOWN]:
-				mitem = Gtk.MenuItem(item.name)
+				mitem = Gtk.MenuItem(label=item.name)
 				self.recentprojectsmenu.append(mitem)
 				mitem.connect("activate", self.OnRecentProjectsItem, item)
 			
@@ -1130,7 +1130,7 @@ class MainApp:
 			else:
 				menu_text = _("Show all projects")
 			
-			mitem = Gtk.MenuItem(menu_text)
+			mitem = Gtk.MenuItem(label=menu_text)
 			mitem.set_tooltip_text(_("Close the current project, and show all available projects"))
 			self.recentprojectsmenu.append(mitem)
 			# To show all projects we close the project, which shows the welcome screen
@@ -1379,7 +1379,7 @@ class MainApp:
 			self.workspace.recordingView.scrollBar.set_value(self.project.viewStart)
 			
 			# Add them to the main window
-			self.main_vbox.pack_start(self.workspace, True, True)
+			self.main_vbox.pack_start(self.workspace, True, True, 0)
 			
 			self.tvtoolitem = Gtk.ToolItem()
 			self.tvtoolitem.add(self.timeview)
@@ -1412,7 +1412,7 @@ class MainApp:
 				self.tvtoolitem.destroy()
 				self.tvtoolitem = None
 				
-			self.main_vbox.pack_start(self.welcome_pane, True, True)
+			self.main_vbox.pack_start(self.welcome_pane, True, True, 0)
 			if len(self.recent_projects_tree_model) > 0:
 				self.recent_projects_tree.set_cursor( (0,) ) # the highlight the first item
 				self.recent_projects_button.grab_focus()
@@ -1739,13 +1739,13 @@ class MainApp:
 		vbox = Gtk.VBox()			
 		label = Gtk.Label()
 		label.set_markup(_("<b>To find out more, visit:</b>"))
-		vbox.pack_start(label, False, False)
+		vbox.pack_start(label, False, False, 0)
 		
 		contriblnkbtn = Gtk.LinkButton("http://www.jokosher.org/contribute", label="http://www.jokosher.org/contribute")
 		contriblnkbtn.connect("clicked", self.OnContributingLinkButtonClicked)
-		vbox.pack_start(contriblnkbtn, False, False)
+		vbox.pack_start(contriblnkbtn, False, False, 0)
 		
-		self.contribvbox.pack_start(vbox, False, False)
+		self.contribvbox.pack_start(vbox, False, False, 0)
 		self.contribdialog.show_all()
 
 	#_____________________________________________________________________

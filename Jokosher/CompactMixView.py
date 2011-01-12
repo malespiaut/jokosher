@@ -50,10 +50,10 @@ class CompactMixView(Gtk.Frame):
 		self.vbox = Gtk.VBox()
 		self.add(self.vbox)
 		self.hbox = Gtk.HBox()
-		self.vbox.pack_start(self.hbox, True, True)
+		self.vbox.pack_start(self.hbox, True, True, 0)
 		
 		self.mastermixer = MasterMixerStrip(self.project, self, self.mainview)
-		self.hbox.pack_end(self.mastermixer, False, False)
+		self.hbox.pack_end(self.mastermixer, False, False, 0)
 		
 		self.scrollWindow = Gtk.ScrolledWindow()
 		self.mixerBox = Gtk.HBox()
@@ -62,7 +62,7 @@ class CompactMixView(Gtk.Frame):
 		# remove the shadow on the viewport
 		self.scrollWindow.child.set_shadow_type(Gtk.ShadowType.NONE)
 		self.scrollWindow.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.NEVER)
-		self.hbox.pack_start(self.scrollWindow, True, True)
+		self.hbox.pack_start(self.scrollWindow, True, True, 0)
 		
 
 		self.project.connect("instrument::added", self.OnInstrumentAdded)
@@ -128,7 +128,7 @@ class CompactMixView(Gtk.Frame):
 				continue
 			
 			if visib and not strip.parent:
-				self.mixerBox.pack_start(strip, False, False)
+				self.mixerBox.pack_start(strip, False, False, 0)
 				strip.show_all()
 			elif not visib and strip.parent:
 				self.mixerBox.remove(strip)
@@ -150,7 +150,7 @@ class CompactMixView(Gtk.Frame):
 		# Only show the instrument bar if there is something minimized
 		minimisedInstrs = [x for x in self.project.instruments if not x.isVisible]
 		if minimisedInstrs and not self.instrumentBar.parent:
-			self.vbox.pack_end(self.instrumentBar, False, True)
+			self.vbox.pack_end(self.instrumentBar, False, False, 0)
 			self.instrumentBar.show_all()
 		elif not minimisedInstrs and self.instrumentBar.parent:
 			self.vbox.remove(self.instrumentBar)
