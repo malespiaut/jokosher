@@ -115,7 +115,8 @@ class TimeView(Gtk.EventBox):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			event -- reserved for GTK callbacks, don't use it explicitly.	
 		"""
-		if event.type == gtk.gdk._2BUTTON_PRESS:
+		#FIXME: pygobject needs to put an underscore before 2.
+		if event.type == getattr(Gdk.EventType, "2BUTTON_PRESS"):
 			transport = self.project.transport
 			if transport.mode == transport.MODE_BARS_BEATS:
 				self.project.SetTransportMode(transport.MODE_HOURS_MINS_SECS)

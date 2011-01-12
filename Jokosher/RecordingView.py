@@ -20,7 +20,7 @@ import urllib
 
 #=========================================================================
 
-class RecordingView(gtk.Frame):
+class RecordingView(Gtk.Frame):
 	"""
 	This class encapsulates a visual layout of a project comprising
 	instrument tracks, timeline, and horizontal scrollbars.
@@ -60,7 +60,7 @@ class RecordingView(gtk.Frame):
 			mainview -- the main Jokosher window (MainApp).
 			small -- set to True if we want small edit views (i.e. for the mixing view).
 		"""
-		gtk.Frame.__init__(self)
+		Gtk.Frame.__init__(self)
 
 		self.project = project
 		self.mainview = mainview
@@ -72,46 +72,46 @@ class RecordingView(gtk.Frame):
 		self.unsetNameMessageArea = None
 		
 		## create darker workspace box
-		self.eventBox = gtk.EventBox()
+		self.eventBox = Gtk.EventBox()
 		self.eventBox.connect("button-press-event", self.OnEmptySpaceDoubleClicked)
 		
-		self.vbox = gtk.VBox()
+		self.vbox = Gtk.VBox()
 		self.add(self.vbox)
 		self.vbox.pack_start(self.timelinebar, False, False)
-		self.instrumentWindow = gtk.ScrolledWindow()
-		self.instrumentBox = gtk.VBox()
+		self.instrumentWindow = Gtk.ScrolledWindow()
+		self.instrumentBox = Gtk.VBox()
 		
-		## pack the instrument box inside the eventbox as you cant modify the color of a gtk.Box
+		## pack the instrument box inside the eventbox as you cant modify the color of a Gtk.Box
 		self.eventBox.add(self.instrumentBox)
 		self.instrumentWindow.add_with_viewport(self.eventBox)
-		self.instrumentWindow.set_policy(gtk.POLICY_NEVER, gtk.POLICY_AUTOMATIC)
+		self.instrumentWindow.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
 		self.vbox.pack_start(self.instrumentWindow, True, True)
-		self.instrumentWindow.child.set_shadow_type(gtk.SHADOW_NONE)
+		self.instrumentWindow.child.set_shadow_type(Gtk.ShadowType.NONE)
 		self.views = []	
 		
-		self.header_size_group = gtk.SizeGroup(gtk.SIZE_GROUP_HORIZONTAL)
+		self.header_size_group = Gtk.SizeGroup(Gtk.SizeGroupMode.HORIZONTAL)
 		self.header_size_group.add_widget(self.timelinebar.GetHeaderWidget())
 		
-		self.hb = gtk.HBox()
+		self.hb = Gtk.HBox()
 		self.hb.set_spacing(6)
 		self.hb.set_border_width(6)
 		self.vbox.pack_end(self.hb, False, False)
-		self.vbox.pack_end(gtk.HSeparator(), False, False)
+		self.vbox.pack_end(Gtk.HSeparator(), False, False)
 		
-		self.zoom_hb = gtk.HBox()
+		self.zoom_hb = Gtk.HBox()
 		self.zoom_hb.set_spacing(6)
 		self.zoom_hb.set_border_width(0)
 		self.header_size_group.add_widget(self.zoom_hb)
 		
-		self.scrollRange = gtk.Adjustment()
-		self.scrollBar = gtk.HScrollbar(self.scrollRange)
+		self.scrollRange = Gtk.Adjustment()
+		self.scrollBar = Gtk.HScrollbar(self.scrollRange)
 		
 		self.hb.pack_start(self.zoom_hb, False, False)
 		self.hb.pack_start(self.scrollBar, True, True)
 		
 		self.lastzoom = 0
 		
-		self.zoomSlider = gtk.HScale()
+		self.zoomSlider = Gtk.HScale()
 		self.zoomSlider.set_size_request(70, -1)
 		
 		self.zoomSlider.set_range(self.ZOOM_MIN_SCALE, self.ZOOM_MAX_SCALE)
@@ -123,17 +123,17 @@ class RecordingView(gtk.Frame):
 		self.zoomSlider.connect("value-changed", self.OnZoom)
 		self.zoomSlider.connect("button-press-event", self.OnZoomReset)
 		
-		self.inbutton = gtk.Button()
-		inimg = Gtk.Image.new_from_stock(gtk.STOCK_ZOOM_IN, Gtk.IconSize.BUTTON)
+		self.inbutton = Gtk.Button()
+		inimg = Gtk.Image.new_from_stock(Gtk.STOCK_ZOOM_IN, Gtk.IconSize.BUTTON)
 		self.inbutton.set_image(inimg)
-		self.inbutton.set_relief(gtk.RELIEF_NONE)
+		self.inbutton.set_relief(Gtk.ReliefStyle.NONE)
 		self.inbutton.set_tooltip_text(_("Zoom in timeline"))
 		self.inbutton.connect("clicked", self.OnZoomIn)
 		
-		self.outbutton = gtk.Button()
-		outimg = Gtk.Image.new_from_stock(gtk.STOCK_ZOOM_OUT, Gtk.IconSize.BUTTON)
+		self.outbutton = Gtk.Button()
+		outimg = Gtk.Image.new_from_stock(Gtk.STOCK_ZOOM_OUT, Gtk.IconSize.BUTTON)
 		self.outbutton.set_image(outimg)
-		self.outbutton.set_relief(gtk.RELIEF_NONE)
+		self.outbutton.set_relief(Gtk.ReliefStyle.NONE)
 		self.outbutton.set_tooltip_text(_("Zoom out timeline"))
 		self.outbutton.connect("clicked", self.OnZoomOut)
 
@@ -182,9 +182,9 @@ class RecordingView(gtk.Frame):
 			details = _("A crash was detected and changes to your project were not saved.\nIf you would like, you can attempt to recover these lost changes.")
 			
 			msg_area = MessageArea.MessageArea()
-			msg_area.add_button(gtk.STOCK_CLOSE, Gtk.ResponseType.CLOSE)
-			msg_area.add_stock_button_with_text(_("_Restore Project"), gtk.STOCK_APPLY, Gtk.ResponseType.OK)
-			msg_area.set_text_and_icon(gtk.STOCK_DIALOG_QUESTION, message, details)
+			msg_area.add_button(Gtk.STOCK_CLOSE, Gtk.ResponseType.CLOSE)
+			msg_area.add_stock_button_with_text(_("_Restore Project"), Gtk.STOCK_APPLY, Gtk.ResponseType.OK)
+			msg_area.set_text_and_icon(Gtk.STOCK_DIALOG_QUESTION, message, details)
 			
 			msg_area.connect("response", self.OnRestoreMessageAreaResponse, msg_area)
 			msg_area.connect("close", self.OnRestoreMessageAreaClose, msg_area)
@@ -336,8 +336,8 @@ class RecordingView(gtk.Frame):
 		details = "\n".join((error, info))
 		
 		msg_area = MessageArea.MessageArea()
-		msg_area.add_button(gtk.STOCK_CLOSE, Gtk.ResponseType.CLOSE)
-		msg_area.set_text_and_icon(gtk.STOCK_DIALOG_ERROR, message, details)
+		msg_area.add_button(Gtk.STOCK_CLOSE, Gtk.ResponseType.CLOSE)
+		msg_area.set_text_and_icon(Gtk.STOCK_DIALOG_ERROR, message, details)
 		
 		msg_area.connect("response", self.OnMessageAreaReponse, msg_area)
 		msg_area.connect("close", self.OnMessageAreaClose, msg_area)
@@ -459,25 +459,26 @@ class RecordingView(gtk.Frame):
 	
 	#_____________________________________________________________________
 	
-	def OnMouseDown(self, widget, mouse):
+	def OnMouseDown(self, widget, event):
 		"""
 		Callback for "button_press_event" (not catered for, by any
 		button presses or other mouse handlers).
 		
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
-			mouse -- reserved for GTK callbacks, don't use it explicitly.
+			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		# If we're here then we're out of bounds of anything else
 		# So we should clear any selected events
-		if mouse.type == gtk.gdk._2BUTTON_PRESS or mouse.type == gtk.gdk._3BUTTON_PRESS:
+		#FIXME: pygobject needs to put an underscore before 2.
+		if event.type == getattr(Gdk.EventType, "2BUTTON_PRESS") or mouse.type == getattr(Gdk.EventType, "3BUTTON_PRESS"):
 			return True
 		self.project.ClearEventSelections()
 		self.project.SelectInstrument(None)
 		
 	#_____________________________________________________________________
 	
-	def OnEmptySpaceDoubleClicked(self, widget, mouse):
+	def OnEmptySpaceDoubleClicked(self, widget, event):
 		"""
 		Callback for "button_press_event" (not catered for, by any
 		button presses or other mouse handlers).
@@ -485,9 +486,10 @@ class RecordingView(gtk.Frame):
 		
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
-			mouse -- reserved for GTK callbacks, don't use it explicitly.
+			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		if mouse.type == gtk.gdk._2BUTTON_PRESS:
+		#FIXME: pygobject needs to put an underscore before 2.
+		if event.type == getattr(Gdk.EventType, "2BUTTON_PRESS"):
 			self.mainview.OnShowAddInstrumentDialog()
 			
 	#_____________________________________________________________________
@@ -598,9 +600,9 @@ class RecordingView(gtk.Frame):
 		details = _("The Properties dialog in the File menu lets you change the name of author of the project.")
 		
 		msg_area = MessageArea.MessageArea()
-		msg_area.add_button(gtk.STOCK_CLOSE, Gtk.ResponseType.CLOSE)
-		msg_area.add_stock_button_with_text(_("_Open Properties"), gtk.STOCK_APPLY, Gtk.ResponseType.OK)
-		msg_area.set_text_and_icon(gtk.STOCK_DIALOG_QUESTION, message, details)
+		msg_area.add_button(Gtk.STOCK_CLOSE, Gtk.ResponseType.CLOSE)
+		msg_area.add_stock_button_with_text(_("_Open Properties"), Gtk.STOCK_APPLY, Gtk.ResponseType.OK)
+		msg_area.set_text_and_icon(Gtk.STOCK_DIALOG_QUESTION, message, details)
 		
 		msg_area.connect("response", self.OnUnsetNameMessageAreaResponse, msg_area)
 		msg_area.connect("close", self.OnUnsetNameMessageAreaClose, msg_area)

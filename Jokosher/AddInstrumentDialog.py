@@ -57,7 +57,7 @@ class AddInstrumentDialog:
 		self.search_entry.set_activates_default(True)
 		self.okbutton = self.gtk_builder.get_object("okButton")
 		self.okbutton.set_sensitive(False)
-		self.okbutton.set_flags(gtk.CAN_DEFAULT)
+		self.okbutton.set_can_default(True)
 		self.okbutton.grab_default()
 		
 		if self.instr: 

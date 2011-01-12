@@ -83,7 +83,7 @@ class VUWidget(Gtk.DrawingArea):
 				Gdk.EventMask.KEY_PRESS_MASK |
 				Gdk.EventMask.SCROLL_MASK )
 		
-		self.set_flags(gtk.CAN_FOCUS)
+		self.set_can_focus(True)
 		
 		self.connect("button-press-event", self.OnMouseDown)
 		self.connect("button-release-event", self.OnMouseUp)

@@ -22,9 +22,9 @@ from math import log
 import gettext
 _=gettext.gettext
 
-class TimeLineBar(gtk.HBox):
+class TimeLineBar(Gtk.HBox):
 	"""
-	This class contains the TimeLine widget as well as the click track button and the bpm label in a gtk.Frame widget.
+	This class contains the TimeLine widget as well as the click track button and the bpm label in a Gtk.Frame widget.
 	"""
 	#_____________________________________________________________________
 	
@@ -36,7 +36,7 @@ class TimeLineBar(gtk.HBox):
 			project -- reference to Project (Project.py).
 			mainview -- reference to MainApp (JokosherApp.py).
 		"""
-		gtk.HBox.__init__(self)
+		Gtk.HBox.__init__(self)
 		
 		self.project = project
 		self.mainview = mainview
@@ -44,37 +44,37 @@ class TimeLineBar(gtk.HBox):
 		self.Updating = False
 		
 		# add click / bpm / signature box
-		self.clickbutton = gtk.VolumeButton()
+		self.clickbutton = Gtk.VolumeButton()
 		self.clickbutton.set_value(0)
-		self.clickbutton.set_relief(gtk.RELIEF_NORMAL)
+		self.clickbutton.set_relief(Gtk.ReliefStyle.NORMAL)
 		self.clickbutton.set_property("size", Gtk.IconSize.BUTTON)
 		
-		self.clickbutton_metronome_image = gtk.Image()
+		self.clickbutton_metronome_image = Gtk.Image()
 		self.clickbutton_metronome_image.set_from_file(os.path.join(Globals.IMAGE_PATH, "icon_click.png"))
 		# use get_child() not get_image here because GtkScaleButton
 		# uses gtk_container_add() in its internal implementation
 		self.clickbutton_volume_image = self.clickbutton.get_child()
 		self.clickbutton.set_image(self.clickbutton_metronome_image)
 		
-		image_size_group = gtk.SizeGroup(gtk.SIZE_GROUP_BOTH)
+		image_size_group = Gtk.SizeGroup(Gtk.SizeGroupMode.BOTH)
 		image_size_group.add_widget(self.clickbutton_metronome_image)
 		image_size_group.add_widget(self.clickbutton_volume_image)
 		
 		self.clickbutton.set_tooltip_text(_("Adjust volume of click track"))
 					
-		self.bpmeventbox = gtk.EventBox()
-		self.bpmframe = gtk.Frame()
+		self.bpmeventbox = Gtk.EventBox()
+		self.bpmframe = Gtk.Frame()
 		self.bpmeventbox.set_tooltip_text(_("Beats per minute"))
-		self.bpmframe.set_shadow_type(gtk.SHADOW_ETCHED_OUT)
+		self.bpmframe.set_shadow_type(Gtk.ShadowType.ETCHED_OUT)
 		
-		self.bpmlabel = gtk.Label()
+		self.bpmlabel = Gtk.Label()
 		self.bpmlabel.set_use_markup(True)
 		self.bpmlabel.set_markup("<b>%s</b>" % (self.project.bpm))
 		self.bpmlabel.set_padding(5, 5)
 		self.bpmeventbox.add(self.bpmlabel)
 		self.bpmframe.add(self.bpmeventbox)
 		
-		self.bpmedit = gtk.SpinButton()
+		self.bpmedit = Gtk.SpinButton()
 		self.bpmedit.set_range(1, 400)
 		self.bpmedit.set_increments(1, 5)
 		self.bpmedit.set_value(self.project.bpm)
@@ -82,12 +82,12 @@ class TimeLineBar(gtk.HBox):
 		self.bpmedit.connect("key_press_event", self.OnEditBPMKey)
 		self.bpmedit.connect_after("button-release-event", self.OnEditBPMClick)
 
-		self.sigeventbox = gtk.EventBox()
+		self.sigeventbox = Gtk.EventBox()
 		self.sigeventbox.set_tooltip_text(_("Time signature"))
-		self.sigframe = gtk.Frame()
-		self.sigframe.set_shadow_type(gtk.SHADOW_ETCHED_OUT)
+		self.sigframe = Gtk.Frame()
+		self.sigframe.set_shadow_type(Gtk.ShadowType.ETCHED_OUT)
 		
-		self.siglabel = gtk.Label()
+		self.siglabel = Gtk.Label()
 		self.siglabel.set_use_markup(True)
 		self.siglabel.set_markup("<b>%d/%d</b>" % (self.project.meter_nom, self.project.meter_denom))
 		self.siglabel.set_padding(5, 5)
@@ -118,18 +118,18 @@ class TimeLineBar(gtk.HBox):
 		
 		# ###########################################################
 		
-		self.headerhbox = gtk.HBox()
+		self.headerhbox = Gtk.HBox()
 		self.headerhbox.set_border_width(2)
 		self.headerhbox.set_spacing(5)
 		self.headerhbox.pack_start(self.clickbutton, True, True)
 		self.headerhbox.pack_start(self.bpmframe, True, True)
 		self.headerhbox.pack_start(self.sigframe, True, True)
 		
-		self.headerVBox = gtk.VBox()
+		self.headerVBox = Gtk.VBox()
 		self.headerVBox.pack_start(self.headerhbox, True, True)
-		self.headerVBox.pack_start(gtk.HSeparator(), False, False)
+		self.headerVBox.pack_start(Gtk.HSeparator(), False, False)
 		
-		self.timelineVBox = gtk.VBox()
+		self.timelineVBox = Gtk.VBox()
 		self.timelineVBox.pack_start(self.timeline, True, True)
 		separator = EventLaneHSeparator.EventLaneHSeparator(self.project, self.project.transport)
 		self.timelineVBox.pack_start(separator, False, False)
@@ -198,7 +198,7 @@ class TimeLineBar(gtk.HBox):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		if event.type == gtk.gdk.BUTTON_RELEASE:
+		if event.type == Gdk.EventType.BUTTON_RELEASE:
 			startWidth = self.headerhbox.size_request()[0]
 			
 			if self.bpmeventbox.parent:
@@ -239,7 +239,7 @@ class TimeLineBar(gtk.HBox):
 		If we get a mouse event, it means the user has clicked outside the spinbutton.
 		So then we save what the user edited and go back to a label.
 		"""
-		if event.type == gtk.gdk.BUTTON_RELEASE:
+		if event.type == Gdk.EventType.BUTTON_RELEASE:
 			self.OnAcceptEditBPM()
 			return True
 
@@ -254,7 +254,7 @@ class TimeLineBar(gtk.HBox):
 			widget -- GTK callback.
 			event -- GTK callback.
 		"""
-		key = gtk.gdk.keyval_name(event.keyval)
+		key = Gdk.keyval_name(event.keyval)
 		
 		if key == "Escape":
 			self.OnAcceptEditBPM(cancel=True)
@@ -271,7 +271,7 @@ class TimeLineBar(gtk.HBox):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		""" 
-		if event.type == gtk.gdk.BUTTON_PRESS:
+		if event.type == Gdk.EventType.BUTTON_PRESS:
 			if not self.sigDialog:
 				self.gtk_builder = Globals.LoadGtkBuilderFilename("TimeSignatureDialog.ui")
 		
@@ -344,8 +344,8 @@ class TimeLineBar(gtk.HBox):
 		if not widget.window: 
 			return
 		
-		if (event.type == gtk.gdk.ENTER_NOTIFY):
-			widget.window.set_cursor(gtk.gdk.Cursor(gtk.gdk.XTERM))
+		if (event.type == Gdk.EventType.ENTER_NOTIFY):
+			widget.window.set_cursor(Gdk.Cursor.new(Gdk.CursorType.XTERM))
 		else:
 			widget.window.set_cursor(None)
 			
@@ -363,7 +363,7 @@ class TimeLineBar(gtk.HBox):
 		if not widget.window: 
 			return
 		
-		if (event.type == gtk.gdk.ENTER_NOTIFY):
+		if (event.type == Gdk.EventType.ENTER_NOTIFY):
 			self.sigeventbox.set_state(Gtk.StateType.PRELIGHT)
 		else:
 			self.sigeventbox.set_state(Gtk.StateType.NORMAL)
@@ -381,9 +381,9 @@ class TimeLineBar(gtk.HBox):
 	#_____________________________________________________________________
 	
 	def OnClickButtonEnter(self, widget, event):
-		if event.type == gtk.gdk.ENTER_NOTIFY:
+		if event.type == Gdk.EventType.ENTER_NOTIFY:
 			self.clickbutton.set_image(self.clickbutton_volume_image)
-		elif event.type == gtk.gdk.LEAVE_NOTIFY:
+		elif event.type == Gdk.EventType.LEAVE_NOTIFY:
 			self.clickbutton.set_image(self.clickbutton_metronome_image)
 		
 	#_____________________________________________________________________

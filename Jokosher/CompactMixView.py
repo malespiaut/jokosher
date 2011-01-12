@@ -60,7 +60,7 @@ class CompactMixView(gtk.Frame):
 		
 		self.scrollWindow.add_with_viewport(self.mixerBox)
 		# remove the shadow on the viewport
-		self.scrollWindow.child.set_shadow_type(gtk.SHADOW_NONE)
+		self.scrollWindow.child.set_shadow_type(Gtk.ShadowType.NONE)
 		self.scrollWindow.set_policy(gtk.POLICY_AUTOMATIC, gtk.POLICY_NEVER)
 		self.hbox.pack_start(self.scrollWindow, True, True)
 		

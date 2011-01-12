@@ -103,7 +103,7 @@ class TimeLine(Gtk.DrawingArea):
 		self.set_property("can-focus", True)
 	
 		self.set_events(self._POINTER_GRAB_EVENTS)
-		self.set_flags(gtk.CAN_FOCUS)
+		self.set_can_focus(True)
 		
 		self.connect("expose-event", self.OnDraw)
 		self.connect("button_release_event", self.onMouseUp)
