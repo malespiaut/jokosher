@@ -12,7 +12,7 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import Gtk, Gdk, GObject, Gst, cairo`
+from gi.repository import Gtk, Gdk, GObject, Gst, cairo
 
 import os
 import Globals
@@ -34,7 +34,7 @@ class InstrumentEffectsDialog:
 	
 	def __init__(self, instrument, destroyCallback, windowIcon):
 		"""
-		This constructor enables a lot of variables, reads in the gtk
+		This constructor enables a lot of variables, reads in the Gtk
 		builder file for the main dialog, and populates the effects and
 		presets controls.
 		
@@ -116,14 +116,14 @@ class InstrumentEffectsDialog:
 		self.headerCairoImage.show()
 		
 		# set the instrument name and image from self.instrument
-		self.imageInstrument.set_from_pixbuf(self.instrument.pixbuf.scale_simple(32, 32, gtk.gdk.INTERP_BILINEAR))
+		self.imageInstrument.set_from_pixbuf(self.instrument.pixbuf.scale_simple(32, 32, GdkPixbuf.InterpType.BILINEAR))
 		self.labelActiveEffects.set_label(self.labelActiveEffects.get_label()+self.instrument.name)
 		
 		# create the appropriate models
-		self.modelCategories = gtk.ListStore(gtk.gdk.Pixbuf, str) #image, category
-		self.modelPresets = gtk.ListStore(str) #name
-		self.modelEffects = gtk.ListStore(gtk.gdk.Pixbuf, str, str, str, bool) #image, shortname, longname, category, listed
-		self.modelActiveEffects = gtk.ListStore(gtk.gdk.Pixbuf, str, str, int) #image, shortname, longname, uniqueID
+		self.modelCategories = Gtk.ListStore(GdkPixbuf.Pixbuf, str) #image, category
+		self.modelPresets = Gtk.ListStore(str) #name
+		self.modelEffects = Gtk.ListStore(GdkPixbuf.Pixbuf, str, str, str, bool) #image, shortname, longname, category, listed
+		self.modelActiveEffects = Gtk.ListStore(GdkPixbuf.Pixbuf, str, str, int) #image, shortname, longname, uniqueID
 
 		# create a model filter for the effects model, and set it's visible column
 		self.filterEffects = self.modelEffects.filter_new()
@@ -136,15 +136,15 @@ class InstrumentEffectsDialog:
 		self.listActiveEffects.set_model(self.modelActiveEffects)
 		
 		# create the columns with their respective renderers and add them	
-		self.listEffects.append_column(gtk.TreeViewColumn(_("Name"), gtk.CellRendererText(), text=2))
-		self.listActiveEffects.append_column(gtk.TreeViewColumn(_("Type"), gtk.CellRendererPixbuf(), pixbuf=0))
-		self.listActiveEffects.append_column(gtk.TreeViewColumn(_("Name"), gtk.CellRendererText(), text=2))
+		self.listEffects.append_column(Gtk.TreeViewColumn(_("Name"), Gtk.CellRendererText(), text=2))
+		self.listActiveEffects.append_column(Gtk.TreeViewColumn(_("Type"), Gtk.CellRendererPixbuf(), pixbuf=0))
+		self.listActiveEffects.append_column(Gtk.TreeViewColumn(_("Name"), Gtk.CellRendererText(), text=2))
 		
 		# effects combo
-		pixRenderer = gtk.CellRendererPixbuf()
+		pixRenderer = Gtk.CellRendererPixbuf()
 		pixRenderer.set_property("xpad", 6)
 		pixRenderer.set_property("ypad", 3)
-		textRenderer = gtk.CellRendererText()
+		textRenderer = Gtk.CellRendererText()
 		self.comboCategories.clear()					# all combos by default have one textRenderer. Remove it
 														# before adding the pixRenderer.
 		self.comboCategories.pack_start(pixRenderer, expand=False)
@@ -154,7 +154,7 @@ class InstrumentEffectsDialog:
 		
 		# presets combo
 		self.comboPresets.clear()
-		textRenderer = gtk.CellRendererText()
+		textRenderer = Gtk.CellRendererText()
 		self.comboPresets.pack_start(textRenderer)
 		self.comboPresets.add_attribute(textRenderer, "text", 0)
 		
@@ -174,7 +174,7 @@ class InstrumentEffectsDialog:
 				imageFile = categories[1][1]
 				category = categories[1][0]
 				
-			newEffect[0] = gtk.gdk.pixbuf_new_from_file(os.path.join(Globals.IMAGE_PATH, imageFile)) # image
+			newEffect[0] = GdkPixbuf.Pixbuf.new_from_file(os.path.join(Globals.IMAGE_PATH, imageFile)) # image
 			newEffect[1] = effect[0]	# short name
 			newEffect[2] = effect[1]	# long name
 			newEffect[3] = category
@@ -200,7 +200,7 @@ class InstrumentEffectsDialog:
 				#If there is at least one effect in this category; always include unclassified
 				if effect[3] == category[0] or index == 1:	
 					imageFile = category[1]
-					icon = gtk.gdk.pixbuf_new_from_file(os.path.join(Globals.IMAGE_PATH, imageFile))
+					icon = GdkPixbuf.Pixbuf.new_from_file(os.path.join(Globals.IMAGE_PATH, imageFile))
 					self.modelCategories.append([icon, category[0]])
 					break
 		
@@ -213,7 +213,7 @@ class InstrumentEffectsDialog:
 
 		if self.isPlaying:
 			self.buttonPlay.set_use_stock(True)
-			self.buttonPlay.set_label(gtk.STOCK_MEDIA_STOP)
+			self.buttonPlay.set_label(Gtk.STOCK_MEDIA_STOP)
 
 		# listen to the Project, Instrument and Preset changes
 		self.instrument.project.connect("audio-state::play", self.OnProjectPlay)
@@ -285,7 +285,7 @@ class InstrumentEffectsDialog:
 			except KeyError:
 				imageFile = categories[1][1]	# unclassified
 				
-			activeEffect[0] = gtk.gdk.pixbuf_new_from_file(os.path.join(Globals.IMAGE_PATH, imageFile))
+			activeEffect[0] = GdkPixbuf.Pixbuf.new_from_file(os.path.join(Globals.IMAGE_PATH, imageFile))
 			activeEffect[1] = shortName
 			activeEffect[2] = longName
 			activeEffect[3] = len(self.modelActiveEffects)
@@ -369,7 +369,7 @@ class InstrumentEffectsDialog:
 		# things to do if the project is not already playing, and hence
 		# needs to start playing
 		self.buttonPlay.set_use_stock(True)
-		self.buttonPlay.set_label(gtk.STOCK_MEDIA_STOP)
+		self.buttonPlay.set_label(Gtk.STOCK_MEDIA_STOP)
 		
 		# set this to True to show we are now playing
 		self.isPlaying = True
@@ -386,7 +386,7 @@ class InstrumentEffectsDialog:
 		self.window.set_sensitive(True)
 		# things to do when the stop button is pressed to stop playback
 		self.buttonPlay.set_use_stock(True)
-		self.buttonPlay.set_label(gtk.STOCK_MEDIA_PLAY)
+		self.buttonPlay.set_label(Gtk.STOCK_MEDIA_PLAY)
 		
 		# set this to False to show we are no longer playing
 		self.isPlaying = False
@@ -438,23 +438,23 @@ class InstrumentEffectsDialog:
 		
 		# Create context menu on a right-click
 		if mouse.button == 3:
-			menu = gtk.Menu()
+			menu = Gtk.Menu()
 			items = [
-					(_("_Move up..."), self.OnEffectUp, True, gtk.image_new_from_stock(gtk.STOCK_GO_UP, gtk.ICON_SIZE_MENU)),
-					(_("M_ove down..."), self.OnEffectDown, True, gtk.image_new_from_stock(gtk.STOCK_GO_DOWN, gtk.ICON_SIZE_MENU)),
+					(_("_Move up..."), self.OnEffectUp, True, Gtk.Image.new_from_stock(Gtk.STOCK_GO_UP, Gtk.IconSize.MENU)),
+					(_("M_ove down..."), self.OnEffectDown, True, Gtk.Image.new_from_stock(Gtk.STOCK_GO_DOWN, Gtk.IconSize.MENU)),
 					("---", None, False, None),
-					(_("_Delete"), self.OnEffectDeleted, True, gtk.image_new_from_stock(gtk.STOCK_DELETE, gtk.ICON_SIZE_MENU)),
-					(_("_Settings"), self.OnEffectSettings, True, gtk.image_new_from_stock(gtk.STOCK_PROPERTIES, gtk.ICON_SIZE_MENU))
+					(_("_Delete"), self.OnEffectDeleted, True, Gtk.Image.new_from_stock(Gtk.STOCK_DELETE, Gtk.IconSize.MENU)),
+					(_("_Settings"), self.OnEffectSettings, True, Gtk.Image.new_from_stock(Gtk.STOCK_PROPERTIES, Gtk.IconSize.MENU))
 					]
 			
 			for label, callback, sensitivity, image in items:
 				if label == "---":
-					menuItem = gtk.SeparatorMenuItem()
+					menuItem = Gtk.SeparatorMenuItem()
 				elif image:
-					menuItem = gtk.ImageMenuItem(label, True)
+					menuItem = Gtk.ImageMenuItem(label, True)
 					menuItem.set_image(image)
 				else:
-					menuItem = gtk.MenuItem(label=label)
+					menuItem = Gtk.MenuItem(label=label)
 				
 				menuItem.set_sensitive(sensitivity)
 				menuItem.show()
@@ -483,10 +483,10 @@ class InstrumentEffectsDialog:
 		
 		# Create context menu on a right-click
 		if mouse.button == 3:
-			menu = gtk.Menu()
+			menu = Gtk.Menu()
 			
-			menuItem = gtk.ImageMenuItem(_("_Activate effect"), True)
-			menuItem.set_image(gtk.image_new_from_stock(gtk.STOCK_GO_FORWARD, gtk.ICON_SIZE_MENU))
+			menuItem = Gtk.ImageMenuItem(_("_Activate effect"), True)
+			menuItem.set_image(Gtk.Image.new_from_stock(Gtk.STOCK_GO_FORWARD, Gtk.IconSize.MENU))
 			menuItem.show()
 			menu.append(menuItem)
 			menuItem.connect("activate", self.OnEffectAdd)
@@ -694,31 +694,31 @@ class InstrumentEffectsDialog:
 			# non readable params
 			if not(property.flags & GObject.PARAM_READABLE):
 				# create and attach a property name label to the settings table
-				label = gtk.Label(property.name)
+				label = Gtk.Label(property.name)
 				label.set_alignment(1, 0.5)
-				self.settingstable.attach(label, 0, 1, count, count+1, xoptions=gtk.FILL)
+				self.settingstable.attach(label, 0, 1, count, count+1, xoptions=Gtk.AttachOptions.FILL)
 
-				rlabel = gtk.Label(_("-parameter not readable-"))
+				rlabel = Gtk.Label(_("-parameter not readable-"))
 				self.settingstable.attach(rlabel, 1, 2, count, count+1)
 
 			# just display non-writable param values
 			elif not(property.flags & GObject.PARAM_WRITABLE):
 				# create and attach a property name label to the settings table
-				label = gtk.Label(property.name)
+				label = Gtk.Label(property.name)
 				label.set_alignment(1, 0.5)
-				self.settingstable.attach(label, 0, 1, count, count+1, xoptions=gtk.FILL)
+				self.settingstable.attach(label, 0, 1, count, count+1, xoptions=Gtk.AttachOptions.FILL)
 								
 				wvalue = self.effectelement.get_property(property.name)
 				
 				if wvalue != None:
-					wlabel = gtk.Label(wvalue)
-					self.settingstable.attach(wlabel, 1, 2, count, count+1, xoptions=gtk.FILL)
+					wlabel = Gtk.Label(wvalue)
+					self.settingstable.attach(wlabel, 1, 2, count, count+1, xoptions=Gtk.AttachOptions.FILL)
 
 			elif hasattr(property, "minimum") and hasattr(property, "maximum"):
 				# create and attach a property name label to the settings table
-				label = gtk.Label(property.name)
+				label = Gtk.Label(property.name)
 				label.set_alignment(1, 0.5)
-				self.settingstable.attach(label, 0, 1, count, count+1, xoptions=gtk.FILL)
+				self.settingstable.attach(label, 0, 1, count, count+1, xoptions=Gtk.AttachOptions.FILL)
 
 				# assume that it's numeric so we can use an HScale
 				value = self.effectelement.get_property(property.name)
@@ -734,10 +734,10 @@ class InstrumentEffectsDialog:
 				if property.maximum > self.propertyThreshold:
 					maxValue = self.fixValue
 				
-				adj = gtk.Adjustment(value, minValue, maxValue)
+				adj = Gtk.Adjustment(value, minValue, maxValue)
 				adj.connect("value_changed", self.SetSingleEffectSetting, property.name, property)
-				self.sliderdict[property.name] = hscale = gtk.HScale(adj)
-				hscale.set_value_pos(gtk.POS_RIGHT)
+				self.sliderdict[property.name] = hscale = Gtk.HScale(adj)
+				hscale.set_value_pos(Gtk.PositionType.RIGHT)
 				
 				# add step increment for mouse-wheel scrolling - proportional
 				# to range in view. Must be at least the smallest interval
@@ -752,14 +752,19 @@ class InstrumentEffectsDialog:
 
 				# add the slider to the settings table (with tooltips)
 				self.sliderdict[property.name].set_tooltip_text(property.blurb)
-				self.settingstable.attach(self.sliderdict[property.name], 1, 2, count, count+1, gtk.FILL|gtk.EXPAND)
+				self.settingstable.attach(self.sliderdict[property.name],
+				                          1,
+				                          2,
+				                          count,
+				                          count+1,
+				                          Gtk.AttachOptions.FILL|Gtk.AttachOptions.EXPAND)
 			
 			count += 1
 
 		# set up presets
 		self.elementfactory = self.effectelement.get_factory().get_name()
 		
-		self.model = gtk.ListStore(str)
+		self.model = Gtk.ListStore(str)
 		self.presetscombo.set_model(self.model)
 		self._LoadEffectPresets()
 		
@@ -1045,7 +1050,7 @@ class InstrumentEffectsDialog:
 
 #=========================================================================
 
-class CairoDialogHeaderImage(gtk.DrawingArea):
+class CairoDialogHeaderImage(Gtk.DrawingArea):
 	"""
 	Renders a banner for the top of the effects dialog using Cairo.
 	"""
@@ -1066,7 +1071,7 @@ class CairoDialogHeaderImage(gtk.DrawingArea):
 		Parameters:
 			headerText -- text to be displayed at the header.
 		"""
-		gtk.DrawingArea.__init__(self)
+		Gtk.DrawingArea.__init__(self)
 		self.headerText = headerText
 		
 		self.connect("configure_event", self.OnSizeChanged)

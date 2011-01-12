@@ -171,8 +171,8 @@ class CompactMixView(gtk.Frame):
 		self.mixerStripList.append(strip)
 		
 		#create the toolbar button that will be shown when the instrument is minimised
-		imgsize = gtk.icon_size_lookup(gtk.ICON_SIZE_MENU)[0]
-		pixbuf = instrument.pixbuf.scale_simple(imgsize, imgsize, gtk.gdk.INTERP_BILINEAR)
+		imgsize = gtk.icon_size_lookup(Gtk.IconSize.MENU)[0]
+		pixbuf = instrument.pixbuf.scale_simple(imgsize, imgsize, GdkPixbuf.InterpType.BILINEAR)
 		image = gtk.Image()
 		image.set_from_pixbuf(pixbuf)
 		toolButton = gtk.ToolButton()

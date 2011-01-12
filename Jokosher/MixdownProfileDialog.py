@@ -66,7 +66,7 @@ class MixdownProfileDialog:
 		
 		self.manager = MixdownProfileManager.MixdownProfileManager(self)
 		
-		self.treeViewModel = gtk.ListStore(gtk.gdk.Pixbuf, str, object) # pixbuf, details, class instance
+		self.treeViewModel = gtk.ListStore(GdkPixbuf.Pixbuf, str, object) # pixbuf, details, class instance
 		self.profileComboModel = gtk.ListStore(str)
 		
 		self.treeView.set_model(self.treeViewModel)
@@ -295,15 +295,15 @@ class MixdownProfileDialog:
 			action -- the MixdownAction instance from which a pixbuf will be returned.
 			
 		Returns:
-			pixbuf -- A gtk.gdk.Pixbuf associated with the MixdownAction.
+			pixbuf -- A GdkPixbuf.Pixbuf associated with the MixdownAction.
 		"""
 		if action.iconPath.startswith("gtk"):
-			pixbuf = self.treeView.render_icon(action.iconPath, gtk.ICON_SIZE_DIALOG)
+			pixbuf = self.treeView.render_icon(action.iconPath, Gtk.IconSize.DIALOG)
 		else:
-			pixbuf = gtk.gdk.pixbuf_new_from_file(action.iconPath)
+			pixbuf = GdkPixbuf.Pixbuf.new_from_file(action.iconPath)
 	
 		if pixbuf.get_property("width") and pixbuf.get_property("height") != 48:
-			scaled = pixbuf.scale_simple(48, 48, gtk.gdk.INTERP_BILINEAR)
+			scaled = pixbuf.scale_simple(48, 48, GdkPixbuf.InterpType.BILINEAR)
 			return scaled
 		else:
 			return pixbuf
@@ -356,13 +356,13 @@ class MixdownProfileDialog:
 		"""
 		Shows the Add Mixdown Profile dialog, allowing the user to create a MixdownProfile.
 		"""
-		buttons = (gtk.STOCK_CANCEL, gtk.RESPONSE_CANCEL, gtk.STOCK_OK, gtk.RESPONSE_OK)
+		buttons = (gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, gtk.STOCK_OK, Gtk.ResponseType.OK)
 		
 		iconBox = gtk.HBox()
 		iconBox.set_border_width(12)
 		iconBox.set_spacing(12)
 		iconImage = gtk.Image()
-		iconImage.set_from_stock(gtk.STOCK_DIALOG_QUESTION, gtk.ICON_SIZE_DIALOG)
+		iconImage.set_from_stock(gtk.STOCK_DIALOG_QUESTION, Gtk.IconSize.DIALOG)
 		iconLabel = gtk.Label(_("Please enter the name of the mixdown profile you wish to create."))
 		iconLabel.set_line_wrap(True)
 		
@@ -376,10 +376,10 @@ class MixdownProfileDialog:
 		entryBox.pack_start(gtk.Label(_("Profile name:")), False, False)
 		entryBox.pack_start(profileEntry, True, True)
 		
-		dlg = gtk.Dialog(_("Create Mixdown Profile"), self.window, gtk.DIALOG_DESTROY_WITH_PARENT, buttons)
+		dlg = gtk.Dialog(_("Create Mixdown Profile"), self.window, Gtk.DialogFlags.DESTROY_WITH_PARENT, buttons)
 		dlg.set_default_size(375, 200)
 		dlg.set_has_separator(False)
-		dlg.set_default_response(gtk.RESPONSE_OK)
+		dlg.set_default_response(Gtk.ResponseType.OK)
 		
 		dlg.vbox.set_spacing(6)
 		dlg.vbox.pack_start(iconBox, False, False)
@@ -387,11 +387,11 @@ class MixdownProfileDialog:
 		dlg.vbox.show_all()
 		response = dlg.run()
 		
-		if response == gtk.RESPONSE_OK:
+		if response == Gtk.ResponseType.OK:
 			msgdlg = gtk.MessageDialog(self.window,
-					gtk.DIALOG_DESTROY_WITH_PARENT,
-					gtk.MESSAGE_INFO,
-					gtk.BUTTONS_CLOSE)
+					Gtk.DialogFlags.DESTROY_WITH_PARENT,
+					Gtk.MessageType.INFO,
+					Gtk.ButtonsType.CLOSE)
 			if profileEntry.get_text():
 				self.manager.SaveMixdownProfile(profileEntry.get_text())
 				msgdlg.set_markup(_("Successfully created mixdown profile <b>%s.profile</b>.") % profileEntry.get_text())
@@ -399,7 +399,7 @@ class MixdownProfileDialog:
 				msgdlg.destroy()
 			else:
 				msgdlg.set_markup(_("Cannot create mixdown profile. Please make sure you have specified a profile name."))
-				msgdlg.set_property("message-type", gtk.MESSAGE_ERROR)
+				msgdlg.set_property("message-type", Gtk.MessageType.ERROR)
 				msgdlg.run()
 				msgdlg.destroy()
 		dlg.destroy()
@@ -416,9 +416,9 @@ class MixdownProfileDialog:
 			extensionName -- the name of the extension that the MixdownAction can't be loaded from.
 		"""
 		msgdlg = gtk.MessageDialog(self.window,
-				gtk.DIALOG_DESTROY_WITH_PARENT,
-				gtk.MESSAGE_ERROR,
-				gtk.BUTTONS_CLOSE)
+				Gtk.DialogFlags.DESTROY_WITH_PARENT,
+				Gtk.MessageType.ERROR,
+				Gtk.ButtonsType.CLOSE)
 		message = _("<big><b>Cannot load mixdown action <i>%(action-name)s</i>.</b></big>\n\nPlease make sure the extension <b>%(extention-name)s</b> is enabled." % {'action-name': actionName, 'extention-name': extensionName})
 		msgdlg.set_markup(message)
 		msgdlg.run()
@@ -551,9 +551,9 @@ class MixdownProfileDialog:
 				text = _("An error occured while running the mixdown action: %s") % action.name
 				text = "%s\n\n%s" % (text, e.message)
 				dlg = gtk.MessageDialog(self.window,
-				          gtk.DIALOG_DESTROY_WITH_PARENT,
-				          gtk.MESSAGE_ERROR,
-				          gtk.BUTTONS_CLOSE,
+				          Gtk.DialogFlags.DESTROY_WITH_PARENT,
+				          Gtk.MessageType.ERROR,
+				          Gtk.ButtonsType.CLOSE,
 				          text)
 				dlg.connect('response', lambda dlg, response: dlg.destroy())
 				dlg.show()
@@ -609,7 +609,7 @@ class AddMixdownActionDialog:
 		self.treeView = self.add_action_gtk_builder.get_object("treeview")
 		self.actionLabel = self.add_action_gtk_builder.get_object("action_label")
 		
-		self.treeModel = gtk.ListStore(gtk.gdk.Pixbuf, str, object) # pixbuf, details, class instance
+		self.treeModel = gtk.ListStore(GdkPixbuf.Pixbuf, str, object) # pixbuf, details, class instance
 		self.treeView.set_model(self.treeModel)
 		
 		self.treeView.append_column(gtk.TreeViewColumn(_("Icon"), gtk.CellRendererPixbuf(), pixbuf=0))

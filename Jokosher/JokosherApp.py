@@ -189,7 +189,7 @@ class MainApp:
 		innerbtn.connect("released", self.OnForwardReleased)
 		
 		jokosher_logo_path = os.path.join(Globals.IMAGE_PATH, "jokosher-logo.png")
-		self.jokosher_logo_pixbuf = gtk.gdk.pixbuf_new_from_file(jokosher_logo_path)
+		self.jokosher_logo_pixbuf = GdkPixbuf.Pixbuf.new_from_file(jokosher_logo_path)
 		
 		miximg = gtk.Image()
 		miximg.set_from_file(os.path.join(Globals.IMAGE_PATH, "icon_mix.png"))	
@@ -200,14 +200,14 @@ class MainApp:
 		self.audioFilePixbuf = Globals.getCachedInstrumentPixbuf("audiofile")
 		
 		audioimg = gtk.Image()
-		size = gtk.icon_size_lookup(gtk.ICON_SIZE_MENU)
-		pixbuf = self.audioFilePixbuf.scale_simple(size[0], size[1], gtk.gdk.INTERP_BILINEAR)
+		size = gtk.icon_size_lookup(Gtk.IconSize.MENU)
+		pixbuf = self.audioFilePixbuf.scale_simple(size[0], size[1], GdkPixbuf.InterpType.BILINEAR)
 		audioimg.set_from_pixbuf(pixbuf)
 		# set the add audio menu item icon
 		self.addAudioMenuItem.set_image(audioimg)
 		
 		size = gtk.icon_size_lookup(self.toolbar.get_icon_size())
-		pixbuf = self.audioFilePixbuf.scale_simple(size[0], size[1], gtk.gdk.INTERP_BILINEAR)
+		pixbuf = self.audioFilePixbuf.scale_simple(size[0], size[1], GdkPixbuf.InterpType.BILINEAR)
 		audioimg = gtk.Image()
 		audioimg.set_from_pixbuf(pixbuf)	
 		self.addAudioFileButton.set_icon_widget(audioimg)
@@ -294,7 +294,7 @@ class MainApp:
 
 		self.welcome_background = None
 		# Uncomment this next line to draw a nice background on the welcome pane
-		#self.welcome_background = gtk.gdk.pixbuf_new_from_file("my-alpha-background.png")
+		#self.welcome_background = GdkPixbuf.Pixbuf.new_from_file("my-alpha-background.png")
 		if self.welcome_background:
 			self.welcome_pane.connect_after("expose-event", self.OnWelcomePaneExpose)
 
@@ -478,9 +478,9 @@ class MainApp:
 					string = _("The instruments '%(name1)s' and '%(name2)s' both have the same input selected. Please either disarm one, or connect it to a different input through 'Project -> Recording Inputs'")
 					message = string % {"name1" : instrA.name, "name2" : instrB.name}
 					dlg = gtk.MessageDialog(self.window,
-						gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
-						gtk.MESSAGE_INFO,
-						gtk.BUTTONS_CLOSE,
+						Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+						Gtk.MessageType.INFO,
+						Gtk.ButtonsType.CLOSE,
 						message)
 					dlg.connect('response', lambda dlg, response: dlg.destroy())
 					dlg.run()
@@ -496,9 +496,9 @@ class MainApp:
 			else:
 				errmsg = "No instruments have been added. You must add an instrument before recording"
 			dlg = gtk.MessageDialog(self.window,
-				gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
-				gtk.MESSAGE_INFO,
-				gtk.BUTTONS_CLOSE,
+				Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+				Gtk.MessageType.INFO,
+				Gtk.ButtonsType.CLOSE,
 				_(errmsg))
 			dlg.connect('response', lambda dlg, response: dlg.destroy())
 			dlg.run()
@@ -623,14 +623,14 @@ class MainApp:
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		buttons = (gtk.STOCK_CANCEL,gtk.RESPONSE_CANCEL,gtk.STOCK_SAVE,gtk.RESPONSE_OK)
+		buttons = (gtk.STOCK_CANCEL,Gtk.ResponseType.CANCEL,gtk.STOCK_SAVE,Gtk.ResponseType.OK)
 		chooser = gtk.FileChooserDialog(_("Mixdown Project"), self.window, gtk.FILE_CHOOSER_ACTION_SAVE, buttons)
 		if os.path.exists(Globals.settings.general["projectfolder"]):
 			chooser.set_current_folder(Globals.settings.general["projectfolder"])
 		else:
 			chooser.set_current_folder(os.path.expanduser("~"))
 		chooser.set_do_overwrite_confirmation(True)
-		chooser.set_default_response(gtk.RESPONSE_OK)
+		chooser.set_default_response(Gtk.ResponseType.OK)
 		chooser.set_current_name(self.project.name)
 
 		saveLabel = gtk.Label(_("Save as file type:"))		
@@ -648,7 +648,7 @@ class MainApp:
 		chooser.set_extra_widget(extraHBox)
 		
 		response = chooser.run()
-		if response == gtk.RESPONSE_OK:
+		if response == Gtk.ResponseType.OK:
 			exportFilename = chooser.get_filename()
 			Globals.settings.general["projectfolder"] = os.path.dirname(exportFilename)
 			Globals.settings.write()
@@ -759,14 +759,14 @@ class MainApp:
 		        title=_('Choose a Jokosher project file'),
 		        parent=self.window,
 		        action=gtk.FILE_CHOOSER_ACTION_OPEN,
-		        buttons=(gtk.STOCK_CANCEL, gtk.RESPONSE_CANCEL, gtk.STOCK_OPEN, gtk.RESPONSE_OK))
+		        buttons=(gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, gtk.STOCK_OPEN, Gtk.ResponseType.OK))
 		
 		if os.path.exists(Globals.settings.general["projectfolder"]):
 			chooser.set_current_folder(Globals.settings.general["projectfolder"])
 		else:
 			chooser.set_current_folder(os.path.expanduser("~"))
 
-		chooser.set_default_response(gtk.RESPONSE_OK)
+		chooser.set_default_response(Gtk.ResponseType.OK)
 		allfilter = gtk.FileFilter()
 		allfilter.set_name(_("All Files"))
 		allfilter.add_pattern("*")
@@ -783,7 +783,7 @@ class MainApp:
 		
 		response = chooser.run()
 		
-		if response == gtk.RESPONSE_OK:
+		if response == Gtk.ResponseType.OK:
 			
 			filename = chooser.get_filename()
 			Globals.settings.general["projectfolder"] = os.path.dirname(filename)
@@ -802,9 +802,9 @@ class MainApp:
 			else:
 				dlg = gtk.MessageDialog(
 				        parent=self.window,
-				        flags=gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
-				        type=gtk.MESSAGE_ERROR,
-				        buttons=gtk.BUTTONS_OK,
+				        flags=Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+				        type=Gtk.MessageType.ERROR,
+				        buttons=Gtk.ButtonsType.OK,
 				        message_format=_("An error occurred and the project could not be imported."))
 				dlg.run()
 				dlg.destroy()
@@ -857,9 +857,9 @@ class MainApp:
 			
 			# show the error dialog with the relavent error message	
 			dlg = gtk.MessageDialog(self.dlg,
-				gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
-				gtk.MESSAGE_ERROR,
-				gtk.BUTTONS_OK,
+				Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+				Gtk.MessageType.ERROR,
+				Gtk.ButtonsType.OK,
 				_("Unable to create project.\n\n%s") % message)
 			dlg.run()
 			dlg.destroy()
@@ -898,15 +898,15 @@ class MainApp:
 			message = _("<span size='large' weight='bold'>Save changes to project \"%s\" before closing?</span>\n\nYour changes will be lost if you don't save them.") % self.project.name
 			
 			dlg = gtk.MessageDialog(self.window,
-				gtk.DIALOG_MODAL |
-				gtk.DIALOG_DESTROY_WITH_PARENT,
-				gtk.MESSAGE_WARNING,
-				gtk.BUTTONS_NONE)
+				Gtk.DialogFlags.MODAL |
+				Gtk.DialogFlags.DESTROY_WITH_PARENT,
+				Gtk.MessageType.WARNING,
+				Gtk.ButtonsType.NONE)
 			dlg.set_markup(message)
 			
-			dlg.add_button(_("Close _Without Saving"), gtk.RESPONSE_NO)
-			dlg.add_button(gtk.STOCK_CANCEL, gtk.RESPONSE_CANCEL)
-			defaultAction = dlg.add_button(gtk.STOCK_SAVE, gtk.RESPONSE_YES)
+			dlg.add_button(_("Close _Without Saving"), Gtk.ResponseType.NO)
+			dlg.add_button(gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL)
+			defaultAction = dlg.add_button(gtk.STOCK_SAVE, Gtk.ResponseType.YES)
 			#make save the default action when enter is pressed
 			dlg.set_default(defaultAction)
 			
@@ -914,11 +914,11 @@ class MainApp:
 			
 			response = dlg.run()
 			dlg.destroy()
-			if response == gtk.RESPONSE_YES:
+			if response == Gtk.ResponseType.YES:
 				self.OnSaveProject()
-			elif response == gtk.RESPONSE_NO:
+			elif response == Gtk.ResponseType.NO:
 				pass
-			elif response == gtk.RESPONSE_CANCEL or response == gtk.RESPONSE_DELETE_EVENT:
+			elif response == Gtk.ResponseType.CANCEL or response == Gtk.ResponseType.DELETE_EVENT:
 				return 1
 			"""
 		
@@ -1591,9 +1591,9 @@ class MainApp:
 					message += f + "\n"
 
 			dlg = gtk.MessageDialog(self.window,
-				gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
-				gtk.MESSAGE_ERROR,
-				gtk.BUTTONS_OK,
+				Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+				Gtk.MessageType.ERROR,
+				Gtk.ButtonsType.OK,
 				_("%s\n Invalid or corrupt project file, will not open.")%message)
 			dlg.run()
 			dlg.destroy()
@@ -1650,9 +1650,9 @@ class MainApp:
 			message += _("You must have the Gstreamer plugin packs gst-plugins-base and gst-plugins-good installed.\n")
 		if message:
 			dlg = gtk.MessageDialog(self.window,
-				gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
-				gtk.MESSAGE_WARNING,
-				gtk.BUTTONS_CLOSE)
+				Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+				Gtk.MessageType.WARNING,
+				Gtk.ButtonsType.CLOSE)
 			dlg.set_markup(_("<big>Some functionality will not work correctly or at all.</big>\n\n%s") % message)
 			dlg.run()
 			dlg.destroy()
@@ -1853,9 +1853,9 @@ class MainApp:
 
 			
 		dlg = gtk.MessageDialog(parent,
-			gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
-			gtk.MESSAGE_ERROR,
-			gtk.BUTTONS_OK,
+			Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+			Gtk.MessageType.ERROR,
+			Gtk.ButtonsType.OK,
 			message)
 		dlg.set_icon(self.icon)
 		dlg.run()
@@ -1924,7 +1924,7 @@ class MainApp:
 			that will be true if the user requested the file to be copied to the project folder.
 			Both entries in the tuple will be None is the dialog was cancelled.
 		"""
-		buttons = (gtk.STOCK_CANCEL, gtk.RESPONSE_CANCEL, gtk.STOCK_OPEN, gtk.RESPONSE_OK)
+		buttons = (gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, gtk.STOCK_OPEN, Gtk.ResponseType.OK)
 
 		copyfile = gtk.CheckButton(_("Copy file to project"))
 		# Make it copy files to audio dir by default
@@ -1932,7 +1932,7 @@ class MainApp:
 		copyfile.show()
 
 		dlg = gtk.FileChooserDialog(_("Add Audio File..."), action=gtk.FILE_CHOOSER_ACTION_OPEN, buttons=buttons)
-		dlg.set_default_response(gtk.RESPONSE_OK)
+		dlg.set_default_response(Gtk.ResponseType.OK)
 		dlg.set_icon(self.icon)
 		if os.path.exists(Globals.settings.general["projectfolder"]):
 			dlg.set_current_folder(Globals.settings.general["projectfolder"])
@@ -1951,7 +1951,7 @@ class MainApp:
 		dlg.connect("selection-changed", audiopreview.OnSelection)
 		
 		response = dlg.run()
-		if response == gtk.RESPONSE_OK:
+		if response == Gtk.ResponseType.OK:
 			#stop the preview audio from playing without destroying the dialog
 			audiopreview.OnDestroy()
 			dlg.hide()
@@ -2068,7 +2068,7 @@ class MainApp:
 			dialog -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		
-		if self.project and response == gtk.RESPONSE_CLOSE:
+		if self.project and response == Gtk.ResponseType.CLOSE:
 			name = nameEntry.get_text()
 			author = authorEntry.get_text()
 			buffer = notesTextView.get_buffer()

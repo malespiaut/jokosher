@@ -109,7 +109,7 @@ class MixdownAction(GObject.GObject):
 		self.isConfigured = None
 		
 		# to be used by the configuration window in MixdownAction sublcasses.
-		self.dialogIcon = gtk.gdk.pixbuf_new_from_file( os.path.join(Globals.IMAGE_PATH, "jokosher.png") )
+		self.dialogIcon = GdkPixbuf.Pixbuf.new_from_file( os.path.join(Globals.IMAGE_PATH, "jokosher.png") )
 
 	
 	#_____________________________________________________________________
@@ -305,7 +305,7 @@ class ExportAsFileType(MixdownAction):
 		self.localButton = gtk.Button()
 		self.localButton.connect("clicked", self.__ShowDirectoryChooserDialog)
 		self.openImage = gtk.Image()
-		self.openImage.set_from_stock(gtk.STOCK_OPEN, gtk.ICON_SIZE_BUTTON)
+		self.openImage.set_from_stock(gtk.STOCK_OPEN, Gtk.IconSize.BUTTON)
 		self.localButton.set_image(self.openImage)
 		self.localHBox.pack_start(gtk.Label(_("Location:")), False, False)
 		self.localHBox.pack_start(self.localEntry, True, True)
@@ -375,18 +375,18 @@ class ExportAsFileType(MixdownAction):
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		chooser = gtk.FileChooserDialog((_('Select Export Location')), None, gtk.FILE_CHOOSER_ACTION_SELECT_FOLDER, (gtk.STOCK_CANCEL, gtk.RESPONSE_CANCEL, gtk.STOCK_OPEN, gtk.RESPONSE_OK))
+		chooser = gtk.FileChooserDialog((_('Select Export Location')), None, gtk.FILE_CHOOSER_ACTION_SELECT_FOLDER, (gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, gtk.STOCK_OPEN, Gtk.ResponseType.OK))
 		if os.path.exists(Globals.settings.general["projectfolder"]):
 			chooser.set_current_folder(Globals.settings.general["projectfolder"])
 		else:
 			chooser.set_current_folder(os.path.expanduser("~"))
 		chooser.set_icon(self.dialogIcon)
 
-		chooser.set_default_response(gtk.RESPONSE_OK)
+		chooser.set_default_response(Gtk.ResponseType.OK)
 		chooser.set_transient_for(self.configureExportWindow)
 		response = chooser.run()
 			
-		if response == gtk.RESPONSE_OK:
+		if response == Gtk.ResponseType.OK:
 			filename = chooser.get_filename()
 			self.localEntry.set_text(filename)
 		chooser.destroy()
@@ -496,17 +496,17 @@ class RunAScript(MixdownAction):
 		"""
 		See MixdownAction.ConfigureAction.
 		"""
-		chooser = gtk.FileChooserDialog((_("Run External Script")), None, gtk.FILE_CHOOSER_ACTION_OPEN, (gtk.STOCK_CANCEL, gtk.RESPONSE_CANCEL, gtk.STOCK_OPEN, gtk.RESPONSE_OK))
+		chooser = gtk.FileChooserDialog((_("Run External Script")), None, gtk.FILE_CHOOSER_ACTION_OPEN, (gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, gtk.STOCK_OPEN, Gtk.ResponseType.OK))
 		if os.path.exists(Globals.settings.general["projectfolder"]):
 			chooser.set_current_folder(Globals.settings.general["projectfolder"])
 		else:
 			chooser.set_current_folder(os.path.expanduser("~"))
 		chooser.set_icon(self.dialogIcon)
 
-		chooser.set_default_response(gtk.RESPONSE_OK)
+		chooser.set_default_response(Gtk.ResponseType.OK)
 		response = chooser.run()
 			
-		if response == gtk.RESPONSE_OK:
+		if response == Gtk.ResponseType.OK:
 			filename = chooser.get_filename()
 			self.config["script"] = filename
 			self.emit("action-configured")

@@ -120,13 +120,13 @@ class InstrumentViewer(gtk.EventBox):
 		
 		#load missing image icon if instrument has no icon
 		if not self.instrument.pixbuf:
-			self.instrument.pixbuf = self.render_icon(gtk.STOCK_MISSING_IMAGE, gtk.ICON_SIZE_DIALOG)
+			self.instrument.pixbuf = self.render_icon(gtk.STOCK_MISSING_IMAGE, Gtk.IconSize.DIALOG)
 		
 		self.image = gtk.Image()
 		if not (self.small):
 			self.image.set_from_pixbuf(self.instrument.pixbuf)
 		else:
-			pb = self.instrument.pixbuf.scale_simple(20, 20, gtk.gdk.INTERP_BILINEAR)
+			pb = self.instrument.pixbuf.scale_simple(20, 20, GdkPixbuf.InterpType.BILINEAR)
 			self.image.set_from_pixbuf(pb)
 		
 		self.labelbox.pack_start(self.image, False)
@@ -528,7 +528,7 @@ class InstrumentViewer(gtk.EventBox):
 		self.small = small
 		self.eventLane.ChangeSize(small)
 		if self.small:
-			pb = self.instrument.pixbuf.scale_simple(20, 20, gtk.gdk.INTERP_BILINEAR)
+			pb = self.instrument.pixbuf.scale_simple(20, 20, GdkPixbuf.InterpType.BILINEAR)
 			self.image.set_from_pixbuf(pb)
 			self.controlsBox.hide()
 			self.separator.show()

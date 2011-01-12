@@ -24,7 +24,7 @@ _ = gettext.gettext
 
 #=========================================================================
 
-class EventLaneViewer(gtk.EventBox):
+class EventLaneViewer(Gtk.EventBox):
 	"""
 	This class is a container for all the individual EventViewers
 	for a single Instrument.
@@ -53,13 +53,13 @@ class EventLaneViewer(gtk.EventBox):
 			mainview -- the MainApp Jokosher window.
 			small -- set to True if we want small edit views (i.e. for mixing view).
 		"""
-		gtk.EventBox.__init__(self)
+		Gtk.EventBox.__init__(self)
 
 		self.small = small
 		self.instrumentviewer = instrumentviewer
 		self.mainview = mainview
-		self.vbox = gtk.VBox()
-		self.fixed = gtk.Fixed()
+		self.vbox = Gtk.VBox()
+		self.fixed = Gtk.Fixed()
 
 		self.separator = EventLaneHSeparator.EventLaneHSeparator(project, project.transport)
 		self.vbox.pack_start(self.fixed, True, True)
@@ -89,43 +89,44 @@ class EventLaneViewer(gtk.EventBox):
 		#the list of all the EventViewer widgets
 		self.eventViewerList = []
 		
-		self.set_events(	gtk.gdk.POINTER_MOTION_MASK |
-							gtk.gdk.BUTTON_RELEASE_MASK |
-							gtk.gdk.BUTTON_PRESS_MASK )
+		self.set_events(Gdk.EventMask.POINTER_MOTION_MASK |
+		                Gdk.EventMask.BUTTON_RELEASE_MASK |
+		                Gdk.EventMask.BUTTON_PRESS_MASK )
 		
 		self.connect("button-press-event", self.OnMouseDown)
 		self.connect("motion_notify_event", self.OnMouseMove)
 		self.connect("leave_notify_event", self.OnMouseLeave)
-		self.fixed.drag_dest_set(	gtk.DEST_DEFAULT_DROP,
-									self.DRAG_TARGETS, 
-									gtk.gdk.ACTION_COPY)
+		Gtk.drag_dest_set(self.fixed, 
+		                  Gtk.DestDefaults.DROP,
+		                  self.DRAG_TARGETS,
+		                  Gdk.DragAction.COPY)
 		self.fixed.connect("drag_data_received", self.OnDragDataReceived)
 		self.fixed.connect("drag_motion", self.OnDragMotion)
 		self.fixed.connect("drag_leave", self.OnDragLeave)
 		self.fixed.connect("expose-event", self.OnDraw)
 		
 		#create the context menu
-		self.contextMenu = gtk.Menu()
+		self.contextMenu = Gtk.Menu()
 		
-		audioimg = gtk.Image()
+		audioimg = Gtk.Image()
 		if self.mainview.audioFilePixbuf:
-			size = gtk.icon_size_lookup(gtk.ICON_SIZE_MENU)
-			pixbuf = self.mainview.audioFilePixbuf.scale_simple(size[0], size[1], gtk.gdk.INTERP_BILINEAR)
+			size = Gtk.icon_size_lookup(Gtk.ICON_SIZE_MENU)
+			pixbuf = self.mainview.audioFilePixbuf.scale_simple(size[0], size[1], GdkPixbuf.InterpType.BILINEAR)
 			audioimg.set_from_pixbuf(pixbuf)
 		
-		menuItem = gtk.ImageMenuItem(_("_Add Audio File..."), True)
+		menuItem = Gtk.ImageMenuItem(_("_Add Audio File..."), True)
 		menuItem.set_image(audioimg)
 		menuItem.connect("activate", self.CreateEventFromFile)
 		self.contextMenu.append(menuItem)
 		
-		menuItem = gtk.SeparatorMenuItem()
+		menuItem = Gtk.SeparatorMenuItem()
 		self.contextMenu.append(menuItem)
 		
-		self.pasteContextMenuItem = gtk.ImageMenuItem(gtk.STOCK_PASTE)
+		self.pasteContextMenuItem = Gtk.ImageMenuItem(Gtk.STOCK_PASTE)
 		self.pasteContextMenuItem.connect("activate", self.OnPaste)
 		self.contextMenu.append(self.pasteContextMenuItem)
 		
-		menuItem = gtk.ImageMenuItem(gtk.STOCK_DELETE)
+		menuItem = Gtk.ImageMenuItem(Gtk.STOCK_DELETE)
 		menuItem.connect("activate", self.OnDelete)
 		self.contextMenu.append(menuItem)
 		
@@ -209,7 +210,8 @@ class EventLaneViewer(gtk.EventBox):
 
 		self.mouseDownPos = [mouse.x, mouse.y]
 		
-		if mouse.type == gtk.gdk._2BUTTON_PRESS:
+		#FIXME: pygobject needs to put an underscore before 2.
+		if mouse.type == getattr(Gdk.EventType, "2BUTTON_PRESS"):
 			self.CreateEventFromFile()
 			
 		if self.popupIsActive:
@@ -454,7 +456,7 @@ class EventLaneViewer(gtk.EventBox):
 		Returns:
 			True -- continue GTK signal propagation. *CHECK*
 		"""
-		context.drag_status(gtk.gdk.ACTION_COPY, time)
+		context.drag_status(Gdk.DragAction.COPY, time)
 		self.highlightCursor = x
 		self.queue_draw()
 		return True

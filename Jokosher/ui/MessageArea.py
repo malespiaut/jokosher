@@ -71,7 +71,7 @@ class MessageArea(Gtk.HBox):
 	def action_widget_activated (self, widget):
 		resp = self.get_response_data(widget)
 		if resp is None:
-			resp = gtk.RESPONSE_NONE
+			resp = Gtk.ResponseType.NONE
 		self.response(resp)
 
 	def get_response_data(self, widget):
@@ -96,7 +96,7 @@ class MessageArea(Gtk.HBox):
 			pass
 			#g_warning ("Only 'activatable' widgets can be packed into the action area of a GeditMessageArea");
 	
-		if response_id != gtk.RESPONSE_HELP:
+		if response_id != Gtk.ResponseType.HELP:
 			self.action_area.pack_end(child, False, False)
 		else:
 			self.action_area.pack_start(child, False, False)
@@ -134,7 +134,7 @@ class MessageArea(Gtk.HBox):
 		
 	def add_stock_button_with_text (self, text, stock_id, response_id):
 		button = gtk.Button(text, use_underline=True)
-		button.set_image(gtk.image_new_from_stock(stock_id,gtk.ICON_SIZE_BUTTON))
+		button.set_image(Gtk.Image.new_from_stock(stock_id,Gtk.IconSize.BUTTON))
 		button.set_flags(gtk.CAN_DEFAULT)
 		button.show()
 		self.add_action_widget(button, response_id)
@@ -147,7 +147,7 @@ class MessageArea(Gtk.HBox):
 		hbox_content = gtk.HBox(False, 8)
 		hbox_content.show()
 	
-		image = gtk.image_new_from_stock(icon_stock_id, gtk.ICON_SIZE_DIALOG)
+		image = Gtk.Image.new_from_stock(icon_stock_id, Gtk.IconSize.DIALOG)
 		image.show()
 		hbox_content.pack_start(image, False, False)
 		image.set_alignment(0.5, 0.5)

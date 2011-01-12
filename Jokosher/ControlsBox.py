@@ -20,10 +20,10 @@ _ = gettext.gettext
 
 #=========================================================================
 
-class ControlsBox(gtk.HBox):
+class ControlsBox(Gtk.HBox):
 
 	def __init__(self, project, mainview, instrument, includeEffects=True):
-		gtk.Container.__init__(self)
+		Gtk.Container.__init__(self)
 		"""
 		Creates a new instance of ControlsBox.
 
@@ -46,22 +46,22 @@ class ControlsBox(gtk.HBox):
 		self.soloTipDisabled = _("Activate Solo - silence all other instruments")
 		self.soloTipEnabled = _("Deactivate Solo - hear all the instruments")
 		
-		self.recImgDisabled = gtk.gdk.pixbuf_new_from_file(os.path.join(Globals.IMAGE_PATH, "icon_arm.png"))
-		self.recImgEnabled = gtk.gdk.pixbuf_new_from_file(os.path.join(Globals.IMAGE_PATH, "icon_disarm.png"))
-		self.soloImgDisabled = gtk.gdk.pixbuf_new_from_file(os.path.join(Globals.IMAGE_PATH, "icon_solo.png"))
-		self.soloImgEnabled = gtk.gdk.pixbuf_new_from_file(os.path.join(Globals.IMAGE_PATH, "icon_group.png"))
+		self.recImgDisabled = GdkPixbuf.Pixbuf.new_from_file(os.path.join(Globals.IMAGE_PATH, "icon_arm.png"))
+		self.recImgEnabled = GdkPixbuf.Pixbuf.new_from_file(os.path.join(Globals.IMAGE_PATH, "icon_disarm.png"))
+		self.soloImgDisabled = GdkPixbuf.Pixbuf.new_from_file(os.path.join(Globals.IMAGE_PATH, "icon_solo.png"))
+		self.soloImgEnabled = GdkPixbuf.Pixbuf.new_from_file(os.path.join(Globals.IMAGE_PATH, "icon_group.png"))
 		self.muteImgDisabled = Utils.GetIconThatMayBeMissing("stock_volume", self.recImgEnabled.get_width(), False) # Use size of other control button images if fetching stock image
 		self.muteImgEnabled = Utils.GetIconThatMayBeMissing("stock_volume-mute", self.recImgEnabled.get_width(), False)
 		
-		self.recButton = gtk.ToggleButton()
+		self.recButton = Gtk.ToggleButton()
 		self.recButton.set_tooltip_text(self.recTipEnabled)
 		self.recButton.connect("toggled", self.OnArm)
 		
-		self.muteButton = gtk.ToggleButton()
+		self.muteButton = Gtk.ToggleButton()
 		self.muteButton.connect("toggled", self.OnMute)
 		self.muteButton.set_tooltip_text(self.muteTipDisabled)
 		
-		self.soloButton = gtk.ToggleButton()
+		self.soloButton = Gtk.ToggleButton()
 		self.soloButton.set_tooltip_text(self.soloTipDisabled)
 		self.soloButton.connect("toggled", self.OnSolo)
 		
@@ -70,8 +70,8 @@ class ControlsBox(gtk.HBox):
 		self.add(self.soloButton)
 
 		if includeEffects:
-			self.propsButton = gtk.Button()
-			procimg = gtk.Image()
+			self.propsButton = Gtk.Button()
+			procimg = Gtk.Image()
 			procimg.set_from_file(os.path.join(Globals.IMAGE_PATH, "icon_effectsapply.png"))
 			self.propsButton.set_image(procimg)
 			self.effectsDialog = None		#the instrument effects dialog (to make sure more than one is never opened)
@@ -137,7 +137,7 @@ class ControlsBox(gtk.HBox):
 		self.Updating = False
 		
 		# update the solo button image and tooltip
-		image = gtk.Image()
+		image = Gtk.Image()
 		if self.instrument.isSolo:
 			image.set_from_pixbuf(self.soloImgEnabled)
 			self.soloButton.set_image(image)
@@ -161,7 +161,7 @@ class ControlsBox(gtk.HBox):
 		self.Updating = False
 		
 		# update the arm button image and tooltip	
-		image = gtk.Image()
+		image = Gtk.Image()
 		if self.instrument.isArmed:
 			image.set_from_pixbuf(self.recImgEnabled)
 			self.recButton.set_image(image)
@@ -185,7 +185,7 @@ class ControlsBox(gtk.HBox):
 		self.Updating = False
 		
 		# update the mute button image and tooltip
-		image = gtk.Image()
+		image = Gtk.Image()
 		if self.instrument.actuallyIsMuted:
 			image.set_from_pixbuf(self.muteImgEnabled)
 			self.muteButton.set_image(image)
@@ -219,7 +219,11 @@ class ControlsBox(gtk.HBox):
 			       self.effectsDialog.BringWindowToFront()
 
 		else:
-			message = gtk.MessageDialog(parent=None, flags=0, type=gtk.MESSAGE_INFO,buttons=gtk.BUTTONS_OK, message_format=_("You do not have any LADSPA effects plugins installed"))
+			message = Gtk.MessageDialog(parent=None,
+			                            flags=0,
+			                            type=Gtk.MessageType.INFO,
+			                            buttons=Gtk.ButtonsType.OK,
+			                            message_format=_("You do not have any LADSPA effects plugins installed"))
 		    	if platform.system() =="Windows":
 				message.format_secondary_text(_("Jokosher does not currently support any LADSPA plugins on Windows"))
 				
@@ -229,7 +233,7 @@ class ControlsBox(gtk.HBox):
 			message.show_all()
 			response = message.run()
 
-			if response == gtk.RESPONSE_OK:
+			if response == Gtk.ResponseType.OK:
 				message.destroy()
                    
 

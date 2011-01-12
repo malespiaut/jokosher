@@ -167,8 +167,8 @@ class ExtensionManagerDialog:
 			button -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		chooser = gtk.FileChooserDialog((_('Choose a Jokosher Extension file')), None, 
-				gtk.FILE_CHOOSER_ACTION_OPEN, (gtk.STOCK_CANCEL, gtk.RESPONSE_CANCEL, gtk.STOCK_OPEN, gtk.RESPONSE_OK))
-		chooser.set_default_response(gtk.RESPONSE_OK)
+				gtk.FILE_CHOOSER_ACTION_OPEN, (gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, gtk.STOCK_OPEN, Gtk.ResponseType.OK))
+		chooser.set_default_response(Gtk.ResponseType.OK)
 		chooser.set_transient_for(self.dlg)
 
 		filter = gtk.FileFilter()
@@ -180,20 +180,20 @@ class ExtensionManagerDialog:
 
 		response = chooser.run()
 			
-		if response == gtk.RESPONSE_OK:
-			install_dlg = gtk.MessageDialog(None, gtk.DIALOG_MODAL, gtk.MESSAGE_QUESTION, 
-					gtk.BUTTONS_YES_NO, "Install extension to local jokosher extension directory?")
+		if response == Gtk.ResponseType.OK:
+			install_dlg = gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.QUESTION, 
+					Gtk.ButtonsType.YES_NO, "Install extension to local jokosher extension directory?")
 			install_response = install_dlg.run()
 			
-			if install_response == gtk.RESPONSE_YES:
+			if install_response == Gtk.ResponseType.YES:
 				filename = chooser.get_filename()
 				#TODO: redo the enable/disable stuff here
 				
 				if not self.parent.extensionManager.LoadExtensionFromFile(os.path.basename(filename), os.path.dirname(filename), local=True):
 					dlg = gtk.MessageDialog(self.dlg,
-						gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
-						gtk.MESSAGE_ERROR,
-						gtk.BUTTONS_CLOSE,
+						Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+						Gtk.MessageType.ERROR,
+						Gtk.ButtonsType.CLOSE,
 						_("There was a problem loading the extension"))
 					dlg.run()
 					dlg.destroy()
@@ -222,16 +222,16 @@ class ExtensionManagerDialog:
 		
 		if row_selected:
 			if Extension.EXTENSION_DIR_USER in filename:
-				dlg = gtk.MessageDialog(None, gtk.DIALOG_MODAL, gtk.MESSAGE_QUESTION, 
-						gtk.BUTTONS_YES_NO, "Remove the selected extension?")
+				dlg = gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.QUESTION, 
+						Gtk.ButtonsType.YES_NO, "Remove the selected extension?")
 				response = dlg.run()
-				if response == gtk.RESPONSE_YES:
+				if response == Gtk.ResponseType.YES:
 					dlg.destroy()
 					if not self.parent.extensionManager.RemoveExtension(filename): #don't forget to change to RemoveExtenion() in ExtensionManager
 						dlg2 = gtk.MessageDialog(self.dlg,
-							gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
-							gtk.MESSAGE_ERROR,
-							gtk.BUTTONS_CLOSE,
+							Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+							Gtk.MessageType.ERROR,
+							Gtk.ButtonsType.CLOSE,
 							_("There was a problem removing the extension"))
 						dlg2.run()
 						dlg2.destroy()
@@ -241,13 +241,13 @@ class ExtensionManagerDialog:
 				dlg.destroy()
 
 			else:
-				dlg = gtk.MessageDialog(None, gtk.DIALOG_MODAL, gtk.MESSAGE_ERROR,
-						gtk.BUTTONS_OK, "This extension was installed by your system. You cannot remove it.")
+				dlg = gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.ERROR,
+						Gtk.ButtonsType.OK, "This extension was installed by your system. You cannot remove it.")
 				dlg.run()
 				dlg.destroy()
 		else:
-			dlg = gtk.MessageDialog(None, gtk.DIALOG_MODAL, gtk.MESSAGE_ERROR,
-					gtk.BUTTONS_OK, "No extension selected!")
+			dlg = gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.ERROR,
+					Gtk.ButtonsType.OK, "No extension selected!")
 			dlg.run()
 			dlg.destroy()
 
@@ -266,9 +266,9 @@ class ExtensionManagerDialog:
 
 		if not self.parent.extensionManager.ExtensionPreferences(filename):
 			dlg = gtk.MessageDialog(self.dlg,
-							gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
-							gtk.MESSAGE_ERROR,
-							gtk.BUTTONS_CLOSE,
+							Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+							Gtk.MessageType.ERROR,
+							Gtk.ButtonsType.CLOSE,
 							_("An error occurred when trying to launch the preferences for the extension"))
 			dlg.run()
 			dlg.destroy()

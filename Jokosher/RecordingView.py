@@ -124,14 +124,14 @@ class RecordingView(gtk.Frame):
 		self.zoomSlider.connect("button-press-event", self.OnZoomReset)
 		
 		self.inbutton = gtk.Button()
-		inimg = gtk.image_new_from_stock(gtk.STOCK_ZOOM_IN, gtk.ICON_SIZE_BUTTON)
+		inimg = Gtk.Image.new_from_stock(gtk.STOCK_ZOOM_IN, Gtk.IconSize.BUTTON)
 		self.inbutton.set_image(inimg)
 		self.inbutton.set_relief(gtk.RELIEF_NONE)
 		self.inbutton.set_tooltip_text(_("Zoom in timeline"))
 		self.inbutton.connect("clicked", self.OnZoomIn)
 		
 		self.outbutton = gtk.Button()
-		outimg = gtk.image_new_from_stock(gtk.STOCK_ZOOM_OUT, gtk.ICON_SIZE_BUTTON)
+		outimg = Gtk.Image.new_from_stock(gtk.STOCK_ZOOM_OUT, Gtk.IconSize.BUTTON)
 		self.outbutton.set_image(outimg)
 		self.outbutton.set_relief(gtk.RELIEF_NONE)
 		self.outbutton.set_tooltip_text(_("Zoom out timeline"))
@@ -182,8 +182,8 @@ class RecordingView(gtk.Frame):
 			details = _("A crash was detected and changes to your project were not saved.\nIf you would like, you can attempt to recover these lost changes.")
 			
 			msg_area = MessageArea.MessageArea()
-			msg_area.add_button(gtk.STOCK_CLOSE, gtk.RESPONSE_CLOSE)
-			msg_area.add_stock_button_with_text(_("_Restore Project"), gtk.STOCK_APPLY, gtk.RESPONSE_OK)
+			msg_area.add_button(gtk.STOCK_CLOSE, Gtk.ResponseType.CLOSE)
+			msg_area.add_stock_button_with_text(_("_Restore Project"), gtk.STOCK_APPLY, Gtk.ResponseType.OK)
 			msg_area.set_text_and_icon(gtk.STOCK_DIALOG_QUESTION, message, details)
 			
 			msg_area.connect("response", self.OnRestoreMessageAreaResponse, msg_area)
@@ -336,7 +336,7 @@ class RecordingView(gtk.Frame):
 		details = "\n".join((error, info))
 		
 		msg_area = MessageArea.MessageArea()
-		msg_area.add_button(gtk.STOCK_CLOSE, gtk.RESPONSE_CLOSE)
+		msg_area.add_button(gtk.STOCK_CLOSE, Gtk.ResponseType.CLOSE)
 		msg_area.set_text_and_icon(gtk.STOCK_DIALOG_ERROR, message, details)
 		
 		msg_area.connect("response", self.OnMessageAreaReponse, msg_area)
@@ -354,7 +354,7 @@ class RecordingView(gtk.Frame):
 	#_____________________________________________________________________
 	
 	def OnMessageAreaReponse(self, widget, response_id, message_area):
-		if response_id == gtk.RESPONSE_CLOSE:
+		if response_id == Gtk.ResponseType.CLOSE:
 			self.OnMessageAreaClose(widget, message_area)
 	
 	#_____________________________________________________________________
@@ -575,7 +575,7 @@ class RecordingView(gtk.Frame):
 	#____________________________________________________________________
 	
 	def OnRestoreMessageAreaResponse(self, widget, response_id, msg_area):
-		if response_id == gtk.RESPONSE_OK:
+		if response_id == Gtk.ResponseType.OK:
 			self.project.DoIncrementalRestore()
 		
 		self.OnRestoreMessageAreaClose()
@@ -598,8 +598,8 @@ class RecordingView(gtk.Frame):
 		details = _("The Properties dialog in the File menu lets you change the name of author of the project.")
 		
 		msg_area = MessageArea.MessageArea()
-		msg_area.add_button(gtk.STOCK_CLOSE, gtk.RESPONSE_CLOSE)
-		msg_area.add_stock_button_with_text(_("_Open Properties"), gtk.STOCK_APPLY, gtk.RESPONSE_OK)
+		msg_area.add_button(gtk.STOCK_CLOSE, Gtk.ResponseType.CLOSE)
+		msg_area.add_stock_button_with_text(_("_Open Properties"), gtk.STOCK_APPLY, Gtk.ResponseType.OK)
 		msg_area.set_text_and_icon(gtk.STOCK_DIALOG_QUESTION, message, details)
 		
 		msg_area.connect("response", self.OnUnsetNameMessageAreaResponse, msg_area)
@@ -619,7 +619,7 @@ class RecordingView(gtk.Frame):
 	#____________________________________________________________________
 	
 	def OnUnsetNameMessageAreaResponse(self, widget, response_id, msg_area):
-		if response_id == gtk.RESPONSE_OK:
+		if response_id == Gtk.ResponseType.OK:
 			self.mainview.OnProjectProperties()
 		
 		self.OnUnsetNameMessageAreaClose()

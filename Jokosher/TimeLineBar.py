@@ -47,7 +47,7 @@ class TimeLineBar(gtk.HBox):
 		self.clickbutton = gtk.VolumeButton()
 		self.clickbutton.set_value(0)
 		self.clickbutton.set_relief(gtk.RELIEF_NORMAL)
-		self.clickbutton.set_property("size", gtk.ICON_SIZE_BUTTON)
+		self.clickbutton.set_property("size", Gtk.IconSize.BUTTON)
 		
 		self.clickbutton_metronome_image = gtk.Image()
 		self.clickbutton_metronome_image.set_from_file(os.path.join(Globals.IMAGE_PATH, "icon_click.png"))

@@ -218,7 +218,7 @@ def _cacheInstrumentsGenerator(alreadyLoadedTypes=[]):
 				continue
 			name = unicode(name, "UTF-8")
 			pixbufPath = os.path.join(instr_path, "images", icon)
-			pixbuf = gtk.gdk.pixbuf_new_from_file(pixbufPath)
+			pixbuf = GdkPixbuf.Pixbuf.new_from_file(pixbufPath)
 			
 			# add instrument to defaults list if it's a defaults
 			if instr_path == INSTR_PATHS[0]:

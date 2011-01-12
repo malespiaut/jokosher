@@ -56,7 +56,7 @@ class MixerStrip(gtk.Frame):
 		self.add(self.vbox)
 
 		self.minbutt = gtk.Button()
-		img = gtk.image_new_from_stock(gtk.STOCK_GOTO_BOTTOM, gtk.ICON_SIZE_MENU)
+		img = Gtk.Image.new_from_stock(gtk.STOCK_GOTO_BOTTOM, Gtk.IconSize.MENU)
 		self.minbutt.set_image(img)
 		self.minbutt.set_tooltip_text(_("Minimize instrument"))
 		self.minbutt.connect("clicked", self.EmitMinimise)
@@ -153,8 +153,8 @@ class MixerStrip(gtk.Frame):
 		Parameters:
 			instrument -- the instrument instance that send the signal.
 		"""
-		imgsize = gtk.icon_size_lookup(gtk.ICON_SIZE_MENU)[0]
-		pixbuf = self.instrument.pixbuf.scale_simple(imgsize, imgsize, gtk.gdk.INTERP_BILINEAR)
+		imgsize = gtk.icon_size_lookup(Gtk.IconSize.MENU)[0]
+		pixbuf = self.instrument.pixbuf.scale_simple(imgsize, imgsize, GdkPixbuf.InterpType.BILINEAR)
 		self.instrImage.set_from_pixbuf(pixbuf)
 		
 	#_____________________________________________________________________

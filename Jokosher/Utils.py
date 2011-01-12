@@ -48,9 +48,9 @@ def OpenExternalURL(url, message, parent, timestamp=0):
 	
 	if not ret and message:
 		dlg = gtk.MessageDialog(parent,
-				gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
-				gtk.MESSAGE_ERROR,
-				gtk.BUTTONS_CLOSE)
+				Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+				Gtk.MessageType.ERROR,
+				Gtk.ButtonsType.CLOSE)
 		dlg.set_markup(message % url)
 		dlg.run()
 		dlg.destroy()
@@ -67,10 +67,10 @@ def GetIconThatMayBeMissing(iconName, iconSize, returnGtkImage=True):
 		iconName -- the string of the icon's name
 		iconSize -- an icon size from the gtk.
 		returnGtkImage -- If True, this method will return a gtk.Image.
-				If False it will return a gtk.gdk.Pixbuf.
+				If False it will return a GdkPixbuf.Pixbuf.
 	
 	Returns:
-		an instance of gtk.gdk.Pixbuf that contains the requested image.
+		an instance that contains the requested image.
 	"""
 	pixbuf = None
 	try:
@@ -78,7 +78,7 @@ def GetIconThatMayBeMissing(iconName, iconSize, returnGtkImage=True):
 	except GObject.GError:
 		path = os.path.join(Globals.IMAGE_PATH, "%s.png" % iconName)
 		try:
-			pixbuf = gtk.gdk.pixbuf_new_from_file(path)
+			pixbuf = GdkPixbuf.Pixbuf.new_from_file(path)
 		except:
 			pass
 	
@@ -89,7 +89,7 @@ def GetIconThatMayBeMissing(iconName, iconSize, returnGtkImage=True):
 		image = gtk.Image()
 		image.set_from_pixbuf(pixbuf)
 	else:
-		image = gtk.image_new_from_stock(gtk.STOCK_MISSING_IMAGE, iconSize)
+		image = Gtk.Image.new_from_stock(gtk.STOCK_MISSING_IMAGE, iconSize)
 	
 	return image
 
