@@ -23,7 +23,7 @@ from VUWidget import *
 
 #=========================================================================
 
-class MixerStrip(gtk.Frame):
+class MixerStrip(Gtk.Frame):
 	"""
 	Contains the VU widget and the buttons below it,
 	for an Instrument in the mixing view.
@@ -44,7 +44,7 @@ class MixerStrip(gtk.Frame):
 			mixview -- the mixing view object (CompactMixView).
 			mainview -- the main Jokosher window (MainApp).
 		"""
-		gtk.Container.__init__(self)
+		Gtk.Container.__init__(self)
 		self.project = project
 		self.instrument = instrument
 		self.mixview = mixview
@@ -52,30 +52,30 @@ class MixerStrip(gtk.Frame):
 		self.Updating = False
 		self.statusbarMsgID = None
 		
-		self.vbox = gtk.VBox()
+		self.vbox = Gtk.VBox()
 		self.add(self.vbox)
 
-		self.minbutt = gtk.Button()
-		img = Gtk.Image.new_from_stock(gtk.STOCK_GOTO_BOTTOM, Gtk.IconSize.MENU)
+		self.minbutt = Gtk.Button()
+		img = Gtk.Image.new_from_stock(Gtk.STOCK_GOTO_BOTTOM, Gtk.IconSize.MENU)
 		self.minbutt.set_image(img)
 		self.minbutt.set_tooltip_text(_("Minimize instrument"))
 		self.minbutt.connect("clicked", self.EmitMinimise)
 				
 		self.vbox.pack_start(self.minbutt, False)
 		
-		self.panvbox = gtk.VBox()
+		self.panvbox = Gtk.VBox()
 		self.panvbox.set_border_width(3)
 		self.vbox.pack_start(self.panvbox, False)
 
 		# the slider label
-		balanceLabel = gtk.Label(_("Balance:"))
+		balanceLabel = Gtk.Label(_("Balance:"))
 		self.panvbox.pack_start(balanceLabel, False)
 		# add the panning slider
-		self.panhbox = gtk.HBox()
+		self.panhbox = Gtk.HBox()
 		self.panhbox.set_spacing(3)
-		self.leftlab = gtk.Label(_("L"))
-		self.rightlab = gtk.Label(_("R"))
-		self.pan = gtk.HScale()
+		self.leftlab = Gtk.Label(_("L"))
+		self.rightlab = Gtk.Label(_("R"))
+		self.pan = Gtk.HScale()
 		self.pan.set_range(-1.0, 1.0)
 		self.pan.set_increments(0.1, 1.0)
 		self.pan.set_draw_value(False)
@@ -93,7 +93,7 @@ class MixerStrip(gtk.Frame):
 		self.panvbox.pack_start(self.panhbox, False)
 
 		#volume label
-		volumeLabel = gtk.Label(_("Volume:"))
+		volumeLabel = Gtk.Label(_("Volume:"))
 		volumeLabel.set_padding(3, 3)
 		self.vbox.pack_start(volumeLabel, False)
 		# VU Meter
@@ -105,13 +105,13 @@ class MixerStrip(gtk.Frame):
 		self.vbox.pack_start(controlsBox, False, False)
 		
 		# Label and icon
-		hb = gtk.HBox()
-		self.instrImage = gtk.Image()
+		hb = Gtk.HBox()
+		self.instrImage = Gtk.Image()
 		#initalize the image from the instrument's pixbuf
 		self.OnInstrumentImage()
 		hb.pack_start(self.instrImage, False, False)
 		
-		self.label = gtk.Label(instrument.name)
+		self.label = Gtk.Label(instrument.name)
 		self.label.set_max_width_chars(6)
 		hb.pack_start(self.label, True, True)
 
@@ -153,7 +153,7 @@ class MixerStrip(gtk.Frame):
 		Parameters:
 			instrument -- the instrument instance that send the signal.
 		"""
-		imgsize = gtk.icon_size_lookup(Gtk.IconSize.MENU)[0]
+		imgsize = Gtk.icon_size_lookup(Gtk.IconSize.MENU)[0]
 		pixbuf = self.instrument.pixbuf.scale_simple(imgsize, imgsize, GdkPixbuf.InterpType.BILINEAR)
 		self.instrImage.set_from_pixbuf(pixbuf)
 		

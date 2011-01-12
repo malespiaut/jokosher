@@ -24,7 +24,7 @@ class AudioPreview(Gtk.ToggleButton):
 		"""
 		Creates a new instance of AudioPreview.
 		"""
-		gtk.ToggleButton.__init__(self, "gtk-media-play")
+		Gtk.ToggleButton.__init__(self, "gtk-media-play")
 		self.set_use_stock(True)
 		self.uri = None
 		self.connect("toggled", self.OnToggle)

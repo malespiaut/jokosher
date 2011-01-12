@@ -14,7 +14,7 @@ _ = gettext.gettext
 
 #=========================================================================
 
-class MasterMixerStrip(gtk.Frame):
+class MasterMixerStrip(Gtk.Frame):
 	"""
 	Contains a master VU widget and levels for all Instruments.
 	"""
@@ -33,16 +33,16 @@ class MasterMixerStrip(gtk.Frame):
 			mixview -- the mixing view object (CompactMixView).
 			mainview -- the main Jokosher window (MainApp).
 		"""
-		gtk.Container.__init__(self)
+		Gtk.Container.__init__(self)
 		self.project = project
 		self.mixview = mixview
 		self.mainview = mainview
 		self.Updating = False
 		
-		self.vbox = gtk.VBox()
+		self.vbox = Gtk.VBox()
 		self.add(self.vbox)
 
-		self.label = gtk.Label(_("Master Volume:"))
+		self.label = Gtk.Label(_("Master Volume:"))
 		self.label.set_padding(3, 3)
 
 		self.vbox.pack_start(self.label, False)

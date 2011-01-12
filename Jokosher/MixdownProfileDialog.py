@@ -93,7 +93,7 @@ class MixdownProfileDialog:
 		
 		self.treeViewSelection = self.treeView.get_selection()
 		self.treeViewSelection.connect("changed", self.OnSelectionChanged)
-		self.treeViewSelection.set_mode(gtk.SELECTION_SINGLE)
+		self.treeViewSelection.set_mode(Gtk.SelectionMode.SINGLE)
 		
 		self.PopulateProfileComboBoxModel()
 		
@@ -617,7 +617,7 @@ class AddMixdownActionDialog:
 		
 		self.treeViewSelection = self.treeView.get_selection()
 		self.treeViewSelection.connect("changed", self.UpdateSelectedActionAppearence)
-		self.treeViewSelection.set_mode(gtk.SELECTION_SINGLE)
+		self.treeViewSelection.set_mode(Gtk.SelectionMode.SINGLE)
 		
 		self.profileName = self.profileDialog.profileComboModel[self.profileDialog.profileCombo.get_active()][0]
 		

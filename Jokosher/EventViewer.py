@@ -759,7 +759,7 @@ class EventViewer(Gtk.DrawingArea):
 				self.fadeMarkers.reverse()
 
 		
-		key = gtk.gdk.keyval_name(event.keyval)
+		key = Gdk.keyval_name(event.keyval)
 
 		if key == "Return":
 			# Toggle if this event is selected or not
@@ -878,7 +878,7 @@ class EventViewer(Gtk.DrawingArea):
 				False -- pass this event on to other handlers because we don't want it.
 		"""
 
-		key = gtk.gdk.keyval_name(event.keyval)
+		key = Gdk.keyval_name(event.keyval)
 		if self.isSelecting and "GDK_MOD1_MASK" in event.state.value_names and (key == "Left" or key == "Right"):
 			self.isSelecting = False
 			self.highlightCursor = None

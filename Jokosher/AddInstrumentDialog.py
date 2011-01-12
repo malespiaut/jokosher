@@ -71,7 +71,7 @@ class AddInstrumentDialog:
 		self.tree.connect("item-activated", self.OnSelected)
 		self.tree.connect("selection-changed", self.OnSelectionChanged)
 
-		self.model = gtk.ListStore(str, str, GdkPixbuf.Pixbuf)
+		self.model = Gtk.ListStore(str, str, GdkPixbuf.Pixbuf)
 			
 		for instr in Globals.getCachedInstruments():
 			lineList = [x.center(12) for x in textwrap.wrap(instr[0], 11)]
@@ -82,11 +82,11 @@ class AddInstrumentDialog:
 			
 		self.tree.set_text_column(0)
 		self.tree.set_pixbuf_column(2)
-		self.tree.set_orientation(gtk.ORIENTATION_VERTICAL)
+		self.tree.set_orientation(Gtk.Orientation.VERTICAL)
 		if self.instr:
-			self.tree.set_selection_mode(gtk.SELECTION_SINGLE)
+			self.tree.set_selection_mode(Gtk.SelectionMode.SINGLE)
 		else:
-			self.tree.set_selection_mode(gtk.SELECTION_MULTIPLE)
+			self.tree.set_selection_mode(Gtk.SelectionMode.MULTIPLE)
 			
 		self.tree.set_item_width(90)
 		self.tree.set_size_request(72, -1)
@@ -179,7 +179,7 @@ class AddInstrumentDialog:
 			widget -- reserved for GTK callbacks, dont't use it explicity.
 		"""
 		search_text = self.search_entry.get_text()
-		self.model = gtk.ListStore(str, str, GdkPixbuf.Pixbuf)
+		self.model = Gtk.ListStore(str, str, GdkPixbuf.Pixbuf)
 		
 		for instr in Globals.getCachedInstruments():
 			if search_text.lower() in instr[0].lower():

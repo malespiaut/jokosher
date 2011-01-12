@@ -375,7 +375,7 @@ class ExportAsFileType(MixdownAction):
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		chooser = gtk.FileChooserDialog((_('Select Export Location')), None, gtk.FILE_CHOOSER_ACTION_SELECT_FOLDER, (gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, gtk.STOCK_OPEN, Gtk.ResponseType.OK))
+		chooser = gtk.FileChooserDialog((_('Select Export Location')), None, Gtk.FileChooserAction.SELECT_FOLDER, (gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, gtk.STOCK_OPEN, Gtk.ResponseType.OK))
 		if os.path.exists(Globals.settings.general["projectfolder"]):
 			chooser.set_current_folder(Globals.settings.general["projectfolder"])
 		else:
@@ -496,7 +496,10 @@ class RunAScript(MixdownAction):
 		"""
 		See MixdownAction.ConfigureAction.
 		"""
-		chooser = gtk.FileChooserDialog((_("Run External Script")), None, gtk.FILE_CHOOSER_ACTION_OPEN, (gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, gtk.STOCK_OPEN, Gtk.ResponseType.OK))
+		chooser = gtk.FileChooserDialog((_("Run External Script")),
+		                                None,
+		                                Gtk.FileChooserAction.OPEN,
+		                                (gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, gtk.STOCK_OPEN, Gtk.ResponseType.OK))
 		if os.path.exists(Globals.settings.general["projectfolder"]):
 			chooser.set_current_folder(Globals.settings.general["projectfolder"])
 		else:

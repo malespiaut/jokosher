@@ -206,7 +206,7 @@ class VUWidget(Gtk.DrawingArea):
 			mouse -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		
-		key = gtk.gdk.keyval_name(event.keyval)
+		key = Gdk.keyval_name(event.keyval)
 		if key == "Up" or key == "Down":
 			self.ChangeVolumeByStep(increaseVolume=(key == "Up"))
 			return True

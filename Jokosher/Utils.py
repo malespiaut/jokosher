@@ -25,7 +25,7 @@ except:
 # the highest range in decibels there can be between any two levels
 DECIBEL_RANGE = 80
 
-NANO_TO_MILLI_DIVISOR = gst.SECOND / 1000
+NANO_TO_MILLI_DIVISOR = Gst.SECOND / 1000
 
 #_____________________________________________________________________
 
@@ -39,15 +39,15 @@ def OpenExternalURL(url, message, parent, timestamp=0):
 		parent -- parent window of the error message dialog.
 	"""
 		
-	screen = gtk.gdk.screen_get_default()
+	screen = Gdk.Screen.get_default()
 	ret = False
 	try:
-		ret = gtk.show_uri(screen, url, timestamp)
+		ret = Gtk.show_uri(screen, url, timestamp)
 	except:
 		ret = webbrowser.open(url)
 	
 	if not ret and message:
-		dlg = gtk.MessageDialog(parent,
+		dlg = Gtk.MessageDialog(parent,
 				Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
 				Gtk.MessageType.ERROR,
 				Gtk.ButtonsType.CLOSE)
@@ -65,8 +65,8 @@ def GetIconThatMayBeMissing(iconName, iconSize, returnGtkImage=True):
 	
 	Parameters:
 		iconName -- the string of the icon's name
-		iconSize -- an icon size from the gtk.
-		returnGtkImage -- If True, this method will return a gtk.Image.
+		iconSize -- an icon size from the Gtk.Image
+		returnGtkImage -- If True, this method will return a Gtk.Image.
 				If False it will return a GdkPixbuf.Pixbuf.
 	
 	Returns:
@@ -74,7 +74,7 @@ def GetIconThatMayBeMissing(iconName, iconSize, returnGtkImage=True):
 	"""
 	pixbuf = None
 	try:
-		pixbuf = gtk.icon_theme_get_default().load_icon(iconName, iconSize, 0)
+		pixbuf = Gtk.IconTheme.get_default().load_icon(iconName, iconSize, 0)
 	except GObject.GError:
 		path = os.path.join(Globals.IMAGE_PATH, "%s.png" % iconName)
 		try:
@@ -86,10 +86,10 @@ def GetIconThatMayBeMissing(iconName, iconSize, returnGtkImage=True):
 		return pixbuf
 	
 	if pixbuf:
-		image = gtk.Image()
+		image = Gtk.Image()
 		image.set_from_pixbuf(pixbuf)
 	else:
-		image = Gtk.Image.new_from_stock(gtk.STOCK_MISSING_IMAGE, iconSize)
+		image = Gtk.Image.new_from_stock(Gtk.STOCK_MISSING_IMAGE, iconSize)
 	
 	return image
 

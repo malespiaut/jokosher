@@ -348,8 +348,8 @@ class ExtensionManager:
 				if filename.endswith(".egg") or filename.endswith(".py"):
 					self.LoadExtensionFromFile(filename, exten_dir)
 					# don't block the gui when loading many extensions
-					while gtk.events_pending():
-						gtk.main_iteration()
+					while Gtk.events_pending():
+						Gtk.main_iteration()
 		
 	#_____________________________________________________________________
 		

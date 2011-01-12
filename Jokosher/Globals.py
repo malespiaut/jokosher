@@ -363,7 +363,7 @@ def CopyAllFiles(src_dir, dest_dir, only_these_files=None):
 #_____________________________________________________________________
 
 def LoadGtkBuilderFilename(filename):
-	builder = gtk.Builder()
+	builder = Gtk.Builder()
 	builder.add_from_file(os.path.join(GTK_BUILDER_PATH, filename))
 	return builder
 

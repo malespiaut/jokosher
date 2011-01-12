@@ -18,7 +18,7 @@ _ = gettext.gettext
 
 #=========================================================================
 
-class CompactMixView(gtk.Frame):
+class CompactMixView(Gtk.Frame):
 	"""
 	This class implements the mixing workspace view.
 	"""
@@ -36,7 +36,7 @@ class CompactMixView(gtk.Frame):
 			project -- the active Project.
 			mainview -- reference to the MainApp Jokosher window.
 		"""
-		gtk.Frame.__init__(self)
+		Gtk.Frame.__init__(self)
 		self.project = project
 		self.mainview = mainview
 		self.small = True
@@ -47,21 +47,21 @@ class CompactMixView(gtk.Frame):
 		self.Updating = False
 		self.CreateInstrumentBar()
 		
-		self.vbox = gtk.VBox()
+		self.vbox = Gtk.VBox()
 		self.add(self.vbox)
-		self.hbox = gtk.HBox()
+		self.hbox = Gtk.HBox()
 		self.vbox.pack_start(self.hbox, True, True)
 		
 		self.mastermixer = MasterMixerStrip(self.project, self, self.mainview)
 		self.hbox.pack_end(self.mastermixer, False, False)
 		
-		self.scrollWindow = gtk.ScrolledWindow()
-		self.mixerBox = gtk.HBox()
+		self.scrollWindow = Gtk.ScrolledWindow()
+		self.mixerBox = Gtk.HBox()
 		
 		self.scrollWindow.add_with_viewport(self.mixerBox)
 		# remove the shadow on the viewport
 		self.scrollWindow.child.set_shadow_type(Gtk.ShadowType.NONE)
-		self.scrollWindow.set_policy(gtk.POLICY_AUTOMATIC, gtk.POLICY_NEVER)
+		self.scrollWindow.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.NEVER)
 		self.hbox.pack_start(self.scrollWindow, True, True)
 		
 
@@ -78,11 +78,11 @@ class CompactMixView(gtk.Frame):
 	#_____________________________________________________________________
 
 	def CreateInstrumentBar(self):
-		self.instrumentBar = gtk.Toolbar()
+		self.instrumentBar = Gtk.Toolbar()
 		self.instrumentBar.set_show_arrow(True)
-		self.instrumentBar.set_style(gtk.TOOLBAR_BOTH_HORIZ)
-		toollab = gtk.ToolItem()
-		lab = gtk.Label()
+		self.instrumentBar.set_style(Gtk.ToolbarStyle.BOTH_HORIZ)
+		toollab = Gtk.ToolItem()
+		lab = Gtk.Label()
 		lab.set_markup(_("<b>Instruments Not Shown:</b>"))
 		toollab.add(lab)
 		toollab.set_is_important(True)
@@ -171,11 +171,11 @@ class CompactMixView(gtk.Frame):
 		self.mixerStripList.append(strip)
 		
 		#create the toolbar button that will be shown when the instrument is minimised
-		imgsize = gtk.icon_size_lookup(Gtk.IconSize.MENU)[0]
+		imgsize = Gtk.icon_size_lookup(Gtk.IconSize.MENU)[0]
 		pixbuf = instrument.pixbuf.scale_simple(imgsize, imgsize, GdkPixbuf.InterpType.BILINEAR)
-		image = gtk.Image()
+		image = Gtk.Image()
 		image.set_from_pixbuf(pixbuf)
-		toolButton = gtk.ToolButton()
+		toolButton = Gtk.ToolButton()
 		toolButton.set_label(instrument.name)
 		toolButton.set_icon_widget(image)
 		toolButton.set_is_important(True)

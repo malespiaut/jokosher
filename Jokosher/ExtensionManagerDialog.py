@@ -49,7 +49,7 @@ class ExtensionManagerDialog:
 		self.AddColumn("Name", 1, 'text', 30)
 		self.AddColumn("Version", 3, 'text', 7)
 
-		self.model = gtk.ListStore(bool, str, str, str, str, bool)
+		self.model = Gtk.ListStore(bool, str, str, str, str, bool)
 		self.tree.set_model(self.model)
 
 		for extension in self.parent.extensionManager.GetExtensions():
@@ -86,17 +86,17 @@ class ExtensionManagerDialog:
 			cell_width -- width in pixels of the column.
 		"""
 		if cell_renderer == 'toggle':
-			renderer = gtk.CellRendererToggle()
+			renderer = Gtk.CellRendererToggle()
 			renderer.set_property('activatable', True)
-			column = gtk.TreeViewColumn(title, renderer, active=modelId)
+			column = Gtk.TreeViewColumn(title, renderer, active=modelId)
 			renderer.connect('toggled', self.ToggleEnabled)
 		
 		else:
-			renderer = gtk.CellRendererText()
+			renderer = Gtk.CellRendererText()
 			renderer.set_property('ellipsize', pango.ELLIPSIZE_END)
 			renderer.set_property('ellipsize-set', True)
 			renderer.set_property('width-chars', cell_width)
-			column = gtk.TreeViewColumn(title, renderer, text=modelId)
+			column = Gtk.TreeViewColumn(title, renderer, text=modelId)
 			column.set_property('resizable', True)
 
 		self.tree.append_column(column)
@@ -166,12 +166,14 @@ class ExtensionManagerDialog:
 		Parameters:
 			button -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		chooser = gtk.FileChooserDialog((_('Choose a Jokosher Extension file')), None, 
-				gtk.FILE_CHOOSER_ACTION_OPEN, (gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, gtk.STOCK_OPEN, Gtk.ResponseType.OK))
+		chooser = Gtk.FileChooserDialog((_('Choose a Jokosher Extension file')),
+		                                None,
+		                                Gtk.FileChooserAction.OPEN,
+		                                (Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, Gtk.STOCK_OPEN, Gtk.ResponseType.OK))
 		chooser.set_default_response(Gtk.ResponseType.OK)
 		chooser.set_transient_for(self.dlg)
 
-		filter = gtk.FileFilter()
+		filter = Gtk.FileFilter()
 		filter.set_name(_("Jokosher Extension Files (*.py *.egg)"))
 		filter.add_pattern("*.py")
 		filter.add_pattern("*.egg")
@@ -181,8 +183,11 @@ class ExtensionManagerDialog:
 		response = chooser.run()
 			
 		if response == Gtk.ResponseType.OK:
-			install_dlg = gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.QUESTION, 
-					Gtk.ButtonsType.YES_NO, "Install extension to local jokosher extension directory?")
+			install_dlg = Gtk.MessageDialog(None,
+			                                Gtk.DialogFlags.MODAL,
+			                                Gtk.MessageType.QUESTION,
+			                                Gtk.ButtonsType.YES_NO,
+			                                "Install extension to local jokosher extension directory?")
 			install_response = install_dlg.run()
 			
 			if install_response == Gtk.ResponseType.YES:
@@ -190,7 +195,7 @@ class ExtensionManagerDialog:
 				#TODO: redo the enable/disable stuff here
 				
 				if not self.parent.extensionManager.LoadExtensionFromFile(os.path.basename(filename), os.path.dirname(filename), local=True):
-					dlg = gtk.MessageDialog(self.dlg,
+					dlg = Gtk.MessageDialog(self.dlg,
 						Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
 						Gtk.MessageType.ERROR,
 						Gtk.ButtonsType.CLOSE,
@@ -222,13 +227,13 @@ class ExtensionManagerDialog:
 		
 		if row_selected:
 			if Extension.EXTENSION_DIR_USER in filename:
-				dlg = gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.QUESTION, 
+				dlg = Gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.QUESTION, 
 						Gtk.ButtonsType.YES_NO, "Remove the selected extension?")
 				response = dlg.run()
 				if response == Gtk.ResponseType.YES:
 					dlg.destroy()
 					if not self.parent.extensionManager.RemoveExtension(filename): #don't forget to change to RemoveExtenion() in ExtensionManager
-						dlg2 = gtk.MessageDialog(self.dlg,
+						dlg2 = Gtk.MessageDialog(self.dlg,
 							Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
 							Gtk.MessageType.ERROR,
 							Gtk.ButtonsType.CLOSE,
@@ -241,12 +246,12 @@ class ExtensionManagerDialog:
 				dlg.destroy()
 
 			else:
-				dlg = gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.ERROR,
+				dlg = Gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.ERROR,
 						Gtk.ButtonsType.OK, "This extension was installed by your system. You cannot remove it.")
 				dlg.run()
 				dlg.destroy()
 		else:
-			dlg = gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.ERROR,
+			dlg = Gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.ERROR,
 					Gtk.ButtonsType.OK, "No extension selected!")
 			dlg.run()
 			dlg.destroy()
@@ -265,11 +270,11 @@ class ExtensionManagerDialog:
 		filename = self.model.get_value(selection, 4)
 
 		if not self.parent.extensionManager.ExtensionPreferences(filename):
-			dlg = gtk.MessageDialog(self.dlg,
-							Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
-							Gtk.MessageType.ERROR,
-							Gtk.ButtonsType.CLOSE,
-							_("An error occurred when trying to launch the preferences for the extension"))
+			dlg = Gtk.MessageDialog(self.dlg,
+				Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+				Gtk.MessageType.ERROR,
+				Gtk.ButtonsType.CLOSE,
+				_("An error occurred when trying to launch the preferences for the extension"))
 			dlg.run()
 			dlg.destroy()
 

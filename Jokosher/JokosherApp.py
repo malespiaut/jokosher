@@ -156,7 +156,7 @@ class MainApp:
 		self.timeview = None
 		self.tvtoolitem = None #wrapper for putting timeview in toolbar
 		self.workspace = None
-		self.instrNameEntry = None #the gtk.Entry when editing an instrument name
+		self.instrNameEntry = None #the Gtk.Entry when editing an instrument name
 		self.main_vbox = self.gtk_builder.get_object("main_vbox")
 		
 		self.statusbar = StatusBar.StatusBar()
@@ -191,7 +191,7 @@ class MainApp:
 		jokosher_logo_path = os.path.join(Globals.IMAGE_PATH, "jokosher-logo.png")
 		self.jokosher_logo_pixbuf = GdkPixbuf.Pixbuf.new_from_file(jokosher_logo_path)
 		
-		miximg = gtk.Image()
+		miximg = Gtk.Image()
 		miximg.set_from_file(os.path.join(Globals.IMAGE_PATH, "icon_mix.png"))	
 		self.compactMixButton.set_icon_widget(miximg)
 		miximg.show()
@@ -199,21 +199,21 @@ class MainApp:
 		#get the audiofile image from Globals
 		self.audioFilePixbuf = Globals.getCachedInstrumentPixbuf("audiofile")
 		
-		audioimg = gtk.Image()
-		size = gtk.icon_size_lookup(Gtk.IconSize.MENU)
+		audioimg = Gtk.Image()
+		size = Gtk.icon_size_lookup(Gtk.IconSize.MENU)
 		pixbuf = self.audioFilePixbuf.scale_simple(size[0], size[1], GdkPixbuf.InterpType.BILINEAR)
 		audioimg.set_from_pixbuf(pixbuf)
 		# set the add audio menu item icon
 		self.addAudioMenuItem.set_image(audioimg)
 		
-		size = gtk.icon_size_lookup(self.toolbar.get_icon_size())
+		size = Gtk.icon_size_lookup(self.toolbar.get_icon_size())
 		pixbuf = self.audioFilePixbuf.scale_simple(size[0], size[1], GdkPixbuf.InterpType.BILINEAR)
-		audioimg = gtk.Image()
+		audioimg = Gtk.Image()
 		audioimg.set_from_pixbuf(pixbuf)	
 		self.addAudioFileButton.set_icon_widget(audioimg)
 		audioimg.show()
 		
-		self.recent_projects_tree_model = gtk.ListStore(str, object, str)
+		self.recent_projects_tree_model = Gtk.ListStore(str, object, str)
 		self.recent_projects_tree.set_model(self.recent_projects_tree_model)
 		# populate the Recent Projects menu
 		self.OpenRecentProjects()
@@ -221,9 +221,9 @@ class MainApp:
 		
 		# set up recent projects treeview with a ListStore model. We also
 		# use CellRenderPixbuf as we are using icons for each entry
-		tvcolumn = gtk.TreeViewColumn()
-		cellpb = gtk.CellRendererPixbuf()
-		cell = gtk.CellRendererText()
+		tvcolumn = Gtk.TreeViewColumn()
+		cellpb = Gtk.CellRendererPixbuf()
+		cell = Gtk.CellRendererText()
 		
 		tvcolumn.pack_start(cellpb, False)
 		tvcolumn.pack_start(cell, True)
@@ -238,7 +238,7 @@ class MainApp:
 		self.SetGUIProjectLoaded()
 		
 		# set window icon
-		icon_theme = gtk.icon_theme_get_default()
+		icon_theme = Gtk.IconTheme.get_default()
 		try:
 			pixbuf = icon_theme.load_icon("jokosher", 48, 0)
 			self.window.set_icon(pixbuf)
@@ -312,8 +312,9 @@ class MainApp:
 			return False
 		
 		flags = widget.flags()
-		if flags & gtk.VISIBLE and flags & gtk.MAPPED:
-			if not flags & gtk.NO_WINDOW and not flags & gtk.APP_PAINTABLE:
+		if widget.get_visible() and widget.get_mapped():
+			#FIXME: where is gtk.NO_WINDOW in gtk3?
+			if not flags & gtk.NO_WINDOW and not widget.get_app_paintable():
 				widget.window.draw_pixbuf(widget.style.white_gc, self.welcome_background, 0, 0, 0, 0);
 				
 	#_____________________________________________________________________
@@ -375,7 +376,7 @@ class MainApp:
 		Globals.settings.write()
 		
 		if self.CloseProject() == 0:
-			gtk.main_quit()
+			Gtk.main_quit()
 		else:
 			return True #stop signal propogation
 		
@@ -414,7 +415,7 @@ class MainApp:
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		gtk.about_dialog_set_url_hook(self.AboutLinkActivate)
+		Gtk.AboutDialog.set_website(self.AboutLinkActivate)
 		gtk_builder = Globals.LoadGtkBuilderFilename("AboutDialog.ui")
 		dlg = gtk_builder.get_object("AboutDialog")
 		dlg.set_transient_for(self.window)
@@ -477,7 +478,7 @@ class MainApp:
 				if instrA is not instrB and instrA.input == instrB.input and instrA.inTrack == instrB.inTrack:
 					string = _("The instruments '%(name1)s' and '%(name2)s' both have the same input selected. Please either disarm one, or connect it to a different input through 'Project -> Recording Inputs'")
 					message = string % {"name1" : instrA.name, "name2" : instrB.name}
-					dlg = gtk.MessageDialog(self.window,
+					dlg = Gtk.MessageDialog(self.window,
 						Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
 						Gtk.MessageType.INFO,
 						Gtk.ButtonsType.CLOSE,
@@ -495,7 +496,7 @@ class MainApp:
 				errmsg = "No instruments are armed for recording. You need to arm an instrument before you can begin recording."
 			else:
 				errmsg = "No instruments have been added. You must add an instrument before recording"
-			dlg = gtk.MessageDialog(self.window,
+			dlg = Gtk.MessageDialog(self.window,
 				Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
 				Gtk.MessageType.INFO,
 				Gtk.ButtonsType.CLOSE,
@@ -516,9 +517,9 @@ class MainApp:
 		Changes the play button icon/tooltip from play to pause and viceversa.
 		"""
 		if not self.isPlaying:
-			self.play.set_stock_id(gtk.STOCK_MEDIA_PLAY)
+			self.play.set_stock_id(Gtk.STOCK_MEDIA_PLAY)
 		else:
-			self.play.set_stock_id(gtk.STOCK_MEDIA_PAUSE)
+			self.play.set_stock_id(Gtk.STOCK_MEDIA_PAUSE)
 		
 		# TODO: change the tooltips in 1.0
 		#self.contextTooltips.set_tip(play, tooltip)
@@ -623,8 +624,11 @@ class MainApp:
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		buttons = (gtk.STOCK_CANCEL,Gtk.ResponseType.CANCEL,gtk.STOCK_SAVE,Gtk.ResponseType.OK)
-		chooser = gtk.FileChooserDialog(_("Mixdown Project"), self.window, gtk.FILE_CHOOSER_ACTION_SAVE, buttons)
+		buttons = (Gtk.STOCK_CANCEL,Gtk.ResponseType.CANCEL,Gtk.STOCK_SAVE,Gtk.ResponseType.OK)
+		chooser = Gtk.FileChooserDialog(_("Mixdown Project"),
+		                                self.window,
+		                                Gtk.FileChooserAction.SAVE,
+		                                buttons)
 		if os.path.exists(Globals.settings.general["projectfolder"]):
 			chooser.set_current_folder(Globals.settings.general["projectfolder"])
 		else:
@@ -633,15 +637,16 @@ class MainApp:
 		chooser.set_default_response(Gtk.ResponseType.OK)
 		chooser.set_current_name(self.project.name)
 
-		saveLabel = gtk.Label(_("Save as file type:"))		
-		typeCombo = gtk.combo_box_new_text()
+		saveLabel = Gtk.Label(_("Save as file type:"))
+		#FIXME: ComboBox.append_text() (below) doesn't exist
+		typeCombo = Gtk.ComboBox.new()
 		
 		for format in Globals.EXPORT_FORMATS:
 			typeCombo.append_text("%s (.%s)" % (format["description"], format["extension"]))
 		#Make the first item the default
 		typeCombo.set_active(0)
 		
-		extraHBox = gtk.HBox()
+		extraHBox = Gtk.HBox()
 		extraHBox.pack_start(saveLabel, False)
 		extraHBox.pack_end(typeCombo, False)
 		extraHBox.show_all()
@@ -755,11 +760,11 @@ class MainApp:
 			destroyCallback -- function that'll get called when the open file
 								dialog gets destroyed.
 		"""
-		chooser = gtk.FileChooserDialog(
+		chooser = Gtk.FileChooserDialog(
 		        title=_('Choose a Jokosher project file'),
 		        parent=self.window,
-		        action=gtk.FILE_CHOOSER_ACTION_OPEN,
-		        buttons=(gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, gtk.STOCK_OPEN, Gtk.ResponseType.OK))
+		        action=Gtk.FileChooserAction.OPEN,
+		        buttons=(Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, Gtk.STOCK_OPEN, Gtk.ResponseType.OK))
 		
 		if os.path.exists(Globals.settings.general["projectfolder"]):
 			chooser.set_current_folder(Globals.settings.general["projectfolder"])
@@ -767,11 +772,11 @@ class MainApp:
 			chooser.set_current_folder(os.path.expanduser("~"))
 
 		chooser.set_default_response(Gtk.ResponseType.OK)
-		allfilter = gtk.FileFilter()
+		allfilter = Gtk.FileFilter()
 		allfilter.set_name(_("All Files"))
 		allfilter.add_pattern("*")
 		
-		jokfilter = gtk.FileFilter()
+		jokfilter = Gtk.FileFilter()
 		jokfilter.set_name(_("Jokosher Project Files (*.jokosher)"))
 		jokfilter.add_pattern("*.jokosher")
 		
@@ -800,7 +805,7 @@ class MainApp:
 			if new_project_file:
 				self.OpenProjectFromPath(new_project_file, chooser)
 			else:
-				dlg = gtk.MessageDialog(
+				dlg = Gtk.MessageDialog(
 				        parent=self.window,
 				        flags=Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
 				        type=Gtk.MessageType.ERROR,
@@ -856,7 +861,7 @@ class MainApp:
 				message = "%s %s" % (_("Unable to load required Gstreamer plugin:"), e.message)
 			
 			# show the error dialog with the relavent error message	
-			dlg = gtk.MessageDialog(self.dlg,
+			dlg = Gtk.MessageDialog(self.dlg,
 				Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
 				Gtk.MessageType.ERROR,
 				Gtk.ButtonsType.OK,
@@ -897,7 +902,7 @@ class MainApp:
 		if self.project.CheckUnsavedChanges():
 			message = _("<span size='large' weight='bold'>Save changes to project \"%s\" before closing?</span>\n\nYour changes will be lost if you don't save them.") % self.project.name
 			
-			dlg = gtk.MessageDialog(self.window,
+			dlg = Gtk.MessageDialog(self.window,
 				Gtk.DialogFlags.MODAL |
 				Gtk.DialogFlags.DESTROY_WITH_PARENT,
 				Gtk.MessageType.WARNING,
@@ -905,8 +910,8 @@ class MainApp:
 			dlg.set_markup(message)
 			
 			dlg.add_button(_("Close _Without Saving"), Gtk.ResponseType.NO)
-			dlg.add_button(gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL)
-			defaultAction = dlg.add_button(gtk.STOCK_SAVE, Gtk.ResponseType.YES)
+			dlg.add_button(Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL)
+			defaultAction = dlg.add_button(Gtk.STOCK_SAVE, Gtk.ResponseType.YES)
 			#make save the default action when enter is pressed
 			dlg.set_default(defaultAction)
 			
@@ -1113,11 +1118,11 @@ class MainApp:
 		if self.project_database_list:
 			ordered_project_items = self.project_database_list.GetOrderedItems()
 			for item in ordered_project_items[:MAX_PROJECTS_SHOWN]:
-				mitem = gtk.MenuItem(item.name)
+				mitem = Gtk.MenuItem(item.name)
 				self.recentprojectsmenu.append(mitem)
 				mitem.connect("activate", self.OnRecentProjectsItem, item)
 			
-			mitem = gtk.SeparatorMenuItem()
+			mitem = Gtk.SeparatorMenuItem()
 			self.recentprojectsmenu.append(mitem)
 			
 			if len(ordered_project_items) > MAX_PROJECTS_SHOWN:
@@ -1125,7 +1130,7 @@ class MainApp:
 			else:
 				menu_text = _("Show all projects")
 			
-			mitem = gtk.MenuItem(menu_text)
+			mitem = Gtk.MenuItem(menu_text)
 			mitem.set_tooltip_text(_("Close the current project, and show all available projects"))
 			self.recentprojectsmenu.append(mitem)
 			# To show all projects we close the project, which shows the welcome screen
@@ -1137,7 +1142,7 @@ class MainApp:
 			#Update the welcome screen
 			self.recent_projects_tree_model.clear()
 			for item in ordered_project_items:	
-				self.recent_projects_tree_model.append([gtk.STOCK_NEW, item, item.name])
+				self.recent_projects_tree_model.append([Gtk.STOCK_NEW, item, item.name])
 			
 		else:
 			#there are no items, so just make it insensitive
@@ -1376,7 +1381,7 @@ class MainApp:
 			# Add them to the main window
 			self.main_vbox.pack_start(self.workspace, True, True)
 			
-			self.tvtoolitem = gtk.ToolItem()
+			self.tvtoolitem = Gtk.ToolItem()
 			self.tvtoolitem.add(self.timeview)
 			self.toolbar.insert(self.tvtoolitem, -1)
 			self.tvtoolitem.show_all()
@@ -1422,7 +1427,7 @@ class MainApp:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		key = gtk.gdk.keyval_name(event.keyval)
+		key = Gdk.keyval_name(event.keyval)
 		
 		if 'GDK_CONTROL_MASK' in event.state.value_names:
 			keysdict = {
@@ -1590,7 +1595,7 @@ class MainApp:
 				for f in e.images:
 					message += f + "\n"
 
-			dlg = gtk.MessageDialog(self.window,
+			dlg = Gtk.MessageDialog(self.window,
 				Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
 				Gtk.MessageType.ERROR,
 				Gtk.ButtonsType.OK,
@@ -1649,7 +1654,7 @@ class MainApp:
 		if not gst.registry_get_default().find_plugin("level"):
 			message += _("You must have the Gstreamer plugin packs gst-plugins-base and gst-plugins-good installed.\n")
 		if message:
-			dlg = gtk.MessageDialog(self.window,
+			dlg = Gtk.MessageDialog(self.window,
 				Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
 				Gtk.MessageType.WARNING,
 				Gtk.ButtonsType.CLOSE)
@@ -1689,9 +1694,7 @@ class MainApp:
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		if gtk.pygtk_version[0] == 2 and gtk.pygtk_version[1] < 14:
-			helpfile = "http://doc.jokosher.org"
-		elif Globals.USE_LOCAL_HELP:
+		if Globals.USE_LOCAL_HELP:
 			helpfile = "ghelp:" + Globals.HELP_PATH
 		else:
 			helpfile = "ghelp:jokosher"
@@ -1733,17 +1736,14 @@ class MainApp:
 		self.topimage.set_from_pixbuf(self.jokosher_logo_pixbuf)
 
 		# create the bottom vbox containing the contributing website link
-		vbox = gtk.VBox()			
-		label = gtk.Label()
+		vbox = Gtk.VBox()			
+		label = Gtk.Label()
 		label.set_markup(_("<b>To find out more, visit:</b>"))
 		vbox.pack_start(label, False, False)
 		
-		if gtk.pygtk_version >= (2, 10, 0) and gtk.gtk_version >= (2, 10, 0):
-			contriblnkbtn = gtk.LinkButton("http://www.jokosher.org/contribute", label="http://www.jokosher.org/contribute")
-			contriblnkbtn.connect("clicked", self.OnContributingLinkButtonClicked)
-			vbox.pack_start(contriblnkbtn, False, False)
-		else:
-			vbox.pack_start(gtk.Label("http://www.jokosher.org/contribute"), False, False)
+		contriblnkbtn = Gtk.LinkButton("http://www.jokosher.org/contribute", label="http://www.jokosher.org/contribute")
+		contriblnkbtn.connect("clicked", self.OnContributingLinkButtonClicked)
+		vbox.pack_start(contriblnkbtn, False, False)
 		
 		self.contribvbox.pack_start(vbox, False, False)
 		self.contribdialog.show_all()
@@ -1852,7 +1852,7 @@ class MainApp:
 			message = _("The project file could not be opened.\n")
 
 			
-		dlg = gtk.MessageDialog(parent,
+		dlg = Gtk.MessageDialog(parent,
 			Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
 			Gtk.MessageType.ERROR,
 			Gtk.ButtonsType.OK,
@@ -1924,14 +1924,14 @@ class MainApp:
 			that will be true if the user requested the file to be copied to the project folder.
 			Both entries in the tuple will be None is the dialog was cancelled.
 		"""
-		buttons = (gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, gtk.STOCK_OPEN, Gtk.ResponseType.OK)
+		buttons = (Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, Gtk.STOCK_OPEN, Gtk.ResponseType.OK)
 
-		copyfile = gtk.CheckButton(_("Copy file to project"))
+		copyfile = Gtk.CheckButton(_("Copy file to project"))
 		# Make it copy files to audio dir by default
 		copyfile.set_active(True)
 		copyfile.show()
 
-		dlg = gtk.FileChooserDialog(_("Add Audio File..."), action=gtk.FILE_CHOOSER_ACTION_OPEN, buttons=buttons)
+		dlg = Gtk.FileChooserDialog(_("Add Audio File..."), action=Gtk.FileChooserAction.OPEN, buttons=buttons)
 		dlg.set_default_response(Gtk.ResponseType.OK)
 		dlg.set_icon(self.icon)
 		if os.path.exists(Globals.settings.general["projectfolder"]):
@@ -1941,7 +1941,7 @@ class MainApp:
 		dlg.set_extra_widget(copyfile)
 		dlg.set_select_multiple(True)
 		
-		vbox = gtk.VBox()
+		vbox = Gtk.VBox()
 		audiopreview = AudioPreview.AudioPreview()
 		vbox.pack_start(audiopreview, True, False)
 		vbox.show_all()
@@ -2010,11 +2010,11 @@ class MainApp:
 					i.destroy()
 		
 		# Create a Mixdown As submenu header
-		self.mixdown_as_header = gtk.MenuItem(label=_("Mix_down As"))
-		submenu = gtk.Menu()
+		self.mixdown_as_header = Gtk.MenuItem(label=_("Mix_down As"))
+		submenu = Gtk.Menu()
 		for p in profiles:
 			profilenames = p.split(".")[0]
-			menuitem = gtk.MenuItem(label=profilenames)
+			menuitem = Gtk.MenuItem(label=profilenames)
 			menuitem.connect("activate", self.OnExport, profilenames)
 			submenu.append(menuitem)
 		self.mixdown_as_header.set_submenu(submenu)
@@ -2051,7 +2051,7 @@ class MainApp:
 		
 		nameEntry.set_text(self.project.name)
 		authorEntry.set_text(self.project.author)
-		buffer = gtk.TextBuffer()
+		buffer = Gtk.TextBuffer()
 		buffer.set_text(self.project.notes)
 		notesTextView.set_buffer(buffer)
 		
@@ -2089,7 +2089,7 @@ def main():
 	"""	
 	MainApp()
 	GObject.threads_init()
-	gtk.main()
+	Gtk.main()
 
 if __name__ == "__main__":
 	main()
