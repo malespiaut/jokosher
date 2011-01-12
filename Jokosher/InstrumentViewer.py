@@ -8,7 +8,7 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import Gtk, Gdk, GObject, Pango
+from gi.repository import Gtk, Gdk, GObject, Pango, GdkPixbuf
 
 from EventLaneViewer import *
 import Globals

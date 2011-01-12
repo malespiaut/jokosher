@@ -10,7 +10,7 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import GObject, Gtk, Gst
+from gi.repository import GObject, Gtk, Gst, GdkPixbuf
 
 import ConfigParser
 import os, errno

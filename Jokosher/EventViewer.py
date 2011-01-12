@@ -11,7 +11,7 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import Gtk, Gdk, GObject, cairo
+from gi.repository import Gtk, Gdk, GObject, cairo, GdkPixbuf
 
 from Project import Project
 import Utils

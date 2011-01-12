@@ -12,7 +12,7 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import Gtk, Gdk, GObject, Gst, cairo
+from gi.repository import Gtk, Gdk, GObject, Gst, cairo, GdkPixbuf
 
 import os
 import Globals

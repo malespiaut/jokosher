@@ -9,7 +9,7 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import Gtk, GObject, Gst
+from gi.repository import Gtk, GObject, Gst, GdkPixbuf
 
 import xml.dom.minidom as xml
 import math, os.path, sys

@@ -7,7 +7,7 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import Gtk, GObject, Gdk
+from gi.repository import Gtk, GObject, Gdk, GdkPixbuf
 
 import Globals
 import MixdownProfileManager

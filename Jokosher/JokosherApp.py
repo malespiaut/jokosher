@@ -9,7 +9,7 @@
 #-------------------------------------------------------------------------------
 
 
-from gi.repository import Gtk, GObject, Gst
+from gi.repository import Gtk, GObject, Gst, GdkPixbuf
 
 import sys
 import os.path
@@ -160,7 +160,7 @@ class MainApp:
 		self.main_vbox = self.gtk_builder.get_object("main_vbox")
 		
 		self.statusbar = StatusBar.StatusBar()
-		self.main_vbox.pack_end(self.statusbar, False)
+		self.main_vbox.pack_end(self.statusbar, False, True, 0)
 		
 		# Initialise some useful vars
 		self.mode = None

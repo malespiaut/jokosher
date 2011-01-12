@@ -10,8 +10,8 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import Gdk
-from gi.repository import Gtk
+from gi.repository import Gtk, Gdk, GdkPixbuf
+
 import Globals
 import textwrap
 import gettext
