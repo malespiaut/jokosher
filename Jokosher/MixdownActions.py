@@ -193,7 +193,7 @@ class ExportAsFileType(MixdownAction):
 		self.formatCombo.set_model(self.formatModel)
 		self.formatCombo.clear()
 		desc = Gtk.CellRendererText()
-		self.formatCombo.pack_start(desc)
+		self.formatCombo.pack_start(desc, True)
 		self.formatCombo.add_attribute(desc, "text", 0)
 
 		# construct the configuration widgets
@@ -205,9 +205,9 @@ class ExportAsFileType(MixdownAction):
 		self.__LoadConfiguration()
 
 		if self.localRadio.get_active():
-			self.detailsVBox.pack_start(self.localHBox, False, False)
+			self.detailsVBox.pack_start(self.localHBox, False, False, 0)
 		else:
-			self.detailsVBox.pack_start(self.serverTable, False, False)
+			self.detailsVBox.pack_start(self.serverTable, False, False, 0)
 		self.detailsVBox.show_all()
 		
 	#_____________________________________________________________________
@@ -256,7 +256,7 @@ class ExportAsFileType(MixdownAction):
 		self.serverTypeCombo = Gtk.ComboBox()
 		self.serverTypeCombo.clear()
 		textrend = Gtk.CellRendererText()
-		self.serverTypeCombo.pack_start(textrend)
+		self.serverTypeCombo.pack_start(textrend, True)
 		self.serverTypeCombo.add_attribute(textrend, "text", 0)
 		self.serverTypeModel = Gtk.ListStore(str)
 		self.serverTypeModel.append(("HTTP",))
@@ -307,9 +307,9 @@ class ExportAsFileType(MixdownAction):
 		self.openImage = Gtk.Image()
 		self.openImage.set_from_stock(Gtk.STOCK_OPEN, Gtk.IconSize.BUTTON)
 		self.localButton.set_image(self.openImage)
-		self.localHBox.pack_start(Gtk.Label(_("Location:")), False, False)
-		self.localHBox.pack_start(self.localEntry, True, True)
-		self.localHBox.pack_start(self.localButton, False, False)
+		self.localHBox.pack_start(Gtk.Label(_("Location:")), False, False, 0)
+		self.localHBox.pack_start(self.localEntry, True, True, 0)
+		self.localHBox.pack_start(self.localButton, False, False, 0)
 	
 	#_____________________________________________________________________
 	
@@ -436,7 +436,7 @@ class ExportAsFileType(MixdownAction):
 		"""
 		for children in self.detailsVBox.get_children():
 			self.detailsVBox.remove(children)
-		self.detailsVBox.pack_start(self.localHBox, False, False)
+		self.detailsVBox.pack_start(self.localHBox, False, False, 0)
 		self.detailsVBox.show_all()
 
 	#_____________________________________________________________________
@@ -451,7 +451,7 @@ class ExportAsFileType(MixdownAction):
 		"""
 		for children in self.detailsVBox.get_children():
 			self.detailsVBox.remove(children)
-		self.detailsVBox.pack_start(self.serverTable, False, False)
+		self.detailsVBox.pack_start(self.serverTable, False, False, 0)
 		self.detailsVBox.show_all()
 		
 	#_____________________________________________________________________

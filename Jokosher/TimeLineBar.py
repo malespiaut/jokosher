@@ -121,21 +121,21 @@ class TimeLineBar(Gtk.HBox):
 		self.headerhbox = Gtk.HBox()
 		self.headerhbox.set_border_width(2)
 		self.headerhbox.set_spacing(5)
-		self.headerhbox.pack_start(self.clickbutton, True, True)
-		self.headerhbox.pack_start(self.bpmframe, True, True)
-		self.headerhbox.pack_start(self.sigframe, True, True)
+		self.headerhbox.pack_start(self.clickbutton, True, True, 0)
+		self.headerhbox.pack_start(self.bpmframe, True, True, 0)
+		self.headerhbox.pack_start(self.sigframe, True, True, 0)
 		
 		self.headerVBox = Gtk.VBox()
-		self.headerVBox.pack_start(self.headerhbox, True, True)
-		self.headerVBox.pack_start(Gtk.HSeparator(), False, False)
+		self.headerVBox.pack_start(self.headerhbox, True, True, 0)
+		self.headerVBox.pack_start(Gtk.HSeparator(), False, False, 0)
 		
 		self.timelineVBox = Gtk.VBox()
-		self.timelineVBox.pack_start(self.timeline, True, True)
+		self.timelineVBox.pack_start(self.timeline, True, True, 0)
 		separator = EventLaneHSeparator.EventLaneHSeparator(self.project, self.project.transport)
-		self.timelineVBox.pack_start(separator, False, False)
+		self.timelineVBox.pack_start(separator, False, False, 0)
 		
-		self.pack_start(self.headerVBox, False, False)
-		self.pack_start(self.timelineVBox)	
+		self.pack_start(self.headerVBox, False, False, 0)
+		self.pack_start(self.timelineVBox, True, True, 0)
 
 	#_____________________________________________________________________
 	

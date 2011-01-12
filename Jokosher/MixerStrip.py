@@ -61,15 +61,15 @@ class MixerStrip(Gtk.Frame):
 		self.minbutt.set_tooltip_text(_("Minimize instrument"))
 		self.minbutt.connect("clicked", self.EmitMinimise)
 				
-		self.vbox.pack_start(self.minbutt, False)
+		self.vbox.pack_start(self.minbutt, False, False, 0)
 		
 		self.panvbox = Gtk.VBox()
 		self.panvbox.set_border_width(3)
-		self.vbox.pack_start(self.panvbox, False)
+		self.vbox.pack_start(self.panvbox, False, False, 0)
 
 		# the slider label
 		balanceLabel = Gtk.Label(_("Balance:"))
-		self.panvbox.pack_start(balanceLabel, False)
+		self.panvbox.pack_start(balanceLabel, False, False, 0)
 		# add the panning slider
 		self.panhbox = Gtk.HBox()
 		self.panhbox.set_spacing(3)
@@ -86,34 +86,34 @@ class MixerStrip(Gtk.Frame):
 		
 		self.pan.connect("value-changed", self.OnPanChanged)
 		self.pan.connect("button-press-event", self.OnPanClicked)
-		self.panhbox.pack_start(self.leftlab, False)
-		self.panhbox.pack_start(self.pan, True)
-		self.panhbox.pack_start(self.rightlab, False)
+		self.panhbox.pack_start(self.leftlab, False, False, 0)
+		self.panhbox.pack_start(self.pan, True, True, 0)
+		self.panhbox.pack_start(self.rightlab, False, False, 0)
 		
-		self.panvbox.pack_start(self.panhbox, False)
+		self.panvbox.pack_start(self.panhbox, False, False, 0)
 
 		#volume label
 		volumeLabel = Gtk.Label(_("Volume:"))
 		volumeLabel.set_padding(3, 3)
-		self.vbox.pack_start(volumeLabel, False)
+		self.vbox.pack_start(volumeLabel, False, False, 0)
 		# VU Meter
 		self.vu = VUWidget(self, self.mainview)
-		self.vbox.pack_start(self.vu, True, True)
+		self.vbox.pack_start(self.vu, True, True, 0)
 		
 		#Control Buttons
 		controlsBox = ControlsBox.ControlsBox(project, mainview,instrument,includeEffects=False)
-		self.vbox.pack_start(controlsBox, False, False)
+		self.vbox.pack_start(controlsBox, False, False, 0)
 		
 		# Label and icon
 		hb = Gtk.HBox()
 		self.instrImage = Gtk.Image()
 		#initalize the image from the instrument's pixbuf
 		self.OnInstrumentImage()
-		hb.pack_start(self.instrImage, False, False)
+		hb.pack_start(self.instrImage, False, False, 0)
 		
 		self.label = Gtk.Label(instrument.name)
 		self.label.set_max_width_chars(6)
-		hb.pack_start(self.label, True, True)
+		hb.pack_start(self.label, True, True, 0)
 
 		self.instrument.connect("name", self.OnInstrumentName)
 		self.instrument.connect("image", self.OnInstrumentImage)

@@ -77,7 +77,7 @@ class RecordingView(Gtk.Frame):
 		
 		self.vbox = Gtk.VBox()
 		self.add(self.vbox)
-		self.vbox.pack_start(self.timelinebar, False, False)
+		self.vbox.pack_start(self.timelinebar, False, False, 0)
 		self.instrumentWindow = Gtk.ScrolledWindow()
 		self.instrumentBox = Gtk.VBox()
 		
@@ -85,7 +85,7 @@ class RecordingView(Gtk.Frame):
 		self.eventBox.add(self.instrumentBox)
 		self.instrumentWindow.add_with_viewport(self.eventBox)
 		self.instrumentWindow.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-		self.vbox.pack_start(self.instrumentWindow, True, True)
+		self.vbox.pack_start(self.instrumentWindow, True, True, 0)
 		self.instrumentWindow.child.set_shadow_type(Gtk.ShadowType.NONE)
 		self.views = []	
 		
@@ -106,8 +106,8 @@ class RecordingView(Gtk.Frame):
 		self.scrollRange = Gtk.Adjustment()
 		self.scrollBar = Gtk.HScrollbar(self.scrollRange)
 		
-		self.hb.pack_start(self.zoom_hb, False, False)
-		self.hb.pack_start(self.scrollBar, True, True)
+		self.hb.pack_start(self.zoom_hb, False, False, 0)
+		self.hb.pack_start(self.scrollBar, True, True, 0)
 		
 		self.lastzoom = 0
 		
@@ -137,9 +137,9 @@ class RecordingView(Gtk.Frame):
 		self.outbutton.set_tooltip_text(_("Zoom out timeline"))
 		self.outbutton.connect("clicked", self.OnZoomOut)
 
-		self.zoom_hb.pack_start( self.outbutton, False, False)
-		self.zoom_hb.pack_start( self.zoomSlider, False, False)
-		self.zoom_hb.pack_start( self.inbutton, False, False)
+		self.zoom_hb.pack_start( self.outbutton, False, False, 0)
+		self.zoom_hb.pack_start( self.zoomSlider, False, False, 0)
+		self.zoom_hb.pack_start( self.inbutton, False, False, 0)
 		
 		self.centreViewOnPosition = False
 		self.scrollRange.lower = 0
@@ -266,7 +266,7 @@ class RecordingView(Gtk.Frame):
 		self.views.append((instrument.id, instrViewer))
 		self.header_size_group.add_widget(instrViewer.GetHeaderWidget())
 		
-		self.instrumentBox.pack_start(instrViewer, False, False)
+		self.instrumentBox.pack_start(instrViewer, False, False, 0)
 		instrViewer.show()
 	
 	#_____________________________________________________________________

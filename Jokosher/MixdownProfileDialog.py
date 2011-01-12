@@ -87,7 +87,7 @@ class MixdownProfileDialog:
 		
 		self.profileCombo.clear()
 		textrend = Gtk.CellRendererText()
-		self.profileCombo.pack_start(textrend)
+		self.profileCombo.pack_start(textrend, True)
 		self.profileCombo.add_attribute(textrend, "text", 0)
 		self.profileCombo.connect("changed", self.OnProfileComboBoxChanged)
 		
@@ -366,15 +366,15 @@ class MixdownProfileDialog:
 		iconLabel = Gtk.Label(_("Please enter the name of the mixdown profile you wish to create."))
 		iconLabel.set_line_wrap(True)
 		
-		iconBox.pack_start(iconImage, False, False)
-		iconBox.pack_start(iconLabel, False, False)
+		iconBox.pack_start(iconImage, False, False, 0)
+		iconBox.pack_start(iconLabel, False, False, 0)
 		
 		entryBox = Gtk.HBox()
 		entryBox.set_spacing(12)
 		entryBox.set_border_width(6)
 		profileEntry = Gtk.Entry()
-		entryBox.pack_start(Gtk.Label(_("Profile name:")), False, False)
-		entryBox.pack_start(profileEntry, True, True)
+		entryBox.pack_start(Gtk.Label(_("Profile name:")), False, False, 0)
+		entryBox.pack_start(profileEntry, True, True, 0)
 		
 		dlg = Gtk.Dialog(_("Create Mixdown Profile"), self.window, Gtk.DialogFlags.DESTROY_WITH_PARENT, buttons)
 		dlg.set_default_size(375, 200)
@@ -382,8 +382,8 @@ class MixdownProfileDialog:
 		dlg.set_default_response(Gtk.ResponseType.OK)
 		
 		dlg.vbox.set_spacing(6)
-		dlg.vbox.pack_start(iconBox, False, False)
-		dlg.vbox.pack_start(entryBox, False, False)
+		dlg.vbox.pack_start(iconBox, False, False, 0)
+		dlg.vbox.pack_start(entryBox, False, False, 0)
 		dlg.vbox.show_all()
 		response = dlg.run()
 		

@@ -45,11 +45,11 @@ class MasterMixerStrip(Gtk.Frame):
 		self.label = Gtk.Label(_("Master Volume:"))
 		self.label.set_padding(3, 3)
 
-		self.vbox.pack_start(self.label, False)
+		self.vbox.pack_start(self.label, False, False, 0)
 		
 		# VU Meter
 		self.vu = VUWidget(self, self.mainview)
-		self.vbox.pack_start(self.vu, True, True)
+		self.vbox.pack_start(self.vu, True, True, 0)
 				
 		self.vbox.show_all()
 		self.show_all()

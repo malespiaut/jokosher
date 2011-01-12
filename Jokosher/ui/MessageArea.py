@@ -24,7 +24,7 @@ class MessageArea(Gtk.HBox):
 		self.action_area.show()
 		
 		self.main_hbox.pack_end(self.action_area, False, False, 0)
-		self.pack_start(self.main_hbox, True, True)
+		self.pack_start(self.main_hbox, True, True, 0)
 	
 		self.set_app_paintable(True)
 	
@@ -143,7 +143,7 @@ class MessageArea(Gtk.HBox):
 
 	def set_contents(self, contents):
 		self.contents = contents;
-		self.main_hbox.pack_start(self.contents, True, True)
+		self.main_hbox.pack_start(self.contents, True, True, 0)
 		
 	def set_text_and_icon(self, icon_stock_id, primary_text, secondary_text):
 		hbox_content = Gtk.HBox(False, 8)
@@ -151,12 +151,12 @@ class MessageArea(Gtk.HBox):
 	
 		image = Gtk.Image.new_from_stock(icon_stock_id, Gtk.IconSize.DIALOG)
 		image.show()
-		hbox_content.pack_start(image, False, False)
+		hbox_content.pack_start(image, False, False, 0)
 		image.set_alignment(0.5, 0.5)
 		
 		vbox = Gtk.VBox(False, 6)
 		vbox.show()
-		hbox_content.pack_start(vbox, True, True)
+		hbox_content.pack_start(vbox, True, True, 0)
 		
 		primary_markup = "<b>%s</b>" % primary_text
 		primary_label = Gtk.Label(primary_markup)
@@ -167,7 +167,7 @@ class MessageArea(Gtk.HBox):
 		primary_label.set_selectable(True)
 		primary_label.show()
 		
-		vbox.pack_start(primary_label, True, True)
+		vbox.pack_start(primary_label, True, True, 0)
 
 		if secondary_text:
 	  		secondary_markup = "<small>%s</small>" % secondary_text
@@ -179,7 +179,7 @@ class MessageArea(Gtk.HBox):
 			secondary_label.set_alignment(0, 0.5)
 			secondary_label.show()
 
-			vbox.pack_start(secondary_label, True, True)
+			vbox.pack_start(secondary_label, True, True, 0)
 	
 		self.set_contents(hbox_content);
 

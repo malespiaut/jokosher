@@ -1943,7 +1943,7 @@ class MainApp:
 		
 		vbox = Gtk.VBox()
 		audiopreview = AudioPreview.AudioPreview()
-		vbox.pack_start(audiopreview, True, False)
+		vbox.pack_start(audiopreview, True, False, 0)
 		vbox.show_all()
 		
 		dlg.set_preview_widget(vbox)
