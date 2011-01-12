@@ -75,7 +75,7 @@ class VUWidget(Gtk.DrawingArea):
 			mixerstrip -- TODO
 			mainview -- the main Jokosher window (JokosherApp).
 		"""
-		gtk.DrawingArea.__init__(self)
+		Gtk.DrawingArea.__init__(self)
 		self.mixerstrip = mixerstrip
 		self.mainview = mainview
 		
@@ -118,8 +118,8 @@ class VUWidget(Gtk.DrawingArea):
 			return True
 
 		if self.__YPosOverVolumeHandle(mouse.y):
-			response = gtk.gdk.pointer_grab(self.window, False, self._POINTER_GRAB_EVENTS, None, None, mouse.time)
-			self.fader_active = (response == gtk.gdk.GRAB_SUCCESS)
+			response = Gdk.pointer_grab(self.window, False, self._POINTER_GRAB_EVENTS, None, None, mouse.time)
+			self.fader_active = (response == Gdk.GrabStatus.SUCCESS)
 			self.queue_draw()
 		
 		self.grab_focus()
@@ -169,7 +169,7 @@ class VUWidget(Gtk.DrawingArea):
 		"""
 		if self.fader_active:
 			self.fader_active = False
-			gtk.gdk.pointer_ungrab(mouse.time)
+			Gdk.pointer_ungrab(mouse.time)
 			self.queue_draw()
 			self.mixerstrip.CommitVolume()
 		
@@ -225,8 +225,8 @@ class VUWidget(Gtk.DrawingArea):
 		if self.fader_active:
 			return False
 		
-		if event.direction == gtk.gdk.SCROLL_UP or event.direction == gtk.gdk.SCROLL_DOWN:
-			self.ChangeVolumeByStep(increaseVolume=(event.direction == gtk.gdk.SCROLL_UP))
+		if event.direction == Gdk.ScrollDirection.UP or event.direction == Gdk.ScrollDirection.DOWN:
+			self.ChangeVolumeByStep(increaseVolume=(event.direction == Gdk.ScrollDirection.UP))
 			#Don't make the handle glow if it has moved out from under the mouse
 			self.fader_hover = self.fader_hover = (0 < event.x < self.get_allocation().width) and self.__YPosOverVolumeHandle(event.y)
 			return True

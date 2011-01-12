@@ -23,8 +23,8 @@ class StatusBar(Gtk.Statusbar):
 		"""
 		Creates a new instance of StatusBar with no messages shown.
 		"""
-		gtk.Statusbar.__init__(self)
-		# gtk.Statusbar contains a label somewhere inside itself
+		Gtk.Statusbar.__init__(self)
+		# Gtk.Statusbar contains a label somewhere inside itself
 		self.label = self.get_label_in_hierarchy()
 		if self.label:
 			self.label.set_use_markup(True)
@@ -44,9 +44,9 @@ class StatusBar(Gtk.Statusbar):
 		unchecked = [self]
 		while unchecked:
 			widget = unchecked.pop(0)
-			if isinstance(widget, gtk.Label):
+			if isinstance(widget, Gtk.Label):
 				return widget
-			elif isinstance(widget, gtk.Container):
+			elif isinstance(widget, Gtk.Container):
 				unchecked.extend(widget.get_children())
 			
 		return None

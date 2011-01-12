@@ -26,7 +26,7 @@ class EventLaneHSeparator(Gtk.HSeparator):
 		self.prev_x_pos = self.x_pos
 		
 	def do_expose_event(self, event):
-		retval = gtk.HSeparator.do_expose_event(self, event)
+		retval = Gtk.HSeparator.do_expose_event(self, event)
 		
 		context = self.window.cairo_create()
 		

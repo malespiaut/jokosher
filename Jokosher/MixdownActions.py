@@ -156,7 +156,7 @@ class ExportAsFileType(MixdownAction):
 		self.name = _("Export File")
 		self.description = _("Export a file to the destination of your choosing.")
 		# stock gtk icon
-		self.iconPath = gtk.STOCK_JUMP_TO
+		self.iconPath = Gtk.STOCK_JUMP_TO
 		
 		self.project = project # note: this is special to this action, and needs
 		                       # to be passed, so this action needs special handling
@@ -186,13 +186,13 @@ class ExportAsFileType(MixdownAction):
 		self.serverRadio = self.gtk_builder.get_object("server_radio")
 		self.detailsVBox = self.gtk_builder.get_object("details_vbox")
 		
-		self.formatModel = gtk.ListStore(str, str, str) # description, extension, pipeline
+		self.formatModel = Gtk.ListStore(str, str, str) # description, extension, pipeline
 			
 		# set some properties
 		self.configureExportWindow.set_icon(self.dialogIcon)
 		self.formatCombo.set_model(self.formatModel)
 		self.formatCombo.clear()
-		desc = gtk.CellRendererText()
+		desc = Gtk.CellRendererText()
 		self.formatCombo.pack_start(desc)
 		self.formatCombo.add_attribute(desc, "text", 0)
 
@@ -235,7 +235,7 @@ class ExportAsFileType(MixdownAction):
 		Called when the server table (self.serverTable) needs to be constructed.
 		Creates the server table.
 		"""
-		self.serverTable = gtk.Table(4, 2)
+		self.serverTable = Gtk.Table(4, 2)
 		self.serverTable.set_row_spacing(0, 6)
 		self.serverTable.set_row_spacing(1, 6)
 		self.serverTable.set_row_spacing(2, 6)
@@ -250,30 +250,30 @@ class ExportAsFileType(MixdownAction):
 		Called when widgets in the server table (self.serverTable) need to be created.
 		Creates the widgets associated with the server table.
 		"""
-		self.serverType = gtk.Label(_("Server type:"))
+		self.serverType = Gtk.Label(_("Server type:"))
 		self.serverType.set_alignment(0, 0.5)
 		
-		self.serverTypeCombo = gtk.ComboBox()
+		self.serverTypeCombo = Gtk.ComboBox()
 		self.serverTypeCombo.clear()
-		textrend = gtk.CellRendererText()
+		textrend = Gtk.CellRendererText()
 		self.serverTypeCombo.pack_start(textrend)
 		self.serverTypeCombo.add_attribute(textrend, "text", 0)
-		self.serverTypeModel = gtk.ListStore(str)
+		self.serverTypeModel = Gtk.ListStore(str)
 		self.serverTypeModel.append(("HTTP",))
 		self.serverTypeModel.append(("FTP",))
 		self.serverTypeCombo.set_model(self.serverTypeModel)
 		
-		self.serverLocation = gtk.Label(_("Server location:"))
+		self.serverLocation = Gtk.Label(_("Server location:"))
 		self.serverLocation.set_alignment(0, 0.5)
-		self.serverLocationEntry = gtk.Entry()
+		self.serverLocationEntry = Gtk.Entry()
 		
-		self.username = gtk.Label(_("Username:"))
+		self.username = Gtk.Label(_("Username:"))
 		self.username.set_alignment(0, 0.5)
-		self.usernameEntry = gtk.Entry()
+		self.usernameEntry = Gtk.Entry()
 		
-		self.password = gtk.Label(_("Password:"))
+		self.password = Gtk.Label(_("Password:"))
 		self.password.set_alignment(0, 0.5)
-		self.passwordEntry = gtk.Entry()
+		self.passwordEntry = Gtk.Entry()
 		self.passwordEntry.set_visibility(False)
 		
 	#_____________________________________________________________________
@@ -299,15 +299,15 @@ class ExportAsFileType(MixdownAction):
 		Called when the location hbox needs to be created.
 		Sets up the location hbox in configuration dialog.
 		"""
-		self.localHBox = gtk.HBox()
+		self.localHBox = Gtk.HBox()
 		self.localHBox.set_spacing(6)
-		self.localEntry = gtk.Entry()
-		self.localButton = gtk.Button()
+		self.localEntry = Gtk.Entry()
+		self.localButton = Gtk.Button()
 		self.localButton.connect("clicked", self.__ShowDirectoryChooserDialog)
-		self.openImage = gtk.Image()
-		self.openImage.set_from_stock(gtk.STOCK_OPEN, Gtk.IconSize.BUTTON)
+		self.openImage = Gtk.Image()
+		self.openImage.set_from_stock(Gtk.STOCK_OPEN, Gtk.IconSize.BUTTON)
 		self.localButton.set_image(self.openImage)
-		self.localHBox.pack_start(gtk.Label(_("Location:")), False, False)
+		self.localHBox.pack_start(Gtk.Label(_("Location:")), False, False)
 		self.localHBox.pack_start(self.localEntry, True, True)
 		self.localHBox.pack_start(self.localButton, False, False)
 	
@@ -369,13 +369,16 @@ class ExportAsFileType(MixdownAction):
 	
 	def __ShowDirectoryChooserDialog(self, widget):
 		"""
-		Shows a gtk.FileChooserDialog, allowing the user
+		Shows a Gtk.FileChooserDialog, allowing the user
 		to select which directory their audio should be exported to.
 		
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		chooser = gtk.FileChooserDialog((_('Select Export Location')), None, Gtk.FileChooserAction.SELECT_FOLDER, (gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, gtk.STOCK_OPEN, Gtk.ResponseType.OK))
+		chooser = Gtk.FileChooserDialog((_('Select Export Location')),
+		                                None,
+		                                Gtk.FileChooserAction.SELECT_FOLDER,
+		                                (Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, Gtk.STOCK_OPEN, Gtk.ResponseType.OK))
 		if os.path.exists(Globals.settings.general["projectfolder"]):
 			chooser.set_current_folder(Globals.settings.general["projectfolder"])
 		else:
@@ -496,10 +499,10 @@ class RunAScript(MixdownAction):
 		"""
 		See MixdownAction.ConfigureAction.
 		"""
-		chooser = gtk.FileChooserDialog((_("Run External Script")),
+		chooser = Gtk.FileChooserDialog((_("Run External Script")),
 		                                None,
 		                                Gtk.FileChooserAction.OPEN,
-		                                (gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, gtk.STOCK_OPEN, Gtk.ResponseType.OK))
+		                                (Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, Gtk.STOCK_OPEN, Gtk.ResponseType.OK))
 		if os.path.exists(Globals.settings.general["projectfolder"]):
 			chooser.set_current_folder(Globals.settings.general["projectfolder"])
 		else:

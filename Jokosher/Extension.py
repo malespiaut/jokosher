@@ -52,8 +52,8 @@ if thing_that_imported_extension is None and \
 		sys.exit(1)
 		
 	message = _("This is a Jokosher extension, which needs to be installed. Would you like to install it?")
-	dlg = gtk.MessageDialog(message_format=message, type=Gtk.MessageType.ERROR)
-	dlg.add_buttons(gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, _('Install'), RESP_INSTALL)
+	dlg = Gtk.MessageDialog(message_format=message, type=Gtk.MessageType.ERROR)
+	dlg.add_buttons(Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, _('Install'), RESP_INSTALL)
 	dlg.set_default_response(RESP_INSTALL)
 	ret = dlg.run()
 	dlg.destroy()
@@ -65,8 +65,8 @@ if thing_that_imported_extension is None and \
 		if os.path.exists(new_extension_path_and_file):
 			message_template = _("You already have a extension with the name %s installed; would you like to replace it?")
 			message = message_template % os.path.splitext(extension_file_name)[0]
-			dlg = gtk.MessageDialog(message_format=message, type=Gtk.MessageType.QUESTION)
-			dlg.add_buttons(gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, _('Replace'), RESP_REPLACE)
+			dlg = Gtk.MessageDialog(message_format=message, type=Gtk.MessageType.QUESTION)
+			dlg.add_buttons(Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, _('Replace'), RESP_REPLACE)
 			dlg.set_default_response(RESP_REPLACE)
 			ret = dlg.run()
 			dlg.destroy()
@@ -79,7 +79,7 @@ if thing_that_imported_extension is None and \
 			pass # already exists
 		# and move the extension
 		os.rename(extension_path_and_file, new_extension_path_and_file)
-		dlg = gtk.MessageDialog(message_format=_("Your new extension is now available in Jokosher!"), buttons=Gtk.ButtonsType.OK)
+		dlg = Gtk.MessageDialog(message_format=_("Your new extension is now available in Jokosher!"), buttons=Gtk.ButtonsType.OK)
 		dlg.destroy()
 		sys.exit(0)
 
@@ -182,10 +182,10 @@ class ExtensionAPI:
 			reference to the new menu item.
 		"""
 		extensions_menu = self.mainapp.wTree.get_widget("extensionsmenu").get_submenu()
-		if isinstance(menu_item_name, gtk.MenuItem):
+		if isinstance(menu_item_name, Gtk.MenuItem):
 			new_menu_item = menu_item_name
 		else:
-			new_menu_item = gtk.MenuItem(menu_item_name)
+			new_menu_item = Gtk.MenuItem(menu_item_name)
 		
 		new_menu_item.connect("activate", callback_function)
 		extensions_menu.prepend(new_menu_item)

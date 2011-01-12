@@ -89,7 +89,7 @@ class InstrumentConnectionsDialog:
 		"""
 		
 		self.devices_list = []
-		liststore = gtk.ListStore(GObject.TYPE_STRING)
+		liststore = Gtk.ListStore(GObject.TYPE_STRING)
 	
 		#Find out how many channels a device offers
 		for device, deviceName in AudioBackend.ListCaptureDevices():
@@ -116,14 +116,14 @@ class InstrumentConnectionsDialog:
 		if self.devices_list:
 			for instr in self.project.instruments:
 				instrument = instr
-				row = gtk.HBox()
+				row = Gtk.HBox()
 				row.set_spacing(10)
-				image = gtk.Image()
+				image = Gtk.Image()
 				image.set_from_pixbuf(instrument.pixbuf)
-				label = gtk.Label(instrument.name)
+				label = Gtk.Label(instrument.name)
 				
-				combobox = gtk.ComboBox(liststore)
-				cell = gtk.CellRendererText()
+				combobox = Gtk.ComboBox(liststore)
+				cell = Gtk.CellRendererText()
 				combobox.pack_start(cell, True)
 				combobox.add_attribute(cell, 'text', 0)
 				

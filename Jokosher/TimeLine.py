@@ -75,7 +75,7 @@ class TimeLine(Gtk.DrawingArea):
 			project - reference to Project (Project.py)
 			mainview - reference to JokosherApp (JokosherApp.py) - Not used atm.
 		"""
-		gtk.DrawingArea.__init__(self)
+		Gtk.DrawingArea.__init__(self)
 	
 		self.project = project
 		self.mainview = mainview
@@ -343,7 +343,7 @@ class TimeLine(Gtk.DrawingArea):
 		requested for widget using the set_size_request() method.
 		
 		Parameters:
-			requisition -- the widget's requested size as a gtk.Requisition.
+			requisition -- the widget's requested size as a Gtk.Requisition.
 		"""
 		requisition.width = self.get_allocation().width
 		requisition.height = self.height
@@ -429,8 +429,8 @@ class TimeLine(Gtk.DrawingArea):
 			True -- to continue the GTK signal propagation.
 		"""
 		
-		response = gtk.gdk.pointer_grab(self.window, False, self._POINTER_GRAB_EVENTS, None, None, event.time)
-		self.buttonDown = (response == gtk.gdk.GRAB_SUCCESS)
+		response = Gdk.pointer_grab(self.window, False, self._POINTER_GRAB_EVENTS, None, None, event.time)
+		self.buttonDown = (response == Gdk.GrabStatus.SUCCESS)
 		self.current_autoscroll_diff = 0
 		self.moveHead(event.x)
 		self.grab_focus()
@@ -499,7 +499,7 @@ class TimeLine(Gtk.DrawingArea):
 		if self.buttonDown:
 			self.buttonDown = False
 			self.current_autoscroll_diff = 0
-			gtk.gdk.pointer_ungrab(event.time)
+			Gdk.pointer_ungrab(event.time)
 		
 		return True
 		

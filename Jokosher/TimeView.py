@@ -33,10 +33,10 @@ class TimeView(Gtk.EventBox):
 		Parameters:
 			project -- reference to Project (Project.py)
 		"""
-		gtk.EventBox.__init__(self)
+		Gtk.EventBox.__init__(self)
 		self.set_events(Gdk.EventMask.BUTTON_PRESS_MASK)
 		self.connect("button_press_event", self.OnClick)
-		self.timeViewLabel = gtk.Label()
+		self.timeViewLabel = Gtk.Label()
 		self.add(self.timeViewLabel)
 		self.project = project
 		# Listen for bpm and time sig changes

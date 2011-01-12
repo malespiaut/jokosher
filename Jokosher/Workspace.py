@@ -32,7 +32,7 @@ class Workspace(Gtk.VPaned):
 			project -- the active Project.
 			mainview -- reference to the MainApp Jokosher window.
 		"""
-		gtk.VPaned.__init__(self)
+		Gtk.VPaned.__init__(self)
 		self.project = project
 		self.mainview = mainview
 		self.small = False
