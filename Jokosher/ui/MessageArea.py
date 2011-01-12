@@ -64,7 +64,7 @@ class MessageArea(Gtk.HBox):
 		y = a.y + 1
 		width = a.width - 2
 		height = a.height - 2
-		widget.style.paint_flat_box(widget.window, gtk.STATE_NORMAL, gtk.SHADOW_OUT, None,
+		widget.style.paint_flat_box(widget.window, Gtk.StateType.NORMAL, gtk.SHADOW_OUT, None,
 		                            widget, "tooltip", x, y, width, height)
 		return False
 	

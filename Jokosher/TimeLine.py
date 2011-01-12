@@ -51,9 +51,9 @@ class TimeLine(Gtk.DrawingArea):
 	   If events other than mouse event are put in here, it may cause the program to crash.
 	"""
 	_POINTER_GRAB_EVENTS = (
-			gtk.gdk.POINTER_MOTION_MASK |
-			gtk.gdk.BUTTON_RELEASE_MASK |
-			gtk.gdk.BUTTON_PRESS_MASK)
+			Gdk.EventMask.POINTER_MOTION_MASK |
+			Gdk.EventMask.BUTTON_RELEASE_MASK |
+			Gdk.EventMask.BUTTON_PRESS_MASK)
 	
 	"""Number of milliseconds between each scrollbar update while autoscrolling"""
 	_AUTOSCROLL_UPDATE_INTERVAL = 100

@@ -20,7 +20,7 @@ _ = gettext.gettext
 
 #=========================================================================	
 
-class InstrumentViewer(gtk.EventBox):
+class InstrumentViewer(Gtk.EventBox):
 	""" 
 	Encapsulates the customized track viewing and editing control.
 	"""
@@ -39,7 +39,7 @@ class InstrumentViewer(gtk.EventBox):
 	
 	""" Custom numbers for use while dragging audio in Jokosher """
 	DRAG_TARGETS = [ ( "jokosher_instr_move", 	# A custom name for the instruments
-					   gtk.TARGET_SAME_APP,		# Only move inside Jo
+					   Gtk.TargetFlags.SAME_APP,		# Only move inside Jo
 					   INSTR_DRAG_TYPE )]		# Use the custom number
 	
 	"""
@@ -47,13 +47,13 @@ class InstrumentViewer(gtk.EventBox):
 	   If events other than mouse event are put in here, it may cause the program to crash.
 	"""
 	_POINTER_GRAB_EVENTS = (
-			gtk.gdk.BUTTON_RELEASE_MASK |
-			gtk.gdk.BUTTON_PRESS_MASK)
+			Gdk.EventMask.BUTTON_RELEASE_MASK |
+			Gdk.EventMask.BUTTON_PRESS_MASK)
 	
 	#_____________________________________________________________________
 	
 	def __init__(self, project, instrument, projectview, mainview, small = False):
-		gtk.EventBox.__init__(self)
+		Gtk.EventBox.__init__(self)
 		"""
 		Creates a new instance of InstrumentViewer.
 		
@@ -74,15 +74,15 @@ class InstrumentViewer(gtk.EventBox):
 		self.Updating = False
 		
 		#get the default colour for the current theme
-		self.UNSELECTED_COLOR = self.rc_get_style().bg[gtk.STATE_NORMAL]
+		self.UNSELECTED_COLOR = self.rc_get_style().bg[Gtk.StateType.NORMAL]
 		#use base instead of bg colours so that we get the lighter colour that is used for list items in TreeView.
-		self.SELECTED_COLOUR = self.rc_get_style().base[gtk.STATE_SELECTED]
+		self.SELECTED_COLOUR = self.rc_get_style().base[Gtk.StateType.SELECTED]
 		
-		self.mainBox = gtk.HBox()
+		self.mainBox = Gtk.HBox()
 		self.add(self.mainBox)
 		
-		self.headerBox = gtk.VBox()
-		self.headerEventBox = gtk.EventBox()
+		self.headerBox = Gtk.VBox()
+		self.headerEventBox = Gtk.EventBox()
 		self.headerEventBox.add(self.headerBox)
 		self.eventLane = EventLaneViewer(project, instrument, self, mainview, self.small)
 		
@@ -90,14 +90,14 @@ class InstrumentViewer(gtk.EventBox):
 		self.mainBox.pack_end(self.eventLane, True, True)
 
 		# create track header bits
-		self.labelbox = gtk.HBox()
+		self.labelbox = Gtk.HBox()
 		self.labelbox.set_spacing(6)
-		self.labeleventbox = gtk.EventBox()
-		self.instrlabel = gtk.Label(self.instrument.name)
+		self.labeleventbox = Gtk.EventBox()
+		self.instrlabel = Gtk.Label(self.instrument.name)
 		self.instrlabel.set_ellipsize(pango.ELLIPSIZE_END)
 		self.instrlabel.set_width_chars(self.LABEL_WIDTH_CHARS)
 		
-		self.editlabel = gtk.Entry()
+		self.editlabel = Gtk.Entry()
 		self.editlabel.set_text(self.instrument.name)
 		self.editlabel.connect("activate", self.OnAcceptEditLabel)
 		self.editlabel.connect("key_press_event", self.OnEditLabelKey)
@@ -110,9 +110,9 @@ class InstrumentViewer(gtk.EventBox):
 		self.labeleventbox.add(self.instrlabel)
 
 		# set events
-		self.labeleventbox.set_events(gtk.gdk.BUTTON_PRESS_MASK | 
-						gtk.gdk.ENTER_NOTIFY |
-						gtk.gdk.LEAVE_NOTIFY )
+		self.labeleventbox.set_events(Gdk.EventMask.BUTTON_PRESS_MASK | 
+						Gdk.EventMask.ENTER_NOTIFY_MASK |
+						Gdk.EventMask.LEAVE_NOTIFY_MASK )
 		self.labeleventbox.connect("button_press_event", self.OnEditLabel)
 		self.labeleventbox.connect("enter_notify_event", self.OnMouseMove)
 		self.labeleventbox.connect("leave_notify_event", self.OnMouseMove)
@@ -120,9 +120,9 @@ class InstrumentViewer(gtk.EventBox):
 		
 		#load missing image icon if instrument has no icon
 		if not self.instrument.pixbuf:
-			self.instrument.pixbuf = self.render_icon(gtk.STOCK_MISSING_IMAGE, Gtk.IconSize.DIALOG)
+			self.instrument.pixbuf = self.render_icon(Gtk.STOCK_MISSING_IMAGE, Gtk.IconSize.DIALOG)
 		
-		self.image = gtk.Image()
+		self.image = Gtk.Image()
 		if not (self.small):
 			self.image.set_from_pixbuf(self.instrument.pixbuf)
 		else:
@@ -135,18 +135,18 @@ class InstrumentViewer(gtk.EventBox):
 		self.controlsBox = ControlsBox.ControlsBox(project,mainview,instrument,includeEffects=True)
 		self.headerBox.pack_start(self.controlsBox, False)
 		
-		self.separator = gtk.HSeparator()
+		self.separator = Gtk.HSeparator()
 		self.headerBox.pack_end(self.separator, False, True)
 		self.instrument.isSelected = False
 		
 		# Begin Drag and Drop code
-		self.headerEventBox.drag_dest_set(gtk.DEST_DEFAULT_MOTION,
-										  self.DRAG_TARGETS, 
-										  gtk.gdk.ACTION_MOVE)
+		self.headerEventBox.drag_dest_set(Gtk.DestDefaults.MOTION,
+		                                  self.DRAG_TARGETS, 
+		                                  Gdk.DragAction.MOVE)
 		self.headerEventBox.connect('drag_motion', self.OnDragMotion)
-		self.headerEventBox.drag_source_set(gtk.gdk.BUTTON1_MASK, 
-										    self.DRAG_TARGETS, 
-										    gtk.gdk.ACTION_MOVE)
+		self.headerEventBox.drag_source_set(Gdk.ModifierType.BUTTON1_MASK, 
+		                                    self.DRAG_TARGETS, 
+		                                    Gdk.DragAction.MOVE)
 		# Connect to drag_begin to add a custom icon
 		self.headerEventBox.connect('drag_begin', self.OnDragBegin)
 		self.headerEventBox.connect('drag_drop', self.OnDragDrop)
@@ -217,8 +217,8 @@ class InstrumentViewer(gtk.EventBox):
 			# return false so that the event is handled by the parent widget.
 			return False
 			
-		# replace label with gtk.Entry in order to edit it
-		if event.type == gtk.gdk.BUTTON_PRESS:
+		# replace label with Gtk.Entry in order to edit it
+		if event.type == Gdk.EventType.BUTTON_PRESS:
 			#save width of label because when its hidden, width == 0
 			width = self.labeleventbox.size_request()[0]
 			
@@ -245,14 +245,14 @@ class InstrumentViewer(gtk.EventBox):
 		"""
 		Handles the button presses while doing a grab on the editing label.
 		We need to keep track of both BUTTON_PRESS and BUTTON_RELEASE because:
-			1) if the mouse click is on the gtk.Entry, release will be forwarded, press will not.
-			2) if the mouse is outside the gtk.Entry, both press and release will be forwarded.
+			1) if the mouse click is on the Gtk.Entry, release will be forwarded, press will not.
+			2) if the mouse is outside the Gtk.Entry, both press and release will be forwarded.
 		Therefore if we get both press and release together, we accept the changed and remove the edit dialog.
 		"""
-		if event.type == gtk.gdk.BUTTON_PRESS:
+		if event.type == Gdk.EventType.BUTTON_PRESS:
 			self.editlabel_is_mouse_down = True
 			return True
-		elif event.type == gtk.gdk.BUTTON_RELEASE and self.editlabel_is_mouse_down:
+		elif event.type == Gdk.EventType.BUTTON_RELEASE and self.editlabel_is_mouse_down:
 			self.OnAcceptEditLabel()
 			return True
 
@@ -267,7 +267,7 @@ class InstrumentViewer(gtk.EventBox):
 			widget -- GTK callback.
 			event -- GTK callback.
 		"""
-		key = gtk.gdk.keyval_name(event.keyval)
+		key = Gdk.keyval_name(event.keyval)
 		
 		if key == "Escape":
 			self.editlabel.set_text("")
@@ -320,16 +320,16 @@ class InstrumentViewer(gtk.EventBox):
 			instrument -- the instrument instance that send the signal.
 		"""
 		if self.instrument.isSelected:
-			self.modify_bg(gtk.STATE_NORMAL, self.SELECTED_COLOUR)
-			self.headerEventBox.modify_bg(gtk.STATE_NORMAL, self.SELECTED_COLOUR)
-			self.labeleventbox.modify_bg(gtk.STATE_NORMAL, self.SELECTED_COLOUR)
-			self.eventLane.modify_bg(gtk.STATE_NORMAL, self.SELECTED_COLOUR)
+			self.modify_bg(Gtk.StateType.NORMAL, self.SELECTED_COLOUR)
+			self.headerEventBox.modify_bg(Gtk.StateType.NORMAL, self.SELECTED_COLOUR)
+			self.labeleventbox.modify_bg(Gtk.StateType.NORMAL, self.SELECTED_COLOUR)
+			self.eventLane.modify_bg(Gtk.StateType.NORMAL, self.SELECTED_COLOUR)
 			
 		else:
-			self.modify_bg(gtk.STATE_NORMAL, self.UNSELECTED_COLOUR)
-			self.headerEventBox.modify_bg(gtk.STATE_NORMAL, self.UNSELECTED_COLOUR)
-			self.labeleventbox.modify_bg(gtk.STATE_NORMAL, self.UNSELECTED_COLOUR)
-			self.eventLane.modify_bg(gtk.STATE_NORMAL, self.UNSELECTED_COLOUR)
+			self.modify_bg(Gtk.StateType.NORMAL, self.UNSELECTED_COLOUR)
+			self.headerEventBox.modify_bg(Gtk.StateType.NORMAL, self.UNSELECTED_COLOUR)
+			self.labeleventbox.modify_bg(Gtk.StateType.NORMAL, self.UNSELECTED_COLOUR)
+			self.eventLane.modify_bg(Gtk.StateType.NORMAL, self.UNSELECTED_COLOUR)
 	
 	#______________________________________________________________________
 
@@ -356,8 +356,8 @@ class InstrumentViewer(gtk.EventBox):
 		"""
 		if not self.window or self.instrument.project.GetIsRecording():
 			return
-		if (event.type == gtk.gdk.ENTER_NOTIFY):
-			self.window.set_cursor(gtk.gdk.Cursor(gtk.gdk.XTERM))
+		if (event.type == Gdk.EventType.ENTER_NOTIFY):
+			self.window.set_cursor(Gdk.Cursor.new(Gdk.CursorType.XTERM))
 		else:
 			self.window.set_cursor(None)
 			
@@ -392,7 +392,7 @@ class InstrumentViewer(gtk.EventBox):
 			
 			box.reorder_child(source_iv, index_iv)		# Immediate visual feedback
 		# Without these lines the icon would fly back to the start of the drag when dropping
-		context.drag_status(gtk.gdk.ACTION_MOVE, time)
+		context.drag_status(Gdk.DragAction.MOVE, time)
 		return True
 
 	#______________________________________________________________________

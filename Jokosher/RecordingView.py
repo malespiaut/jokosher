@@ -160,9 +160,9 @@ class RecordingView(gtk.Frame):
 		self.project.connect("instrument::removed", self.OnInstrumentRemoved)
 		self.project.connect("view-start", self.OnViewStartChanged)
 		
-		self.vbox.drag_dest_set(	gtk.DEST_DEFAULT_DROP,
-									self.DRAG_TARGETS, 
-									gtk.gdk.ACTION_COPY)
+		self.vbox.drag_dest_set(Gtk.DestDefaults.MOTION,
+		                        self.DRAG_TARGETS, 
+		                        Gdk.DragAction.COPY)
 		self.vbox.connect("drag_data_received", self.OnDragDataReceived)
 		self.vbox.connect("drag_motion", self.OnDragMotion)
 		
@@ -206,7 +206,7 @@ class RecordingView(gtk.Frame):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		st = self.rc_get_style().bg[gtk.STATE_NORMAL]
+		st = self.rc_get_style().bg[Gtk.StateType.NORMAL]
 		
 		## Set the new color components
 		st.red -= 3000
@@ -218,7 +218,7 @@ class RecordingView(gtk.Frame):
 		## allocate new colors
 		col = cmap.alloc_color(st.red, st.green, st.blue)
 		stcp = self.get_style().copy()
-		stcp.bg[gtk.STATE_NORMAL] = col
+		stcp.bg[Gtk.StateType.NORMAL] = col
 		
 		## use the new colormap
 		self.eventBox.set_style(stcp)
@@ -534,7 +534,7 @@ class RecordingView(gtk.Frame):
 		Returns:
 			True -- continue GTK signal propagation. *CHECK*
 		"""
-		context.drag_status(gtk.gdk.ACTION_COPY, time)
+		context.drag_status(Gdk.DragAction.COPY, time)
 		return True
 	
 	#_____________________________________________________________________

@@ -249,7 +249,7 @@ class MainApp:
 		self.icon = self.window.get_icon()
 		
 		
-		self.window.add_events(gtk.gdk.KEY_PRESS_MASK)
+		self.window.add_events(Gdk.EventMask.KEY_PRESS_MASK)
 		self.window.connect_after("key-press-event", self.OnKeyPress)
 		self.window.connect("button_press_event", self.OnMouseDown)
 

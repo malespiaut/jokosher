@@ -34,7 +34,7 @@ class TimeView(Gtk.EventBox):
 			project -- reference to Project (Project.py)
 		"""
 		gtk.EventBox.__init__(self)
-		self.set_events(gtk.gdk.BUTTON_PRESS_MASK)
+		self.set_events(Gdk.EventMask.BUTTON_PRESS_MASK)
 		self.connect("button_press_event", self.OnClick)
 		self.timeViewLabel = gtk.Label()
 		self.add(self.timeViewLabel)

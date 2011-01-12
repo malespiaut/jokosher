@@ -100,12 +100,12 @@ class TimeLineBar(gtk.HBox):
 		self.clickbutton.connect("enter_notify_event", self.OnClickButtonEnter)
 		self.clickbutton.connect("leave_notify_event", self.OnClickButtonEnter)
 		
-		self.bpmeventbox.set_events(gtk.gdk.BUTTON_PRESS_MASK)
+		self.bpmeventbox.set_events(Gdk.EventMask.BUTTON_PRESS_MASK)
 		self.bpmeventbox.connect("button_release_event", self.OnEditBPM)
 		self.bpmeventbox.connect("enter_notify_event", self.OnMouseMoveBPM)
 		self.bpmeventbox.connect("leave_notify_event", self.OnMouseMoveBPM)
 		
-		self.sigeventbox.set_events(gtk.gdk.BUTTON_PRESS_MASK)
+		self.sigeventbox.set_events(Gdk.EventMask.BUTTON_PRESS_MASK)
 		self.sigeventbox.connect("button_press_event", self.OnEditSig)
 		self.sigeventbox.connect("enter_notify_event", self.OnMouseMoveTimeSig)
 		self.sigeventbox.connect("leave_notify_event", self.OnMouseMoveTimeSig)
@@ -364,9 +364,9 @@ class TimeLineBar(gtk.HBox):
 			return
 		
 		if (event.type == gtk.gdk.ENTER_NOTIFY):
-			self.sigeventbox.set_state(gtk.STATE_PRELIGHT)
+			self.sigeventbox.set_state(Gtk.StateType.PRELIGHT)
 		else:
-			self.sigeventbox.set_state(gtk.STATE_NORMAL)
+			self.sigeventbox.set_state(Gtk.StateType.NORMAL)
 			
 	#_____________________________________________________________________
 

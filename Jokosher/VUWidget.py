@@ -60,10 +60,10 @@ class VUWidget(Gtk.DrawingArea):
 	   If events other than mouse event are put in here, it may cause the program to crash.
 	"""
 	_POINTER_GRAB_EVENTS = (
-			gtk.gdk.POINTER_MOTION_MASK |
-			gtk.gdk.BUTTON_RELEASE_MASK |
-			gtk.gdk.BUTTON_PRESS_MASK |
-			gtk.gdk.LEAVE_NOTIFY_MASK )
+			Gdk.EventMask.POINTER_MOTION_MASK |
+			Gdk.EventMask.BUTTON_RELEASE_MASK |
+			Gdk.EventMask.BUTTON_PRESS_MASK |
+			Gdk.EventMask.LEAVE_NOTIFY_MASK )
 	
 	#_____________________________________________________________________
 	
@@ -80,8 +80,8 @@ class VUWidget(Gtk.DrawingArea):
 		self.mainview = mainview
 		
 		self.set_events(self._POINTER_GRAB_EVENTS | 
-				gtk.gdk.KEY_PRESS_MASK |
-				gtk.gdk.SCROLL_MASK )
+				Gdk.EventMask.KEY_PRESS_MASK |
+				Gdk.EventMask.SCROLL_MASK )
 		
 		self.set_flags(gtk.CAN_FOCUS)
 		
