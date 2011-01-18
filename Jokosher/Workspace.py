@@ -3,7 +3,7 @@
 #	THE 'COPYING' FILE FOR DETAILS
 #
 #	Workspace.py
-#	
+#
 #	A sub-class of Gtk.VPaned containing the the varous views of the project
 #
 #-------------------------------------------------------------------------------
@@ -21,13 +21,13 @@ class Workspace(Gtk.VPaned):
 	"""
 	This class implements the workspace view.
 	"""
-	
+
 	#_____________________________________________________________________
-	
+
 	def __init__(self, project, mainview):
 		"""
 		Creates a new instance of Workspace.
-		
+
 		Parameters:
 			project -- the active Project.
 			mainview -- reference to the MainApp Jokosher window.
@@ -43,7 +43,7 @@ class Workspace(Gtk.VPaned):
 		self.mixView.hide()
 		self.show()
 	#_____________________________________________________________________
-	
+
 	def ToggleCompactMix(self):
 		"""
 		Toggles compact mix view on/off.
@@ -56,7 +56,7 @@ class Workspace(Gtk.VPaned):
 			self.recordingView.ChangeSize(False)
 			self.mixView.hide()
 			self.mainview.compactMixButton.set_tooltip_text(self.mainview.mixingViewDisabledTip)
-	#____________________________________________________________________	
+	#____________________________________________________________________
 
 #=========================================================================
-		
+

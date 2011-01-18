@@ -3,7 +3,7 @@
 #	THE 'COPYING' FILE FOR DETAILS
 #
 #	TimeView.py
-#	
+#
 #	This module holds and updates the Gtk.Label which displays
 #	the current time position.
 #
@@ -29,7 +29,7 @@ class TimeView(Gtk.EventBox):
 	def __init__(self, project):
 		"""
 		Creates a new instance of TimeView
-		
+
 		Parameters:
 			project -- reference to Project (Project.py)
 		"""
@@ -45,63 +45,63 @@ class TimeView(Gtk.EventBox):
 		# Listen for playback position and mode changes
 		self.project.transport.connect("transport-mode", self.OnTransportMode)
 		self.project.transport.connect("position", self.OnTransportPosition)
-		
+
 		self.UpdateTime()
 		self.set_tooltip_text(_("Double click to change the time format"))
-		
+
 	#_____________________________________________________________________
-		
+
 	def UpdateTime(self):
 		"""
 		Updates the time label.
-		"""		
+		"""
 		transport = self.project.transport
 		formatString = "<span font_desc='Sans Bold 15'>%s</span>"
 		if transport.mode == transport.MODE_BARS_BEATS:
 			bars, beats, ticks = transport.GetPositionAsBarsAndBeats()
 			self.timeViewLabel.set_markup(formatString%("%05d:%d:%03d"%(bars, beats, ticks)))
-			
+
 		elif transport.mode == transport.MODE_HOURS_MINS_SECS:
 			hours, mins, secs, millis = transport.GetPositionAsHoursMinutesSeconds()
 			self.timeViewLabel.set_markup(formatString%("%01d:%02d:%02d:%03d"%(hours, mins, secs, millis)))
-			
+
 	#_____________________________________________________________________
-	
+
 	def OnProjectTime(self, project):
 		"""
 		Callback for when the project's time related properties
 		(bpm and time signature) change.
-		
+
 		Parameters:
 			project -- The project instance that send the signal.
 		"""
 		self.UpdateTime()
-	
+
 	#_____________________________________________________________________
-	
+
 	def OnTransportMode(self, transportManager, mode):
 		"""
 		Callback for signal when the transport mode changes.
-		
+
 		Parameters:
 			transportManager -- the TransportManager instance that send the signal.
 			mode -- the mode type that the transport changed to.
 		"""
 		self.UpdateTime()
-	
+
 	#_____________________________________________________________________
-	
+
 	def OnTransportPosition(self, transportManager, extraString):
 		"""
 		Callback for signal when the transport position changes.
-		
+
 		Parameters:
 			transportManager -- the TransportManager instance that send the signal.
 			extraString -- a string specifying the extra action details. i.e. "stop-action"
 					means that the position changed because the user hit stop.
 		"""
 		self.UpdateTime()
-	
+
 	#_____________________________________________________________________
 
 	def OnClick(self, widget, event):
@@ -110,10 +110,10 @@ class TimeView(Gtk.EventBox):
 		It will then change the time label to represent either MODE_HOURS_MINS_SECS or MODE_BARS_BEATS.
 		MODE_HOURS_MINS_SECS - time in seconds, minutes and hours.
 		MODE_BARS_BEATS - time in how many beats are in each bar.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
-			event -- reserved for GTK callbacks, don't use it explicitly.	
+			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		#FIXME: pygobject needs to put an underscore before 2.
 		if event.type == getattr(Gdk.EventType, "2BUTTON_PRESS"):
@@ -122,7 +122,7 @@ class TimeView(Gtk.EventBox):
 				self.project.SetTransportMode(transport.MODE_HOURS_MINS_SECS)
 			else:
 				self.project.SetTransportMode(transport.MODE_BARS_BEATS)
-			
+
 	#_____________________________________________________________________
-	
+
 #=========================================================================

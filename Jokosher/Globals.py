@@ -3,7 +3,7 @@
 #	THE 'COPYING' FILE FOR DETAILS
 #
 #	Globals.py
-#	
+#
 #	This module contains variable definitions that can be used across the code
 #	base and also includes methods for reading and writing these settings to
 #	the Jokosher configuration in JOKOSHER_CONFIG_HOME/config.
@@ -38,9 +38,9 @@ class Settings:
 				"windowwidth" : 900,
 				"addinstrumentwindowheight" : 350,
 				"addinstrumentwindowwidth" : 300,
-				"instrumenteffectwindowheight" : 450,				
+				"instrumenteffectwindowheight" : 450,
 				"instrumenteffectwindowwidth" : 650,
-				
+
 				}
 
 	recording = {
@@ -52,7 +52,7 @@ class Settings:
 				}
 	# Overwrite with platform specific settings
 	recording.update( PlatformUtils.GetRecordingDefaults() )
-	
+
 	playback = 	{
 				"devicename": "default",
 				"device": "default",
@@ -64,18 +64,18 @@ class Settings:
 	extensions = {
 				 "extensions_blacklist": ""
 				 }
-				 
+
 	recentprojects = {
-			#FIXME: replace with some kind of proper database since 
-			# we now plan to store all the projects created ever 
+			#FIXME: replace with some kind of proper database since
+			# we now plan to store all the projects created ever
 			# (not just the last 8 used)
 			"paths": "",
 			"names": "",
 			"create_times": "",
 			"last_used_times": "",
-	
+
 			}
-	
+
 	sections = {
 				"General" : general,
 				"Recording" : recording,
@@ -83,14 +83,14 @@ class Settings:
 				"Extensions" : extensions,
 				"RecentProjects" : recentprojects,
 				}
-				
-	
+
+
 
 	#_____________________________________________________________________
-	
+
 	def __init__(self):
 		self.filename = os.path.join(JOKOSHER_CONFIG_HOME, "config")
-		
+
 		self.config = ConfigParser.ConfigParser()
 		self.read()
 
@@ -102,19 +102,19 @@ class Settings:
 		then into the Settings dictionaries.
 		"""
 		self.config.read(self.filename)
-	
+
 		for section in self.sections:
 			if not self.config.has_section(section):
 				self.config.add_section(section)
-	
+
 		for section, section_dict in self.sections.iteritems():
 			for key, value in self.config.items(section):
 				if value == "None":
 					value = None
 				section_dict[key] = value
-	
+
 	#_____________________________________________________________________
-		
+
 	def write(self):
 		"""
 		Writes configuration settings to the Settings config file.
@@ -123,30 +123,30 @@ class Settings:
 		for section, section_dict in self.sections.iteritems():
 			for key, value in section_dict.iteritems():
 				self.config.set(section, key, value)
-		
+
 		file = open(self.filename, 'w')
 		self.config.write(file)
 		file.close()
-		
+
 		#_____________________________________________________________________
-		
+
 def debug(*listToPrint):
 	"""
 	Global debug function to redirect all the debugging output from the other
 	methods.
-	
+
 	Parameters:
 		*listToPrint -- list of elements to append to the debugging output.
 	"""
 	message = " ".join( [ str(x) for x in listToPrint ] )
-	
+
 	import gst
-	
+
 	if DEBUG_STDOUT:
 		print(message)
 	if DEBUG_GST:
 		gst.debug(message)
-		
+
 #_____________________________________________________________________
 
 def FAT32SafeFilename(filename):
@@ -154,11 +154,11 @@ def FAT32SafeFilename(filename):
 	Returns a copy fo the given string that has all the
 	characters that are not allowed in FAT32 path names
 	taken out.
-	
+
 	Parameters:
 		filename -- the filename string.
 	"""
-	
+
 	allowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789$%'`-@{}~!#()&_^ "
 	return "".join([x for x in filename if x in allowedChars])
 
@@ -175,13 +175,13 @@ def _cacheInstrumentsGenerator(alreadyLoadedTypes=[]):
 	so that the gui isn't blocked while loading many Instruments.
 	If an Instrument's type is already in alreadyLoadedTypes,
 	it is considered a duplicate and it's not loaded.
-	
+
 	Parameters:
 		alreadyLoadedTypes -- array containing the already loaded Instrument types.
-		
+
 	Returns:
 		the loaded Instrument. *CHECK*
-	"""	
+	"""
 	try:
 		#getlocale() will usually return  a tuple like: ('en_GB', 'UTF-8')
 		lang = locale.getlocale()[0]
@@ -197,7 +197,7 @@ def _cacheInstrumentsGenerator(alreadyLoadedTypes=[]):
 				config.read(os.path.join(instr_path, f))
 			except ConfigParser.MissingSectionHeaderError,e:
 				debug("Instrument file %s in %s is corrupt or invalid, not loading"%(f,instr_path))
-				continue	
+				continue
 
 			if config.has_option('core', 'type') and config.has_option('core', 'icon'):
 				icon = config.get('core', 'icon')
@@ -207,7 +207,7 @@ def _cacheInstrumentsGenerator(alreadyLoadedTypes=[]):
 			#don't load duplicate instruments
 			if type in alreadyLoadedTypes:
 				continue
-		
+
 			if lang and config.has_option('i18n', lang):
 				name = config.get('i18n', lang)
 			elif lang and config.has_option('i18n', lang.split("_")[0]):
@@ -221,11 +221,11 @@ def _cacheInstrumentsGenerator(alreadyLoadedTypes=[]):
 			name = unicode(name, "UTF-8")
 			pixbufPath = os.path.join(instr_path, "images", icon)
 			pixbuf = GdkPixbuf.Pixbuf.new_from_file(pixbufPath)
-			
+
 			# add instrument to defaults list if it's a defaults
 			if instr_path == INSTR_PATHS[0]:
 				DEFAULT_INSTRUMENTS.append(type)
-				
+
 			yield (name, type, pixbuf, pixbufPath)
 
 #_____________________________________________________________________
@@ -234,11 +234,11 @@ def getCachedInstruments(checkForNew=False):
 	"""
 	Creates the Instrument cache if it hasn't been created already and
 	return it.
-	
+
 	Parameters:
 		checkForNew --	True = scan the Instrument folders for new_dir.
 						False = don't scan for new Instruments.
-						
+
 	Returns:
 		a list with the Instruments cached in memory.
 	"""
@@ -247,7 +247,7 @@ def getCachedInstruments(checkForNew=False):
 		return instrumentPropertyList
 	else:
 		_alreadyCached = True
-	
+
 	listOfTypes = [x[1] for x in instrumentPropertyList]
 	try:
 		newlyCached = list(_cacheInstrumentsGenerator(listOfTypes))
@@ -274,7 +274,7 @@ def getCachedInstrumentPixbuf(get_type):
 def idleCacheInstruments():
 	"""
 	Loads the Instruments 'lazily' to avoid blocking the GUI.
-	
+
 	Returns:
 		True -- keep calling itself to load more Instruments.
 		False -- stop calling itself and sort Instruments alphabetically.
@@ -286,14 +286,14 @@ def idleCacheInstruments():
 	#create the generator if it hasnt been already
 	if not _cacheGeneratorObject:
 		_cacheGeneratorObject = _cacheInstrumentsGenerator()
-	
+
 	try:
 		instrumentPropertyList.append(_cacheGeneratorObject.next())
 		#Make sure idle add calls us again
 		return True
 	except StopIteration:
 		_alreadyCached = True
-	
+
 	#sort the instruments alphabetically
 	#using the lowercase of the name (at index 0)
 	instrumentPropertyList.sort(key=lambda x: x[0].lower())
@@ -301,7 +301,7 @@ def idleCacheInstruments():
 	return False
 
 #_____________________________________________________________________
-	
+
 def PopulateEncoders():
 	"""
 	Check if the hardcoded list of encoders is available on the system.
@@ -326,24 +326,24 @@ def VerifyAllElements(bin_desc):
 			debug('Cannot find "%s" plugin, disabling: "%s"' % (element.strip(), bin_desc))
 			# we know at least one of the elements doesnt exist, so skip this encode format.
 			break
-	
+
 	return all_elements_exist
-	
+
 #_____________________________________________________________________
 
 def PopulateAudioBackends():
 	CheckBackendList(PLAYBACK_BACKENDS)
 	CheckBackendList(CAPTURE_BACKENDS)
-	
+
 #_____________________________________________________________________
-	
+
 def CheckBackendList(backend_list):
 	remove_list = []
 	for tuple_ in backend_list:
 		bin_desc = tuple_[1]
 		if not VerifyAllElements(bin_desc):
 			remove_list.append(tuple_)
-	
+
 	for tuple_ in remove_list:
 		backend_list.remove(tuple_)
 
@@ -354,7 +354,7 @@ def CopyAllFiles(src_dir, dest_dir, only_these_files=None):
 	for file in os.listdir(src_dir):
 		if only_these_files is not None and file not in only_these_files:
 			continue
-		
+
 		src_path = os.path.join(src_dir, file)
 		dest_path = os.path.join(dest_dir, file)
 		if os.path.isfile(src_path):
@@ -431,7 +431,7 @@ for dirs in create_dirs:
 	else:
 		new_dir = os.path.join(JOKOSHER_DATA_HOME, *dirs)
 		old_dir = os.path.join(_HOME_DOT_JOKOSHER, *dirs)
-		
+
 	try:
 		os.makedirs(new_dir)
 	except OSError, e:
@@ -439,10 +439,10 @@ for dirs in create_dirs:
 			raise
 	except:
 		raise Exception("Failed to create user config directory %s" % new_dir)
-	
+
 	if jokosher_dir_empty and os.path.isdir(old_dir) and os.path.isdir(new_dir):
 		CopyAllFiles(old_dir, new_dir)
-			
+
 
 #TODO: make this a list with the system path and home directory path
 EFFECT_PRESETS_PATH = os.path.join(JOKOSHER_DATA_HOME, "presets", "effects")
@@ -460,15 +460,15 @@ if not LOCALE_PATH:
 HELP_PATH = os.getenv("JOKOSHER_HELP_PATH")
 if not HELP_PATH:
 	USE_LOCAL_HELP = True
-	
+
 	# change the local help file to match the current locale
 	current_locale = "C"
 	if locale.getlocale()[0] and not locale.getlocale()[0].startswith("en", 0, 2):
 		current_locale = locale.getlocale()[0][:2]
-		
+
 	HELP_PATH = os.path.join(data_path, "..", "help/jokosher",
 							 current_locale, "jokosher.xml")
-	
+
 	# use C (en) as the default help fallback
 	if not os.path.exists(HELP_PATH):
 		HELP_PATH = os.path.join(data_path, "..", "help/jokosher/C/jokosher.xml")
@@ -692,7 +692,7 @@ LADSPA_CATEGORIES_DICT = {
 						}
 DEBUG_STDOUT, DEBUG_GST = (False, False)
 
-_export_template = ("description", "extension", "pipeline") 
+_export_template = ("description", "extension", "pipeline")
 _export_formats = 	[
 					("Ogg Vorbis", "ogg", "vorbisenc ! oggmux"),
 					("MP3", "mp3", "lame"),

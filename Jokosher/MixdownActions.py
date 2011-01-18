@@ -3,7 +3,7 @@
 #	THE 'COPYING' FILE FOR DETAILS
 #
 #	This module handles the creation of mixdown actions.
-#	
+#
 #
 #-------------------------------------------------------------------------------
 
@@ -31,49 +31,49 @@ class RegisterMixdownActionAPI:
 	"""
 	This class handles the registering and deregistering of MixdownActions.
 	"""
-	
+
 	#_____________________________________________________________________
-	
+
 	def __init__(self):
 		"""
 		Creates a new instance of RegisterMixdownActionAPI.
 		"""
 		self.registeredActions = []
-		
+
 	#_____________________________________________________________________
-	
+
 	def RegisterMixdownActions(self, mixdownActions):
 		"""
 		Called when MixdownActions needs to be registered.
 		Appends the MixdownActions specified to the registered mixdown action list (self.registeredActions)
-	
+
 		Parameters:
 			mixdownActions -- reference to a tuple containing MixdownAction objects
 		"""
 		for action in mixdownActions:
 			self.registeredActions.append(action)
-		
+
 	#_____________________________________________________________________
 
 	def DeregisterMixdownActions(self, mixdownActions):
 		"""
 		Called when MixdownActions needs to be deregistered.
 		Removes the MixdownActions specified from the registered mixdown action list (self.registeredActions)
-	
+
 		Parameters:
 			mixdownAction -- reference to a tuple containing MixdownAction objects
 		"""
 		for action in mixdownActions:
 			self.registeredActions.remove(action)
-	
+
 	#_____________________________________________________________________
-	
+
 	def ReturnAllActions(self):
 		"""
 		Returns all MixdownActions in the registered mixdown action list (self.registeredActions)
 		"""
 		return self.registeredActions
-	
+
 	#_____________________________________________________________________
 
 #=========================================================================
@@ -87,33 +87,33 @@ class MixdownAction(GObject.GObject):
 	Signals:
 		"action-configured" -- MixdownAction has been configured
 	"""
-	
+
 	__gsignals__ = {
 		"action-configured" 	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, () )
 	}
 
 	#_____________________________________________________________________
-	
+
 	def __init__(self):
 		"""
 		Creates a new instance of MixdownAction.
 		"""
 		GObject.GObject.__init__(self)
-		
+
 		# A MixdownAction object has a name, description and icon path.
 		self.name = None
 		self.description = None
 		self.iconPath = None
-		
+
 		self.config = {}
 		self.isConfigured = None
-		
+
 		# to be used by the configuration window in MixdownAction sublcasses.
 		self.dialogIcon = GdkPixbuf.Pixbuf.new_from_file( os.path.join(Globals.IMAGE_PATH, "jokosher.png") )
 
-	
+
 	#_____________________________________________________________________
-	
+
 	def ConfigureAction(self):
 		"""
 		Subclasses should override this method to do configuration.
@@ -121,26 +121,26 @@ class MixdownAction(GObject.GObject):
 		modifying details associated with the MixdownAction.
 		"""
 		pass
-		
+
 	#_____________________________________________________________________
-	
+
 	def RunAction(self):
 		"""
 		Do whatever this action actually does.
 		"""
 		pass
-		
+
 	#_____________________________________________________________________
-	
+
 #=========================================================================
 
 class ExportAsFileType(MixdownAction):
 	"""
 	Defines a mixdown action that exports the audio in the user's project to a given file.
 	"""
-	
+
 	#_____________________________________________________________________
-	
+
 	def __init__(self, project):
 		"""
 		Special init function for this particular MixdownAction, which takes
@@ -148,7 +148,7 @@ class ExportAsFileType(MixdownAction):
 		into the project to do the export.
 		This means that the core code must special-case this action creation,
 		and if it's creating one of these then pass it a project.
-		
+
 		Parameters:
 			project -- the current Jokosher Project.
 		"""
@@ -157,13 +157,13 @@ class ExportAsFileType(MixdownAction):
 		self.description = _("Export a file to the destination of your choosing.")
 		# stock gtk icon
 		self.iconPath = Gtk.STOCK_JUMP_TO
-		
+
 		self.project = project # note: this is special to this action, and needs
 		                       # to be passed, so this action needs special handling
 		                       # in the core.
-	
+
 	#_____________________________________________________________________
-	
+
 	def ConfigureAction(self):
 		"""
 		See MixdownAction.ConfigureAction
@@ -176,18 +176,18 @@ class ExportAsFileType(MixdownAction):
 			"on_local_radio_toggled" : self.__OnLocalRadioToggled,
 			"on_server_radio_toggled" : self.__OnServerRadioToggled
 		}
-			
+
 		self.gtk_builder.connect_signals(signals)
-		
+
 		self.configureExportWindow = self.gtk_builder.get_object("ConfigureExportFileAction")
 		self.fileEntry = self.gtk_builder.get_object("file_entry")
 		self.formatCombo = self.gtk_builder.get_object("format_combo")
 		self.localRadio = self.gtk_builder.get_object("local_radio")
 		self.serverRadio = self.gtk_builder.get_object("server_radio")
 		self.detailsVBox = self.gtk_builder.get_object("details_vbox")
-		
+
 		self.formatModel = Gtk.ListStore(str, str, str) # description, extension, pipeline
-			
+
 		# set some properties
 		self.configureExportWindow.set_icon(self.dialogIcon)
 		self.formatCombo.set_model(self.formatModel)
@@ -209,7 +209,7 @@ class ExportAsFileType(MixdownAction):
 		else:
 			self.detailsVBox.pack_start(self.serverTable, False, False, 0)
 		self.detailsVBox.show_all()
-		
+
 	#_____________________________________________________________________
 
 	def RunAction(self):
@@ -227,9 +227,9 @@ class ExportAsFileType(MixdownAction):
 				msg = _("The encoding bin description is invalid: %s")
 			msg %= e.message
 			raise MixdownActionException(msg)
-		
+
 	#_____________________________________________________________________
-	
+
 	def __ConstructTable(self):
 		"""
 		Called when the server table (self.serverTable) needs to be constructed.
@@ -242,9 +242,9 @@ class ExportAsFileType(MixdownAction):
 		self.serverTable.set_row_spacing(3, 6)
 		self.serverTable.set_col_spacing(0, 12)
 		self.serverTable.set_col_spacing(1, 12)
-		
+
 	#_____________________________________________________________________
-	
+
 	def __CreateWidgets(self):
 		"""
 		Called when widgets in the server table (self.serverTable) need to be created.
@@ -252,7 +252,7 @@ class ExportAsFileType(MixdownAction):
 		"""
 		self.serverType = Gtk.Label(_("Server type:"))
 		self.serverType.set_alignment(0, 0.5)
-		
+
 		self.serverTypeCombo = Gtk.ComboBox()
 		self.serverTypeCombo.clear()
 		textrend = Gtk.CellRendererText()
@@ -262,20 +262,20 @@ class ExportAsFileType(MixdownAction):
 		self.serverTypeModel.append(("HTTP",))
 		self.serverTypeModel.append(("FTP",))
 		self.serverTypeCombo.set_model(self.serverTypeModel)
-		
+
 		self.serverLocation = Gtk.Label(_("Server location:"))
 		self.serverLocation.set_alignment(0, 0.5)
 		self.serverLocationEntry = Gtk.Entry()
-		
+
 		self.username = Gtk.Label(_("Username:"))
 		self.username.set_alignment(0, 0.5)
 		self.usernameEntry = Gtk.Entry()
-		
+
 		self.password = Gtk.Label(_("Password:"))
 		self.password.set_alignment(0, 0.5)
 		self.passwordEntry = Gtk.Entry()
 		self.passwordEntry.set_visibility(False)
-		
+
 	#_____________________________________________________________________
 
 	def __AttachWidgets(self):
@@ -291,7 +291,7 @@ class ExportAsFileType(MixdownAction):
 		self.serverTable.attach(self.usernameEntry, 1, 2, 2, 3)
 		self.serverTable.attach(self.password, 0, 1, 3, 4)
 		self.serverTable.attach(self.passwordEntry, 1, 2, 3, 4)
-		
+
 	#_____________________________________________________________________
 
 	def __BuildLocalHBox(self):
@@ -310,9 +310,9 @@ class ExportAsFileType(MixdownAction):
 		self.localHBox.pack_start(Gtk.Label(_("Location:")), False, False, 0)
 		self.localHBox.pack_start(self.localEntry, True, True, 0)
 		self.localHBox.pack_start(self.localButton, False, False, 0)
-	
+
 	#_____________________________________________________________________
-	
+
 	def __PopulateFormatComboBox(self):
 		"""
 		Called when the format combo model (self.formatModel) needs to be populated.
@@ -320,9 +320,9 @@ class ExportAsFileType(MixdownAction):
 		"""
 		for format in Globals.EXPORT_FORMATS:
 			self.formatModel.append((format["description"], format["extension"], format["pipeline"]))
-				
+
 	#_____________________________________________________________________
-	
+
 	def __LoadConfiguration(self):
 		"""
 		Called when the configuration for the configuration window needs to be set.
@@ -341,7 +341,7 @@ class ExportAsFileType(MixdownAction):
 					break
 
 	#_____________________________________________________________________
-	
+
 	def __FinishConfiguration(self):
 		"""
 		Called when configuration needs to be finished.
@@ -353,25 +353,25 @@ class ExportAsFileType(MixdownAction):
 		self.config["location"] = self.localEntry.get_text()
 		self.config["filetype"] = self.formatModel[self.formatCombo.get_active()][1]
 		self.config["pipeline"] = self.formatModel[self.formatCombo.get_active()][2]
-		
+
 		fullPath = os.path.join( self.config["location"], "%s.%s" % ( self.config["filename"], self.config["filetype"] ) )
-		
+
 		if fullPath in self.project.GetInputFilenames():
 			directory, fileName, ext = self.__MakeUniqueFilename(fullPath)
 			self.config["filename"] = fileName
 			self.config["location"] = directory
 			self.config["filetype"] = ext.split(".")[1]
-			
+
 		Globals.settings.general["projectfolder"] = os.path.dirname(fullPath)
 		Globals.settings.write()
 
 	#_____________________________________________________________________
-	
+
 	def __ShowDirectoryChooserDialog(self, widget):
 		"""
 		Shows a Gtk.FileChooserDialog, allowing the user
 		to select which directory their audio should be exported to.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
@@ -388,31 +388,31 @@ class ExportAsFileType(MixdownAction):
 		chooser.set_default_response(Gtk.ResponseType.OK)
 		chooser.set_transient_for(self.configureExportWindow)
 		response = chooser.run()
-			
+
 		if response == Gtk.ResponseType.OK:
 			filename = chooser.get_filename()
 			self.localEntry.set_text(filename)
 		chooser.destroy()
-		
+
 	#_____________________________________________________________________
-	
+
 	def __OnCancel(self, widget):
 		"""
 		Called when the Cancel Button is clicked.
 		Destroys the configuration window.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		self.configureExportWindow.destroy()
-		
+
 	#_____________________________________________________________________
-		
+
 	def __OnOK(self, widget):
 		"""
 		Called when the OK Button is clicked.
 		Finishes the mixdown action's configuration.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
@@ -420,17 +420,17 @@ class ExportAsFileType(MixdownAction):
 		if self.localRadio.get_active():
 			if self.fileEntry.get_text() and self.localEntry.get_text():
 				self.__FinishConfiguration()
-		
+
 		self.emit("action-configured")
 		self.configureExportWindow.destroy()
-	
+
 	#_____________________________________________________________________
-	
+
 	def __OnLocalRadioToggled(self, widget):
 		"""
 		Called when the local directory radio button is activated.
 		Shows the location hbox.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
@@ -445,7 +445,7 @@ class ExportAsFileType(MixdownAction):
 		"""
 		Called when the server radio button is activated.
 		Shows the server table.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
@@ -453,14 +453,14 @@ class ExportAsFileType(MixdownAction):
 			self.detailsVBox.remove(children)
 		self.detailsVBox.pack_start(self.serverTable, False, False, 0)
 		self.detailsVBox.show_all()
-		
+
 	#_____________________________________________________________________
-	
+
 	def __MakeUniqueFilename(self, filename):
 		"""
 		From a given filename generates a name which doesn't exist
 		by appending increasing numbers to it as necessary.
-		
+
 		Return:
 			the unique filename
 		"""
@@ -472,7 +472,7 @@ class ExportAsFileType(MixdownAction):
 			current = "%s-%d" % (name, count)
 			count += 1
 		return (dirName, current, ext)
-		
+
 	#_____________________________________________________________________
 
 #=========================================================================
@@ -481,9 +481,9 @@ class RunAScript(MixdownAction):
 	"""
 	Defines a mixdown action that runs a given script while mixing down.
 	"""
-	
+
 	#_____________________________________________________________________
-	
+
 	def __init__(self):
 		"""
 		See MixdownAction.__init__
@@ -511,13 +511,13 @@ class RunAScript(MixdownAction):
 
 		chooser.set_default_response(Gtk.ResponseType.OK)
 		response = chooser.run()
-			
+
 		if response == Gtk.ResponseType.OK:
 			filename = chooser.get_filename()
 			self.config["script"] = filename
 			self.emit("action-configured")
 		chooser.destroy()
-	
+
 	#_____________________________________________________________________
 
 	def RunAction(self):
@@ -537,11 +537,11 @@ class RunAScript(MixdownAction):
 				Globals.debug(_("An error occured with the script %s") % self.config["script"])
 			except:
 				Globals.debug(_("Error in script %s") % self.config["script"])
-		
+
 		else:
 			Globals.debug(_("The script %s does not exist.") % self.config["script"])
-				
+
 	#_____________________________________________________________________
-	
+
 #=========================================================================
 

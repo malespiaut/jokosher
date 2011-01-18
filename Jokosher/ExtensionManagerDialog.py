@@ -22,14 +22,14 @@ class ExtensionManagerDialog:
 	def __init__(self, parent):
 		"""
 		Creates a new instance of ExtensionManagerDialog.
-		
+
 		Parameters:
 			parent -- the parent MainApp Jokosher window.
 		"""
 		self.parent = parent
-		
+
 		self.gtk_builder = Globals.LoadGtkBuilderFilename("ExtensionManagerDialog.ui")
-		
+
 		signals = {
 			"on_Close_clicked" : self.OnClose,
 			"on_Add_clicked" : self.OnAdd,
@@ -38,13 +38,13 @@ class ExtensionManagerDialog:
 			"on_Preferences_clicked": self.OnPreferences
 		}
 		self.gtk_builder.connect_signals(signals)
-		
+
 		self.dlg = self.gtk_builder.get_object("ExtensionManagerDialog")
 		self.tree = self.gtk_builder.get_object("treeviewExtensions")
 		self.eb = self.gtk_builder.get_object("descriptionEventBox")
 		self.description = self.gtk_builder.get_object("ExtensionDescription")
 		self.prefs_button = self.gtk_builder.get_object("buttonPreferences")
-		
+
 		self.AddColumn("Enabled", 0, 'toggle')
 		self.AddColumn("Name", 1, 'text', 30)
 		self.AddColumn("Version", 3, 'text', 7)
@@ -58,14 +58,14 @@ class ExtensionManagerDialog:
 
 		self.dlg.set_transient_for(self.parent.window)
 		self.dlg.show()
-	
+
 	#_____________________________________________________________________
 
 	def OnClose(self, button):
 		"""
 		Destroys the dialog when the close button is pressed.
 		It also saves the Extensions's settings.
-		
+
 		Parameters:
 			button -- reserved for GTK callbacks, don't use it explicitly.
 		"""
@@ -76,7 +76,7 @@ class ExtensionManagerDialog:
 	def AddColumn(self, title, modelId, cell_renderer='text', cell_width=20):
 		"""
 		Adds a display column to the ExtensionManager dialog.
-		
+
 		Parameters:
 			title -- title of the column.
 			modelId -- index of the column within the TreeView model.
@@ -90,7 +90,7 @@ class ExtensionManagerDialog:
 			renderer.set_property('activatable', True)
 			column = Gtk.TreeViewColumn(title, renderer, active=modelId)
 			renderer.connect('toggled', self.ToggleEnabled)
-		
+
 		else:
 			renderer = Gtk.CellRendererText()
 			renderer.set_property('ellipsize', pango.ELLIPSIZE_END)
@@ -100,23 +100,23 @@ class ExtensionManagerDialog:
 			column.set_property('resizable', True)
 
 		self.tree.append_column(column)
-	
+
 	#_____________________________________________________________________
 
 	def ToggleEnabled(self, cell, path):
 		"""
 		Enables/disables an Extension.
-		
+
 		Parameters:
 			cell -- reserved for GTK callbacks, don't use it explicitly.
 			path -- path to the Extension.
 		"""
 		self.model[path][0] = not self.model[path][0]
-		
+
 		iter = self.model.get_iter(path)
 		name = self.model.get_value(iter, 1)
 		filename = self.model.get_value(iter, 4)
-		
+
 		if self.model[path][0]:
 			if name in Globals.settings.extensions['extensions_blacklist']:
 				Globals.settings.extensions['extensions_blacklist'] = Globals.settings.extensions['extensions_blacklist'].replace(name, "")
@@ -130,7 +130,7 @@ class ExtensionManagerDialog:
 			if name not in Globals.settings.extensions['extensions_blacklist']:
 				Globals.settings.extensions['extensions_blacklist'] += name+" "
 				self.parent.extensionManager.StopExtension(filename)
-				
+
 				for extension in self.parent.extensionManager.GetExtensions():
 					if filename == extension['filename']:
 						extension['enabled'] = False
@@ -141,7 +141,7 @@ class ExtensionManagerDialog:
 		When an Extension is selected, enables/disables the preferences button
 		according to the reported Extension capabilities and updates the
 		description label.
-		
+
 		Parameters:
 			tree -- GTKTreeView holding the Extensions's representation.
 		"""
@@ -153,16 +153,16 @@ class ExtensionManagerDialog:
 				self.prefs_button.set_sensitive(True)
 			else:
 				self.prefs_button.set_sensitive(False)
-		
+
 			descr_text = self.model.get_value(selection, 2)
 		self.description.set_text(descr_text)
 	#_____________________________________________________________________
-	
+
 	def OnAdd(self, button):
 		"""
 		Displays a dialog which allows the user to add an external Extension.
 		If an error occurs, an error dialog is displayed.
-		
+
 		Parameters:
 			button -- reserved for GTK callbacks, don't use it explicitly.
 		"""
@@ -181,7 +181,7 @@ class ExtensionManagerDialog:
 		chooser.add_filter(filter)
 
 		response = chooser.run()
-			
+
 		if response == Gtk.ResponseType.OK:
 			install_dlg = Gtk.MessageDialog(None,
 			                                Gtk.DialogFlags.MODAL,
@@ -189,11 +189,11 @@ class ExtensionManagerDialog:
 			                                Gtk.ButtonsType.YES_NO,
 			                                "Install extension to local jokosher extension directory?")
 			install_response = install_dlg.run()
-			
+
 			if install_response == Gtk.ResponseType.YES:
 				filename = chooser.get_filename()
 				#TODO: redo the enable/disable stuff here
-				
+
 				if not self.parent.extensionManager.LoadExtensionFromFile(os.path.basename(filename), os.path.dirname(filename), local=True):
 					dlg = Gtk.MessageDialog(self.dlg,
 						Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
@@ -204,30 +204,30 @@ class ExtensionManagerDialog:
 					dlg.destroy()
 				self.UpdateModel()
 				chooser.destroy()
-			
+
 			else:
 				install_dlg.destroy()
-			install_dlg.destroy()	
-								
+			install_dlg.destroy()
+
 		chooser.destroy()
-	
+
 	#_____________________________________________________________________
 
 	def OnRemove(self, button):
 		"""
 		Removes an Extension from the Extensions list.
 		If an error occurs, an error dialog is displayed.
-		
+
 		Parameters:
 			button -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		selection = self.tree.get_selection()
 		row_selected = selection.get_selected()[1]
 		filename = self.model.get_value(row_selected, 4)
-		
+
 		if row_selected:
 			if Extension.EXTENSION_DIR_USER in filename:
-				dlg = Gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.QUESTION, 
+				dlg = Gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.QUESTION,
 						Gtk.ButtonsType.YES_NO, "Remove the selected extension?")
 				response = dlg.run()
 				if response == Gtk.ResponseType.YES:
@@ -240,9 +240,9 @@ class ExtensionManagerDialog:
 							_("There was a problem removing the extension"))
 						dlg2.run()
 						dlg2.destroy()
-						
+
 					self.UpdateModel()
-				
+
 				dlg.destroy()
 
 			else:
@@ -262,7 +262,7 @@ class ExtensionManagerDialog:
 		"""
 		Displays the Extension's preferences dialog.
 		If an error occurs, an error dialog is displayed.
-		
+
 		Parameters:
 			button -- reserved for GTK callbacks, don't use it explicitly.
 		"""
@@ -287,14 +287,14 @@ class ExtensionManagerDialog:
 		"""
 		selection = self.tree.get_selection()
 		row_selected = selection.get_selected()[1]
-		
+
 		num_extensions = len(self.parent.extensionManager.loadedExtensions)
 		num_model = len(self.model)
-		
+
 		if num_model < num_extensions:
 			extension = self.parent.extensionManager.loadedExtensions[num_extensions-1]
 			self.model.append((extension["enabled"], extension["name"], extension["description"], extension["version"], extension["filename"], extension["preferences"]))
-		
+
 		elif num_model > num_extensions:
 			self.model.remove(row_selected)
 

@@ -3,7 +3,7 @@
 #	THE 'COPYING' FILE FOR DETAILS
 #
 #	AudioPreview.py
-#	
+#
 #	This module handles previewing audio files from within
 #	the gtk open file dialog, when you are browsing for an audio
 #	file to import.
@@ -37,21 +37,21 @@ class AudioPreview(Gtk.ToggleButton):
 		# deactivate thyself if the sound finishes or there's an error
 		self.bus.connect("message::eos", self.OnEOS)
 		self.bus.connect("message::error", self.OnEOS)
-		
+
 	#_____________________________________________________________________
 
 	def OnSelection(self, widget):
 		"""
-		This method is called when a user selects a new file in the import audio file dialog. 
+		This method is called when a user selects a new file in the import audio file dialog.
 		The preview widget then retrieves the location of the file that has been selected
 		and sets the variable self.uri to be the location of the file it retrieves.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		self.uri = widget.get_preview_uri()
 		self.set_active(False)
-		
+
 	#_____________________________________________________________________
 
 	def OnToggle(self, widget):
@@ -59,7 +59,7 @@ class AudioPreview(Gtk.ToggleButton):
 		This method is called when a user toggles the preview button between a stop
 		or playing state. It will then set the button to appear pressed in when playing
 		or normal when stopped.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, dont't use it explicitly.
 		"""
@@ -68,30 +68,30 @@ class AudioPreview(Gtk.ToggleButton):
 			self.previewbin.set_state(gst.STATE_PLAYING)
 		else:
 			self.previewbin.set_state(gst.STATE_READY)
-			
+
 	#_____________________________________________________________________
-			
+
 	def OnEOS(self, bus, message):
 		"""
 		Called when the preview stream ends. It deactives the AudioPreview.
-		
+
 		Parameters:
 			bus -- reserved for GStreamer callbacks, dont't use it explicitly.
 			message -- reserved for GStreamer callbacks, dont't use it explicitly.
 		"""
 		self.set_active(False)
-		
+
 	#_____________________________________________________________________
 
 	def OnDestroy(self, widget=None):
 		"""
 		This method sets the preview pipeline to gst.STATE_NULL.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		self.previewbin.set_state(gst.STATE_NULL)
-	
+
 	#_____________________________________________________________________
 
 #=========================================================================

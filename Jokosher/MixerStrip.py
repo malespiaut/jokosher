@@ -3,7 +3,7 @@
 #       THE 'COPYING' FILE FOR DETAILS
 #
 #       MixerStrip.py
-#       
+#
 #		Contains the VU widget, the buttons below it and levels,
 #		for an Instrument in the mixing view.
 #
@@ -28,16 +28,16 @@ class MixerStrip(Gtk.Frame):
 	Contains the VU widget and the buttons below it,
 	for an Instrument in the mixing view.
 	"""
-	
+
 	""" GTK widget name """
 	__gtype_name__ = 'MixerStrip'
-	
+
 	#_____________________________________________________________________
-	
+
 	def __init__(self, project, instrument, mixview, mainview):
 		"""
 		Creates a new instance of MixerStrip.
-		
+
 		Parameters:
 			project -- the currently active Project.
 			instrument -- the instrument associated with this MixerStrip.
@@ -51,7 +51,7 @@ class MixerStrip(Gtk.Frame):
 		self.mainview = mainview
 		self.Updating = False
 		self.statusbarMsgID = None
-		
+
 		self.vbox = Gtk.VBox()
 		self.add(self.vbox)
 
@@ -60,9 +60,9 @@ class MixerStrip(Gtk.Frame):
 		self.minbutt.set_image(img)
 		self.minbutt.set_tooltip_text(_("Minimize instrument"))
 		self.minbutt.connect("clicked", self.EmitMinimise)
-				
+
 		self.vbox.pack_start(self.minbutt, False, False, 0)
-		
+
 		self.panvbox = Gtk.VBox()
 		self.panvbox.set_border_width(3)
 		self.vbox.pack_start(self.panvbox, False, False, 0)
@@ -80,16 +80,16 @@ class MixerStrip(Gtk.Frame):
 		self.pan.set_increments(0.1, 1.0)
 		self.pan.set_draw_value(False)
 		self.pan.set_tooltip_text(_("Adjust instrument balance. Right-click to center"))
-		
+
 		if self.instrument.pan:
 			self.pan.set_value(self.instrument.pan)
-		
+
 		self.pan.connect("value-changed", self.OnPanChanged)
 		self.pan.connect("button-press-event", self.OnPanClicked)
 		self.panhbox.pack_start(self.leftlab, False, False, 0)
 		self.panhbox.pack_start(self.pan, True, True, 0)
 		self.panhbox.pack_start(self.rightlab, False, False, 0)
-		
+
 		self.panvbox.pack_start(self.panhbox, False, False, 0)
 
 		#volume label
@@ -99,64 +99,64 @@ class MixerStrip(Gtk.Frame):
 		# VU Meter
 		self.vu = VUWidget(self, self.mainview)
 		self.vbox.pack_start(self.vu, True, True, 0)
-		
+
 		#Control Buttons
 		controlsBox = ControlsBox.ControlsBox(project, mainview,instrument,includeEffects=False)
 		self.vbox.pack_start(controlsBox, False, False, 0)
-		
+
 		# Label and icon
 		hb = Gtk.HBox()
 		self.instrImage = Gtk.Image()
 		#initalize the image from the instrument's pixbuf
 		self.OnInstrumentImage()
 		hb.pack_start(self.instrImage, False, False, 0)
-		
+
 		self.label = Gtk.Label(instrument.name)
 		self.label.set_max_width_chars(6)
 		hb.pack_start(self.label, True, True, 0)
 
 		self.instrument.connect("name", self.OnInstrumentName)
 		self.instrument.connect("image", self.OnInstrumentImage)
-		
+
 		self.vbox.pack_end(hb, False, False, 0)
 		self.vbox.show_all()
 		self.show_all()
-		
+
 	#_____________________________________________________________________
 
 	def EmitMinimise(self, widget):
 		"""
 		Minimizes the Instrument to the StatusBar.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		self.emit("minimise")
-	
+
 	#_____________________________________________________________________
-	
+
 	def OnInstrumentName(self, instrument=None):
 		"""
 		Callback for when the instrument's name changes.
-		
+
 		Parameters:
 			instrument -- the instrument instance that send the signal.
 		"""
 		self.label.set_text(self.instrument.name)
-		
+
 	#_____________________________________________________________________
-	
+
 	def OnInstrumentImage(self, instrument=None):
 		"""
 		Callback for when the instrument's image changes.
-		
+
 		Parameters:
 			instrument -- the instrument instance that send the signal.
 		"""
 		imgsize = Gtk.icon_size_lookup(Gtk.IconSize.MENU)[0]
 		pixbuf = self.instrument.pixbuf.scale_simple(imgsize, imgsize, GdkPixbuf.InterpType.BILINEAR)
 		self.instrImage.set_from_pixbuf(pixbuf)
-		
+
 	#_____________________________________________________________________
 
 	def Destroy(self):
@@ -168,62 +168,62 @@ class MixerStrip(Gtk.Frame):
 		self.instrument.disconnect_by_func(self.OnInstrumentName)
 		self.vu.Destroy()
 		self.destroy()
-	
+
 	#_____________________________________________________________________
 
 	def GetLevel(self):
 		"""
 		Obtain the instrument level.
-		
+
 		Returns:
 			the level of the instrument.
 		"""
 		return self.instrument.level
-		
+
 	#_____________________________________________________________________
 
 	def GetVolume(self):
 		"""
 		Obtain the instrument volume.
-		
+
 		Returns:
 			the volume of the instrument.
 		"""
 		return self.instrument.volume
-		
+
 	#_____________________________________________________________________
 
 	def SetVolume(self, vol):
 		"""
 		Sets the instrument's volume.
-		
+
 		Parameters:
 			vol -- volume value to set this Instrument's volume to.
 		"""
 		self.instrument.SetVolume(vol)
-		
+
 	#_____________________________________________________________________
-	
+
 	def CommitVolume(self):
 		self.instrument.CommitVolume()
-	
+
 	#_____________________________________________________________________
-	
+
 	def OnPanChanged(self, slider):
 		"""
 		Changes the Instrument's audiopanorama value to the
 		one indicated by the slider control.
 		It also updates the statusbar when dragging the slider.
-		
+
 		Parameters:
 			slider -- panning slider control.
 		"""
 		value = round(slider.get_value(), 2)
-		
+
 		# clear any existing status bar messages
 		if self.statusbarMsgID is not None:
 			self.mainview.ClearStatusBar(self.statusbarMsgID)
-		
+
 		# set the statusbar message depending on the current pan value
 		if value < 0:
 			self.statusbarMsgID = self.mainview.SetStatusBar(_("Current balance is <b>%d%%</b> left") % (-value * 100))
@@ -231,19 +231,19 @@ class MixerStrip(Gtk.Frame):
 			self.statusbarMsgID = self.mainview.SetStatusBar(_("Current balance is <b>centered</b>"))
 		else:
 			self.statusbarMsgID = self.mainview.SetStatusBar(_("Current balance is <b>%d%%</b> right") % (value * 100))
-		
+
 		#to remove the status bar message in a few seconds
 		self.OnTimedStatusBarClear()
-		
+
 		self.instrument.pan = value
 		self.instrument.panElement.set_property("panorama", value)
-		
+
 	#_____________________________________________________________________
-	
+
 	def OnPanClicked(self, slider, mouse):
 		"""
 		Centers the panning slider bar when right clicked.
-		
+
 		Parameters:
 			slider -- panning slider control.
 			mouse -- mouse event that fired this callback.
@@ -251,9 +251,9 @@ class MixerStrip(Gtk.Frame):
 		if mouse.button == 3:
 			slider.set_value(0.0)
 			return True
-			
+
 	#_____________________________________________________________________
-	
+
 	def OnTimedStatusBarClear(self):
 		"""
 		Waits for a few seconds and then clears the status bar message.
@@ -262,7 +262,7 @@ class MixerStrip(Gtk.Frame):
 		if self.statusbarMsgID is not None:
 			GObject.timeout_add(2000, self.mainview.ClearStatusBar, self.statusbarMsgID)
 			self.statusbarMsgID = None
-	
+
 	#_____________________________________________________________________
 #=========================================================================
 

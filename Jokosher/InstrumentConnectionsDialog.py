@@ -22,13 +22,13 @@ class InstrumentConnectionsDialog:
 	"""
 	Handles all of the processing associated with the Instrument Connections dialog.
 	"""
-	
+
 	#_____________________________________________________________________
 
 	def __init__(self, project, parent):
 		"""
 		Creates a new instance of InstrumentConnectionsDialog.
-		
+
 		Parameters:
 			project -- the currently active Project.
 			parent -- reference to the MainApp Jokosher window.
@@ -37,19 +37,19 @@ class InstrumentConnectionsDialog:
 			self.project = project
 		else:
 			return
-		
+
 		self.gtk_builder = Globals.LoadGtkBuilderFilename("InstrumentConnectionsDialog.ui")
 
 		self.signals = {
 			"on_close_clicked" : self.OnClose,
 			"on_change_sound_system" : self.OnChangeSoundSystem,
 		}
-		
+
 		self.gtk_builder.connect_signals(self.signals)
 
 		self.window = self.gtk_builder.get_object("InstrumentConnectionsDialog")
 		self.vbox = self.gtk_builder.get_object("vbox")
-		
+
 		if len(self.project.instruments) > 0:
 			self.Populate()
 		else:
@@ -66,21 +66,21 @@ class InstrumentConnectionsDialog:
 	def OnClose(self, button):
 		"""
 		Called when the dialog gets closed.
-		
+
 		Parameters:
 			button -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		self.window.destroy()
-	
+
 	#_____________________________________________________________________
-	
+
 	def OnChangeSoundSystem(self, button):
 		prefsdlg = PreferencesDialog.PreferencesDialog(self.project, self.parent, self.parent.icon)
 		self.window.hide()
 		# TODO: don't create a new instance of this window each time
 		prefsdlg.dlg.connect("destroy", self.parent.OnInstrumentConnectionsDialog)
 		prefsdlg.dlg.show_all()
-	
+
 	#_____________________________________________________________________
 
 	def Populate(self):
@@ -88,10 +88,10 @@ class InstrumentConnectionsDialog:
 		Creates all the widgets for intruments and devices that compose the
 		InstrumentConnectionsDialog and then adds them to the dialog.
 		"""
-		
+
 		self.devices_list = []
 		liststore = Gtk.ListStore(GObject.TYPE_STRING)
-	
+
 		#Find out how many channels a device offers
 		for device, deviceName in AudioBackend.ListCaptureDevices():
 			#Don't want the default device twice (once as 'default' and once as its actual hw ref)
@@ -103,7 +103,7 @@ class InstrumentConnectionsDialog:
 					display = _("Default (%s)") % device
 				self.devices_list.append((device, display, -1))
 				liststore.append((display,))
-			else:			
+			else:
 				num_channels = AudioBackend.GetChannelsOffered(device)
 				for input in xrange(num_channels):
 					if num_channels > 1:
@@ -113,7 +113,7 @@ class InstrumentConnectionsDialog:
 						display = _("%(device)s (%(id)s)") % {"device":deviceName, "id":device}
 					self.devices_list.append((device, deviceName, input))
 					liststore.append((display,))
-		
+
 		if self.devices_list:
 			for instr in self.project.instruments:
 				instrument = instr
@@ -122,12 +122,12 @@ class InstrumentConnectionsDialog:
 				image = Gtk.Image()
 				image.set_from_pixbuf(instrument.pixbuf)
 				label = Gtk.Label(instrument.name)
-				
+
 				combobox = Gtk.ComboBox(liststore)
 				cell = Gtk.CellRendererText()
 				combobox.pack_start(cell, True)
 				combobox.add_attribute(cell, 'text', 0)
-				
+
 				if instr.input is None:
 					# None means default; default is first in combobox
 					combobox.set_active(0)
@@ -137,12 +137,12 @@ class InstrumentConnectionsDialog:
 						if instr.input == device and input == instr.inTrack:
 							combobox.set_active(currentItem)
 						currentItem += 1
-				
+
 				combobox.connect("changed", self.OnSelected, instr)
 				row.pack_start(combobox, True, True, 0)
 				row.pack_start(image, False, False, 0)
 				row.pack_start(label, False, False, 0)
-				
+
 				self.vbox.add(row)
 		else:
 			audiosrc = Globals.settings.recording["audiosrc"]
@@ -150,7 +150,7 @@ class InstrumentConnectionsDialog:
 			for name, element in Globals.CAPTURE_BACKENDS:
 				if element == audiosrc:
 					sound_system = name
-			
+
 			if sound_system:
 				msg = _("The %(sound-system-name)s sound system does not support device selection.")
 				msg %= {"sound-system-name" : sound_system}
@@ -159,20 +159,20 @@ class InstrumentConnectionsDialog:
 				msg %= {"custom-pipeline" : audiosrc}
 			self.gtk_builder.get_object("explainLabel").set_text(msg)
 			self.vbox.hide()
-	
+
 	#_____________________________________________________________________
-			
+
 	def OnSelected(self, widget, instr):
 		"""
 		Sets the instrument's input device.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			instr -- Instrument to change the input device to.
 		"""
 		device, deviceName, inTrack = self.devices_list[widget.get_active()]
 		instr.SetInput(device, inTrack)
-			
+
 	#_____________________________________________________________________
-	
+
 #=========================================================================

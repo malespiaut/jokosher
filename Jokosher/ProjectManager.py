@@ -30,23 +30,23 @@ def CreateNewProject(name, author, projecturi=None):
 		author - the name of the Project's author.
 		projecturi -- the filesystem location for the new Project.
 						Currently, only file:// URIs are considered valid.
-		
+
 	Returns:
 		the newly created Project object.
 	"""
-	
+
 	if not projecturi:
 		projecturi = PlatformUtils.pathname2url(Globals.PROJECTS_PATH)
-		
+
 	project = InitProjectLocation(projecturi)
 	project.name = name
 	project.author = author
-	
+
 	project.SaveProjectFile(project.projectfile)
 	return project
-	
+
 #_____________________________________________________________________
-	
+
 def InitProjectLocation(projecturi):
 	"""
 	Initialises the folder structure on disk for a Project.
@@ -61,7 +61,7 @@ def InitProjectLocation(projecturi):
 	"""
 	if not projecturi:
 		raise CreateProjectError(4)
-	
+
 	(scheme, domain,folder, params, query, fragment) = urlparse.urlparse(projecturi, "file", False)
 
 	folder = PlatformUtils.url2pathname(folder)
@@ -93,22 +93,22 @@ def InitProjectLocation(projecturi):
 				continue
 			else:
 				raise CreateProjectError(3)
-		
+
 		projectdir = projectdir + unique_suffix
 		break
-	
+
 	project.projectfile = os.path.join(projectdir, filename)
 	project.audio_path = os.path.join(projectdir, "audio")
 	project.levels_path = os.path.join(projectdir, "levels")
-	
+
 	project.newly_created_project = True
-	
+
 	try:
 		os.mkdir(project.audio_path)
 		os.mkdir(project.levels_path)
 	except:
 		raise CreateProjectError(3)
-		
+
 
 	return project
 
@@ -126,7 +126,7 @@ def DeleteProjectLocation(project):
 			for file_name in os.listdir(project.levels_path):
 				os.remove(os.path.join(project.levels_path, file_name))
 			os.rmdir(project.levels_path)
-	
+
 		if os.path.exists(main_dir):
 			for file_name in os.listdir(main_dir):
 				os.remove(os.path.join(main_dir, file_name))
@@ -141,43 +141,43 @@ def ImportProject(project_uri):
 		old_project = LoadProjectFile(project_uri)
 	except ProjectManager.OpenProjectError, e:
 		raise
-		
+
 	all_files = old_project.GetAudioAndLevelsFilenames(include_deleted=True)
 	abs_audio_files, rel_audio_files, levels_files = all_files
-	
+
 	try:
 		new_project = InitProjectLocation(PlatformUtils.pathname2url(Globals.PROJECTS_PATH))
 	except CreateProjectError, e:
 		return None
-	
+
 	delete_on_fail_list = []
-	
+
 	try:
 		for audio_filename in rel_audio_files:
 			src = gio.File(path=old_project.audio_path).get_child(audio_filename)
 			dst = gio.File(path=new_project.audio_path).get_child(audio_filename)
-		
+
 			src.copy(dst)
 			delete_on_fail_list.append(dst.get_uri())
-		
+
 			Globals.debug("Copy:\n\t" + src.get_uri() + "\n\t" + dst.get_uri())
-		
+
 		for level_filename in levels_files:
 			src = gio.File(path=old_project.levels_path).get_child(level_filename)
 			dst = gio.File(path=new_project.levels_path).get_child(level_filename)
-		
+
 			src.copy(dst)
 			delete_on_fail_list.append(dst.get_uri())
-		
+
 			Globals.debug("Copy:\n\t" + src.get_uri() + "\n\t" + dst.get_uri())
-		
+
 		path, ext = os.path.splitext(old_project.projectfile)
 		project_incremental_path = path + old_project.INCREMENTAL_SAVE_EXT
 		path, ext = os.path.splitext(new_project.projectfile)
 		new_project_incremental_path = path + new_project.INCREMENTAL_SAVE_EXT
 		src = gio.File(project_incremental_path)
 		dst = gio.File(new_project_incremental_path)
-		
+
 		try:
 			src.copy(dst)
 			delete_on_fail_list.append(dst.get_uri())
@@ -185,7 +185,7 @@ def ImportProject(project_uri):
 			# If the project was closed properly, there will be no
 			# .incremental file. This is not a problem.
 			pass
-		
+
 		old_project.audio_path = new_project.audio_path
 		old_project.levels_path = new_project.levels_path
 		old_project.projectfile = new_project.projectfile
@@ -205,7 +205,7 @@ def ImportProject(project_uri):
 			pass
 		elif gio_error.code == gio.ERROR_IS_DIRECTORY:
 			pass
-		
+
 		return None
 
 
@@ -217,7 +217,7 @@ def ImportCleanUpFiles(uris_to_delete, audio_path, levels_path, project_folder):
 			gio.File(uri=uri).delete()
 		except gio.Error, e:
 			Globals.debug("ImportCleanUpFiles: " + repr(e))
-	
+
 	for path in (audio_path, levels_path, project_folder):
 		try:
 			gio.File(path=path).delete()
@@ -229,12 +229,12 @@ def ImportCleanUpFiles(uris_to_delete, audio_path, levels_path, project_folder):
 
 def ValidateProject(project):
 	"""
-	Checks that the Project is valid - i.e. that the files and 
+	Checks that the Project is valid - i.e. that the files and
 	images it references can be found.
-	
+
 	Parameters:
 		project -- The project to validate.
-	
+
 	Returns:
 		True -- the Project is valid.
 		False -- the Project contains non-existant files and/or images.
@@ -251,7 +251,7 @@ def ValidateProject(project):
 		raise InvalidProjectError(unknownfiles,unknownimages)
 
 	return True
-	
+
 #_____________________________________________________________________
 
 def LoadProjectFile(uri):
@@ -259,13 +259,13 @@ def LoadProjectFile(uri):
 	Loads a Project from a saved file on disk.
 
 	Parameters:
-		uri -- the filesystem location of the Project file to load. 
+		uri -- the filesystem location of the Project file to load.
 				Currently only file:// URIs are considered valid.
-				
+
 	Returns:
 		the loaded Project object.
 	"""
-	
+
 	(scheme, domain, projectfile, params, query, fragment) = urlparse.urlparse(uri, "file", False)
 	if scheme != "file":
 		# raise "The URI scheme used is invalid." message
@@ -293,7 +293,7 @@ def LoadProjectFile(uri):
 		Globals.debug(e.__class__, e)
 		# raise "This file doesn't unzip" message
 		raise OpenProjectError(2, projectfile)
-	
+
 	project = Project.Project()
 	project.projectfile = projectfile
 	projectdir = os.path.split(projectfile)[0]
@@ -306,7 +306,7 @@ def LoadProjectFile(uri):
 			os.mkdir(project.levels_path)
 	except OSError:
 		raise OpenProjectError(0)
-	
+
 	#only open projects with the proper version number
 	version = None
 	if doc and doc.firstChild:
@@ -321,12 +321,12 @@ def LoadProjectFile(uri):
 			tb = traceback.format_exc()
 			Globals.debug("Loading project failed", tb)
 			raise OpenProjectError(5, tb)
-			
+
 		if version != Globals.VERSION:
 			#if we're loading an old version copy the project so that it is not overwritten when the user clicks save
 			withoutExt = os.path.splitext(projectfile)[0]
 			shutil.copy(projectfile, "%s.%s.jokosher" % (withoutExt, version))
-		
+
 		project.projectfile = projectfile
 		return project
 	else:
@@ -340,15 +340,15 @@ class _LoadZPOFile:
 		"""
 		Loads a project from a Jokosher 0.1 (Zero Point One) Project file into
 		the given Project object using the given XML document.
-		
+
 		Parameters:
 			project -- the Project instance to apply loaded properties to.
 			xmlDoc -- the XML file document to read data from.
 		"""
 		params = xmlDoc.getElementsByTagName("Parameters")[0]
-		
+
 		Utils.LoadParametersFromXML(project, params)
-		
+
 		for instr in xmlDoc.getElementsByTagName("Instrument"):
 			try:
 				id = int(instr.getAttribute("id"))
@@ -359,14 +359,14 @@ class _LoadZPOFile:
 			project.instruments.append(i)
 			if i.isSolo:
 				project.soloInstrCount += 1
-	
+
 	#_____________________________________________________________________
-	
+
 	def LoadInstrument(self, instr, xmlNode):
 		"""
 		Loads instrument properties from a Jokosher 0.1 XML node
 		and saves them to the given Instrument instance.
-		
+
 		Parameters:
 			instr -- the Instrument instance to apply loaded properties to.
 			xmlNode -- the XML node to retreive data from.
@@ -375,7 +375,7 @@ class _LoadZPOFile:
 		Utils.LoadParametersFromXML(instr, params)
 		#work around because in >0.2 instr.effects is a list not a string.
 		instr.effects = []
-		
+
 		for ev in xmlNode.getElementsByTagName("Event"):
 			try:
 				id = int(ev.getAttribute("id"))
@@ -385,31 +385,31 @@ class _LoadZPOFile:
 			self.LoadEvent(e, ev)
 			e.levels_file = e.GetFilename() + Event.Event.LEVELS_FILE_EXTENSION
 			instr.events.append(e)
-		
+
 		pixbufFilename = os.path.basename(instr.pixbufPath)
 		instr.instrType = os.path.splitext(pixbufFilename)[0]
-			
+
 		instr.pixbuf = Globals.getCachedInstrumentPixbuf(instr.instrType)
 		if not instr.pixbuf:
 			Globals.debug("Error, could not load image:", instr.instrType)
-			
+
 		#initialize the actuallyIsMuted variable
 		instr.OnMute()
-		
+
 	#_____________________________________________________________________
-	
+
 	def LoadEvent(self, event, xmlNode):
 		"""
 		Loads event properties from a Jokosher 0.1 XML node
 		and saves then to the given Event instance.
-		
+
 		Parameters:
 			event -- the Event instance to apply loaded properties to.
 			xmlNode -- the XML node to retreive data from.
 		"""
 		params = xmlNode.getElementsByTagName("Parameters")[0]
 		Utils.LoadParametersFromXML(event, params)
-		
+
 		try:
 			xmlPoints = xmlNode.getElementsByTagName("FadePoints")[0]
 		except IndexError:
@@ -420,11 +420,11 @@ class _LoadZPOFile:
 					pos = float(n.getAttribute("position"))
 					value = float(n.getAttribute("fade"))
 					event._Event__fadePointsDict[pos] = value
-		
+
 		event.GenerateWaveform()
 		event._Event__UpdateAudioFadePoints()
 		event.CreateFilesource()
-	
+
 	#_____________________________________________________________________
 
 #=========================================================================
@@ -434,41 +434,41 @@ class _LoadZPTFile:
 		"""
 		Loads a Jokosher version 0.2 (Zero Point Two) Project file into
 		the given Project object using the given XML document.
-		
+
 		Parameters:
 			project -- the Project instance to apply loaded properties to.
 			xmlDoc -- the XML file document to read data from.
 		"""
 		self.project = project
 		self.xmlDoc = xmlDoc
-		
+
 		params = self.xmlDoc.getElementsByTagName("Parameters")[0]
-		
+
 		Utils.LoadParametersFromXML(self.project, params)
-		
+
 		# Hack to set the transport mode
 		self.project.transport.SetMode(self.project.transportMode)
-		
-		undoRedo = (("Undo", self.project._Project__savedUndoStack),  
-		("Redo", self.project._Project__redoStack))  
-		for tagName, stack in undoRedo:  
-			try:  
-				undo = self.xmlDoc.getElementsByTagName(tagName)[0]  
-			except IndexError:  
-				Globals.debug("No saved %s in project file" % tagName)  
-			else:  
-				for cmdNode in undo.childNodes:  
-					if cmdNode.nodeName == "Command":  
-						objectString = str(cmdNode.getAttribute("object"))  
-						functionString = str(cmdNode.getAttribute("function"))  
-						paramList = Utils.LoadListFromXML(cmdNode)  
-					
+
+		undoRedo = (("Undo", self.project._Project__savedUndoStack),
+		("Redo", self.project._Project__redoStack))
+		for tagName, stack in undoRedo:
+			try:
+				undo = self.xmlDoc.getElementsByTagName(tagName)[0]
+			except IndexError:
+				Globals.debug("No saved %s in project file" % tagName)
+			else:
+				for cmdNode in undo.childNodes:
+					if cmdNode.nodeName == "Command":
+						objectString = str(cmdNode.getAttribute("object"))
+						functionString = str(cmdNode.getAttribute("function"))
+						paramList = Utils.LoadListFromXML(cmdNode)
+
 						functionString = ApplyUndoCompat(objectString, functionString, "0.2")
-						
-						undoAction = UndoSystem.AtomicUndoAction()  
-						undoAction.AddUndoCommand(objectString, functionString, paramList)  
-						stack.append(undoAction)  
-		
+
+						undoAction = UndoSystem.AtomicUndoAction()
+						undoAction.AddUndoCommand(objectString, functionString, paramList)
+						stack.append(undoAction)
+
 		for instrElement in self.xmlDoc.getElementsByTagName("Instrument"):
 			try:
 				id = int(instrElement.getAttribute("id"))
@@ -479,7 +479,7 @@ class _LoadZPTFile:
 			self.project.instruments.append(instr)
 			if instr.isSolo:
 				self.project.soloInstrCount += 1
-				
+
 		for instrElement in self.xmlDoc.getElementsByTagName("DeadInstrument"):
 			try:
 				id = int(instrElement.getAttribute("id"))
@@ -489,32 +489,32 @@ class _LoadZPTFile:
 			self.LoadInstrument(instr, instrElement)
 			self.project.graveyard.append(instr)
 			instr.RemoveAndUnlinkPlaybackbin()
-	
+
 	#_____________________________________________________________________
-	
+
 	def LoadInstrument(self, instr, xmlNode):
 		"""
 		Restores an Instrument from version 0.2 XML representation.
-		
+
 		Parameters:
 			instr -- the Instrument instance to apply loaded properties to.
 			xmlNode -- the XML node to retreive data from.
 		"""
 		params = xmlNode.getElementsByTagName("Parameters")[0]
-		
+
 		Utils.LoadParametersFromXML(instr, params)
-		
+
 		globaleffect = xmlNode.getElementsByTagName("GlobalEffect")
-		
+
 		for effect in globaleffect:
 			elementname = str(effect.getAttribute("element"))
 			Globals.debug("Loading effect:", elementname)
 			gstElement = instr.AddEffect(elementname)
-			
+
 			propsdict = Utils.LoadDictionaryFromXML(effect)
 			for key, value in propsdict.iteritems():
-				gstElement.set_property(key, value)		
-			
+				gstElement.set_property(key, value)
+
 		for ev in xmlNode.getElementsByTagName("Event"):
 			try:
 				id = int(ev.getAttribute("id"))
@@ -524,7 +524,7 @@ class _LoadZPTFile:
 			self.LoadEvent(event, ev)
 			event.levels_file = event.GetFilename() + Event.Event.LEVELS_FILE_EXTENSION
 			instr.events.append(event)
-		
+
 		for ev in xmlNode.getElementsByTagName("DeadEvent"):
 			try:
 				id = int(ev.getAttribute("id"))
@@ -540,28 +540,28 @@ class _LoadZPTFile:
 		instr.pixbuf = Globals.getCachedInstrumentPixbuf(instr.instrType)
 		if not instr.pixbuf:
 			Globals.debug("Error, could not load image:", instr.instrType)
-		
+
 		# load pan level
 		instr.panElement.set_property("panorama", instr.pan)
 		#check if instrument is muted and setup accordingly
 		instr.OnMute()
 		#update the volume element with the newly loaded value
 		instr.UpdateVolume()
-		
+
 	#_____________________________________________________________________
-		
+
 	def LoadEvent(self, event, xmlNode, isDead=False):
 		"""
 		Restores an Event from its version 0.2 XML representation.
-		
+
 		Parameters:
 			event -- the Event instance to apply loaded properties to.
 			xmlNode -- the XML node to retreive data from.
 		"""
 		params = xmlNode.getElementsByTagName("Parameters")[0]
-		
+
 		Utils.LoadParametersFromXML(event, params)
-		
+
 		try:
 			xmlPoints = xmlNode.getElementsByTagName("FadePoints")[0]
 		except IndexError:
@@ -575,46 +575,46 @@ class _LoadZPTFile:
 			event.GenerateWaveform()
 			event._Event__UpdateAudioFadePoints()
 			event.CreateFilesource()
-	
+
 	#_____________________________________________________________________
 #=========================================================================
 
 class _LoadZPNFile(_LoadZPTFile):
 	LOADING_VERSION = "0.9"
-	
+
 	def __init__(self, project, xmlDoc):
 		"""
 		Loads a Jokosher version 0.9 (Zero Point Nine) Project file into
 		the given Project object using the given XML document.
-		
+
 		Parameters:
 			project -- the Project instance to apply loaded properties to.
 			xmlDoc -- the XML file document to read data from.
 		"""
 		self.project = project
 		self.xmlDoc = xmlDoc
-		
+
 		# A project being opened is either:
 		# --> A 0.11 or earlier project (all of which required a name on creation).
 		# --> A project created by Jokosher >0.11 which will load the name_is_unset
 		#     attribute from the project file in the LoadParametersFromXML() function.
-		# In the latter case, this attribute is overwriten, so here we set it to False 
+		# In the latter case, this attribute is overwriten, so here we set it to False
 		# for the first case.
 		self.project.name_is_unset = False
-		
+
 		params = self.xmlDoc.getElementsByTagName("Parameters")[0]
-		
+
 		Utils.LoadParametersFromXML(self.project, params)
-		
+
 		notesNode = self.xmlDoc.getElementsByTagName("Notes")
 		if notesNode:
 			notes = notesNode[0].getAttribute("text")
 			# notes are encoded using repr() to preserver \n and \t.
 			self.project.notes = Utils.StringUnRepr(notes)
-		
+
 		# Hack to set the transport mode
 		self.project.transport.SetMode(self.project.transportMode)
-		
+
 		undoRedo = (("Undo", self.project._Project__savedUndoStack),
 				("Redo", self.project._Project__redoStack))
 		for tagName, stack in undoRedo:
@@ -628,7 +628,7 @@ class _LoadZPNFile(_LoadZPTFile):
 						action = UndoSystem.AtomicUndoAction()
 						self.LoadUndoAction(action, actionNode)
 						stack.append(action)
-		
+
 		for instrElement in self.xmlDoc.getElementsByTagName("Instrument"):
 			try:
 				id = int(instrElement.getAttribute("id"))
@@ -639,7 +639,7 @@ class _LoadZPNFile(_LoadZPTFile):
 			self.project.instruments.append(instr)
 			if instr.isSolo:
 				self.project.soloInstrCount += 1
-		
+
 		for instrElement in self.xmlDoc.getElementsByTagName("DeadInstrument"):
 			try:
 				id = int(instrElement.getAttribute("id"))
@@ -649,32 +649,32 @@ class _LoadZPNFile(_LoadZPTFile):
 			self.LoadInstrument(instr, instrElement)
 			self.project.graveyard.append(instr)
 			instr.RemoveAndUnlinkPlaybackbin()
-	
+
 	#_____________________________________________________________________
-	
+
 	def LoadInstrument(self, instr, xmlNode):
 		"""
 		Restores an Instrument from version 0.2 XML representation.
-		
+
 		Parameters:
 			instr -- the Instrument instance to apply loaded properties to.
 			xmlNode -- the XML node to retreive data from.
 		"""
 		params = xmlNode.getElementsByTagName("Parameters")[0]
-		
+
 		Utils.LoadParametersFromXML(instr, params)
-		
+
 		globaleffect = xmlNode.getElementsByTagName("GlobalEffect")
-		
+
 		for effect in globaleffect:
 			elementname = str(effect.getAttribute("element"))
 			Globals.debug("Loading effect:", elementname)
 			gstElement = instr.AddEffect(elementname)
-			
+
 			propsdict = Utils.LoadDictionaryFromXML(effect)
 			for key, value in propsdict.iteritems():
-				gstElement.set_property(key, value)		
-			
+				gstElement.set_property(key, value)
+
 		for ev in xmlNode.getElementsByTagName("Event"):
 			try:
 				id = int(ev.getAttribute("id"))
@@ -683,7 +683,7 @@ class _LoadZPNFile(_LoadZPTFile):
 			event = Event.Event(instr, None, id)
 			self.LoadEvent(event, ev)
 			instr.events.append(event)
-		
+
 		for ev in xmlNode.getElementsByTagName("DeadEvent"):
 			try:
 				id = int(ev.getAttribute("id"))
@@ -698,25 +698,25 @@ class _LoadZPNFile(_LoadZPTFile):
 		instr.pixbuf = Globals.getCachedInstrumentPixbuf(instr.instrType)
 		if not instr.pixbuf:
 			Globals.debug("Error, could not load image:", instr.instrType)
-		
+
 		# load pan level
 		instr.panElement.set_property("panorama", instr.pan)
 		#check if instrument is muted and setup accordingly
 		instr.OnMute()
 		#update the volume element with the newly loaded value
 		instr.UpdateVolume()
-		
+
 	#_____________________________________________________________________
 
 	def LoadUndoAction(self, undoAction, xmlNode):
 		"""
 		Loads an AtomicUndoAction from an XML node.
-		
+
 		Parameters:
 			undoAction -- the AtomicUndoAction instance to save the loaded commands to.
 			node -- XML node from which the AtomicUndoAction is loaded.
 					Should be an "<Action>" node.
-			
+
 		Returns:
 			the loaded AtomicUndoAction object.
 		"""
@@ -725,29 +725,29 @@ class _LoadZPNFile(_LoadZPTFile):
 				objectString = str(cmdNode.getAttribute("object"))
 				functionString = str(cmdNode.getAttribute("function"))
 				paramList = Utils.LoadListFromXML(cmdNode)
-				
+
 				functionString = ApplyUndoCompat(objectString, functionString, self.LOADING_VERSION)
-				
+
 				undoAction.AddUndoCommand(objectString, functionString, paramList)
-		
+
 	#_____________________________________________________________________
 #=========================================================================
 
 class _LoadZPTenFile(_LoadZPNFile):
 	LOADING_VERSION = "0.10"
-	
+
 	def LoadEvent(self, event, xmlNode, isDead=False):
 		"""
 		Restores an Event from its version 0.10 XML representation.
-		
+
 		Parameters:
 			event -- the Event instance to apply loaded properties to.
 			xmlNode -- the XML node to retreive data from.
 		"""
 		params = xmlNode.getElementsByTagName("Parameters")[0]
-		
+
 		Utils.LoadParametersFromXML(event, params)
-		
+
 		try:
 			xmlPoints = xmlNode.getElementsByTagName("FadePoints")[0]
 		except IndexError:
@@ -756,7 +756,7 @@ class _LoadZPTenFile(_LoadZPNFile):
 			event._Event__fadePointsDict = Utils.LoadDictionaryFromXML(xmlPoints)
 
 		if not isDead:
-			if event.isLoading or event.isRecording:  
+			if event.isLoading or event.isRecording:
 				event.GenerateWaveform()
 			else:
 				levels_path = event.GetAbsLevelsFile()
@@ -768,7 +768,7 @@ class _LoadZPTenFile(_LoadZPNFile):
 					event.GenerateWaveform()
 			event._Event__UpdateAudioFadePoints()
 			event.CreateFilesource()
-	
+
 	#_____________________________________________________________________
 
 #=========================================================================
@@ -778,13 +778,13 @@ class OpenProjectError(EnvironmentError):
 	This class will get created when a opening a Project fails.
 	It's used for handling errors.
 	"""
-	
+
 	#_____________________________________________________________________
-	
+
 	def __init__(self, errno, info = None):
 		"""
 		Creates a new instance of OpenProjectError.
-		
+
 		Parameters:
 			errno -- number indicating the type of error:
 					1 = invalid uri passed for the Project file.
@@ -799,9 +799,9 @@ class OpenProjectError(EnvironmentError):
 		EnvironmentError.__init__(self)
 		self.info = info
 		self.errno = errno
-	
+
 	#_____________________________________________________________________
-	
+
 #=========================================================================
 
 class CreateProjectError(Exception):
@@ -809,13 +809,13 @@ class CreateProjectError(Exception):
 	This class will get created when creating a Project fails.
 	It's used for handling errors.
 	"""
-	
+
 	#_____________________________________________________________________
-	
+
 	def __init__(self, errno, message=None):
 		"""
 		Creates a new instance of CreateProjectError.
-		
+
 		Parameters:
 			errno -- number indicating the type of error:
 					1 = unable to create a Project object.
@@ -829,7 +829,7 @@ class CreateProjectError(Exception):
 		Exception.__init__(self)
 		self.errno = errno
 		self.message = message
-		
+
 	#_____________________________________________________________________
 
 #=========================================================================
@@ -839,13 +839,13 @@ class InvalidProjectError(Exception):
 	This class will get created when there's an invalid Project.
 	It's used for handling errors.
 	"""
-	
+
 	#_____________________________________________________________________
-	
+
 	def __init__(self, missingfiles, missingimages):
 		"""
 		Creates a new instance of InvalidProjectError.
-		
+
 		Parameters:
 			missingfiles -- filenames of the missing files.
 			missingimages -- filenames of the missing images.
@@ -853,7 +853,7 @@ class InvalidProjectError(Exception):
 		Exception.__init__(self)
 		self.files=missingfiles
 		self.images=missingimages
-		
+
 	#_____________________________________________________________________
 
 #=========================================================================
@@ -868,9 +868,9 @@ class ProjectExportException(Exception):
 	INVALID_ENCODE_BIN - invalid bin description; invalid syntax, invalid properties, incompatible caps, etc.
 	"""
 	MISSING_ELEMENT, INVALID_ENCODE_BIN = range(2)
-	
+
 	#_____________________________________________________________________
-	
+
 	def __init__(self, errno, message):
 		"""
 		Parameters:
@@ -879,7 +879,7 @@ class ProjectExportException(Exception):
 		Exception.__init__(self)
 		self.errno = errno
 		self.message = message
-		
+
 	#_____________________________________________________________________
 
 #=========================================================================
@@ -890,14 +890,14 @@ def ApplyUndoCompat(objectString, functionString, version):
 		tuple_ = (objectString[0], functionString)
 		if compact_dict.has_key(tuple_):
 			return compact_dict[tuple_]
-	
+
 	return functionString
 
 #=========================================================================
 
 JOKOSHER_VERSION_FUNCTIONS = {
-	"0.1" : _LoadZPOFile, 
-	"0.2" : _LoadZPTFile, 
+	"0.1" : _LoadZPOFile,
+	"0.2" : _LoadZPTFile,
 	"0.9" : _LoadZPNFile,
 	"1.0" : _LoadZPNFile,  # 1.0 was never used in a release, and it identical to 0.9
 	"0.10" : _LoadZPTenFile,
