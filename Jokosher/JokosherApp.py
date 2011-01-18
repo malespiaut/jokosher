@@ -9,7 +9,8 @@
 #-------------------------------------------------------------------------------
 
 
-from gi.repository import Gtk, GObject, Gst, Gdk, GdkPixbuf
+from gi.repository import Gtk, GObject, Gdk, GdkPixbuf
+import gst
 
 import sys
 import os.path

@@ -10,7 +10,7 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import GObject, Gtk, Gst, GdkPixbuf
+from gi.repository import GObject, Gtk, GdkPixbuf
 
 import ConfigParser
 import os, errno
@@ -139,6 +139,8 @@ def debug(*listToPrint):
 		*listToPrint -- list of elements to append to the debugging output.
 	"""
 	message = " ".join( [ str(x) for x in listToPrint ] )
+	
+	import gst
 	
 	if DEBUG_STDOUT:
 		print(message)
@@ -314,6 +316,7 @@ def PopulateEncoders():
 #_____________________________________________________________________
 
 def VerifyAllElements(bin_desc):
+	import gst
 
 	all_elements_exist = True
 	for element in bin_desc.split("!"):

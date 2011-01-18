@@ -12,7 +12,8 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import Gtk, Gdk, GObject, Gst, cairo, GdkPixbuf
+from gi.repository import Gtk, Gdk, GObject, cairo, GdkPixbuf
+import gst
 
 import os
 import Globals

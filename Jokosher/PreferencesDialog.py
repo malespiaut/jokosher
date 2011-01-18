@@ -8,7 +8,8 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import Gtk, Gst
+from gi.repository import Gtk
+import gst
 
 import Globals
 import AudioBackend

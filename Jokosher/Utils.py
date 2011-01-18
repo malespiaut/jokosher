@@ -9,7 +9,8 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import Gtk, GObject, Gst, GdkPixbuf
+from gi.repository import Gtk, GObject, GdkPixbuf
+import gst
 
 import xml.dom.minidom as xml
 import math, os.path, sys
@@ -17,7 +18,7 @@ import webbrowser
 import Globals
 
 try:	
-	from gi.repository import GstPbutils
+	import gst.pbutils
 	have_pbutils = True
 except:
 	have_pbutils = False
@@ -25,7 +26,7 @@ except:
 # the highest range in decibels there can be between any two levels
 DECIBEL_RANGE = 80
 
-NANO_TO_MILLI_DIVISOR = Gst.SECOND / 1000
+NANO_TO_MILLI_DIVISOR = gst.SECOND / 1000
 
 #_____________________________________________________________________
 

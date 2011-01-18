@@ -12,7 +12,8 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import GObject, Gst
+from gi.repository import GObject
+import gst
 
 import PlatformUtils
 import os, time, shutil

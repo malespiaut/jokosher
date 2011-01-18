@@ -12,7 +12,8 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import GObject, Gst
+from gi.repository import GObject
+import gst
 
 import xml.dom.minidom as xml
 import os, sys, os.path

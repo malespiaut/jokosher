@@ -88,7 +88,8 @@ if thing_that_imported_extension is None and \
 ############################################################################
 #required API imports
 import ConfigParser
-from gi.repository import GObject, Gst, GdkPixbuf
+from gi.repository import GObject, GdkPixbuf
+import gst
 
 #_____________________________________________________________________
 

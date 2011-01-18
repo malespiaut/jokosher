@@ -17,7 +17,8 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import Gtk, GObject, Gst
+from gi.repository import Gtk, GObject
+import gst
 
 import xml.dom.minidom as xml
 import os
