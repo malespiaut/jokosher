@@ -3,7 +3,7 @@
 #	THE 'COPYING' FILE FOR DETAILS
 #
 #	Utils.py
-#	
+#
 #	This module contains a bunch of useful helper methods used elsewhere in
 #	the code, that are not specific to any particular class.
 #
@@ -17,7 +17,7 @@ import math, os.path, sys
 import webbrowser
 import Globals
 
-try:	
+try:
 	import gst.pbutils
 	have_pbutils = True
 except:
@@ -33,20 +33,20 @@ NANO_TO_MILLI_DIVISOR = gst.SECOND / 1000
 def OpenExternalURL(url, message, parent, timestamp=0):
 	"""
 	Opens a given url in the user's default web browser.
-		
+
 	Parameters:
 		url -- the url the user's default web browser will open.
 		message -- the error message in the dialog window. the error message dialog will show if a link cannot be opened.
 		parent -- parent window of the error message dialog.
 	"""
-		
+
 	screen = Gdk.Screen.get_default()
 	ret = False
 	try:
 		ret = Gtk.show_uri(screen, url, timestamp)
 	except:
 		ret = webbrowser.open(url)
-	
+
 	if not ret and message:
 		dlg = Gtk.MessageDialog(parent,
 				Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
@@ -55,7 +55,7 @@ def OpenExternalURL(url, message, parent, timestamp=0):
 		dlg.set_markup(message % url)
 		dlg.run()
 		dlg.destroy()
-	
+
 	return ret
 #_____________________________________________________________________
 
@@ -63,13 +63,13 @@ def GetIconThatMayBeMissing(iconName, iconSize, returnGtkImage=True):
 	"""
 	First tries to get the icon with the given name from the icon theme.
 	If that fails, it will try and load it from the Jokosher image directory.
-	
+
 	Parameters:
 		iconName -- the string of the icon's name
 		iconSize -- an icon size from the Gtk.Image
 		returnGtkImage -- If True, this method will return a Gtk.Image.
 				If False it will return a GdkPixbuf.Pixbuf.
-	
+
 	Returns:
 		an instance that contains the requested image.
 	"""
@@ -82,16 +82,16 @@ def GetIconThatMayBeMissing(iconName, iconSize, returnGtkImage=True):
 			pixbuf = GdkPixbuf.Pixbuf.new_from_file(path)
 		except:
 			pass
-	
+
 	if not returnGtkImage:
 		return pixbuf
-	
+
 	if pixbuf:
 		image = Gtk.Image()
 		image.set_from_pixbuf(pixbuf)
 	else:
 		image = Gtk.Image.new_from_stock(Gtk.STOCK_MISSING_IMAGE, iconSize)
-	
+
 	return image
 
 #_____________________________________________________________________
@@ -99,10 +99,10 @@ def GetIconThatMayBeMissing(iconName, iconSize, returnGtkImage=True):
 def DbToFloat(f):
 	"""
 	Converts f from the decibel scale to a float.
-	
+
 	Parameters:
 		f -- number in decibel format.
-	
+
 	Returns:
 		a float in the [0,1] range.
 	"""
@@ -113,10 +113,10 @@ def DbToFloat(f):
 def CalculateAudioLevelFromStructure(structure):
 	"""
 	Calculates an average for all channel levels.
-	
+
 	Parameters:
 		channelLevels -- list of levels from each channel.
-		
+
 	Returns:
 		an average level, also taking into account negative infinity numbers,
 		which will be discarded in the average.
@@ -134,9 +134,9 @@ def CalculateAudioLevelFromStructure(structure):
 			peaktotal += peak
 		else:
 			peaktotal -= DECIBEL_RANGE
-	
+
 	peaktotal /= len(channelLevels)
-	
+
 	peaktotal += DECIBEL_RANGE
 	#convert to an integer
 	peaktotal = min(peaktotal, DECIBEL_RANGE)
@@ -154,15 +154,15 @@ def CalculateAudioLevelFromStructure(structure):
 def floatRange(start, end=None, inc=None):
 	"""
 	A range function capable of performing float increments.
-	
+
 	Parameters:
 		start -- minimum value of the range list.
 		end -- maximum value of the range list.
 		inc -- delta between values in the range list.
-	
+
 	Considerations:
 		If start is the only parameter given, the range goes from [0.0, start].
-	
+
 	Returns:
 		A list with the range [start, end] in inc increments.
 	"""
@@ -177,14 +177,14 @@ def floatRange(start, end=None, inc=None):
 	#if it does, it may decrement instead of increment and we will get an infinite loop
 	elif (start > end and inc > 0) or (start <= end and inc < 0):
 		inc = -inc
-		
+
 	count = int(math.ceil((end - start) / inc))
 	L = [None,] * max(count, 1)
 
 	L[0] = start
 	for i in xrange(1, count):
 		L[i] = L[i-1] + inc
-		
+
 	return L
 
 #_____________________________________________________________________
@@ -192,12 +192,12 @@ def floatRange(start, end=None, inc=None):
 def StoreParametersToXML(self, doc, parent, parameters):
 	"""
 	Saves the variables indicated by the parameters in an XML document.
-	
+
 	Parameters:
 		doc -- name of the XML document to save the settings into.
 		parent -- XML parent tag to use in doc.
 		parameters -- list of variable names whose value, save in doc.
-	"""	   
+	"""
 	for param in parameters:
 		node = doc.createElement(param)
 		StoreVariableToNode(getattr(self, param), node)
@@ -209,7 +209,7 @@ def LoadParametersFromXML(self, parentElement):
 	"""
 	Loads parameters from an XML and fills variables of the same name
 	in that module.
-	
+
 	Parameters:
 		parentElement -- block of XML with the parameters.
 	"""
@@ -217,19 +217,19 @@ def LoadParametersFromXML(self, parentElement):
 		if node.nodeType == xml.Node.ELEMENT_NODE:
 			value = LoadVariableFromNode(node)
 			setattr(self, node.tagName, value)
-			
+
 #_____________________________________________________________________
 
 def StoreDictionaryToXML(doc, parent, dict, tagName=None):
 	"""
 	Saves a dictionary of settings in an XML document.
-	
+
 	Parameters:
 		doc -- name of the XML document to save the settings into.
 		parent -- XML parent tag to use in doc.
 		dict -- dictionary to be saved in doc.
 		tagName -- name used for all tag names.
-		
+
 	Considerations:
 		If tagName is not given, the dictionary keys will be used for the tag names.
 		This means that the keys must all be strings and can't have any invalid XML
@@ -244,7 +244,7 @@ def StoreDictionaryToXML(doc, parent, dict, tagName=None):
 		#if no tag name was provided, use the key
 		else:
 			node = doc.createElement(key)
-		
+
 		StoreVariableToNode(value, node, "type", "value")
 		parent.appendChild(node)
 
@@ -254,15 +254,15 @@ def LoadDictionaryFromXML(parentElement):
 	"""
 	For those times when you don't want to fill module variables with
 	parameters from the XML but just want to fill a dictionary instead.
-	
+
 	Parameters:
 		parentElement -- XML element from which the dictionary is loaded.
-	
+
 	Returns:
 		a dictionary with the loaded values in (type, value) format.
 	"""
 	dictionary = {}
-	
+
 	for node in parentElement.childNodes:
 		if node.nodeType == xml.Node.ELEMENT_NODE:
 			if node.hasAttribute("keytype") and node.hasAttribute("keyvalue"):
@@ -271,7 +271,7 @@ def LoadDictionaryFromXML(parentElement):
 				key = node.tagName
 			value = LoadVariableFromNode(node, "type", "value")
 			dictionary[key] = value
-	
+
 	return dictionary
 
 #_____________________________________________________________________
@@ -279,7 +279,7 @@ def LoadDictionaryFromXML(parentElement):
 def StoreListToXML(doc, parent, itemList, tagName):
 	"""
 	Saves a list of items in an XML document.
-	
+
 	Parameters:
 		doc -- name of the XML document to save the items into.
 		parent -- XML parent tag to use in doc.
@@ -296,20 +296,20 @@ def StoreListToXML(doc, parent, itemList, tagName):
 def LoadListFromXML(parentElement):
 	"""
 	Loads a list from an XML file.
-	
+
 	Parameters:
 		parentElement -- block of XML with the list nodes.
-		
+
 	Returns:
 		a list with the loaded values.
 	"""
 	itemList = []
-	
+
 	for node in parentElement.childNodes:
 		if node.nodeType == xml.Node.ELEMENT_NODE:
 			value = LoadVariableFromNode(node)
 			itemList.append(value)
-	
+
 	return itemList
 
 #_____________________________________________________________________
@@ -317,19 +317,19 @@ def LoadListFromXML(parentElement):
 def LoadVariableFromNode(node, typeAttr="type", valueAttr="value"):
 	"""
 	Loads a variable from an specific XML node.
-	
+
 	Example:
 		Please refer to the StoreVariableToNode example
 		for the explanation of the typeAttr and valueAttr
 		parameters.
-	
+
 	Parameters:
 		node -- node from which the variable is loaded.
 		typeAttr -- string of the attribute name that the
 					variable's type will be saved under.
 		valueAttr -- string of the attribute name that the
 					variable's value will be saved under.
-	
+
 	Returns:
 		the loaded variable.
 	"""
@@ -343,7 +343,7 @@ def LoadVariableFromNode(node, typeAttr="type", valueAttr="value"):
 		variable = None
 	else:
 		variable = node.getAttribute(valueAttr)
-	
+
 	return variable
 
 #_____________________________________________________________________
@@ -351,15 +351,15 @@ def LoadVariableFromNode(node, typeAttr="type", valueAttr="value"):
 def StoreVariableToNode(value, node, typeAttr="type", valueAttr="value"):
 	"""
 	Saves a variable to an specific XML node.
-	
+
 	Example:
 		typeAttr = "foo"
 		valueAttr = "bar"
 		value = "mystring"
-		
+
 		would result in the following XML code:
 			<foo="str" bar="mystring" />
-	
+
 	Parameters:
 		value -- the value of the variable.
 		node -- node to save the variable value to.
@@ -376,7 +376,7 @@ def StoreVariableToNode(value, node, typeAttr="type", valueAttr="value"):
 		node.setAttribute(typeAttr, "NoneType")
 	else:
 		node.setAttribute(typeAttr, "str")
-		
+
 	node.setAttribute(valueAttr, str(value))
 
 #_____________________________________________________________________
@@ -387,13 +387,13 @@ def HandleGstPbutilsMissingMessage(message, callback, x_window_id=0):
 		return False
 
 	#self._installing_plugins = True
-	
+
 	detail = gst.pbutils.missing_plugin_message_get_installer_detail(message)
 	ctx = gst.pbutils.InstallPluginsContext()
 	Globals.debug(detail)
 	if x_window_id:
 		ctx.set_x_id(x_window_id)
-	
+
 	ret = gst.pbutils.install_plugins_async([detail], ctx, callback)
 	return True
 
@@ -406,7 +406,7 @@ def StringUnRepr(s):
 			return ast.literal_eval(s)
 		except ValueError, e:
 			return ""
-	
+
 	if len(s) < 2:
 		return ""
 
@@ -416,7 +416,7 @@ def StringUnRepr(s):
 	           .replace("\\n", "\n") \
 	           .replace("\\r", "\r") \
 	           .replace("\\" + quote, quote)
-	
+
 	strings = s.split("\\x")
 	replace = strings[0]
 	for string in strings[1:]:
@@ -425,5 +425,11 @@ def StringUnRepr(s):
 		replace += char + string[2:]
 
 	return replace
+
+#_____________________________________________________________________
+
+def Rectangle(x, y, width, height):
+	# cairo rectangle is just a struct; so we use a 4-tuple
+	return (x, y, width, height)
 
 #_____________________________________________________________________

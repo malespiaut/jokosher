@@ -3,15 +3,16 @@
 #	THE 'COPYING' FILE FOR DETAILS
 #
 #	EventViewer.py
-#	
+#
 #	This module is the gui class that represents an event.
 #	It handles the drawing of the waveform, audio fades, and
-#	anything else that happens when you click a rectangular 
+#	anything else that happens when you click a rectangular
 #	event on the gui.
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import Gtk, Gdk, GObject, cairo, GdkPixbuf
+from gi.repository import Gtk, Gdk, GObject, GdkPixbuf
+import cairo
 
 from Project import Project
 import Utils
@@ -28,21 +29,21 @@ class EventViewer(Gtk.DrawingArea):
 	The EventViewer class handles displaying a single event as part
 	of an EventLaneViewer object.
 	"""
-	
+
 	""" GTK widget name """
 	__gtype_name__ = 'EventViewer'
-	
+
 	#the width of the stroke above the fill (the line on the top of the waveform)
 	_LINE_WIDTH = 2
-	
+
 	#the minimum distance allowed between each sample point in the waveform
 	#making this bigger will make the waveform less crowed but also less detailed
 	_MIN_POINT_SEPARATION = 2
-	
+
 	#the width and height of the volume curve handles
 	_PIXX_FADEMARKER_WIDTH = 30
 	_PIXY_FADEMARKER_HEIGHT = 11
-	
+
 	"""
 	Various color configurations:
 	   ORGBA = Offset, Red, Green, Blue, Alpha
@@ -51,7 +52,7 @@ class EventViewer(Gtk.DrawingArea):
 	"""
 	_OPAQUE_GRADIENT_STOP_ORGBA = (0.2, 114./255, 159./255, 207./255, 1)
 	_TRANSPARENT_GRADIENT_STOP_ORGBA = (1, 52./255, 101./255, 164./255, 1)
-	_BORDER_RGB = (32./255, 74./255, 135./255) 
+	_BORDER_RGB = (32./255, 74./255, 135./255)
 	_BORDER_HIGHLIGHT_RGB = (0, 0, 1)
 	_BACKGROUND_RGB = (1, 1, 1)
 	_TEXT_RGB = (0, 0, 0)
@@ -61,13 +62,13 @@ class EventViewer(Gtk.DrawingArea):
 	_PLAY_POSITION_RGB = (1, 0, 0)
 	_HIGHLIGHT_POSITION_RGB = (0, 0, 1)
 	_FADELINE_RGB = (1, 0.6, 0.6)
-	
+
 	#_____________________________________________________________________
 
 	def __init__(self, lane, project, event, height, mainview,  small=False):
 		"""
 		Creates a new instance of EventViewer.
-		
+
 		Parameters:
 			lane -- parent EventLaneViewer for this instance.
 			project -- the currently active Project.
@@ -77,7 +78,7 @@ class EventViewer(Gtk.DrawingArea):
 			small - set to True if we want small edit views (i.e. for mixing view).
 		"""
 		self.small = small
-		
+
 		Gtk.DrawingArea.__init__(self)
 
 		self.set_events(Gdk.EventMask.POINTER_MOTION_MASK |
@@ -85,7 +86,7 @@ class EventViewer(Gtk.DrawingArea):
 		                Gdk.EventMask.BUTTON_PRESS_MASK |
 		                Gdk.EventMask.LEAVE_NOTIFY_MASK |
 		                Gdk.EventMask.KEY_PRESS_MASK)
-		
+
 		self.connect("expose_event",self.OnDraw)
 		self.connect("motion_notify_event", self.OnMouseMove)
 		self.connect("leave_notify_event", self.OnMouseLeave)
@@ -95,7 +96,7 @@ class EventViewer(Gtk.DrawingArea):
 		self.connect("key_press_event", self.OnKeyPress)
 		self.connect("key_release_event", self.OnKeyRelease)
 		self.connect("button_release_event", self.OnMouseUp)
-		
+
 		self.height = height			# Height of this object in pixels
 		self.event = event				# The event this widget is representing
 		self.project = project			# A reference to the open project
@@ -109,21 +110,21 @@ class EventViewer(Gtk.DrawingArea):
 		self.redrawWaveform = False		# Force redraw the cached waveform on next expose event
 		#boolean; if the drawer should be at the left of current selection
 		#otherwise it will be put on the right
-		self.drawerAlignToLeft = True		
-		
+		self.drawerAlignToLeft = True
+
 		self.fadeMarkers = [100,100]		#the values of the right and left fade markers on the selection
 
 		# Set accessibility helpers
 		self.SetAccessibleName()
 		self.set_property("can-focus", True)
-		
+
 		# sourceSmall/Large are offscreen canvases to hold our waveform images
 		self.sourceSmall = cairo.ImageSurface(cairo.FORMAT_ARGB32, 0, 0)
 		self.sourceLarge = cairo.ImageSurface(cairo.FORMAT_ARGB32, 0, 0)
-		
+
 		# rectangle of cached draw areas
-		self.cachedDrawAreaSmall = gtk.gdk.Rectangle(0, 0, 0, 0)
-		self.cachedDrawAreaLarge = gtk.gdk.Rectangle(0, 0, 0, 0)
+		self.cachedDrawAreaSmall = Utils.Rectangle(0, 0, 0, 0)
+		self.cachedDrawAreaLarge = Utils.Rectangle(0, 0, 0, 0)
 
 		# Monitor the things this object cares about
 		self.project.connect("zoom", self.OnProjectZoom)
@@ -137,11 +138,11 @@ class EventViewer(Gtk.DrawingArea):
 		# This defines where the blue cursor indicator should be drawn (in pixels)
 		self.highlightCursor = None
 		self.fadeMarkersContext = None
-		
+
 		self.splitImg = GdkPixbuf.Pixbuf.new_from_file(os.path.join(Globals.IMAGE_PATH, "icon_split.png"))
 		self.cancelImg = cairo.ImageSurface.create_from_png(os.path.join(Globals.IMAGE_PATH, "icon_cancel.png"))
-		self.cancelButtonArea = gtk.gdk.Rectangle(85, 3, self.cancelImg.get_width(), self.cancelImg.get_height())
-		
+		self.cancelButtonArea = Utils.Rectangle(85, 3, self.cancelImg.get_width(), self.cancelImg.get_height())
+
 		# drawer: this will probably be its own object in time
 		self.drawer = Gtk.HBox()
 		trimButton = Gtk.Button()
@@ -152,7 +153,7 @@ class EventViewer(Gtk.DrawingArea):
 
 		self.drawer.add(trimButton)
 		trimButton.connect("clicked", self.TrimToSelection)
-		
+
 		delFPButton = Gtk.Button()
 		delimg = Gtk.Image()
 		delimg.set_from_file(os.path.join(Globals.IMAGE_PATH, "icon_fpdelete.png"))
@@ -160,7 +161,7 @@ class EventViewer(Gtk.DrawingArea):
 		self.drawer.add(delFPButton)
 		delFPButton.connect("clicked", self.DeleteSelectedFadePoints)
 		delFPButton.set_tooltip_text(_("Delete Fade Points"))
-		
+
 		snapFPButton = Gtk.Button()
 		snapimg = Gtk.Image()
 		snapimg.set_from_file(os.path.join(Globals.IMAGE_PATH, "icon_fpsnap.png"))
@@ -168,25 +169,25 @@ class EventViewer(Gtk.DrawingArea):
 		self.drawer.add(snapFPButton)
 		snapFPButton.connect("clicked", self.SnapSelectionToFadePoints)
 		snapFPButton.set_tooltip_text(_("Snap To Fade Points"))
-		
+
 		self.drawer.set_sensitive(not self.event.isLoading)
 		self.drawer.show()
-		
+
 		self.mainview = mainview
 		self.messageID = None
 		self.volmessageID = None
 		self.selmessageID = None
-		
+
 	#_____________________________________________________________________
 
 	def OnDraw(self, widget, event):
 		"""
 		Blits the waveform data onto the screen, and then draws the play
 		cursor over it.
-		
+
 		widget -- GTK widget to be drawn.
 		event -- GTK event associated to the widget.
-		
+
 		Returns:
 			False -- stop propagating the GTK signal. *CHECK*
 		"""
@@ -197,7 +198,7 @@ class EventViewer(Gtk.DrawingArea):
 			cache = self.cachedDrawAreaLarge
 			source = self.sourceLarge
 		area = event.area
-		
+
 		#check if the expose area is within the already cached rectangle
 		if area.x < cache.x or (area.x + area.width > cache.x + cache.width) or self.redrawWaveform:
 			self.DrawWaveform(event.area)
@@ -207,12 +208,12 @@ class EventViewer(Gtk.DrawingArea):
 			else:
 				cache = self.cachedDrawAreaLarge
 				source = self.sourceLarge
-		
+
 		# Get a cairo surface for this drawing op
 		context = widget.window.cairo_create()
 
 		# Give it our waveform image as a source
-		context.set_source_surface(source, cache.x, cache.y)	
+		context.set_source_surface(source, cache.x, cache.y)
 
 		# Blit our waveform across
 		context.paint()
@@ -223,7 +224,7 @@ class EventViewer(Gtk.DrawingArea):
 							  event.area.width, event.area.height)
 			context.set_source_rgba(*self._SELECTED_RGBA)
 			context.fill()
-			
+
 
 		bx, by, bwidth, bheight = self.get_allocation()
 		context.rectangle(0, 0, bwidth, bheight)
@@ -235,7 +236,7 @@ class EventViewer(Gtk.DrawingArea):
 			context.set_source_rgb(*self._BORDER_RGB)
 		context.stroke()
 		context.set_line_width(2)
-		
+
 		#Draw play position
 		# TODO: don't calculate pixel position based on self.event.start, it will have rounding errros
 		# instead determine the pixel position of the start of our widget and subtract that from GetPixelPosition().
@@ -246,11 +247,11 @@ class EventViewer(Gtk.DrawingArea):
 		context.line_to(x+0.5, self.allocation.height)
 		context.set_source_rgb(*self._PLAY_POSITION_RGB)
 		context.stroke()
-		
+
 		#Don't draw any cut markers, cause we cant cut while recording!
 		if self.event.instrument.project.GetIsRecording():
 			return
-		
+
 		# Draw the highlight cursor if it's over us and we're not dragging a fadeMarker
 		if self.highlightCursor and not self.isDraggingFade and not self.event.isLoading:
 			context.move_to(self.highlightCursor, 0)
@@ -259,7 +260,7 @@ class EventViewer(Gtk.DrawingArea):
 			context.set_dash([3,1],1)
 			context.stroke()
 			widget.window.draw_pixbuf(None, self.splitImg, 0, 0, int(self.highlightCursor) - int(self.splitImg.get_width() / 2) , 0)
-			
+
 		# Overlay an extra rect if there is a selection
 		self.fadeMarkersContext = None
 		if self.event.selection != [0,0]:
@@ -269,15 +270,15 @@ class EventViewer(Gtk.DrawingArea):
 			context.rectangle(x1, 0, x2 - x1, event.area.height)
 			context.set_source_rgba(*self._SELECTION_RGBA)
 			context.fill()
-			
+
 			#subtract fade marker height so that it is not drawn partially offscreen
 			padded_height = self.allocation.height - self._PIXY_FADEMARKER_HEIGHT
-			
+
 			# and overlay the fademarkers
 			context.set_source_rgba(*self._FADEMARKERS_RGBA)
-			
+
 			pixxFM_left = x1 + 1
-			
+
 			#if there is enough room on the left of the selection,
 			#place the fademarker outside the selection bounds.
 			if x1 + 1 >= self._PIXX_FADEMARKER_WIDTH:
@@ -285,9 +286,9 @@ class EventViewer(Gtk.DrawingArea):
 			pixyFM_left = int(padded_height * (100-self.fadeMarkers[0]) / 100.0)
 			context.rectangle(pixxFM_left, pixyFM_left,
 			                  self._PIXX_FADEMARKER_WIDTH , self._PIXY_FADEMARKER_HEIGHT)
-			
+
 			pixxFM_right = x2
-			
+
 			#if there is enough room on the right of the selection,
 			#place the fademarker outside the selection bounds.
 			if x2 + self._PIXX_FADEMARKER_WIDTH > event.area.width:
@@ -295,16 +296,16 @@ class EventViewer(Gtk.DrawingArea):
 			pixyFM_right = int(padded_height * (100-self.fadeMarkers[1]) / 100.0)
 			context.rectangle(pixxFM_right, pixyFM_right,
 			                  self._PIXX_FADEMARKER_WIDTH, self._PIXY_FADEMARKER_HEIGHT)
-			
+
 			context.fill()
-			
+
 			context.set_source_rgba(1,1,1,1)
 			context.move_to(pixxFM_left + 1, pixyFM_left + self._PIXY_FADEMARKER_HEIGHT - 1)
 			context.show_text("%s%%" % int(self.fadeMarkers[0]))
 			context.move_to(pixxFM_right + 1, pixyFM_right + self._PIXY_FADEMARKER_HEIGHT - 1)
 			context.show_text("%s%%"% int(self.fadeMarkers[1]))
 			context.stroke()
-			
+
 			# redo the rectangles so they're the path and we can in_fill() check later
 			context.rectangle(pixxFM_left, pixyFM_left,
 			                  self._PIXX_FADEMARKER_WIDTH, self._PIXY_FADEMARKER_HEIGHT)
@@ -313,39 +314,39 @@ class EventViewer(Gtk.DrawingArea):
 			self.fadeMarkersContext = context
 
 		return False
-		
+
 	#_____________________________________________________________________
 
 	def DrawWaveform(self, exposeArea):
 		"""
 		Uses Cairo to draw the waveform level information onto a canvas in memory.
-		
+
 		Parameters:
 			exposeArea -- Cairo exposed area in which to draw the waveform.
 		"""
 		allocArea = self.get_allocation()
-		
-		rect = gtk.gdk.Rectangle(exposeArea.x - exposeArea.width, exposeArea.y,
+
+		rect = Utils.Rectangle(exposeArea.x - exposeArea.width, exposeArea.y,
 		                         exposeArea.width*3, exposeArea.height)
-		
+
 		#Check if our area to cache is outside the allocated area
 		if rect.x < 0:
 			rect.x = 0
 		if rect.x + rect.width > allocArea.width:
 			rect.width = allocArea.width - rect.x
-			
+
 		#set area to record where the cached surface goes
 		if self.small:
 			self.cachedDrawAreaSmall = rect
-			self.sourceSmall = cairo.ImageSurface(cairo.FORMAT_ARGB32, 
+			self.sourceSmall = cairo.ImageSurface(cairo.FORMAT_ARGB32,
 			                                      rect.width, rect.height)
 			context = cairo.Context(self.sourceSmall)
 		else:
 			self.cachedDrawAreaLarge = rect
-			self.sourceLarge = cairo.ImageSurface(cairo.FORMAT_ARGB32, 
+			self.sourceLarge = cairo.ImageSurface(cairo.FORMAT_ARGB32,
 			                                      rect.width, rect.height)
 			context = cairo.Context(self.sourceLarge)
-		
+
 		context.set_line_width(2)
 		context.set_antialias(cairo.ANTIALIAS_SUBPIXEL)
 
@@ -353,18 +354,18 @@ class EventViewer(Gtk.DrawingArea):
 		context.rectangle(0, 0, rect.width, rect.height)
 		context.set_source_rgb(*self._BACKGROUND_RGB)
 		context.fill()
-		
+
 		if self.event.levels_list and (self.event.duration or self.event.loadingLength):
 			if self.event.loadingLength:
 				duration = self.event.loadingLength
 			else:
 				duration = self.event.duration
-			
+
 			context.move_to(0,rect.height)
-			
+
 			levels = self.event.GetFadeLevels()
 			length = len(levels)
-			
+
 			# time offset of the start of the drawing area in milliseconds
 			starting_time = int(rect.x / self.project.viewScale * 1000)
 			starting_index = levels.find_endtime_index(starting_time)
@@ -375,40 +376,40 @@ class EventViewer(Gtk.DrawingArea):
 			iterator = itertools.islice(levels, starting_index, length)
 			for endtime, peak in iterator:
 				x = int((endtime - starting_time) * self.project.viewScale / 1000)
-				
+
 				peakOnScreen = int(peak * rect.height / sys.maxint)
 				skip_list.append(peakOnScreen)
 				if (x - last_x) < self._MIN_POINT_SEPARATION:
 					continue
-				
+
 				peakOnScreen = sum(skip_list) / len(skip_list)
 				context.line_to(x, rect.height - peakOnScreen)
-				
+
 				skip_list = []
 				last_x = x
 				if x > rect.width:
 					break
-			
+
 			context.line_to(x, rect.height)
-			
+
 			#levels gradient fill
 			gradient = cairo.LinearGradient(0.0, 0.0, 0, rect.height)
 			gradient.add_color_stop_rgba(*self._OPAQUE_GRADIENT_STOP_ORGBA)
 			gradient.add_color_stop_rgba(*self._TRANSPARENT_GRADIENT_STOP_ORGBA)
 			context.set_source(gradient)
 			context.fill_preserve()
-			
+
 			#levels path (on top of the fill)
 			context.set_source_rgb(*self._BORDER_RGB)
 			context.set_line_join(cairo.LINE_JOIN_ROUND)
 			context.set_line_width(self._LINE_WIDTH)
 			context.stroke()
-		
+
 		if self.event.audioFadePoints:
 			pixelPoints = []
 			# draw the fade line
 			context.set_source_rgb(*self._FADELINE_RGB)
-			
+
 			firstPoint = self.event.audioFadePoints[0]
 			pixx = self.PixXFromSec(firstPoint[0]) - rect.x
 			pixy = self.PixYFromVol(firstPoint[1])
@@ -417,23 +418,23 @@ class EventViewer(Gtk.DrawingArea):
 				pixx = self.PixXFromSec(sec) - rect.x
 				pixy = self.PixYFromVol(vol)
 				pixelPoints.append((pixx, pixy))
-				context.line_to(pixx,pixy)		
+				context.line_to(pixx,pixy)
 			context.stroke()
-			
+
 			#draw the fade points
 			for pixx, pixy in pixelPoints:
 				context.arc(pixx, pixy, 3.5, 0, 7)
 				context.fill()
-		
+
 		# Reset the drawing scale
 		context.identity_matrix()
 		context.scale(1.0, 1.0)
-		
+
 		#check if we are at the beginning
 		if rect.x == 0:
 			context.set_source_rgb(*self._TEXT_RGB)
 			context.move_to(5, 15)
-			
+
 			if self.event.isLoading:
 				# Write "Loading..." or "Downloading..."
 				if self.event.duration <= 0:
@@ -449,25 +450,25 @@ class EventViewer(Gtk.DrawingArea):
 						message = _("Downloading (%d%%)...") % displayLength
 					else:
 						message = _("Loading (%d%%)...") % displayLength
-				
+
 				# show the appropriate message
 				context.show_text(message)
-				
+
 				# display a cancel button
 				self.cancelButtonArea.x = context.get_current_point()[0]+3	# take the current context.x and pad it a bit
 				context.set_source_surface(self.cancelImg, self.cancelButtonArea.x, self.cancelButtonArea.y)
 				context.paint()
-								
+
 			elif self.event.isRecording:
 				context.show_text(_("Recording..."))
 			else:
 				#Draw event name
 				context.show_text(self.event.name)
-		
+
 		self.redrawWaveform = False
 
 	#_____________________________________________________________________
-	
+
 	def Destroy(self):
 		"""
 		Called when the EventViewer gets destroyed.
@@ -481,13 +482,13 @@ class EventViewer(Gtk.DrawingArea):
 		self.event.disconnect_by_func(self.OnEventLoading)
 		self.event.disconnect_by_func(self.OnEventPosition)
 		self.event.disconnect_by_func(self.OnEventWaveform)
-		
+
 		#delete the cached images
 		del self.sourceSmall
 		del self.sourceLarge
 		del self.cancelImg
 		self.destroy()
-	
+
 	#_____________________________________________________________________
 
 	def OnMouseMove(self, widget, mouse):
@@ -495,20 +496,20 @@ class EventViewer(Gtk.DrawingArea):
 		Display a message in the StatusBar when the mouse hovers over the
 		EventViewer.
 		Also displays cursors depending on the current action being performed.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			mouse -- GTK mouse event that fired this method call.
-			
+
 		Returns:
 			True -- stop GTK signal propagation.
 		"""
 		if not self.window or self.event.instrument.project.GetIsRecording():
 			return True #don't let the intrument viewer handle it
 		# display status bar message if has not already been displayed
-		if not self.messageID: 
+		if not self.messageID:
 			self.messageID = self.mainview.SetStatusBar(_("To <b>Split, Double-Click</b> the wave - To <b>Select, Shift-Click</b> and drag the mouse"))
-		
+
 		if self.isDraggingFade:
 			#subtract half the fademarker height so it doesnt go half off the screen
 			cur_pos = (mouse.y - (self._PIXY_FADEMARKER_HEIGHT / 2))
@@ -516,20 +517,20 @@ class EventViewer(Gtk.DrawingArea):
 			percent = cur_pos / float(height)
 			#set percent between 0 and 1
 			percent = min(1, max(0, percent))
-			
+
 			self.fadeMarkers[self.fadeBeingDragged] = 100 - int(percent * 100)
 			self.queue_draw()
-			
+
 			if not self.volmessageID:
 				self.volmessageID = self.mainview.SetStatusBar(_("<b>Drag</b> the red sliders to modify the volume fade."))
-			
+
 			return True
 
 		if self.fadeMarkersContext and self.fadeMarkersContext.in_fill(mouse.x, mouse.y):
 			# quit this function now, so the highlightCursor doesn't move
 			# while you're over a fadeMarker
 			return True
-			
+
 		if self.isDragging:
 			ptr = Gdk.Display.get_default().get_pointer()
 			x = ptr[1]
@@ -537,7 +538,7 @@ class EventViewer(Gtk.DrawingArea):
 			dx = float(x - self.mouseAnchor[0]) / self.project.viewScale
 			time = self.event.start + dx
 			time = max(0, time)
-			
+
 			if self.event.MayPlace(time):
 				self.event.start = time
 				self.lane.UpdatePosition(self)
@@ -546,38 +547,38 @@ class EventViewer(Gtk.DrawingArea):
 				temp = self.event.start
 				self.event.MoveButDoNotOverlap(time)
 				self.lane.UpdatePosition(self)
-				
+
 				#MoveButDoNotOverlap() moves the event out of sync with the mouse
 				#and the mouseAnchor must be updated manually.
 				delta = (self.event.start - temp) * self.project.viewScale
 				self.mouseAnchor[0] += int(delta)
-				
-				
+
+
 			self.highlightCursor = None
 		elif self.isSelecting:
 			x2 = max(0,min(self.allocation.width,mouse.x))
 			self.event.selection[1] = self.SecFromPixX(x2)
 			self.UpdateFadeMarkers()
-			
+
 			selection_direction = "ltor"
 			selection = self.event.selection
 			if selection[0] > selection[1]:
 				selection_direction = "rtol"
 				self.fadeMarkers.reverse()
-			
+
 			#set the drawer align position
 			self.drawerAlignToLeft = (selection_direction == "rtol")
 			#move the drawer to its proper position
 			self.UpdateDrawerPosition(selection_direction == "rtol")
-			
+
 		else:
 			self.highlightCursor = mouse.x
-		
+
 		self.queue_draw()
 		return True
 
 	#_____________________________________________________________________
-	
+
 	def OnMouseDown(self, widget, mouse):
 		"""
 		Called when the user pressed a mouse button.
@@ -590,32 +591,32 @@ class EventViewer(Gtk.DrawingArea):
 			RMB: display a context menu.
 			LMB double-click: split this Event here.
 			LMB over a fadeMarker: drag the correspondent marker.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			mouse -- GTK mouse event that fired this method call.
-			
+
 		Returns:
 			True -- continue GTK signal propagation. *CHECK*
-		"""		
+		"""
 		#Don't allow moving, etc while recording!
 		if self.event.instrument.project.GetIsRecording():
 			return True #don't let the instrument viewer handle this click
 
 		self.grab_focus()
-		
+
 		# {L|R}MB: deselect all events, select this event, begin moving the event
 		# {L|R}MB+ctrl: select this event without deselecting other events
 		if 'GDK_CONTROL_MASK' not in mouse.state.value_names:
 			self.project.ClearEventSelections()
 			self.project.SelectInstrument(None)
 		self.event.SetSelected(True)
-		
+
 		#Don't allow editing while playing back.
 		#It must be here to avoid afecting the selection behavior
 		if self.mainview.isPlaying or self.mainview.isPaused:
 			return True
-		
+
 		# RMB: context menu
 		if mouse.button == 3:
 			self.ContextMenu(mouse)
@@ -626,14 +627,14 @@ class EventViewer(Gtk.DrawingArea):
 				and self.event.isLoading:
 				self.OnDelete()
 				return True
-			
+
 			if 'GDK_SHIFT_MASK' in mouse.state.value_names:
-				# LMB+shift: remove any existing selection in this event, begin 
+				# LMB+shift: remove any existing selection in this event, begin
 				#   selecting part of this event
 				self.isSelecting = True
 				self.event.selection[0] = self.SecFromPixX(mouse.x)
 				self.fadeMarkers = [100,100]
-				if not self.selmessageID: 
+				if not self.selmessageID:
 					self.selmessageID = self.mainview.SetStatusBar(_("<b>Click</b> the buttons below the selection to do something to that portion of audio."))
 			else:
 				if self.fadeMarkersContext and self.fadeMarkersContext.in_fill(mouse.x, mouse.y):
@@ -652,7 +653,7 @@ class EventViewer(Gtk.DrawingArea):
 					if self.event.isLoading == False:
 						self.OnSplit(None, mouse.x)
 					return True
-				
+
 				# remove any existing selection in this event
 				self.event.selection = [0,0]
 				if self.drawer.parent == self.lane.fixed:
@@ -662,13 +663,13 @@ class EventViewer(Gtk.DrawingArea):
 						self.volmessageID = None
 					if self.selmessageID:   #clesr status bar if not already clear
 						self.mainview.ClearStatusBar(self.selmessageID)
-						self.selmessageID = None	
+						self.selmessageID = None
 				self.isDragging = True
-				
+
 				self.eventStart = self.event.start
 				ptr = Gdk.Display.get_default().get_pointer()
 				self.mouseAnchor = [ptr[1], ptr[2]]
-	
+
 		return True
 
 	#_____________________________________________________________________
@@ -676,11 +677,11 @@ class EventViewer(Gtk.DrawingArea):
 	def OnFocus(self, widget, event):
 		"""
 			Select the event when focused via a non-mouse based method.
-			
+
 			Parameters:
 				widget -- reserved for GTK callbacks, don't use it explicitly.
 				event -- GTK focus event that fired this method call.
-				
+
 			Returns:
 				True -- continue GTK signal propagation after processing event.
 				False -- pass this event on to other handlers because we don't want it.
@@ -695,11 +696,11 @@ class EventViewer(Gtk.DrawingArea):
 	def OnFocusLost(self, widget, event):
 		"""
 			Deselect the event when focus is lost.
-			
+
 			Parameters:
 				widget -- reserved for GTK callbacks, don't use it explicitly.
 				event -- GTK focus event that fired this method call.
-				
+
 			Returns:
 				True -- continue GTK signal propagation after processing the event.
 		"""
@@ -707,7 +708,7 @@ class EventViewer(Gtk.DrawingArea):
 		self.queue_draw()
 
 		return True
-	
+
 	#_____________________________________________________________________
 
 	def OnKeyPress(self, widget, event):
@@ -717,9 +718,9 @@ class EventViewer(Gtk.DrawingArea):
 			Parameters:
 				widget -- reserved for GTK callbacks, don't use it explicitly.
 				event -- GTK keyboard event that fired this method call.
-				
+
 			Returns:
-				True -- continue GTK signal propagation after processing the event. 
+				True -- continue GTK signal propagation after processing the event.
 				False -- pass this event on to other handlers because we don't want it.
 		"""
 
@@ -758,7 +759,7 @@ class EventViewer(Gtk.DrawingArea):
 				selection_direction = "rtol"
 				self.fadeMarkers.reverse()
 
-		
+
 		key = Gdk.keyval_name(event.keyval)
 
 		if key == "Return":
@@ -860,7 +861,7 @@ class EventViewer(Gtk.DrawingArea):
 			self.HideDrawer()
 
 		self.lane.UpdatePosition(self)
-			
+
 		return True
 
 	#_____________________________________________________________________
@@ -868,11 +869,11 @@ class EventViewer(Gtk.DrawingArea):
 	def OnKeyRelease(self, widget, event):
 		"""
 			Handle releasing of ALT key to stop drawing selection.
-			
+
 			Parameters:
 				widget -- reserved for GTK callbacks, don't use it explicitly.
 				event -- GTK keyboard event that fired this method call.
-				
+
 			Returns:
 				True -- continue GTK signal propagation after processing the event.
 				False -- pass this event on to other handlers because we don't want it.
@@ -888,16 +889,16 @@ class EventViewer(Gtk.DrawingArea):
 		return False
 
 	#_____________________________________________________________________
-	
+
 	def ContextMenu(self, mouse):
 		"""
 		Creates a context menu in response to a right click.
-		
+
 		Parameters:
 			mouse -- GTK mouse event that fired this method call.
 		"""
 		menu = Gtk.Menu()
-		
+
 		splitImg = Gtk.Image()
 		splitImg.set_from_file(os.path.join(Globals.IMAGE_PATH, "icon_split.png"))
 		items = [	(_("_Split"), self.OnSplit, True, splitImg, mouse.x),
@@ -905,9 +906,9 @@ class EventViewer(Gtk.DrawingArea):
 					(_("Cu_t"), self.OnCut, True, Gtk.Image.new_from_stock(Gtk.STOCK_CUT, Gtk.ICON_SIZE_MENU), None),
 					(_("_Copy"), self.OnCopy, True, Gtk.Image.new_from_stock(Gtk.STOCK_COPY, Gtk.ICON_SIZE_MENU), None),
 					(_("_Delete"), self.OnDelete, False, Gtk.image.new_from_stock(Gtk.STOCK_DELETE, Gtk.ICON_SIZE_MENU), None)
-					] 
+					]
 
-		for label, callback, sometimes, image, param in items: 
+		for label, callback, sometimes, image, param in items:
 			if label == "---":
 				menuItem = Gtk.SeparatorMenuItem()
 			elif image:
@@ -915,16 +916,16 @@ class EventViewer(Gtk.DrawingArea):
 				menuItem.set_image(image)
 			else:
 				menuItem = Gtk.MenuItem(label=label)
-			
+
 			if self.event.isLoading and sometimes:
 				menuItem.set_sensitive(False)
 			else:
 				menuItem.set_sensitive(True)
-			menuItem.show() 
-			menu.append(menuItem) 
+			menuItem.show()
+			menu.append(menuItem)
 			if callback:
 				if param:
-					menuItem.connect("activate", callback, param) 
+					menuItem.connect("activate", callback, param)
 				else:
 					menuItem.connect("activate", callback)
 		self.highlightCursor = mouse.x
@@ -932,35 +933,35 @@ class EventViewer(Gtk.DrawingArea):
 
 		menu.popup(None, None, None, mouse.button, mouse.time)
 		menu.connect("selection-done",self.OnMenuDone)
-		
+
 		self.mouseAnchor = [mouse.x, mouse.y]
-			
+
 	#_____________________________________________________________________
-	
+
 	def OnMenuDone(self, widget):
 		"""
 		Hides the right-click context menu after the user has selected one
 		of its options or clicked elsewhere.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		self.popupIsActive = False
 		self.highlightCursor = None
-		
+
 	#_____________________________________________________________________
-		
+
 	def OnMouseUp(self, widget, mouse):
 		"""
 		Called when the left mouse button is released.
 		Finishes drag, fade and selection operations.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			mouse -- GTK mouse event that fired this method call.
 		"""
 		if mouse.button == 1:
-			if self.isDragging:		
+			if self.isDragging:
 				self.isDragging = False
 				if (self.eventStart != self.event.start):
 					self.event.Move(self.event.start, self.eventStart)
@@ -984,19 +985,19 @@ class EventViewer(Gtk.DrawingArea):
 		if selection[0] > selection[1]:
 			self.event.selection = [selection[1], selection[0]]
 			selection_direction = "rtol"
-		
+
 		#set the drawer align position
 		self.drawerAlignToLeft = (selection_direction == "rtol")
 		#move the drawer to its proper position
 		self.UpdateDrawerPosition()
-		
+
 	#_____________________________________________________________________
-		
+
 	def OnMouseLeave(self, widget, event):
 		"""
 		Clears the StatusBar message when the mouse moves out of the
 		EventLaneViewer area. It also disables cursors accordingly.
-		
+
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			mouse -- GTK mouse event that fired this method call.
@@ -1006,13 +1007,13 @@ class EventViewer(Gtk.DrawingArea):
 			self.messageID = None
 		self.highlightCursor = None
 		self.queue_draw()
-		
+
 	#_____________________________________________________________________
-			
+
 	def OnSplit(self, gtkevent, pos):
 		"""
 		Splits an Event in two.
-		
+
 		Parameters:
 			gtkevent -- reserved for GTK callbacks, don't use it explicitly.
 			position -- The position in the event to split
@@ -1029,13 +1030,13 @@ class EventViewer(Gtk.DrawingArea):
 			else:
 				pos /= float(self.project.viewScale)
 				self.event.SplitEvent(pos)
-		
+
 	#_____________________________________________________________________
-	
+
 	def OnCut(self, gtkevent):
 		"""
 		Cuts the selected portion of the Event, and puts it on the clipboard.
-		
+
 		Parameters:
 			gtkevent -- reserved for GTK callbacks, don't use it explicitly.
 		"""
@@ -1050,13 +1051,13 @@ class EventViewer(Gtk.DrawingArea):
 		else:
 			self.project.clipboardList = [self.event]
 			self.OnDelete()
-	
+
 	#_____________________________________________________________________
-	
+
 	def OnCopy(self, gtkevent):
 		"""
 		Copies the selected portion of the Event to the clipboard.
-		
+
 		Parameters:
 			gtkevent -- reserved for GTK callbacks, don't use it explicitly.
 		"""
@@ -1066,14 +1067,14 @@ class EventViewer(Gtk.DrawingArea):
 			#We shouldn't hide the drawer here, unfriendly behaviour
 		else:
 			self.project.clipboardList = [self.event]
-	
+
 	#_____________________________________________________________________
 
 	def OnDelete(self, event=None):
 		"""
 		Called when "Delete" is selected from context menu.
 		Deletes the selected Event from the Project.
-			
+
 		Parameters:
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
@@ -1086,14 +1087,14 @@ class EventViewer(Gtk.DrawingArea):
 			self.HideDrawer()
 		else:
 			self.event.Delete()
-	
+
 	#_____________________________________________________________________
-		
+
 	def TrimToSelection(self, gtkevent):
 		"""
 		Cut this Event down so only the selected bit remains. This Event
 		is L-S-R, where S is the selected bit; L and R will be removed.
-		
+
 		Parameters:
 			gtkevent -- reserved for GTK callbacks, don't use it explicitly.
 		"""
@@ -1111,15 +1112,15 @@ class EventViewer(Gtk.DrawingArea):
 		"""
 		Hide the drawer.
 		"""
-		
+
 		self.lane.RemoveDrawer(self.drawer)
 
 	#_____________________________________________________________________
-	
+
 	def do_size_request(self, requisition):
 		"""
 		This function has been overrided to avoid getting a 1x1 display size.
-		
+
 		Parameters:
 			requisition -- TODO
 		"""
@@ -1129,29 +1130,29 @@ class EventViewer(Gtk.DrawingArea):
 			requisition.width = self.event.loadingLength * self.project.viewScale
 		else:
 			requisition.width = 1 * self.project.viewScale
-			
+
 		if not (self.small):
 			requisition.height = 77
 		else:
 			requisition.height = 30
 #			rect = self.get_allocation()
-#			
+#
 #			if rect.height < 30:
 #				requisition.height = 30
 #			else:
 #				requisition.height = rect.height
 
 	#_____________________________________________________________________
-	
+
 	def OnEventPosition(self, event):
 		"""
 		Callback function for when the position of the event changes.
 		"""
 		self.SetAccessibleName()
 		self.lane.UpdatePosition(self)
-	
+
 	#_____________________________________________________________________
-	
+
 	def OnEventWaveform(self, event):
 		"""
 		Callback function for when the waveform of the event changes.
@@ -1159,18 +1160,18 @@ class EventViewer(Gtk.DrawingArea):
 		self.redrawWaveform = True
 		self.UpdateFadeMarkers()
 		self.queue_draw()
-		
+
 	#_____________________________________________________________________
-	
+
 	def OnEventLoading(self, event):
 		"""
 		Callback function for when the loading status of the event changes.
 		"""
 		self.drawer.set_sensitive(not self.event.isLoading)
 		self.queue_draw()
-		
+
 	#_____________________________________________________________________
-	
+
 	def OnEventLength(self, event):
 		"""
 		Callback function for when the length of the event changes.
@@ -1179,26 +1180,26 @@ class EventViewer(Gtk.DrawingArea):
 		self.SetAccessibleName()
 		self.queue_resize()
 		self.queue_draw()
-		
+
 	#_____________________________________________________________________
-	
+
 	def OnEventSelected(self, event):
 		"""
 		Callback function for when the event is selected or de-selected.
 		"""
 		self.queue_draw()
-		
+
 	#_____________________________________________________________________
-	
+
 	def OnEventCorrupt(self, event, error):
 		"""
 		Callback function for when the event's file is found to be corrupt.
 		"""
-		message="%s %s\n\n%s" % (_("Error loading file:"), self.event.filelabel, 
+		message="%s %s\n\n%s" % (_("Error loading file:"), self.event.filelabel,
 					_("Please make sure the file exists, and the appropriate plugin is installed."))
-			
+
 		outputtext = "\n\n".join((message, error))
-		
+
 		dlg = Gtk.MessageDialog(None,
 			Gtk.DialogFlags.MODAL,
 			Gtk.MessageType.ERROR,
@@ -1207,13 +1208,13 @@ class EventViewer(Gtk.DrawingArea):
 		dlg.connect('response', lambda dlg, response: dlg.destroy())
 		dlg.show()
 		self.OnDelete()
-		
+
 	#_____________________________________________________________________
-	
+
 	def OnProjectZoom(self, project):
 		"""
 		Callback for when the zoom level of the project changes.
-		
+
 		Parameters:
 			project -- The project instance that send the signal.
 		"""
@@ -1228,101 +1229,101 @@ class EventViewer(Gtk.DrawingArea):
 	def PixXFromSec(self, sec):
 		"""
 		Converts seconds to an X pixel position in the waveform.
-		
+
 		Parameters:
 			sec -- value in seconds.
-			
+
 		Returns:
 			the correspondent pixel X position in the waveform.
 		"""
 		return round(float(sec) * self.project.viewScale)
-	
+
 	#_____________________________________________________________________
-	
+
 	def SecFromPixX(self, pixx):
 		"""
 		Converts an X pixel position in the waveform into seconds.
-		
+
 		Parameters:
 			pixx -- X pixel position value.
-			
+
 		Returns:
 			the correspondent value in seconds.
 		"""
 		return float(pixx) / self.project.viewScale
-	
+
 	#_____________________________________________________________________
-	
+
 	def PixYFromVol(self, vol):
 		"""
 		Converts a volume value into a Y pixel position in the waveform.
-		
+
 		Parameters:
 			vol -- volume value in a [0.0, 1.0] range.
-			
+
 		Returns:
 			the correspondent pixel Y position in the waveform.
 		"""
 		return round((1.0 - vol) * self.allocation.height)
-	
+
 	#_____________________________________________________________________
-	
+
 	def VolFromPixY(self, pixy):
 		"""
 		Converts a Y pixel position in the waveform into a volume value.
-		
+
 		Parameters:
 			pixy -- Y pixel position value.
-			
+
 		Returns:
 			the correspondent value, in seconds, in a [0.0, 1.0] range.
 		"""
 		return 1.0 - (float(pixy) / self.allocation.height)
 
 	#_____________________________________________________________________
-	
+
 	def SetAudioFadePointsFromCurrentSelection(self):
 		"""
 		Creates fade points for the current selection.
 		"""
 		volLeft = self.fadeMarkers[0] / 100.0
 		volRight = self.fadeMarkers[1] / 100.0
-		
+
 		selection = self.event.selection
 		self.event.AddAudioFadePoints(selection[0], selection[1], volLeft, volRight)
-	
+
 	#_____________________________________________________________________
-	
+
 	def GetSelectionAsPixels(self):
 		"""
 		Obtain the Event selection as a list of two points, measured in
 		pixels instead of seconds like Event.selection.
-		
+
 		Returns:
 			list with two X points describing the selection.
 		"""
 		x1 = self.PixXFromSec(self.event.selection[0])
 		x2 = self.PixXFromSec(self.event.selection[1])
 		return [x1, x2]
-	
+
 	#_____________________________________________________________________
-	
+
 	def UpdateDrawerPosition(self, reverseSelectionPoints=False):
 		"""
 		Updates the drawer position to the correct position when user
 		moves the mouse over the EventViewer.
-		
+
 		Parameters:
 			reverseSelectionPoints -- True if the selection points should
 										be reversed.
 		"""
-		
+
 		if reverseSelectionPoints:
 			selection = [self.event.selection[1], self.event.selection[0]]
 		else:
 			selection = self.event.selection[:]
 
-		x0 = self.project.viewScale * self.event.selection[0]	
+		x0 = self.project.viewScale * self.event.selection[0]
 		x1 = (self.project.viewScale * self.event.selection[1]) - x0
 
 		if x0 < self.drawer.size_request()[0] and x1< self.drawer.size_request()[0]:
@@ -1336,45 +1337,45 @@ class EventViewer(Gtk.DrawingArea):
 			if width == 1:
 				width = 40 # fudge it because it has no width initially
 			x = int(self.PixXFromSec(selection[1]) - width)
-		
+
 		self.lane.PutDrawer(self.drawer, eventx + x)
 		#don't update the lane because it calls us and that might cause infinite loop
 
 	#_____________________________________________________________________
-	
+
 	def DeleteSelectedFadePoints(self, event):
 		"""
 		Deletes the selected fade points from the Event.
-		
+
 		Parameters:
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		if self.event.isLoading == True:
 			return
 		self.event.DeleteSelectedFadePoints()
-		
+
 	#_____________________________________________________________________
-	
+
 	def SnapSelectionToFadePoints(self, event):
 		"""
 		Snaps the selection to a set of fade points.
-		
+
 		Parameters:
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		if len(self.event.audioFadePoints) < 2:
 			#not enough levels
 			return
-			
+
 		points = [x[0] for x in self.event.audioFadePoints]
 		left, right = self.event.selection
-		
+
 		leftOfLeft = max([x for x in points if x < left])
 		rightOfLeft = min([x for x in points if x >= left])
-		
+
 		leftOfRight = max([x for x in points if x < right])
 		rightOfRight = min([x for x in points if x >= right])
-		
+
 		if abs(leftOfLeft - left) < abs(rightOfLeft - left):
 			leftChooses = leftOfLeft
 		else:
@@ -1392,20 +1393,20 @@ class EventViewer(Gtk.DrawingArea):
 				leftChooses = leftOfLeft
 			else:
 				rightChooses = rightOfRight
-		
+
 		self.event.selection = [leftChooses, rightChooses]
 		self.UpdateFadeMarkers()
 		self.queue_draw()
-		
+
 	#_____________________________________________________________________
-	
+
 	def UpdateFadeMarkers(self):
 		"""
 		Called when the a fade point's value changes, to update the graphical
 		marker over the waveform.
 		"""
 		self.fadeMarkers = [self.event.GetFadeLevelAtPoint(x) * 100 for x in self.event.selection]
-	
+
 	#_____________________________________________________________________
 
 	def SetAccessibleName(self):
@@ -1415,21 +1416,21 @@ class EventViewer(Gtk.DrawingArea):
 		accessible = self.get_accessible()
 		accessible.set_name(_("Event, %(name)s, %(dur)0.2f seconds long, starting at %(start)0.2f seconds.") \
 				% {"name":self.event.name, "dur":self.event.duration, "start":self.event.start})
-		
+
 	#_____________________________________________________________________
 
 	def ChangeSize(self, small):
 		"""
 		Changes size of event viewer.
-		
+
 		Parameters:
 			small -- True if the event viewer is to change to small
 		"""
 		self.small = small
 		self.queue_resize()
 		self.queue_draw()
-			
-	#____________________________________________________________________	
+
+	#____________________________________________________________________
 
 
 #=========================================================================
