@@ -104,7 +104,7 @@ class RecordingView(Gtk.Frame):
 		self.header_size_group.add_widget(self.zoom_hb)
 
 		self.scrollRange = Gtk.Adjustment()
-		self.scrollBar = Gtk.HScrollbar(self.scrollRange)
+		self.scrollBar = Gtk.HScrollbar(adjustment=self.scrollRange)
 
 		self.hb.pack_start(self.zoom_hb, False, False, 0)
 		self.hb.pack_start(self.scrollBar, True, True, 0)
