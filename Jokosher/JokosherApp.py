@@ -9,7 +9,7 @@
 #-------------------------------------------------------------------------------
 
 
-from gi.repository import Gtk, GObject, Gst, GdkPixbuf
+from gi.repository import Gtk, GObject, Gst, Gdk, GdkPixbuf
 
 import sys
 import os.path
@@ -242,7 +242,7 @@ class MainApp:
 		try:
 			pixbuf = icon_theme.load_icon("jokosher", 48, 0)
 			self.window.set_icon(pixbuf)
-		except GObject.GError, exc:
+		except (GObject.GError, RuntimeError), exc: #FIXME: RuntimeError shouldn't be necessary
 			self.window.set_icon_from_file(os.path.join(Globals.IMAGE_PATH, "jokosher.png"))
 		# make icon available to others
 		self.window.realize()
@@ -277,7 +277,7 @@ class MainApp:
 		# Show the main window
 		self.window.show_all()
 		if len(self.recent_projects_tree_model) > 0:
-			self.recent_projects_tree.set_cursor( (0,) ) # the highlight the first item
+			self.recent_projects_tree.set_cursor( Gtk.TreePath.new_first(), None, False) # the highlight the first item
 			self.recent_projects_button.grab_focus()
 
 		# command line options override preferences so check for them first,
@@ -1414,7 +1414,7 @@ class MainApp:
 				
 			self.main_vbox.pack_start(self.welcome_pane, True, True, 0)
 			if len(self.recent_projects_tree_model) > 0:
-				self.recent_projects_tree.set_cursor( (0,) ) # the highlight the first item
+				self.recent_projects_tree.set_cursor(Gtk.TreePath.new_first(), None, False) # the highlight the first item
 				self.recent_projects_button.grab_focus()
 
 	#_____________________________________________________________________
