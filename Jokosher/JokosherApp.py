@@ -243,7 +243,7 @@ class MainApp:
 		try:
 			pixbuf = icon_theme.load_icon("jokosher", 48, 0)
 			self.window.set_icon(pixbuf)
-		except (GObject.GError, RuntimeError), exc: #FIXME: RuntimeError shouldn't be necessary
+		except GObject.GError, exc:
 			self.window.set_icon_from_file(os.path.join(Globals.IMAGE_PATH, "jokosher.png"))
 		# make icon available to others
 		self.window.realize()
