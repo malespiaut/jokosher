@@ -136,7 +136,7 @@ class TimeLine(Gtk.DrawingArea):
 
 	#_____________________________________________________________________
 
-	def OnDraw(self, widget, event):
+	def OnDraw(self, widget, cairo_ctx):
 		"""
 		Fires off the drawing operation.
 
@@ -145,7 +145,7 @@ class TimeLine(Gtk.DrawingArea):
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 
-		print "OnDraw got", widget, event
+		#FIXME: pygobject: use cairo_ctx to draw
 		area = event.area
 		cache = self.cachedDrawArea
 

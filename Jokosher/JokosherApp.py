@@ -297,17 +297,17 @@ class MainApp:
 		# Uncomment this next line to draw a nice background on the welcome pane
 		#self.welcome_background = GdkPixbuf.Pixbuf.new_from_file("my-alpha-background.png")
 		if self.welcome_background:
-			self.welcome_pane.connect_after("expose-event", self.OnWelcomePaneExpose)
+			self.welcome_pane.connect_after("draw", self.OnWelcomePaneDraw)
 
 	#_____________________________________________________________________
 
-	def OnWelcomePaneExpose (self, widget, event):
+	def OnWelcomePaneDraw(self, widget, cairo_ctx):
 		"""
 		Draw a pretty picture to the background of the welcome pane.
 
 		Parameters:
 			widget -- GTK callback parameter.
-			event -- GTK callback parameter.
+			cairo_ctx -- GTK callback parameter.
 		"""
 		if not self.welcome_background:
 			return False
@@ -316,7 +316,7 @@ class MainApp:
 		if widget.get_visible() and widget.get_mapped():
 			#FIXME: where is gtk.NO_WINDOW in gtk3?
 			if not flags & gtk.NO_WINDOW and not widget.get_app_paintable():
-				widget.window.draw_pixbuf(widget.style.white_gc, self.welcome_background, 0, 0, 0, 0);
+				Gdk.cairo_set_source_pixbuf(cairo_ctx, self.welcome_background, 0, 0, 0, 0);
 
 	#_____________________________________________________________________
 

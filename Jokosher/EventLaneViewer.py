@@ -103,7 +103,7 @@ class EventLaneViewer(Gtk.EventBox):
 		self.fixed.connect("drag_data_received", self.OnDragDataReceived)
 		self.fixed.connect("drag_motion", self.OnDragMotion)
 		self.fixed.connect("drag_leave", self.OnDragLeave)
-		self.fixed.connect("expose-event", self.OnDraw)
+		self.fixed.connect("draw", self.OnDraw)
 
 		#create the context menu
 		self.contextMenu = Gtk.Menu()
@@ -137,7 +137,7 @@ class EventLaneViewer(Gtk.EventBox):
 
 	#_____________________________________________________________________
 
-	def OnDraw(self, widget, event):
+	def OnDraw(self, widget, cairo_ctx):
 		"""
 		Called everytime the window is drawn.
 		Handles the drawing of the lane edges and vertical line cursors.
@@ -147,6 +147,7 @@ class EventLaneViewer(Gtk.EventBox):
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 
+		#FIXME: pygobject: use cairo_ctx to draw
 		wnd = widget.window
 		gc = wnd.new_gc()
 

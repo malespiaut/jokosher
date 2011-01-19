@@ -7,60 +7,61 @@ class MessageArea(Gtk.HBox):
 		"response" 	: ( GObject.SIGNAL_RUN_LAST, GObject.TYPE_NONE, (GObject.TYPE_INT,) ),
 		"close" 	: ( GObject.SIGNAL_RUN_LAST | GObject.SIGNAL_ACTION, GObject.TYPE_NONE, () )
 	}
-	
+
 	def __init__(self):
 		Gtk.HBox.__init__(self)
-		
+
 		Gtk.bindings_activate(self, Gdk.keyval_from_name("Escape"), 0)
-		
+
 		self.contents = None
 		self.changing_style = False
-		
-		self.main_hbox = Gtk.HBox(False, 16) # FIXME: use style properties 
+
+		self.main_hbox = Gtk.HBox(False, 16) # FIXME: use style properties
 		self.main_hbox.show()
 		self.main_hbox.set_border_width(8) # FIXME: use style properties
-	
+
 		self.action_area = Gtk.VBox(True, 3) # FIXME: use style properties */
 		self.action_area.show()
-		
+
 		self.main_hbox.pack_end(self.action_area, False, False, 0)
 		self.pack_start(self.main_hbox, True, True, 0)
-	
+
 		self.set_app_paintable(True)
-	
-		self.connect("expose-event", self.paint_message_area)
+
+		self.connect("draw", self.paint_message_area)
 		self.connect("size-allocate", self.on_size_allocate)
-	
+
 		# Note that we connect to style-set on one of the internal
 		# widgets, not on the message area itself, since Gtk does
 		# not deliver any further style-set signals for a widget on
-		# which the style has been forced with gtk_widget_set_style() 
+		# which the style has been forced with gtk_widget_set_style()
 		self.main_hbox.connect("style-set", self.style_set)
-		
+
 	def on_size_allocate(self, widget, rectangle):
 		# force a _complete_ redraw here or else in certain cases after resizing
 		# some border lines are left painted on top of the main content area.
 		self.queue_draw()
-	
+
 	def style_set (self, widget, prev_style):
 		if self.changing_style:
 			return
-	
+
 		# This is a hack needed to use the tooltip background color
 		window = Gtk.Window(Gtk.WindowType.POPUP)
 		window.set_name ("gtk-tooltip")
 		window.ensure_style()
 		style = window.get_style()
-	
+
 		self.changing_style = True
 		self.set_style(style)
 		self.changing_style = False
-	
+
 		window.destroy()
-	
+
 		self.queue_draw()
-		
-	def paint_message_area(self, widget, event):
+
+	def paint_message_area(self, widget, cairo_ctx):
+		#FIXME: pygobject: use cairo_ctx to draw
 		a = widget.get_allocation()
 		x = a.x + 1
 		y = a.y + 1
@@ -69,7 +70,7 @@ class MessageArea(Gtk.HBox):
 		widget.style.paint_flat_box(widget.window, Gtk.StateType.NORMAL, Gtk.ShadowType.OUT, None,
 		                            widget, "tooltip", x, y, width, height)
 		return False
-	
+
 	def action_widget_activated (self, widget):
 		resp = self.get_response_data(widget)
 		if resp is None:
@@ -78,18 +79,18 @@ class MessageArea(Gtk.HBox):
 
 	def get_response_data(self, widget):
 		return widget.get_data("gedit-message-area-response-data")
-		
+
 	def set_response_data(self, widget, new_id):
 		widget.set_data("gedit-message-area-response-data", new_id)
-		
+
 	def add_action_widget (self, child, response_id):
 		self.set_response_data (child, response_id);
-	
+
 		try:
 			signal = child.get_activate_signal()
 		except ValueError:
 			signal = None
-			
+
 		if isinstance(child, Gtk.Button):
 			child.connect("clicked", self.action_widget_activated)
 		elif signal:
@@ -97,13 +98,13 @@ class MessageArea(Gtk.HBox):
 		else:
 			pass
 			#g_warning ("Only 'activatable' widgets can be packed into the action area of a GeditMessageArea");
-	
+
 		if response_id != Gtk.ResponseType.HELP:
 			self.action_area.pack_end(child, False, False, 0)
 		else:
 			self.action_area.pack_start(child, False, False, 0)
-			
-			
+
+
 	def add_button (self, text, response_id):
 		button = Gtk.Button(stock=text)
 		button.set_can_default(True)
@@ -114,26 +115,26 @@ class MessageArea(Gtk.HBox):
 	def add_buttons(self, *buttons):
 		for text, response_id in buttons:
 			self.add_button(text, response_id)
-			
+
 	def set_response_sensitive(self, response_id, setting):
 		children = self.action_area.get_children()
-		
+
 		for child in children:
 			rd = self.get_response_data(child)
 			if rd == response_id:
 				child.set_sensitive(setting)
-	
+
 	def set_default_response (self, response_id):
 		children = self.action_area.get_children()
-		
+
 		for child in children:
 			rd = self.get_response_data(child)
 			if rd == response_id:
 				child.grab_default()
-				
+
 	def response (self, response_id):
 		self.emit("response", response_id)
-		
+
 	def add_stock_button_with_text (self, text, stock_id, response_id):
 		button = Gtk.Button(text, use_underline=True)
 		button.set_image(Gtk.Image.new_from_stock(stock_id,Gtk.IconSize.BUTTON))
@@ -144,20 +145,20 @@ class MessageArea(Gtk.HBox):
 	def set_contents(self, contents):
 		self.contents = contents;
 		self.main_hbox.pack_start(self.contents, True, True, 0)
-		
+
 	def set_text_and_icon(self, icon_stock_id, primary_text, secondary_text):
 		hbox_content = Gtk.HBox(False, 8)
 		hbox_content.show()
-	
+
 		image = Gtk.Image.new_from_stock(icon_stock_id, Gtk.IconSize.DIALOG)
 		image.show()
 		hbox_content.pack_start(image, False, False, 0)
 		image.set_alignment(0.5, 0.5)
-		
+
 		vbox = Gtk.VBox(False, 6)
 		vbox.show()
 		hbox_content.pack_start(vbox, True, True, 0)
-		
+
 		primary_markup = "<b>%s</b>" % primary_text
 		primary_label = Gtk.Label(primary_markup)
 		primary_label.set_use_markup(True)
@@ -166,7 +167,7 @@ class MessageArea(Gtk.HBox):
 		primary_label.set_can_focus(True)
 		primary_label.set_selectable(True)
 		primary_label.show()
-		
+
 		vbox.pack_start(primary_label, True, True, 0)
 
 		if secondary_text:
@@ -180,12 +181,12 @@ class MessageArea(Gtk.HBox):
 			secondary_label.show()
 
 			vbox.pack_start(secondary_label, True, True, 0)
-	
+
 		self.set_contents(hbox_content);
 
 #FIXME: not sure about this, it wasn't in the old python bindings.
 BINDING_SET = Gtk.BindingSet()
 Gtk.binding_entry_add_signall (BINDING_SET, Gdk.keyval_from_name("Escape"), 0, "close", []);
 
-	
-		
+
+

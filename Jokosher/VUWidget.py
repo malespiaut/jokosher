@@ -91,7 +91,7 @@ class VUWidget(Gtk.DrawingArea):
 		self.connect("motion_notify_event", self.OnMouseMove)
 		self.connect("leave_notify_event", self.OnMouseLeave)
 		self.connect("configure_event", self.OnSizeChanged)
-		self.connect("expose-event", self.OnDraw)
+		self.connect("draw", self.OnDraw)
 		self.connect("key_press_event", self.OnKeyPress)
 		self.connect("scroll-event", self.OnScroll)
 
@@ -291,19 +291,19 @@ class VUWidget(Gtk.DrawingArea):
 		ctx.fill()
 	#_____________________________________________________________________
 
-	def OnDraw(self, widget, event):
+	def OnDraw(self, widget, cairo_ctx):
 		"""
 		Handles the GTK paint event.
 
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
-			event -- reserved for GTK callbacks, don't use it explicitly.
+			cairo_ctx -- reserved for GTK callbacks, don't use it explicitly.
 
 		Returns:
 			False -- TODO
 		"""
 
-		ctx = widget.window.cairo_create()
+		ctx = cairo_ctx
 		ctx.save()
 		rect = self.get_allocation()
 

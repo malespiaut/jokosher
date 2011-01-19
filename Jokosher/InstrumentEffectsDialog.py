@@ -1077,7 +1077,7 @@ class CairoDialogHeaderImage(Gtk.DrawingArea):
 		self.headerText = headerText
 
 		self.connect("configure_event", self.OnSizeChanged)
-		self.connect("expose-event", self.OnDraw)
+		self.connect("draw", self.OnDraw)
 
 		self.logo = cairo.ImageSurface.create_from_png(os.path.join(Globals.IMAGE_PATH, "jokosher.png"))
 		self.source = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.allocation.width, self.allocation.height)
@@ -1134,13 +1134,13 @@ class CairoDialogHeaderImage(Gtk.DrawingArea):
 
 	#_____________________________________________________________________
 
-	def OnDraw(self, widget, event):
+	def OnDraw(self, widget, ctx):
 		"""
 		Handles the GTK expose event.
 
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
-			event -- reserved for GTK callbacks, don't use it explicitly.
+			ctx -- reserved for GTK callbacks, don't use it explicitly.
 
 		Returns:
 			False -- indicates the GTK signal to:
@@ -1148,10 +1148,11 @@ class CairoDialogHeaderImage(Gtk.DrawingArea):
 					2) stop calling the callback on a timeout_add.
 		"""
 
-		ctx = widget.window.cairo_create()
+		""" Commenting out: gtk+3 should do the clipping for us
 		#Don't repaint the whole area unless necessary
 		ctx.rectangle(event.area.x, event.area.y, event.area.width, event.area.height)
 		ctx.clip()
+		"""
 		# Paint the cached image across the widget
 		ctx.set_source_surface(self.source, 0, 0)
 		ctx.paint()

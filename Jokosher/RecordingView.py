@@ -148,8 +148,8 @@ class RecordingView(Gtk.Frame):
 		self.scrollRange.step_increment = 1
 
 		self.scrollBar.connect("value-changed", self.OnScroll)
-		self.connect("expose-event", self.OnExpose)
-		self.connect("button_release_event", self.OnExpose)
+		self.connect("draw", self.OnDraw)
+		self.connect("button_release_event", self.OnMouseUp)
 		self.connect("button_press_event", self.OnMouseDown)
 
 		#connect to the project signals
@@ -197,14 +197,14 @@ class RecordingView(Gtk.Frame):
 
 	#_____________________________________________________________________
 
-	def OnExpose(self, widget=None, event=None):
+	def OnDraw(self, widget=None, cairo_ctx=None):
 		"""
 		Sets scrollbar properties (i.e. size, scroll increments, etc),
 		once space for the object has been allocated.
 
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
-			event -- reserved for GTK callbacks, don't use it explicitly.
+			cairo_ctx -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		st = self.rc_get_style().bg[Gtk.StateType.NORMAL]
 
@@ -456,6 +456,11 @@ class RecordingView(Gtk.Frame):
 			project -- The project instance that send the signal.
 		"""
 		self.scrollRange.value = project.viewStart
+
+	#_____________________________________________________________________
+
+	def OnMouseUp(self, widget, event):
+		self.queue_draw()
 
 	#_____________________________________________________________________
 
