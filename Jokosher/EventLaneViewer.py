@@ -210,8 +210,7 @@ class EventLaneViewer(Gtk.EventBox):
 
 		self.mouseDownPos = [mouse.x, mouse.y]
 
-		#FIXME: pygobject needs to put an underscore before 2.
-		if mouse.type == getattr(Gdk.EventType, "2BUTTON_PRESS"):
+		if mouse.type == Gdk.EventType._2BUTTON_PRESS:
 			self.CreateEventFromFile()
 
 		if self.popupIsActive:

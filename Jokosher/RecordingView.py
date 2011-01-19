@@ -475,8 +475,7 @@ class RecordingView(Gtk.Frame):
 		"""
 		# If we're here then we're out of bounds of anything else
 		# So we should clear any selected events
-		#FIXME: pygobject needs to put an underscore before 2.
-		if event.type == getattr(Gdk.EventType, "2BUTTON_PRESS") or mouse.type == getattr(Gdk.EventType, "3BUTTON_PRESS"):
+		if event.type == Gdk.EventType._2BUTTON_PRESS or mouse.type == Gdk.EventType._3BUTTON_PRESS:
 			return True
 		self.project.ClearEventSelections()
 		self.project.SelectInstrument(None)
@@ -493,8 +492,7 @@ class RecordingView(Gtk.Frame):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		#FIXME: pygobject needs to put an underscore before 2.
-		if event.type == getattr(Gdk.EventType, "2BUTTON_PRESS"):
+		if event.type == Gdk.EventType._2BUTTON_PRESS:
 			self.mainview.OnShowAddInstrumentDialog()
 
 	#_____________________________________________________________________

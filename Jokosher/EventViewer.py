@@ -646,8 +646,8 @@ class EventViewer(Gtk.DrawingArea):
 					else:
 						self.fadeBeingDragged = 0
 						return True
-				#FIXME: pygobject needs to put an underscore before 2.
-				if mouse.type == getattr(Gdk.EventType, "2BUTTON_PRESS"):
+
+				if mouse.type == Gdk.EventType._2BUTTON_PRESS:
 					# LMB double-click: split here
 					self.mouseAnchor[0] = mouse.x
 					if self.event.isLoading == False:
