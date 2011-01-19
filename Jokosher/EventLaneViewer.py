@@ -96,10 +96,9 @@ class EventLaneViewer(Gtk.EventBox):
 		self.connect("button-press-event", self.OnMouseDown)
 		self.connect("motion_notify_event", self.OnMouseMove)
 		self.connect("leave_notify_event", self.OnMouseLeave)
-		Gtk.drag_dest_set(self.fixed,
-		                  Gtk.DestDefaults.DROP,
-		                  self.DRAG_TARGETS,
-		                  Gdk.DragAction.COPY)
+		self.fixed.drag_dest_set(Gtk.DestDefaults.DROP,
+		                         self.DRAG_TARGETS,
+		                         Gdk.DragAction.COPY)
 		self.fixed.connect("drag_data_received", self.OnDragDataReceived)
 		self.fixed.connect("drag_motion", self.OnDragMotion)
 		self.fixed.connect("drag_leave", self.OnDragLeave)
