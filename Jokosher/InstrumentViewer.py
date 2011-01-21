@@ -38,9 +38,11 @@ class InstrumentViewer(Gtk.EventBox):
 	INSTR_DRAG_TYPE = 83
 
 	""" Custom numbers for use while dragging audio in Jokosher """
-	DRAG_TARGETS = [ ( "jokosher_instr_move", 	# A custom name for the instruments
-					   Gtk.TargetFlags.SAME_APP,		# Only move inside Jo
-					   INSTR_DRAG_TYPE )]		# Use the custom number
+	DRAG_TARGETS = [
+	    Gtk.TargetEntry.new("jokosher_instr_move",    # A custom name for the instruments
+	                        Gtk.TargetFlags.SAME_APP, # Only move inside Jo
+	                        INSTR_DRAG_TYPE )         # Use the custom number
+	]
 
 	"""
 	   The events we wish to receive after we grab the mouse (and it is no longer above this widget)

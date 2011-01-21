@@ -34,11 +34,12 @@ class EventLaneViewer(Gtk.EventBox):
 	URI_DRAG_TYPE = 84
 
 	""" Custom numbers for use while dragging text in Jokosher """
-	DRAG_TARGETS = [ ( "text/uri-list", 	# Accept uri-lists
-						0,					# From everywhere
-						URI_DRAG_TYPE ),		# Use the custom number
-						("text/plain", 0, URI_DRAG_TYPE) # so drags from Firefox work
-						]
+	DRAG_TARGETS = [
+	    Gtk.TargetEntry.new("text/uri-list",    # Accept uri-lists
+	                        0,                  # From everywhere
+	                        URI_DRAG_TYPE ),    # Use the custom number
+	    Gtk.TargetEntry.new("text/plain", 0, URI_DRAG_TYPE) # so drags from Firefox work
+	]
 
 	#_____________________________________________________________________
 
