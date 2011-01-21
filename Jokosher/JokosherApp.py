@@ -1376,7 +1376,7 @@ class MainApp:
 			self.workspace = Workspace.Workspace(self.project, self)
 
 			# Set the scroll position
-			self.workspace.recordingView.OnExpose() # Calculate the scroll range
+			self.workspace.recordingView.OnDraw() # Calculate the scroll range
 			self.workspace.recordingView.scrollBar.set_value(self.project.viewStart)
 
 			# Add them to the main window

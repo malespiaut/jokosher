@@ -367,7 +367,7 @@ class EventLaneViewer(Gtk.EventBox):
 			event -- the event instance that was added.
 		"""
 		x = int(round((event.start - self.project.viewStart) * self.project.viewScale))
-		child = EventViewer(self, self.project, event, self.allocation.height, self.mainview, self.small)
+		child = EventViewer(self, self.project, event, self.get_allocated_height(), self.mainview, self.small)
 		self.fixed.put(child, x, 0)
 		child.show()
 		self.eventViewerList.append(child)
@@ -407,8 +407,8 @@ class EventLaneViewer(Gtk.EventBox):
 		"""
 		prev_pos = self.project.transport.GetPreviousPixelPosition()
 		new_pos = self.project.transport.GetPixelPosition()
-		self.queue_draw_area(prev_pos - 1, 0, 3, self.allocation.height)
-		self.queue_draw_area(new_pos - 1, 0, 3, self.allocation.height)
+		self.queue_draw_area(prev_pos - 1, 0, 3, self.get_allocated_height())
+		self.queue_draw_area(new_pos - 1, 0, 3, self.get_allocated_height())
 
 	#_____________________________________________________________________
 

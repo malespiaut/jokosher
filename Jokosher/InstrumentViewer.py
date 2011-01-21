@@ -76,9 +76,8 @@ class InstrumentViewer(Gtk.EventBox):
 		self.Updating = False
 
 		#get the default colour for the current theme
-		self.UNSELECTED_COLOR = self.rc_get_style().bg[Gtk.StateType.NORMAL]
-		#use base instead of bg colours so that we get the lighter colour that is used for list items in TreeView.
-		self.SELECTED_COLOUR = self.rc_get_style().base[Gtk.StateType.SELECTED]
+		self.UNSELECTED_COLOR = self.get_style_context().get_background_color(Gtk.StateType.NORMAL)
+		self.SELECTED_COLOUR = self.get_style_context().get_background_color(Gtk.StateType.SELECTED)
 
 		self.mainBox = Gtk.HBox()
 		self.add(self.mainBox)

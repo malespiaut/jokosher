@@ -207,8 +207,9 @@ class RecordingView(Gtk.Frame):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			cairo_ctx -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		st = self.rc_get_style().bg[Gtk.StateType.NORMAL]
+		st = self.get_style_context().get_background_color(Gtk.StateType.NORMAL)
 
+		"""
 		## Set the new color components
 		st.red -= 3000
 		st.green -= 3000
@@ -223,9 +224,10 @@ class RecordingView(Gtk.Frame):
 
 		## use the new colormap
 		self.eventBox.set_style(stcp)
+		"""
 
 		# calculate scrollable width (scroll bar should always be same width as viewable area)
-		self.scrollRange.page_size = (self.scrollBar.allocation.width) / self.project.viewScale
+		self.scrollRange.page_size = (self.scrollBar.get_allocated_width()) / self.project.viewScale
 		self.scrollRange.page_increment = self.scrollRange.page_size
 		# add EXTRA_SCROLL_TIME extra seconds
 		length = self.project.GetProjectLength() + self.EXTRA_SCROLL_TIME
@@ -245,7 +247,7 @@ class RecordingView(Gtk.Frame):
 
 		#check the min zoom value (based on project length)
 		# (scroll bar should always be same width as viewable area)
-		pixelSize = self.scrollBar.allocation.width
+		pixelSize = self.scrollBar.get_allocated_width()
 		minScale = pixelSize / length
 		self.zoomSlider.set_range(minScale, self.ZOOM_MAX_SCALE)
 		if self.zoomSlider.get_value() < minScale:

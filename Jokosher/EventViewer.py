@@ -87,7 +87,7 @@ class EventViewer(Gtk.DrawingArea):
 		                Gdk.EventMask.LEAVE_NOTIFY_MASK |
 		                Gdk.EventMask.KEY_PRESS_MASK)
 
-		self.connect("expose_event",self.OnDraw)
+		self.connect("draw",self.OnDraw)
 		self.connect("motion_notify_event", self.OnMouseMove)
 		self.connect("leave_notify_event", self.OnMouseLeave)
 		self.connect("button_press_event", self.OnMouseDown)
@@ -180,13 +180,13 @@ class EventViewer(Gtk.DrawingArea):
 
 	#_____________________________________________________________________
 
-	def OnDraw(self, widget, event):
+	def OnDraw(self, widget, cairo_ctx):
 		"""
 		Blits the waveform data onto the screen, and then draws the play
 		cursor over it.
 
 		widget -- GTK widget to be drawn.
-		event -- GTK event associated to the widget.
+		cairo_ctx -- cairo_ctx associated to the widget.
 
 		Returns:
 			False -- stop propagating the GTK signal. *CHECK*
@@ -244,7 +244,7 @@ class EventViewer(Gtk.DrawingArea):
 		context.set_line_width(1)
 		context.set_antialias(cairo.ANTIALIAS_NONE)
 		context.move_to(x+0.5, 0)
-		context.line_to(x+0.5, self.allocation.height)
+		context.line_to(x+0.5, self.get_allocated_height())
 		context.set_source_rgb(*self._PLAY_POSITION_RGB)
 		context.stroke()
 
@@ -255,7 +255,7 @@ class EventViewer(Gtk.DrawingArea):
 		# Draw the highlight cursor if it's over us and we're not dragging a fadeMarker
 		if self.highlightCursor and not self.isDraggingFade and not self.event.isLoading:
 			context.move_to(self.highlightCursor, 0)
-			context.line_to(self.highlightCursor, self.allocation.height)
+			context.line_to(self.highlightCursor, self.get_allocated_height())
 			context.set_source_rgb(*self._HIGHLIGHT_POSITION_RGB)
 			context.set_dash([3,1],1)
 			context.stroke()
@@ -272,7 +272,7 @@ class EventViewer(Gtk.DrawingArea):
 			context.fill()
 
 			#subtract fade marker height so that it is not drawn partially offscreen
-			padded_height = self.allocation.height - self._PIXY_FADEMARKER_HEIGHT
+			padded_height = self.get_allocated_height() - self._PIXY_FADEMARKER_HEIGHT
 
 			# and overlay the fademarkers
 			context.set_source_rgba(*self._FADEMARKERS_RGBA)
@@ -513,7 +513,7 @@ class EventViewer(Gtk.DrawingArea):
 		if self.isDraggingFade:
 			#subtract half the fademarker height so it doesnt go half off the screen
 			cur_pos = (mouse.y - (self._PIXY_FADEMARKER_HEIGHT / 2))
-			height = self.allocation.height - self._PIXY_FADEMARKER_HEIGHT
+			height = self.get_allocated_height() - self._PIXY_FADEMARKER_HEIGHT
 			percent = cur_pos / float(height)
 			#set percent between 0 and 1
 			percent = min(1, max(0, percent))
@@ -556,7 +556,7 @@ class EventViewer(Gtk.DrawingArea):
 
 			self.highlightCursor = None
 		elif self.isSelecting:
-			x2 = max(0,min(self.allocation.width,mouse.x))
+			x2 = max(0, min(self.get_allocated_width(), mouse.x))
 			self.event.selection[1] = self.SecFromPixX(x2)
 			self.UpdateFadeMarkers()
 
@@ -835,7 +835,7 @@ class EventViewer(Gtk.DrawingArea):
 			else:
 				# Otherwise, stop playing and cut at the play position (if it's over this event)
 				play_pos = self.project.transport.GetPixelPosition(self.event.start)
-				if play_pos > 0 and play_pos < self.allocation.width:
+				if play_pos > 0 and play_pos < self.get_allocated_width():
 					self.project.Stop()
 					self.OnSplit(None, play_pos)
 			return True
@@ -846,8 +846,8 @@ class EventViewer(Gtk.DrawingArea):
 			# Don't go beyond respective boundaries
 			if moveTo < 0:
 				moveTo = 0
-			if (moveCursor or self.isSelecting) and moveTo > self.allocation.width:
-				moveTo = self.allocation.width
+			if (moveCursor or self.isSelecting) and moveTo > self.get_allocated_width():
+				moveTo = self.get_allocated_width()
 
 			if moveCursor:
 				self.highlightCursor = moveTo
@@ -1264,7 +1264,7 @@ class EventViewer(Gtk.DrawingArea):
 		Returns:
 			the correspondent pixel Y position in the waveform.
 		"""
-		return round((1.0 - vol) * self.allocation.height)
+		return round((1.0 - vol) * self.get_allocated_height())
 
 	#_____________________________________________________________________
 
@@ -1278,7 +1278,7 @@ class EventViewer(Gtk.DrawingArea):
 		Returns:
 			the correspondent value, in seconds, in a [0.0, 1.0] range.
 		"""
-		return 1.0 - (float(pixy) / self.allocation.height)
+		return 1.0 - (float(pixy) / self.get_allocated_height())
 
 	#_____________________________________________________________________
 
@@ -1333,7 +1333,7 @@ class EventViewer(Gtk.DrawingArea):
 		if self.drawerAlignToLeft:
 			x = int(self.PixXFromSec(selection[0]))
 		else:
-			width = self.drawer.allocation.width
+			width = self.drawer.get_allocated_width()
 			if width == 1:
 				width = 40 # fudge it because it has no width initially
 			x = int(self.PixXFromSec(selection[1]) - width)
