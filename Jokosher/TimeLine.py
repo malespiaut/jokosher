@@ -144,8 +144,8 @@ class TimeLine(Gtk.DrawingArea):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-
 		#FIXME: pygobject: use cairo_ctx to draw
+		"""
 		area = event.area
 		cache = self.cachedDrawArea
 
@@ -172,6 +172,7 @@ class TimeLine(Gtk.DrawingArea):
 		context.set_antialias(cairo.ANTIALIAS_NONE)
 		context.set_source_rgb(*self._PLAY_CURSOR_RGB)
 		context.stroke()
+		"""
 
 	#_____________________________________________________________________
 

@@ -199,9 +199,9 @@ class TimeLineBar(Gtk.HBox):
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		if event.type == Gdk.EventType.BUTTON_RELEASE:
-			startWidth = self.headerhbox.size_request()[0]
+			startWidth = self.headerhbox.size_request().width
 
-			if self.bpmeventbox.parent:
+			if self.bpmeventbox.get_parent():
 				self.bpmframe.remove(self.bpmeventbox)
 				self.bpmframe.add(self.bpmedit)
 				self.bpmedit.show()
@@ -222,7 +222,7 @@ class TimeLineBar(Gtk.HBox):
 		"""
 		self.bpmedit.grab_remove()
 
-		if self.bpmedit.parent:
+		if self.bpmedit.get_parent():
 			self.bpmframe.remove(self.bpmedit)
 			self.bpmframe.add(self.bpmeventbox)
 			self.bpmframe.show_all()
@@ -341,13 +341,13 @@ class TimeLineBar(Gtk.HBox):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		if not widget.window:
+		if not widget.get_window():
 			return
 
 		if (event.type == Gdk.EventType.ENTER_NOTIFY):
-			widget.window.set_cursor(Gdk.Cursor.new(Gdk.CursorType.XTERM))
+			widget.get_window().set_cursor(Gdk.Cursor.new(Gdk.CursorType.XTERM))
 		else:
-			widget.window.set_cursor(None)
+			widget.get_window().set_cursor(None)
 
 	#_____________________________________________________________________
 
@@ -360,7 +360,7 @@ class TimeLineBar(Gtk.HBox):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		if not widget.window:
+		if not widget.get_window():
 			return
 
 		if (event.type == Gdk.EventType.ENTER_NOTIFY):
