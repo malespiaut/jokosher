@@ -113,7 +113,7 @@ class InstrumentEffectsDialog:
 
 		# create and pack the header image
 		self.headerCairoImage = CairoDialogHeaderImage(_("Instrument Effects"))
-		self.headerCairoImage.set_size_request(self.window.allocation.width, 60)
+		self.headerCairoImage.set_size_request(self.window.get_allocated_width(), 60)
 		self.mainvbox.pack_start(self.headerCairoImage, False, False, 0)
 		self.headerCairoImage.show()
 
@@ -1079,8 +1079,11 @@ class CairoDialogHeaderImage(Gtk.DrawingArea):
 		self.connect("configure_event", self.OnSizeChanged)
 		self.connect("draw", self.OnDraw)
 
-		self.logo = cairo.ImageSurface.create_from_png(os.path.join(Globals.IMAGE_PATH, "jokosher.png"))
-		self.source = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.allocation.width, self.allocation.height)
+		logo_path = os.path.join(Globals.IMAGE_PATH, "jokosher.png")
+		self.logo = cairo.ImageSurface.create_from_png(logo_path)
+		self.source = cairo.ImageSurface(cairo.FORMAT_ARGB32,
+		                                 self.get_allocated_width(),
+		                                 self.get_allocated_height())
 		self.GenerateCachedImage()
 
 	#_____________________________________________________________________
@@ -1093,8 +1096,11 @@ class CairoDialogHeaderImage(Gtk.DrawingArea):
 			obj -- reserved for Cairo callbacks, don't use it explicitly. *CHECK*
 			evt -- reserved for Cairo callbacks, don't use it explicitly. *CHECK*
 		"""
-		if self.allocation.width != self.source.get_width() or self.allocation.height != self.source.get_height():
-			self.source = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.allocation.width, self.allocation.height)
+		if self.get_allocated_width() != self.source.get_width() or \
+				self.get_allocated_height() != self.source.get_height():
+			self.source = cairo.ImageSurface(cairo.FORMAT_ARGB32,
+			                                 self.get_allocated_width(),
+			                                 self.get_allocated_height())
 			self.GenerateCachedImage()
 
 	#_____________________________________________________________________

@@ -100,7 +100,7 @@ class VUWidget(Gtk.DrawingArea):
 		self.fader_hover = False
 		self.message_id = None
 
-		self.source = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.allocation.width, self.allocation.height)
+		self.source = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.get_allocated_width(), self.get_allocated_height())
 
 	#_____________________________________________________________________
 
@@ -256,15 +256,11 @@ class VUWidget(Gtk.DrawingArea):
 	#_____________________________________________________________________
 
 	def OnSizeChanged(self, obj, evt):
-		"""
-		Toggles a redraw of the VUWidget if needed.
-
-		Parameters:
-			obj -- reserved for Cairo callbacks, don't use it explicitly. *CHECK*
-			evt --reserved for Cairo callbacks, don't use it explicitly. *CHECK*
-		"""
-		if self.allocation.width != self.source.get_width() or self.allocation.height != self.source.get_height():
-			self.source = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.allocation.width, self.allocation.height)
+		if self.get_allocated_width() != self.source.get_width() or \
+				self.get_allocated_height() != self.source.get_height():
+			self.source = cairo.ImageSurface(cairo.FORMAT_ARGB32,
+			                                 self.get_allocated_width(),
+			                                 self.get_allocated_height())
 			self.GenerateBackground()
 
 	#_____________________________________________________________________

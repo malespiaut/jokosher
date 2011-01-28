@@ -168,7 +168,7 @@ class TimeLine(Gtk.DrawingArea):
 		x = self.project.transport.GetPixelPosition()
 		context.set_line_width(1)
 		context.move_to(x+0.5, 0)
-		context.line_to(x+0.5, self.allocation.height)
+		context.line_to(x+0.5, self.get_allocated_height())
 		context.set_antialias(cairo.ANTIALIAS_NONE)
 		context.set_source_rgb(*self._PLAY_CURSOR_RGB)
 		context.stroke()
@@ -394,7 +394,7 @@ class TimeLine(Gtk.DrawingArea):
 		if not self.window:
 			return
 
-		width_in_secs = self.allocation.width / self.project.viewScale
+		width_in_secs = self.get_allocated_width() / self.project.viewScale
 		# The left and right sides of the viewable area
 		rightPos = self.project.viewStart + width_in_secs
 		leftPos = self.project.viewStart
@@ -476,7 +476,7 @@ class TimeLine(Gtk.DrawingArea):
 		if self.current_autoscroll_diff:
 			if self.current_autoscroll_diff > 0:
 				start_xpos = self.current_autoscroll_diff;
-				playhead_xpos = start_xpos + self.allocation.width - 1
+				playhead_xpos = start_xpos + self.get_allocated_width() - 1
 			else:
 				start_xpos = self.current_autoscroll_diff
 				playhead_xpos = start_xpos
