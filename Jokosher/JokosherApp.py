@@ -152,6 +152,10 @@ class MainApp:
 
 		self.project_database_list = ProjectListDatabase.ProjectItemList()
 
+		# FIXME: seems like a bug in glade that on_MainWindow_configure_event
+		# above, does not work. So manually connect OnResize here.
+		self.window.connect('configure-event', self.OnResize)
+
 		self.project = None
 		self.headerhbox = None
 		self.timeview = None
@@ -345,15 +349,9 @@ class MainApp:
 	def OnResize(self, widget, event):
 		"""
 		Called when the main window gets resized.
-
-		Parameters:
-			widget -- GTK callback parameter.
-			event -- GTK callback parameter.
-
-		Returns:
-			False -- continue GTK signal propagation.
 		"""
-		(self.width, self.height) = widget.get_size()
+		self.width = event.width
+		self.height = event.height
 
 		return False
 
