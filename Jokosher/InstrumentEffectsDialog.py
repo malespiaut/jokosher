@@ -453,7 +453,7 @@ class InstrumentEffectsDialog:
 				if label == "---":
 					menuItem = Gtk.SeparatorMenuItem()
 				elif image:
-					menuItem = Gtk.ImageMenuItem(label, True)
+					menuItem = Gtk.ImageMenuItem(label=label)
 					menuItem.set_image(image)
 				else:
 					menuItem = Gtk.MenuItem(label=label)
@@ -487,7 +487,7 @@ class InstrumentEffectsDialog:
 		if mouse.button == 3:
 			menu = Gtk.Menu()
 
-			menuItem = Gtk.ImageMenuItem(_("_Activate effect"), True)
+			menuItem = Gtk.ImageMenuItem(label=_("_Activate effect"))
 			menuItem.set_image(Gtk.Image.new_from_stock(Gtk.STOCK_GO_FORWARD, Gtk.IconSize.MENU))
 			menuItem.show()
 			menu.append(menuItem)

@@ -110,11 +110,11 @@ class EventLaneViewer(Gtk.EventBox):
 
 		audioimg = Gtk.Image()
 		if self.mainview.audioFilePixbuf:
-			size = Gtk.icon_size_lookup(Gtk.ICON_SIZE_MENU)
+			size = Gtk.icon_size_lookup(Gtk.IconSize.MENU)
 			pixbuf = self.mainview.audioFilePixbuf.scale_simple(size[0], size[1], GdkPixbuf.InterpType.BILINEAR)
 			audioimg.set_from_pixbuf(pixbuf)
 
-		menuItem = Gtk.ImageMenuItem(_("_Add Audio File..."), True)
+		menuItem = Gtk.ImageMenuItem(label=_("_Add Audio File..."))
 		menuItem.set_image(audioimg)
 		menuItem.connect("activate", self.CreateEventFromFile)
 		self.contextMenu.append(menuItem)
@@ -122,11 +122,11 @@ class EventLaneViewer(Gtk.EventBox):
 		menuItem = Gtk.SeparatorMenuItem()
 		self.contextMenu.append(menuItem)
 
-		self.pasteContextMenuItem = Gtk.ImageMenuItem(Gtk.STOCK_PASTE)
+		self.pasteContextMenuItem = Gtk.ImageMenuItem.new_from_stock(Gtk.STOCK_PASTE, None)
 		self.pasteContextMenuItem.connect("activate", self.OnPaste)
 		self.contextMenu.append(self.pasteContextMenuItem)
 
-		menuItem = Gtk.ImageMenuItem(Gtk.STOCK_DELETE)
+		menuItem = Gtk.ImageMenuItem.new_from_stock(Gtk.STOCK_DELETE, None)
 		menuItem.connect("activate", self.OnDelete)
 		self.contextMenu.append(menuItem)
 

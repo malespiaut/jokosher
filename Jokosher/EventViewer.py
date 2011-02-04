@@ -903,16 +903,16 @@ class EventViewer(Gtk.DrawingArea):
 		splitImg.set_from_file(os.path.join(Globals.IMAGE_PATH, "icon_split.png"))
 		items = [	(_("_Split"), self.OnSplit, True, splitImg, mouse.x),
 					("---", None, None, None, None),
-					(_("Cu_t"), self.OnCut, True, Gtk.Image.new_from_stock(Gtk.STOCK_CUT, Gtk.ICON_SIZE_MENU), None),
-					(_("_Copy"), self.OnCopy, True, Gtk.Image.new_from_stock(Gtk.STOCK_COPY, Gtk.ICON_SIZE_MENU), None),
-					(_("_Delete"), self.OnDelete, False, Gtk.image.new_from_stock(Gtk.STOCK_DELETE, Gtk.ICON_SIZE_MENU), None)
+					(_("Cu_t"), self.OnCut, True, Gtk.Image.new_from_stock(Gtk.STOCK_CUT, Gtk.IconSize.MENU), None),
+					(_("_Copy"), self.OnCopy, True, Gtk.Image.new_from_stock(Gtk.STOCK_COPY, Gtk.IconSize.MENU), None),
+					(_("_Delete"), self.OnDelete, False, Gtk.image.new_from_stock(Gtk.STOCK_DELETE, Gtk.IconSize.MENU), None)
 					]
 
 		for label, callback, sometimes, image, param in items:
 			if label == "---":
 				menuItem = Gtk.SeparatorMenuItem()
 			elif image:
-				menuItem = Gtk.ImageMenuItem(label, True)
+				menuItem = Gtk.ImageMenuItem(label=label)
 				menuItem.set_image(image)
 			else:
 				menuItem = Gtk.MenuItem(label=label)
