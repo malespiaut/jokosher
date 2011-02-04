@@ -82,7 +82,7 @@ class AddInstrumentDialog:
 
 		self.tree.set_text_column(0)
 		self.tree.set_pixbuf_column(2)
-		self.tree.set_orientation(Gtk.Orientation.VERTICAL)
+		self.tree.set_item_orientation(Gtk.Orientation.VERTICAL)
 		if self.instr:
 			self.tree.set_selection_mode(Gtk.SelectionMode.SINGLE)
 		else:
