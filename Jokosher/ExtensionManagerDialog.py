@@ -93,7 +93,7 @@ class ExtensionManagerDialog:
 
 		else:
 			renderer = Gtk.CellRendererText()
-			renderer.set_property('ellipsize', pango.ELLIPSIZE_END)
+			renderer.set_property('ellipsize', Pango.EllipsizeMode.END)
 			renderer.set_property('ellipsize-set', True)
 			renderer.set_property('width-chars', cell_width)
 			column = Gtk.TreeViewColumn(title, renderer, text=modelId)

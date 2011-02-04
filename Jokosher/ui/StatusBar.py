@@ -64,7 +64,7 @@ class StatusBar(Gtk.Statusbar):
 			the value of the next valid message ID.
 		"""
 		if not self.label:
-			pango_attr_list, text_without_markup, accel_char = pango.parse_markup(message)
+			success, pango_attr_list, text_without_markup, accel_char = pango.parse_markup(message, -1, '\0')
 			message = text_without_markup
 		
 		message_id = self.push(0, message)

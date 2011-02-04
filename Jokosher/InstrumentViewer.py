@@ -76,8 +76,8 @@ class InstrumentViewer(Gtk.EventBox):
 		self.Updating = False
 
 		#get the default colour for the current theme
-		self.UNSELECTED_COLOR = self.get_style_context().get_background_color(Gtk.StateType.NORMAL)
-		self.SELECTED_COLOUR = self.get_style_context().get_background_color(Gtk.StateType.SELECTED)
+		self.UNSELECTED_COLOR = self.get_style_context().get_background_color(Gtk.StateFlags.NORMAL)
+		self.SELECTED_COLOUR = self.get_style_context().get_background_color(Gtk.StateFlags.SELECTED)
 
 		self.mainBox = Gtk.HBox()
 		self.add(self.mainBox)
@@ -95,7 +95,7 @@ class InstrumentViewer(Gtk.EventBox):
 		self.labelbox.set_spacing(6)
 		self.labeleventbox = Gtk.EventBox()
 		self.instrlabel = Gtk.Label(self.instrument.name)
-		self.instrlabel.set_ellipsize(pango.ELLIPSIZE_END)
+		self.instrlabel.set_ellipsize(Pango.EllipsizeMode.END)
 		self.instrlabel.set_width_chars(self.LABEL_WIDTH_CHARS)
 
 		self.editlabel = Gtk.Entry()

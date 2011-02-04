@@ -207,7 +207,7 @@ class RecordingView(Gtk.Frame):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			cairo_ctx -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		st = self.get_style_context().get_background_color(Gtk.StateType.NORMAL)
+		st = self.get_style_context().get_background_color(Gtk.StateFlags.NORMAL)
 
 		"""
 		## Set the new color components
