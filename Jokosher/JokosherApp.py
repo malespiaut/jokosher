@@ -932,6 +932,8 @@ class MainApp:
 		elif self.project.newly_created_project:
 			self.project.CloseProject()
 			ProjectManager.DeleteProjectLocation(self.project)
+		else:
+			self.project.CloseProject()
 
 		self.project = None
 		self.mode = None
