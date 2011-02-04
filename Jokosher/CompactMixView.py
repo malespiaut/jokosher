@@ -127,10 +127,10 @@ class CompactMixView(Gtk.Frame):
 			if not strip.instrument is instrument:
 				continue
 
-			if visib and not strip.parent:
+			if visib and strip.get_parent() is None:
 				self.mixerBox.pack_start(strip, False, False, 0)
 				strip.show_all()
-			elif not visib and strip.parent:
+			elif not visib and strip.get_parent() is not None:
 				self.mixerBox.remove(strip)
 
 			break
@@ -139,20 +139,20 @@ class CompactMixView(Gtk.Frame):
 			if not instr is instrument:
 				continue
 
-			if not visib and not toolButton.parent:
+			if not visib and toolButton.get_parent() is None:
 				self.instrumentBar.insert(toolButton, -1)
 				toolButton.show_all()
-			elif visib and toolButton.parent:
+			elif visib and toolButton.get_parent() is not None:
 				self.instrumentBar.remove(toolButton)
 
 			break
 
 		# Only show the instrument bar if there is something minimized
 		minimisedInstrs = [x for x in self.project.instruments if not x.isVisible]
-		if minimisedInstrs and not self.instrumentBar.parent:
+		if minimisedInstrs and self.instrumentBar.get_parent() is None:
 			self.vbox.pack_end(self.instrumentBar, False, False, 0)
 			self.instrumentBar.show_all()
-		elif not minimisedInstrs and self.instrumentBar.parent:
+		elif not minimisedInstrs and self.instrumentBar.get_parent() is not None:
 			self.vbox.remove(self.instrumentBar)
 
 	#_____________________________________________________________________
@@ -200,7 +200,7 @@ class CompactMixView(Gtk.Frame):
 
 		for strip in self.mixerStripList:
 			if strip.instrument is instrument:
-				if strip.parent:
+				if strip.get_parent() is not None:
 					self.mixerBox.remove(strip)
 				strip.Destroy()
 				self.mixerStripList.remove(strip)
@@ -208,7 +208,7 @@ class CompactMixView(Gtk.Frame):
 
 		for instr, toolButton in self.minimisedButtonList:
 			if instr is instrument:
-				if toolButton.parent:
+				if toolButton.get_parent() is not None:
 					self.instrumentBar.remove(toolButton)
 				self.minimisedButtonList.remove( (instr, toolButton) )
 				break
@@ -229,7 +229,7 @@ class CompactMixView(Gtk.Frame):
 		visibleInstrs = [x for x in self.project.instruments if x.isVisible]
 		for strip in self.mixerStripList:
 			if strip.instrument is instrument:
-				if strip.parent:
+				if strip.get_parent() is not None:
 					pos = visibleInstrs.index(instrument)
 					self.mixerBox.reorder_child(strip, pos + 1)
 				break
