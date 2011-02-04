@@ -154,7 +154,7 @@ class TimeLine(Gtk.DrawingArea):
 			self.DrawLine()
 
 		# Get a cairo surface for this drawing op
-		context = widget.window.cairo_create()
+		context = widget.get_window().cairo_create()
 
 		# Give it our timeline image as a source
 		context.set_source_surface(self.source, 0, 0)
@@ -392,7 +392,7 @@ class TimeLine(Gtk.DrawingArea):
 		"""
 
 		#if the timeline is not currently on screen then quit
-		if not self.window:
+		if self.get_window() is None:
 			return
 
 		width_in_secs = self.get_allocated_width() / self.project.viewScale
@@ -435,7 +435,7 @@ class TimeLine(Gtk.DrawingArea):
 			True -- to continue the GTK signal propagation.
 		"""
 
-		response = Gdk.pointer_grab(self.window, False, self._POINTER_GRAB_EVENTS, None, None, event.time)
+		response = Gdk.pointer_grab(self.get_window(), False, self._POINTER_GRAB_EVENTS, None, None, event.time)
 		self.buttonDown = (response == Gdk.GrabStatus.SUCCESS)
 		self.current_autoscroll_diff = 0
 		self.moveHead(event.x)

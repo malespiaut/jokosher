@@ -355,12 +355,12 @@ class InstrumentViewer(Gtk.EventBox):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		if not self.window or self.instrument.project.GetIsRecording():
+		if self.get_window() is None or self.instrument.project.GetIsRecording():
 			return
 		if (event.type == Gdk.EventType.ENTER_NOTIFY):
-			self.window.set_cursor(Gdk.Cursor.new(Gdk.CursorType.XTERM))
+			self.get_window().set_cursor(Gdk.Cursor.new(Gdk.CursorType.XTERM))
 		else:
-			self.window.set_cursor(None)
+			self.get_window().set_cursor(None)
 
 	#______________________________________________________________________
 

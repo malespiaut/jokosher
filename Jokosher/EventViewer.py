@@ -210,7 +210,7 @@ class EventViewer(Gtk.DrawingArea):
 				source = self.sourceLarge
 
 		# Get a cairo surface for this drawing op
-		context = widget.window.cairo_create()
+		context = widget.get_window().cairo_create()
 
 		# Give it our waveform image as a source
 		context.set_source_surface(source, cache.x, cache.y)
@@ -259,7 +259,7 @@ class EventViewer(Gtk.DrawingArea):
 			context.set_source_rgb(*self._HIGHLIGHT_POSITION_RGB)
 			context.set_dash([3,1],1)
 			context.stroke()
-			widget.window.draw_pixbuf(None, self.splitImg, 0, 0, int(self.highlightCursor) - int(self.splitImg.get_width() / 2) , 0)
+			widget.get_window().draw_pixbuf(None, self.splitImg, 0, 0, int(self.highlightCursor) - int(self.splitImg.get_width() / 2) , 0)
 
 		# Overlay an extra rect if there is a selection
 		self.fadeMarkersContext = None
@@ -504,7 +504,7 @@ class EventViewer(Gtk.DrawingArea):
 		Returns:
 			True -- stop GTK signal propagation.
 		"""
-		if not self.window or self.event.instrument.project.GetIsRecording():
+		if self.get_window() is None or self.event.instrument.project.GetIsRecording():
 			return True #don't let the intrument viewer handle it
 		# display status bar message if has not already been displayed
 		if not self.messageID:

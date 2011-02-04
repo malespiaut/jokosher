@@ -148,7 +148,7 @@ class EventLaneViewer(Gtk.EventBox):
 		"""
 
 		#FIXME: pygobject: use cairo_ctx to draw
-		wnd = widget.window
+		wnd = widget.get_window()
 		gc = wnd.new_gc()
 
 		transport = self.project.transport

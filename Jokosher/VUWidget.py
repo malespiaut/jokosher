@@ -119,7 +119,7 @@ class VUWidget(Gtk.DrawingArea):
 			return True
 
 		if self.__YPosOverVolumeHandle(mouse.y):
-			response = Gdk.pointer_grab(self.window, False, self._POINTER_GRAB_EVENTS, None, None, mouse.time)
+			response = Gdk.pointer_grab(self.get_window(), False, self._POINTER_GRAB_EVENTS, None, None, mouse.time)
 			self.fader_active = (response == Gdk.GrabStatus.SUCCESS)
 			self.queue_draw()
 
