@@ -182,8 +182,8 @@ class Project(GObject.GObject):
 		for element in [self.clickTrackAudioSrc, self.clickTrackVolume, self.clickTrackConvert]:
 			self.clickTrackBin.add(element)
 
-		clickTrackSrc = gst.GhostPad("src", self.clickTrackConvert.get_pad("src"))
-		self.clickTrackBin.add_pad(clickTrackSrc)
+		self.clickTrackSrcGhost = gst.GhostPad("click_track_src_ghostpad", self.clickTrackConvert.get_pad("src"))
+		self.clickTrackBin.add_pad(self.clickTrackSrcGhost)
 		self.clickTrackController = gst.Controller(self.clickTrackAudioSrc, "volume")
 
 		self.clickTrackAudioSrc.link(self.clickTrackVolume)
