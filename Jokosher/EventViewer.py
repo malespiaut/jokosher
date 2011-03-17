@@ -123,8 +123,8 @@ class EventViewer(Gtk.DrawingArea):
 		self.sourceLarge = cairo.ImageSurface(cairo.FORMAT_ARGB32, 0, 0)
 
 		# rectangle of cached draw areas
-		self.cachedDrawAreaSmall = Utils.Rectangle(0, 0, 0, 0)
-		self.cachedDrawAreaLarge = Utils.Rectangle(0, 0, 0, 0)
+		self.cachedDrawAreaSmall = Utils.GdkRectangle(0, 0, 0, 0)
+		self.cachedDrawAreaLarge = Utils.GdkRectangle(0, 0, 0, 0)
 
 		# Monitor the things this object cares about
 		self.project.connect("zoom", self.OnProjectZoom)
@@ -141,7 +141,7 @@ class EventViewer(Gtk.DrawingArea):
 
 		self.splitImg = GdkPixbuf.Pixbuf.new_from_file(os.path.join(Globals.IMAGE_PATH, "icon_split.png"))
 		self.cancelImg = cairo.ImageSurface.create_from_png(os.path.join(Globals.IMAGE_PATH, "icon_cancel.png"))
-		self.cancelButtonArea = Utils.Rectangle(85, 3, self.cancelImg.get_width(), self.cancelImg.get_height())
+		self.cancelButtonArea = Utils.GdkRectangle(85, 3, self.cancelImg.get_width(), self.cancelImg.get_height())
 
 		# drawer: this will probably be its own object in time
 		self.drawer = Gtk.HBox()
@@ -198,11 +198,11 @@ class EventViewer(Gtk.DrawingArea):
 		else:
 			cache = self.cachedDrawAreaLarge
 			source = self.sourceLarge
-		area = event.area
+		success, area = Gdk.cairo_get_clip_rectangle(cairo_ctx)
 
 		#check if the expose area is within the already cached rectangle
 		if area.x < cache.x or (area.x + area.width > cache.x + cache.width) or self.redrawWaveform:
-			self.DrawWaveform(event.area)
+			self.DrawWaveform(area)
 			if self.small:
 				cache = self.cachedDrawAreaSmall
 				source = self.sourceSmall
@@ -221,13 +221,12 @@ class EventViewer(Gtk.DrawingArea):
 
 		# Overlay an extra rect if we're selected
 		if self.event.isSelected:
-			context.rectangle(event.area.x, event.area.y,
-							  event.area.width, event.area.height)
+			context.rectangle(area.x, area.y, area.width, area.height)
 			context.set_source_rgba(*self._SELECTED_RGBA)
 			context.fill()
 
 
-		bx, by, bwidth, bheight = self.get_allocation()
+		bx, by, bwidth, bheight = Utils.GdkRectangleAsTuple(self.get_allocation())
 		context.rectangle(0, 0, bwidth, bheight)
 		# Draw the border
 		if self.is_focus():
@@ -268,7 +267,7 @@ class EventViewer(Gtk.DrawingArea):
 			x1,x2 = self.GetSelectionAsPixels()
 			if x2 < x1:
 				x2,x1 = x1,x2
-			context.rectangle(x1, 0, x2 - x1, event.area.height)
+			context.rectangle(x1, 0, x2 - x1, area.height)
 			context.set_source_rgba(*self._SELECTION_RGBA)
 			context.fill()
 
@@ -292,7 +291,7 @@ class EventViewer(Gtk.DrawingArea):
 
 			#if there is enough room on the right of the selection,
 			#place the fademarker outside the selection bounds.
-			if x2 + self._PIXX_FADEMARKER_WIDTH > event.area.width:
+			if x2 + self._PIXX_FADEMARKER_WIDTH > area.width:
 				pixxFM_right -= self._PIXX_FADEMARKER_WIDTH
 			pixyFM_right = int(padded_height * (100-self.fadeMarkers[1]) / 100.0)
 			context.rectangle(pixxFM_right, pixyFM_right,
@@ -327,7 +326,7 @@ class EventViewer(Gtk.DrawingArea):
 		"""
 		allocArea = self.get_allocation()
 
-		rect = Utils.Rectangle(exposeArea.x - exposeArea.width, exposeArea.y,
+		rect = Utils.GdkRectangle(exposeArea.x - exposeArea.width, exposeArea.y,
 		                         exposeArea.width*3, exposeArea.height)
 
 		#Check if our area to cache is outside the allocated area

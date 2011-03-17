@@ -99,7 +99,7 @@ class TimeLine(Gtk.DrawingArea):
 		self.source = cairo.ImageSurface(cairo.FORMAT_ARGB32, 0, 0)
 
 		#rectangle of cached draw area
-		self.cachedDrawArea = Utils.Rectangle(0, 0, 0, 0)
+		self.cachedDrawArea = Utils.GdkRectangle(0, 0, 0, 0)
 
 		# Accessibility helpers
 		self.SetAccessibleName()
@@ -144,7 +144,7 @@ class TimeLine(Gtk.DrawingArea):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		area = Gdk.cairo_get_clip_rectangle(event.area)
+		success, area = Gdk.cairo_get_clip_rectangle(context)
 		cache = self.cachedDrawArea
 
 		#check if the expose area is within the already cached rectangle
@@ -182,7 +182,7 @@ class TimeLine(Gtk.DrawingArea):
 		"""
 		allocArea = self.get_allocation()
 
-		#rect = Utils.Rectangle(allocArea.x - allocArea.width, allocArea.y,
+		#rect = Utils.GdkRectangle(allocArea.x - allocArea.width, allocArea.y,
 		#				allocArea.width*3, allocArea.height)
 
 		# TODO: temporary rect initialization

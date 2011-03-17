@@ -9,7 +9,7 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import Gtk, GObject, GdkPixbuf
+from gi.repository import Gtk, GObject, Gdk, GdkPixbuf
 import gst
 
 import xml.dom.minidom as xml
@@ -428,8 +428,17 @@ def StringUnRepr(s):
 
 #_____________________________________________________________________
 
-def Rectangle(x, y, width, height):
-	# cairo rectangle is just a struct; so we use a 4-tuple
-	return (x, y, width, height)
+def GdkRectangle(x, y, width, height):
+	# convenience constructor for GdkRectangle struct.
+	rect = Gdk.Rectangle()
+	rect.x = x
+	rect.y = y
+	rect.width = width
+	rect.height = height
+	
+	return rect
+
+def GdkRectangleAsTuple(rect):
+	return (rect.x, rect.y, rect.width, rect.height)
 
 #_____________________________________________________________________
