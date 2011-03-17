@@ -798,7 +798,6 @@ class InstrumentEffectsDialog:
 					if len(deps) == 1 and self.elementfactory in deps:
 						self.availEffectPresets.append(pres)
 						self.model.append([pres])
-						#self.presetscombo.append_text(pres)
 		except KeyError:
 			# no presets for this effect
 			pass
