@@ -16,11 +16,11 @@ class MessageArea(Gtk.HBox):
 		self.contents = None
 		self.changing_style = False
 
-		self.main_hbox = Gtk.HBox(False, 16) # FIXME: use style properties
+		self.main_hbox = Gtk.HBox.new(False, 16) # FIXME: use style properties
 		self.main_hbox.show()
 		self.main_hbox.set_border_width(8) # FIXME: use style properties
 
-		self.action_area = Gtk.VBox(True, 3) # FIXME: use style properties */
+		self.action_area = Gtk.VBox.new(True, 3) # FIXME: use style properties */
 		self.action_area.show()
 
 		self.main_hbox.pack_end(self.action_area, False, False, 0)
@@ -47,7 +47,7 @@ class MessageArea(Gtk.HBox):
 			return
 
 		# This is a hack needed to use the tooltip background color
-		window = Gtk.Window(Gtk.WindowType.POPUP)
+		window = Gtk.Window.new(Gtk.WindowType.POPUP)
 		window.set_name ("gtk-tooltip")
 		window.ensure_style()
 		style = window.get_style()
@@ -67,8 +67,17 @@ class MessageArea(Gtk.HBox):
 		y = a.y + 1
 		width = a.width - 2
 		height = a.height - 2
-		widget.style.paint_flat_box(widget.window, Gtk.StateType.NORMAL, Gtk.ShadowType.OUT, None,
-		                            widget, "tooltip", x, y, width, height)
+
+		Gtk.paint_flat_box(widget.get_style(),
+		                   widget.get_window().cairo_create(), 
+		                   Gtk.StateType.NORMAL,
+		                   Gtk.ShadowType.OUT,
+		                   widget,
+		                   "tooltip",
+		                   x,
+		                   y,
+		                   width,
+		                   height)
 		return False
 
 	def action_widget_activated (self, widget):
@@ -86,10 +95,13 @@ class MessageArea(Gtk.HBox):
 	def add_action_widget (self, child, response_id):
 		self.set_response_data (child, response_id);
 
+		signal = None
+		""" FIXME: get_activate_signal() not implemented in introspection
 		try:
 			signal = child.get_activate_signal()
 		except ValueError:
 			signal = None
+		"""
 
 		if isinstance(child, Gtk.Button):
 			child.connect("clicked", self.action_widget_activated)
@@ -147,7 +159,7 @@ class MessageArea(Gtk.HBox):
 		self.main_hbox.pack_start(self.contents, True, True, 0)
 
 	def set_text_and_icon(self, icon_stock_id, primary_text, secondary_text):
-		hbox_content = Gtk.HBox(False, 8)
+		hbox_content = Gtk.HBox.new(False, 8)
 		hbox_content.show()
 
 		image = Gtk.Image.new_from_stock(icon_stock_id, Gtk.IconSize.DIALOG)
@@ -155,7 +167,7 @@ class MessageArea(Gtk.HBox):
 		hbox_content.pack_start(image, False, False, 0)
 		image.set_alignment(0.5, 0.5)
 
-		vbox = Gtk.VBox(False, 6)
+		vbox = Gtk.VBox.new(False, 6)
 		vbox.show()
 		hbox_content.pack_start(vbox, True, True, 0)
 
