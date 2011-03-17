@@ -191,6 +191,7 @@ class EventViewer(Gtk.DrawingArea):
 		Returns:
 			False -- stop propagating the GTK signal. *CHECK*
 		"""
+		
 		if self.small:
 			cache = self.cachedDrawAreaSmall
 			source = self.sourceSmall

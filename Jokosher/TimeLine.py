@@ -136,7 +136,7 @@ class TimeLine(Gtk.DrawingArea):
 
 	#_____________________________________________________________________
 
-	def OnDraw(self, widget, cairo_ctx):
+	def OnDraw(self, widget, context):
 		"""
 		Fires off the drawing operation.
 
@@ -144,17 +144,12 @@ class TimeLine(Gtk.DrawingArea):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		#FIXME: pygobject: use cairo_ctx to draw
-		"""
-		area = event.area
+		area = Gdk.cairo_get_clip_rectangle(event.area)
 		cache = self.cachedDrawArea
 
 		#check if the expose area is within the already cached rectangle
 		if area.x < cache.x or (area.x + area.width > cache.x + cache.width):
 			self.DrawLine()
-
-		# Get a cairo surface for this drawing op
-		context = widget.get_window().cairo_create()
 
 		# Give it our timeline image as a source
 		context.set_source_surface(self.source, 0, 0)
@@ -172,7 +167,7 @@ class TimeLine(Gtk.DrawingArea):
 		context.set_antialias(cairo.ANTIALIAS_NONE)
 		context.set_source_rgb(*self._PLAY_CURSOR_RGB)
 		context.stroke()
-		"""
+		
 
 	#_____________________________________________________________________
 

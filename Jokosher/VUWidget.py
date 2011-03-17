@@ -287,7 +287,7 @@ class VUWidget(Gtk.DrawingArea):
 		ctx.fill()
 	#_____________________________________________________________________
 
-	def OnDraw(self, widget, cairo_ctx):
+	def OnDraw(self, widget, ctx):
 		"""
 		Handles the GTK paint event.
 
@@ -299,7 +299,6 @@ class VUWidget(Gtk.DrawingArea):
 			False -- TODO
 		"""
 
-		ctx = cairo_ctx
 		ctx.save()
 		rect = self.get_allocation()
 
