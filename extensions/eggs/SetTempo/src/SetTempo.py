@@ -3,9 +3,10 @@
 #	This extension allows you to set the tempo for imported audio
 #	by playing it back and tapping the space bar in time with the beat.
 import Jokosher.Extension
-import gtk
 import pkg_resources
 import time
+
+from gi.repository import Gtk
 	
 #=========================================================================
 
@@ -61,7 +62,7 @@ class SetTempo:
 			arg -- set by GTK
 		"""
 		xmlString = pkg_resources.resource_string(__name__, "SetTempo.ui")
-		gtkBuilder = gtk.Builder()
+		gtkBuilder = Gtk.Builder()
 		gtkBuilder.add_from_string(xmlString)
 		
 		self.window = gtkBuilder.get_object("SetTempoDialog")

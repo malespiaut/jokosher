@@ -1,5 +1,5 @@
 import Jokosher.Extension
-import gtk
+from gi.repository import Gtk
 
 EXTENSION_NAME = "Fullscreen"
 EXTENSION_DESCRIPTION = "Make the Jokosher window fullscreen"
@@ -16,7 +16,7 @@ def do_fullscreen(menu_item):
 def startup(api):
 	global API
 	API = api
-	api.add_menu_item(gtk.CheckMenuItem("View Fullscreen"), do_fullscreen)
+	api.add_menu_item(Gtk.CheckMenuItem(label="View Fullscreen"), do_fullscreen)
 	
 def shutdown():
 	pass

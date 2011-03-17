@@ -43,7 +43,7 @@ if thing_that_imported_extension is None and \
 			os.path.split(extension_that_imported_me.f_code.co_filename)[1] != 'JokosherApp.py':
 	# the extension is being run directly; pop up the error
 	try:
-		from gi.repository import Gtk, GObject, Gdk
+		from gi.repository import Gtk, GObject
 	except:
 		# no Gtk either! Print a message and die
 		import sys
@@ -88,7 +88,7 @@ if thing_that_imported_extension is None and \
 ############################################################################
 #required API imports
 import ConfigParser
-from gi.repository import GObject, GdkPixbuf
+from gi.repository import GObject, GdkPixbuf, Gtk
 import gst
 
 #_____________________________________________________________________

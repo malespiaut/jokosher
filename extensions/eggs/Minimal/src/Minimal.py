@@ -7,10 +7,10 @@
 #-------------------------------------------------------------------------------
 
 import Jokosher.Extension
-import gtk
 import pkg_resources
 import time
-import gobject
+
+from gi.repository import GObject, Gtk
 
 import gettext
 _ = gettext.gettext
@@ -63,7 +63,7 @@ class Minimal:
 			arg -- set by GTK
 		"""
 		xmlString = pkg_resources.resource_string(__name__,"Minimal.ui")
-		gtkBuilder = gtk.Builder()
+		gtkBuilder = Gtk.Builder()
 		gtkBuilder.add_from_string(xmlString)
 		
 		self.window = gtkBuilder.get_object("MinimalDialog")
@@ -90,11 +90,12 @@ class Minimal:
 		self.API.hide_main_window()
 		self.mainWindowHide = True
 		self.currentPosition = (-1, -1, -1, -1)
-		gobject.timeout_add(40, self.UpdateTime)
-		gobject.timeout_add(250, self.SyncButtons)
+		GObject.timeout_add(40, self.UpdateTime)
+		GObject.timeout_add(250, self.SyncButtons)
 		self.window.set_transient_for(self.API.mainapp.window)
 		self.API.add_end_of_stream_handler(self.OnEndOfStream)
 		self.eosFlag = False
+		self.window_destroyed = False
 
 	#_____________________________________________________________________
 
@@ -164,6 +165,7 @@ class Minimal:
 			
 		self.API.remove_end_of_stream_handler(self.OnEndOfStream)
 		self.window.destroy()
+		self.window_destroyed = True
 		
 	#_____________________________________________________________________
 	
@@ -175,7 +177,7 @@ class Minimal:
 			True -- continue the timer callbacks.
 		"""
 		#if the window is destroyed then cancel timeout
-		if not self.window.has_user_ref_count:
+		if self.window_destroyed:
 			return False
 		
 		formatString = "<span font_desc='Sans Bold 12'>%01d:%02d:%02d:%03d</span>"
@@ -214,7 +216,7 @@ class Minimal:
 		Parameters:
 			widget -- set by GTK
 		"""
-		gobject.idle_add(self.ResetAB)
+		GObject.idle_add(self.ResetAB)
 		self.API.record()
 		
 	#____________________________________________________________________	
@@ -238,7 +240,7 @@ class Minimal:
 			self.abEnd = self.API.get_position()
 			self.API.seek(self.abStart, self.abEnd)
 		else:
-			gobject.idle_add(self.ResetAB)
+			GObject.idle_add(self.ResetAB)
 			self.API.stop()
 		
 	#____________________________________________________________________	
@@ -284,7 +286,7 @@ class Minimal:
 		change independently.
 		"""
 		#if the window is destroyed then cancel timeout
-		if not self.window.has_user_ref_count:
+		if self.window_destroyed:
 			return False
 		
 		buttonStates = self.API.get_button_states()
@@ -305,7 +307,7 @@ class Minimal:
 								self.eosFlag = False
 						else:
 							if not toggleState:
-								gobject.idle_add(self.ResetAB)
+								GObject.idle_add(self.ResetAB)
 						button.set_active(toggleState)
 			if not button.get_property("sensitive") == buttonStates[buttonName][1]:
 				button.set_sensitive(buttonStates[buttonName][1])
