@@ -28,7 +28,7 @@ import Utils
 import AudioBackend
 import ProjectManager
 import PlatformUtils
-import TelepathyManager, TelepathyContact
+import TelepathyManager
 
 import time
 
