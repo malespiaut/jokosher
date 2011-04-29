@@ -101,7 +101,7 @@ class TelepathyContact(gobject.GObject):
 
 	def OnStreamError(self, channel, *error_params):
 		Globals.debug("Telepathy stream error: %r" % (error_params,))
-		self.channel.Close()
+		self.Close()
 		self.channel = None
 
 	#_____________________________________________________________________
