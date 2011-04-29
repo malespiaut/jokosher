@@ -131,11 +131,11 @@ class AddInstrumentDialog:
 				#because the name has been wrapped in self.model and can't be used
 				name, type, pixbuf, path = [x for x in Globals.getCachedInstruments() if x[1] == item[1]][0]
 				if type == "voip":
-				    self.voip = True
-				    instrList.append( (name, type) )
-				    instrList.append( ("VoIP Local", "voip-local") )
+					self.voip = True
+					instrList.append( (name, type) )
+					instrList.append( ("VoIP Local", "voip-local") )
 				else:
-				    instrList.append( (name, type) )
+					instrList.append( (name, type) )
 			
 			self.project.AddInstruments(instrList)
 		else:

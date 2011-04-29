@@ -24,7 +24,7 @@ class TelepathyContact(gobject.GObject):
 	
 	
 	__gsignals__ = {
-        "voip_ready" : ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () )
+		"voip_ready" : ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () )
 	}
 	#_____________________________________________________________________
 
@@ -108,7 +108,7 @@ class TelepathyContact(gobject.GObject):
 	#_____________________________________________________________________
 
 	def OnStreamError(self, channel, *error_params):
-        Globals.debug("Telepathy stream error: %r" % (error_params,))
+		Globals.debug("Telepathy stream error: %r" % (error_params,))
 		self.channel[CHANNEL_INTERFACE].Close()
 		self.channel = None
 		Globals.debug("Telepathy channel closed")

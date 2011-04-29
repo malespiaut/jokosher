@@ -323,13 +323,13 @@ class RecordingView(gtk.Frame):
 			self.vbox.pack_end(msg_area, False, False)
 			msg_area.show()
 			self.errorMessageArea = msg_area
-            
-    #_____________________________________________________________________
+
+	#_____________________________________________________________________
 	
 	def OnNoTelepathyContacts(self, project):
 		"""
 		Callback for when the project sends a message of lack of 
-        supported Telepathy accounts from the pipeline.
+		supported Telepathy accounts from the pipeline.
 		
 		Parameters:
 			project -- The project instance that send the signal.
@@ -346,7 +346,7 @@ class RecordingView(gtk.Frame):
 		self.vbox.pack_end(msg_area, False, False)
 		msg_area.show()
 		self.errorMessageArea = msg_area
-            
+
 	#_____________________________________________________________________
 	
 	def CreateDefaultErrorPane(self, error, details):

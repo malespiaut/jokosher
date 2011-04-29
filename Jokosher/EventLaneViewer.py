@@ -502,9 +502,9 @@ class EventLaneViewer(gtk.EventBox):
 			xvalue -- the horizontal position of the drawer in pixels
 		"""
 		if self.small:
-		    yvalue = 30
+			yvalue = 30
 		else:
-		    yvalue = 75
+			yvalue = 75
 
 		if not drawer.parent:
 			self.fixed.put(drawer, xvalue, yvalue)
