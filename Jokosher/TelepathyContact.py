@@ -91,20 +91,13 @@ class TelepathyContact(gobject.GObject):
 	def OnChannelReady(self, channel):
 		Globals.debug("OnChannelReady")
 		channel[CHANNEL_INTERFACE].connect_to_signal('Closed', self.OnClosed)
-		#channel[CHANNEL_INTERFACE_GROUP].connect_to_signal('MembersChanged', self.members_changed_cb)
-		channel[CHANNEL_TYPE_STREAMED_MEDIA].connect_to_signal('StreamError', self.stream_error_cb)
+		channel[CHANNEL_TYPE_STREAMED_MEDIA].connect_to_signal('StreamError', self.OnStreamError)
 		
 		self.channel = channel
 		self.tfchannel = tpfarsight.Channel(self.conn.service_name, self.conn.object_path, channel.object_path)
 		self.tfchannel.connect ("stream-created", self.StreamCreated)
 		self.tfchannel.connect ("session-created", self.SessionCreated)
 	
-	def members_changed_cb(self, message, added, removed, local_pending, remote_pending, actor, reason):
-		print 'MembersChanged', (added, removed, local_pending, remote_pending, actor, reason)
-		
-	def stream_error_cb(self, *foo):
-		Globals.debug('error: %r' % (foo,))
-		self.channel.close()
 	#_____________________________________________________________________
 
 	def OnStreamError(self, channel, *error_params):
