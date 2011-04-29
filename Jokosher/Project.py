@@ -273,9 +273,8 @@ class Project(gobject.GObject):
 
 		self.TerminateRecording()
 		
-		# This is a hack for stopping self.contact.pipeline for VoIP recording
 		if self.voip_call == True:
-			self.contact.pipeline.set_state(gst.STATE_NULL)
+			self.contact.Close()
 			self.voip_call = False
 		
 	#_____________________________________________________________________
