@@ -11,7 +11,7 @@
 #-------------------------------------------------------------------------------
 
 import ConfigParser
-import os
+import os, errno
 import locale, gettext
 import pygtk
 pygtk.require("2.0")
@@ -32,7 +32,7 @@ class Settings:
 	general = 	{
 				# increment each time there is an incompatible change with the config file
 				"version" : "1",
-				"recentprojects": "value", 
+				"recentprojects": "", #deprecated
 				"startupaction" : "value",
 				"projectfolder" : "",
 				"windowheight" : 550,
@@ -66,12 +66,26 @@ class Settings:
 				 "extensions_blacklist": ""
 				 }
 				 
+	recentprojects = {
+			#FIXME: replace with some kind of proper database since 
+			# we now plan to store all the projects created ever 
+			# (not just the last 8 used)
+			"paths": "",
+			"names": "",
+			"create_times": "",
+			"last_used_times": "",
+	
+			}
+	
 	sections = {
 				"General" : general,
 				"Recording" : recording,
 				"Playback" : playback,
-				"Extensions" : extensions
+				"Extensions" : extensions,
+				"RecentProjects" : recentprojects,
 				}
+				
+	
 
 	#_____________________________________________________________________
 	
@@ -315,6 +329,7 @@ def VerifyAllElements(bin_desc):
 	
 	all_elements_exist = True
 	for element in bin_desc.split("!"):
+		element = element.strip().split(" ")[0] # Disregard any options
 		exists = gst.default_registry_check_feature_version(element.strip(), 0, 10, 0)
 		if not exists:
 			all_elements_exist = False
@@ -360,6 +375,13 @@ def CopyAllFiles(src_dir, dest_dir, only_these_files=None):
 
 #_____________________________________________________________________
 
+def LoadGtkBuilderFilename(filename):
+	builder = gtk.Builder()
+	builder.add_from_file(os.path.join(GTK_BUILDER_PATH, filename))
+	return builder
+
+#_____________________________________________________________________
+
 """
 Used for launching the correct help file:
 	True -- Jokosher's running locally by the user. Use the help file from
@@ -383,12 +405,12 @@ data_path = os.getenv("JOKOSHER_DATA_PATH")
 if data_path:
 	INSTR_PATHS = (os.path.join(data_path, "Instruments"), os.path.join(JOKOSHER_DATA_HOME, "instruments"))
 	EXTENSION_PATHS = (os.path.join(data_path, "extensions"), os.path.join(JOKOSHER_DATA_HOME, "extensions"))
-	GLADE_PATH = os.path.join(data_path, "Jokosher.glade")
+	GTK_BUILDER_PATH = os.path.join(data_path, "gtk-builder-ui")
 else:
 	data_path = os.path.dirname(os.path.abspath(__file__))
 	INSTR_PATHS = (os.path.join(data_path, "..", "Instruments"), os.path.join(JOKOSHER_DATA_HOME, "instruments"))
 	EXTENSION_PATHS = (os.path.join(data_path, "..", "extensions"), os.path.join(JOKOSHER_DATA_HOME, "extensions"))
-	GLADE_PATH = os.path.join(data_path, "Jokosher.glade")
+	GTK_BUILDER_PATH = os.path.join(data_path, "..", "gtk-builder-ui")
 	LOCALE_PATH = os.path.join(data_path, "..", "locale")
 
 # create a couple dirs to avoid having problems creating a non-existing
@@ -401,7 +423,7 @@ create_dirs = [
 	('presets', 'effects'),
 	('presets', 'mixdown'),
 	'mixdownprofiles',
-	'templates',
+	'projects',
 ]
 
 # do a listing before we create the dirs so we know if it was empty (ie first run)
@@ -420,11 +442,13 @@ for dirs in create_dirs:
 		new_dir = os.path.join(JOKOSHER_DATA_HOME, *dirs)
 		old_dir = os.path.join(_HOME_DOT_JOKOSHER, *dirs)
 		
-	if not os.path.isdir(new_dir):
-		try:
-			os.makedirs(new_dir)
-		except:
-			raise "Failed to create user config directory %s" % new_dir
+	try:
+		os.makedirs(new_dir)
+	except OSError, e:
+		if e.errno != errno.EEXIST:
+			raise
+	except:
+		raise Exception("Failed to create user config directory %s" % new_dir)
 	
 	if jokosher_dir_empty and os.path.isdir(old_dir) and os.path.isdir(new_dir):
 		CopyAllFiles(old_dir, new_dir)
@@ -432,8 +456,8 @@ for dirs in create_dirs:
 
 #TODO: make this a list with the system path and home directory path
 EFFECT_PRESETS_PATH = os.path.join(JOKOSHER_DATA_HOME, "presets", "effects")
-TEMPLATES_PATH = os.path.join(JOKOSHER_DATA_HOME, "templates")
 MIXDOWN_PROFILES_PATH = os.path.join(JOKOSHER_DATA_HOME, "mixdownprofiles")
+PROJECTS_PATH = os.path.join(JOKOSHER_DATA_HOME, "projects")
 
 IMAGE_PATH = os.getenv("JOKOSHER_IMAGE_PATH")
 if not IMAGE_PATH:
@@ -678,18 +702,21 @@ LADSPA_CATEGORIES_DICT = {
 						}
 DEBUG_STDOUT, DEBUG_GST = (False, False)
 
-_export_template = ("description", "extension", "pipeline") 
+_export_template = ("description", "extension", "pipeline", "setSampleRate", "setBitRate") 
 _export_formats = 	[
-					("Ogg Vorbis", "ogg", "vorbisenc ! oggmux"),
-					("MP3", "mp3", "lame"),
-					("Flac", "flac", "flacenc"),
-					("WAV", "wav", "wavenc"),
+					("Ogg Vorbis", "ogg", "vorbisenc bitrate=%(bitrate)d ! oggmux", True, True),
+					("MP3", "mp3", "lame bitrate=%(bitrate)d ", True, True),
+					("Flac", "flac", "flacenc", True, False),
+					("WAV", "wav", "wavenc", True, False),
 					]
 
 EXPORT_FORMATS = []
 
+DEFAULT_SAMPLE_RATE = 44100
 SAMPLE_RATES = [8000, 11025, 22050, 32000, 44100, 48000, 96000, 192000]
 
+DEFAULT_BIT_RATE = 128
+BIT_RATES = [32, 64, 96, 128, 160, 192, 224]
 
 PLAYBACK_BACKENDS = [
 	(_("Autodetect"), "autoaudiosink"),
