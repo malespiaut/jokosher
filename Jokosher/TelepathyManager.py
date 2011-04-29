@@ -137,15 +137,18 @@ class TelepathyManagerSingleton:
 			
 		# Store instance reference in handle
 		self.__dict__['_TelepathyManagerSingleton__instance'] = TelepathyManagerSingleton.__instance
+
+	#_____________________________________________________________________
 		
 	def __getattr__(self, attr):
 		return getattr(self.__instance, attr)
 
+	#_____________________________________________________________________
+
 	def __setattr__(self, attr, value):
 		return setattr(self.__instance, attr, value)
 
-
-
+#=========================================================================
 
 def TelepathySupported():
 	"""

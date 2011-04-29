@@ -26,7 +26,6 @@ class TelepathyContact(gobject.GObject):
 	__gsignals__ = {
 		"voip_ready" : ( gobject.SIGNAL_RUN_LAST, gobject.TYPE_NONE, () )
 	}
-	#_____________________________________________________________________
 
 	def __init__(self, conn, handle, name, alias, account):
 		gobject.GObject.__init__(self)
@@ -87,7 +86,9 @@ class TelepathyContact(gobject.GObject):
 		channel_entry = channels[0]
 		channel_object_path = channel_entry[0]
 		channel = telepathy.client.Channel(self.conn.service_name, channel_object_path, ready_handler=self.OnChannelReady)
-		
+	
+	#_____________________________________________________________________
+
 	def OnChannelReady(self, channel):
 		Globals.debug("OnChannelReady")
 		channel[CHANNEL_INTERFACE].connect_to_signal('Closed', self.OnClosed)
@@ -113,14 +114,20 @@ class TelepathyContact(gobject.GObject):
 		self.channel = None
 		Globals.debug("Telepathy channel closed")
 
+	#_____________________________________________________________________
+
 	def OnRequestResource(self, stream, direction):
 		return True
+
+	#_____________________________________________________________________
 
 	def OnSrcPadAdded(self, stream, pad, codec):
 		self.srcPad = pad
 		Globals.debug("Farsight src pad created.")
 		# Emit signal when everything is prepeared
 		self.emit("voip_ready")
+
+	#_____________________________________________________________________
 
 	def StreamCreated(self, channel, stream):
 		Globals.debug("Creating farsight stream...")
@@ -131,6 +138,8 @@ class TelepathyContact(gobject.GObject):
 		stream.connect ("request-resource", self.OnRequestResource)
 		self.sinkPad = stream.get_property ("sink-pad")
 		Globals.debug("Farsight stream created.")
+
+	#_____________________________________________________________________
 
 	def SessionCreated(self, channel, conference, participant):
 		self.pipeline.add(conference)
