@@ -67,7 +67,6 @@ class TelepathyManagerSingleton:
 						param_dict = account_object[dbus.PROPERTIES_IFACE].Get(ACCOUNT, "Parameters")
 						account["params"] = {}
 						account["params"]["account"] = str(param_dict["account"])
-						account["params"]["password"] = str(param_dict["password"])
 						account["object"] = account_object
 						accounts.append(account)
 			return accounts
