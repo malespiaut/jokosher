@@ -728,10 +728,12 @@ class Project(gobject.GObject):
 	
 	def DumpDotFile(self):
 		basepath, ext = os.path.splitext(self.projectfile)
-		name = "gst-pipeline-" + os.path.basename(basepath)
-		gst.DEBUG_BIN_TO_DOT_FILE_WITH_TS(self.mainpipeline, gst.DEBUG_GRAPH_SHOW_ALL, name)
-		Globals.debug("Dumped pipeline to DOT file:", name)
-		Globals.debug("Command to render DOT file: dot -Tsvg -o pipeline.svg <file>")
+		name = Globals.JOKOSHER_GST_PIPELINE_DOT_FILENAME_WITHOUT_EXT
+		gst.DEBUG_BIN_TO_DOT_FILE(self.mainpipeline, gst.DEBUG_GRAPH_SHOW_ALL, name)
+		fullpath = os.path.join(Globals.JOKOSHER_DATA_HOME, name + ".dot")
+		
+		Globals.debug("Dumped pipeline to DOT file:", name + ".dot")
+		Globals.debug('Command to render DOT file: dot -Tsvg -o pipeline.svg "%s"' % fullpath)
 	
 	#_____________________________________________________________________
 	

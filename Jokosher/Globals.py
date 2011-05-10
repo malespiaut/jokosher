@@ -392,6 +392,7 @@ Used for launching the correct help file:
 USE_LOCAL_HELP = False
 
 JOKOSHER_GST_LOG_FILENAME = "jokosher-gst-log"
+JOKOSHER_GST_PIPELINE_DOT_FILENAME_WITHOUT_EXT = "jokosher-gst-pipeline"
 
 """
 Global paths, so all methods can access them.
