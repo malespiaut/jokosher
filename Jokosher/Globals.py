@@ -391,6 +391,8 @@ Used for launching the correct help file:
 """
 USE_LOCAL_HELP = False
 
+JOKOSHER_GST_LOG_FILENAME = "jokosher-gst-log"
+
 """
 Global paths, so all methods can access them.
 If JOKOSHER_DATA_PATH is not set, that is, Jokosher is running locally,

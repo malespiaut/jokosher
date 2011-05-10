@@ -53,6 +53,7 @@ _ = gettext.gettext
 # enable path to dump dot files
 # this *must* be done before 'import gst' because it reads the env var on startup.
 os.environ.setdefault("GST_DEBUG_DUMP_DOT_DIR", Globals.JOKOSHER_DATA_HOME)
+os.environ.setdefault("GST_DEBUG_FILE", os.path.join(Globals.JOKOSHER_DATA_HOME, Globals.JOKOSHER_GST_LOG_FILENAME))
 
 try:
 	locale.setlocale(locale.LC_ALL, '')
@@ -82,9 +83,9 @@ parser.add_option("-e", "--no-extensions", action="store_true", dest="noextensio
 if len(args) > 0:
 	openproject = args[0]
 
-Globals.DEBUG_STDOUT = False
 if options.debug is None:
 	Globals.DEBUG_GST = True
+	os.environ.setdefault("GST_DEBUG", "3,python:5")
 elif options.debug is False:
 	Globals.DEBUG_GST = False
 

@@ -728,7 +728,7 @@ class Project(gobject.GObject):
 	
 	def DumpDotFile(self):
 		basepath, ext = os.path.splitext(self.projectfile)
-		name = "jokosher-pipeline-" + os.path.basename(basepath)
+		name = "gst-pipeline-" + os.path.basename(basepath)
 		gst.DEBUG_BIN_TO_DOT_FILE_WITH_TS(self.mainpipeline, gst.DEBUG_GRAPH_SHOW_ALL, name)
 		Globals.debug("Dumped pipeline to DOT file:", name)
 		Globals.debug("Command to render DOT file: dot -Tsvg -o pipeline.svg <file>")
