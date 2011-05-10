@@ -430,7 +430,8 @@ def StringUnRepr(s):
 def WriteDebugTarFile(filename):
 	import tarfile
 	
-	ADD_FILES = ['jokosher-gst-log', 'jokosher-gst-pipeline.dot']
+	ADD_FILES = [Globals.JOKOSHER_GST_LOG_FILENAME,
+	             Globals.JOKOSHER_GST_PIPELINE_DOT_FILENAME_WITHOUT_EXT + '.dot']
 	
 	tf = tarfile.open(filename, mode='w:gz')
 

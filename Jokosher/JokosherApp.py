@@ -257,6 +257,8 @@ class MainApp:
 		self.window.connect("button_press_event", self.OnMouseDown)
 
 		self.CheckGstreamerVersions()
+		
+		self.AddDebugMenuItem()
 
 		# set up presets registry - this should probably be removed here	
 		EffectPresets.EffectPresets()
@@ -1687,6 +1689,68 @@ class MainApp:
 			dlg.set_markup(_("<big>Some functionality will not work correctly or at all.</big>\n\n%s") % message)
 			dlg.run()
 			dlg.destroy()
+	
+	#_____________________________________________________________________
+	
+	def AddDebugMenuItem(self):
+		if Globals.DEBUG_GST:
+			help_menu = self.gtk_builder.get_object("helpmenu")
+			debug_menu_item = gtk.MenuItem("Save Debug Information")
+			debug_menu_item.connect('activate', self.OnSaveDebugInfo)
+			
+			pipeline_state_menu_item = gtk.MenuItem("Save Pipeline State")
+			pipeline_state_menu_item.connect('activate', self.OnSavePipelineState)
+			
+			help_menu.get_submenu().append(debug_menu_item)
+			help_menu.get_submenu().append(pipeline_state_menu_item)
+	
+	#_____________________________________________________________________
+	
+	def OnSaveDebugInfo(self, debug_menu_item):
+		log_path = os.path.join(Globals.JOKOSHER_DATA_HOME, Globals.JOKOSHER_GST_LOG_FILENAME)
+		if not os.path.exists(log_path):
+			dlg = gtk.MessageDialog(self.window,
+				gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
+				gtk.MESSAGE_ERROR,
+				gtk.BUTTONS_CLOSE,
+				"No Jokosher log file was found. Logging must not have been enabled.")
+			dlg.run()
+			dlg.destroy()
+		else:
+			buttons = (gtk.STOCK_CANCEL,gtk.RESPONSE_CANCEL,gtk.STOCK_SAVE,gtk.RESPONSE_OK)
+			chooser = gtk.FileChooserDialog("Save Debug Info", self.window, gtk.FILE_CHOOSER_ACTION_SAVE, buttons)
+			chooser.set_do_overwrite_confirmation(True)
+			chooser.set_default_response(gtk.RESPONSE_OK)
+			chooser.set_current_name('jokosher-debug.tar.gz')
+		
+			response = chooser.run()
+			if response == gtk.RESPONSE_OK:
+				filename = chooser.get_filename()
+				Utils.WriteDebugTarFile(filename)
+		
+			chooser.destroy()
+	
+	#_____________________________________________________________________
+	
+	def OnSavePipelineState(self, pipeline_state_menu_item):
+		import shutil
+		if self.project:
+			self.project.DumpDotFile()
+			src_path = os.path.join(Globals.JOKOSHER_DATA_HOME,
+			                        Globals.JOKOSHER_GST_PIPELINE_DOT_FILENAME_WITHOUT_EXT + '.dot')
+			
+			buttons = (gtk.STOCK_CANCEL,gtk.RESPONSE_CANCEL,gtk.STOCK_SAVE,gtk.RESPONSE_OK)
+			chooser = gtk.FileChooserDialog("Save Pipeline State", self.window, gtk.FILE_CHOOSER_ACTION_SAVE, buttons)
+			chooser.set_do_overwrite_confirmation(True)
+			chooser.set_default_response(gtk.RESPONSE_OK)
+			chooser.set_current_name('jokosher-gst-pipeline.dot')
+		
+			response = chooser.run()
+			if response == gtk.RESPONSE_OK:
+				dest_path = chooser.get_filename()
+				shutil.copy(src_path, dest_path)
+			
+			chooser.destroy()
 	
 	#_____________________________________________________________________
 
