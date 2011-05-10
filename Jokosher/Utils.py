@@ -426,3 +426,23 @@ def StringUnRepr(s):
 	return replace
 
 #_____________________________________________________________________
+
+def WriteDebugTarFile(filename):
+	import tarfile
+	
+	ADD_FILES = ['jokosher-gst-log', 'jokosher-gst-pipeline.dot']
+	
+	tf = tarfile.open(filename, mode='w:gz')
+
+	for filename in ADD_FILES:
+		fullpath = os.path.join(Globals.JOKOSHER_DATA_HOME, filename)
+		if os.path.exists(fullpath):
+			tf.add(fullpath, arcname=filename)
+	
+	if not tf.getnames():
+		return False
+
+	tf.close()
+	return True
+
+#_____________________________________________________________________
