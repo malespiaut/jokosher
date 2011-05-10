@@ -69,10 +69,8 @@ loadExtensions = True
 
 parser = optparse.OptionParser(usage="%prog [options] [project-file]", version="0.11.5")
 #command line options
-parser.add_option("-d", "--debug", action="store_true", dest="debug", 
-				help=_("Print debug output to stdout"))
-parser.add_option("-g", "--gst-debug", action="store_true", dest="gstDebug", 
-				help=_("Sent debug output to Gstreamer's debug system"))
+parser.add_option("--no-debug", action="store_false", dest="debug", 
+				help="Turn off debug mode (on by default)") # no gettext for this string; it's only in the uninstalled version.
 parser.add_option("-s", "--safe-mode", action="store_true", dest="safeMode", 
 				help=_("Do not load extensions or project on startup (same as -ne)"))
 parser.add_option("-n", "--no-project", action="store_true", dest="forceNoProject", 
@@ -83,9 +81,12 @@ parser.add_option("-e", "--no-extensions", action="store_true", dest="noextensio
 (options, args) = parser.parse_args()
 if len(args) > 0:
 	openproject = args[0]
-	
-Globals.DEBUG_STDOUT = options.debug
-Globals.DEBUG_GST = options.gstDebug
+
+Globals.DEBUG_STDOUT = False
+if options.debug is None:
+	Globals.DEBUG_GST = True
+elif options.debug is False:
+	Globals.DEBUG_GST = False
 
 if options.forceNoProject:
 	startupType = 1
