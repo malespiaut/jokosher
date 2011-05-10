@@ -1722,6 +1722,18 @@ class MainApp:
 			chooser.set_do_overwrite_confirmation(True)
 			chooser.set_default_response(gtk.RESPONSE_OK)
 			chooser.set_current_name('jokosher-debug.tar.gz')
+			
+			# The log file is not fsync-ed. But we don't have the file handle (Gstreamer has it).
+			# So we assume file handles are sequensial and fsync everything up to the current one.
+			tmp_path = os.path.join(Globals.JOKOSHER_DATA_HOME, '__tmp')
+			f = open(tmp_path, 'w')
+			for i in range(f.fileno()):
+				try:
+					os.fsync(i)
+				except OSError:
+					pass
+			os.remove(tmp_path)
+			
 		
 			response = chooser.run()
 			if response == gtk.RESPONSE_OK:
