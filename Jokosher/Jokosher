@@ -54,6 +54,7 @@ _ = gettext.gettext
 # this *must* be done before 'import gst' because it reads the env var on startup.
 os.environ.setdefault("GST_DEBUG_DUMP_DOT_DIR", Globals.JOKOSHER_DATA_HOME)
 os.environ.setdefault("GST_DEBUG_FILE", os.path.join(Globals.JOKOSHER_DATA_HOME, Globals.JOKOSHER_GST_LOG_FILENAME))
+os.environ.setdefault("GST_DEBUG_NO_COLOR", "1")
 
 try:
 	locale.setlocale(locale.LC_ALL, '')
