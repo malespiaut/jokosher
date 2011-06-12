@@ -9,7 +9,7 @@
 #-------------------------------------------------------------------------------
 import Jokosher.Extension
 import Jokosher.MixdownActions
-import gtk
+from gi.repository import Gtk
 import pkg_resources
 import dbus
 
@@ -49,58 +49,58 @@ class StatusAction(Jokosher.MixdownActions.MixdownAction):
 		"""
 		See Jokosher.MixdownActions.MixdownAction.ConfigureAction
 		"""
-		self.window = gtk.Window()
-		self.window.set_position(gtk.WIN_POS_CENTER)
+		self.window = Gtk.Window()
+		self.window.set_position(Gtk.WindowPosition.CENTER)
 		self.window.set_icon(self.dialogIcon)
 		self.window.set_title(_("Set Pidgin Status"))
 		
-		self.vbox = gtk.VBox()
+		self.vbox = Gtk.VBox()
 		self.vbox.set_spacing(6)
 		self.vbox.set_border_width(12)
 		
-		self.table = gtk.Table(2, 2)
+		self.table = Gtk.Table(2, 2)
 		
-		self.titleLabel = gtk.Label(_("Title:"))
-		self.statusLabel = gtk.Label(_("Status:"))
-		self.messageLabel = gtk.Label(_("Message:"))
+		self.titleLabel = Gtk.Label(label=_("Title:"))
+		self.statusLabel = Gtk.Label(label=_("Status:"))
+		self.messageLabel = Gtk.Label(label=_("Message:"))
 
-		self.titleEntry = gtk.Entry()
-		self.statusCombo = gtk.ComboBox()
-		self.statusModel = gtk.ListStore(str, int) # status text, status ID
-		self.messageTextView = gtk.TextView()
+		self.titleEntry = Gtk.Entry()
+		self.statusCombo = Gtk.ComboBox()
+		self.statusModel = Gtk.ListStore(str, int) # status text, status ID
+		self.messageTextView = Gtk.TextView()
 		
 		# set some properties
 		self.statusCombo.clear()
-		textrend = gtk.CellRendererText()
-		self.statusCombo.pack_start(textrend)
+		textrend = Gtk.CellRendererText()
+		self.statusCombo.pack_start(textrend, True, True, 0)
 		self.statusCombo.add_attribute(textrend, "text", 0)
 		self.statusCombo.set_model(self.statusModel)
 		
-		self.scrolled = gtk.ScrolledWindow()
-		self.scrolled.set_policy(gtk.POLICY_AUTOMATIC, gtk.POLICY_AUTOMATIC)
-		self.scrolled.set_shadow_type(gtk.SHADOW_IN)
+		self.scrolled = Gtk.ScrolledWindow()
+		self.scrolled.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
+		self.scrolled.set_shadow_type(Gtk.ShadowType.IN)
 		self.scrolled.add(self.messageTextView)
 		
-		self.table.attach(self.titleLabel, 0, 1, 0, 1, gtk.FILL)
-		self.table.attach(self.titleEntry, 1, 2, 0, 1, gtk.FILL|gtk.EXPAND)
-		self.table.attach(self.statusLabel, 0, 1, 1, 2, gtk.FILL)
-		self.table.attach(self.statusCombo, 1, 2, 1, 2, gtk.FILL|gtk.EXPAND)
-		self.table.attach(self.messageLabel, 0, 1, 2, 3, gtk.FILL)
-		self.table.attach(self.scrolled, 1, 2, 2, 3, gtk.FILL|gtk.EXPAND, gtk.FILL|gtk.EXPAND)
+		self.table.attach(self.titleLabel, 0, 1, 0, 1, Gtk.AttachOptions.FILL)
+		self.table.attach(self.titleEntry, 1, 2, 0, 1, Gtk.AttachOptions.FILL|Gtk.AttachOptions.EXPAND)
+		self.table.attach(self.statusLabel, 0, 1, 1, 2, Gtk.AttachOptions.FILL)
+		self.table.attach(self.statusCombo, 1, 2, 1, 2, Gtk.AttachOptions.FILL|Gtk.AttachOptions.EXPAND)
+		self.table.attach(self.messageLabel, 0, 1, 2, 3, Gtk.AttachOptions.FILL)
+		self.table.attach(self.scrolled, 1, 2, 2, 3, Gtk.AttachOptions.FILL|Gtk.AttachOptions.EXPAND, Gtk.AttachOptions.FILL|Gtk.AttachOptions.EXPAND)
 		
 		self.table.set_row_spacing(0, 6)
 		self.table.set_row_spacing(1, 6)
 		self.table.set_col_spacing(0, 12)
 		self.table.set_col_spacing(1, 12)
 
-		self.cancelButton = gtk.Button(stock=gtk.STOCK_CANCEL)
+		self.cancelButton = Gtk.Button(stock=Gtk.STOCK_CANCEL)
 		self.cancelButton.connect("clicked", self.__DestroyWindow)
-		self.setStatusButton = gtk.Button(_("Set Status"))
+		self.setStatusButton = Gtk.Button(_("Set Status"))
 		self.setStatusButton.connect("clicked", self.__SetPidginStatus)
 
-		self.buttonBox = gtk.HButtonBox()
+		self.buttonBox = Gtk.HButtonBox()
 		self.buttonBox.set_spacing(6)
-		self.buttonBox.set_layout(gtk.BUTTONBOX_END)
+		self.buttonBox.set_layout(Gtk.ButtonBoxStyle.END)
 		self.buttonBox.add(self.cancelButton)
 		self.buttonBox.add(self.setStatusButton)
 
@@ -169,10 +169,10 @@ class StatusAction(Jokosher.MixdownActions.MixdownAction):
 			self.emit("action-configured")
 			self.window.destroy()
 		else:
-			dlg = gtk.MessageDialog(self.window,
-				gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
-				gtk.MESSAGE_ERROR,
-				gtk.BUTTONS_CLOSE,
+			dlg = Gtk.MessageDialog(self.window,
+				Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+				Gtk.MessageType.ERROR,
+				Gtk.ButtonsType.CLOSE,
 				_("Please make sure all fields have been entered correctly."))
 			dlg.run()
 			dlg.destroy()

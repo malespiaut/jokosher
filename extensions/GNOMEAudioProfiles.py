@@ -3,7 +3,7 @@
 #	This extension is for adding the GNOME Audio Profiles into Jokosher
 
 import Jokosher.Extension
-import gconf
+from gi.repository import GConf
 import traceback
 
 EXTENSION_NAME = "GNOME Audio Profiles"
@@ -17,7 +17,7 @@ API = None
 def startup(api):
 	global API, audio_profiles_list
 	API = api
-	_GCONF = gconf.client_get_default()
+	_GCONF = GConf.Client.get_default()
 	profiles = _GCONF.get_list(_GCONF_PROFILE_LIST_PATH, 1)
 	for name in profiles:
 		if (_GCONF.get_bool(_GCONF_PROFILE_PATH + name + "/active")):

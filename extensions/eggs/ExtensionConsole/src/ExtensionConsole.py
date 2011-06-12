@@ -9,8 +9,8 @@
 import Jokosher.Extension
 import pyconsole, SearchDialog
 import pkg_resources
-import pango
-import gtk
+from gi.repository import Pango
+from gi.repository import Gtk
 import sys
 
 #=========================================================================
@@ -36,7 +36,7 @@ class ExtensionConsole:
 		self.menuItem = self.api.add_menu_item("Extension Console", self.OnMenuItemClick)
 		
 		xmlString = pkg_resources.resource_string(__name__, "ConsoleDialog.ui")
-		self.gtkBuilder = gtk.Builder()
+		self.gtkBuilder = Gtk.Builder()
 		self.gtkBuilder.add_from_string(xmlString)
 		
 		self.savedStdin = sys.stdin
@@ -58,14 +58,14 @@ class ExtensionConsole:
 		self.window = self.gtkBuilder.get_object("ConsoleDialog")
 		self.vbox = self.gtkBuilder.get_object("ConsoleVBox")
 		self.search = None
-		self.swin = gtk.ScrolledWindow()
-		self.swin.set_policy(gtk.POLICY_AUTOMATIC, gtk.POLICY_AUTOMATIC)
-		self.vbox.pack_start(self.swin)
+		self.swin = Gtk.ScrolledWindow()
+		self.swin.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
+		self.vbox.pack_start(self.swin, True, True, 0)
 		
 		self.console = pyconsole.Console(banner=self.CONSOLE_BANNER,
 				use_rlcompleter=False,
 				locals=self.namespace)
-		self.console.modify_font(pango.FontDescription("Monospace"))
+		self.console.modify_font(Pango.FontDescription("Monospace"))
 		
 		self.swin.add(self.console)
 		self.window.hide()

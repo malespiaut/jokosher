@@ -78,7 +78,7 @@ class SetTempo:
 		}
 		gtkBuilder.connect_signals(signals)
 		
-		self.window.set_transient_for(self.API.mainapp.window)
+		self.set_transient_for(self.API.mainapp.window)
 		self.WriteLabel(0)
 		self.tappingTime = False
 		self.prevTime = 0

@@ -8,9 +8,8 @@
 #-------------------------------------------------------------------------------
 
 import Jokosher.Extension # required in all Jokosher extensions
-import pygtk
-pygtk.require("2.0")
-import gtk, gobject
+from gi.repository import Gtk
+from gi.repository import GObject
 import pygst
 pygst.require("0.10")
 import gst
@@ -55,7 +54,7 @@ class FreesoundSearch:
 		Parameters:
 			api -- reference to the Jokosher extension API.
 		"""
-		gobject.threads_init()
+		GObject.threads_init()
 		self.api = api
 		self.menuItem = self.api.add_menu_item(_("Search Freesound"), self.OnMenuItemClick)
 		self.freeSound = freesound.Freesound()
@@ -102,7 +101,7 @@ class FreesoundSearch:
 			return
 		
 		xmlString = pkg_resources.resource_string(__name__, "FreesoundSearch.ui")
-		gtkBuilder = gtk.Builder()
+		gtkBuilder = Gtk.Builder()
 		gtkBuilder.add_from_string(xmlString)
 		
 		signals = {
@@ -128,8 +127,8 @@ class FreesoundSearch:
 		self.spinResults = gtkBuilder.get_object("spinbuttonResults")
 		self.window = gtkBuilder.get_object("FreesoundSearchWindow")
 		self.treeHistory = gtkBuilder.get_object("treeviewHistory")
-		self.vboxResults = gtk.VBox(spacing=6)
-		self.clipboard = gtk.Clipboard()
+		self.vboxResults = Gtk.VBox(spacing=6)
+		self.clipboard = Gtk.Clipboard()
 		
 		# load the history dict from the extension data
 		self.sampleHistory = self.api.get_data_file(EXTENSION_DATA_NAME, "sampleHistory")
@@ -137,7 +136,7 @@ class FreesoundSearch:
 			self.sampleHistory = {}
 		
 		# create a model for the used samples history and hook it to the GUI
-		self.sampleHistoryModel = gtk.TreeStore(gobject.TYPE_STRING, gobject.TYPE_STRING)
+		self.sampleHistoryModel = Gtk.TreeStore(GObject.TYPE_STRING, GObject.TYPE_STRING)
 		
 		# populate the model using the history dictionary
 		for author in self.sampleHistory:
@@ -147,23 +146,23 @@ class FreesoundSearch:
 		
 		# hook up the model to the GUI
 		self.treeHistory.set_model(self.sampleHistoryModel)
-		self.treeHistory.get_selection().set_mode(gtk.SELECTION_SINGLE)
+		self.treeHistory.get_selection().set_mode(Gtk.SelectionMode.SINGLE)
 		
 		# create the columns with their respective renderers and add them
 		# these strings are not displayed, so they're not marked as translatable
-		self.treeHistory.append_column(gtk.TreeViewColumn("Author-ID", gtk.CellRendererText(), text=0))
-		renderer = gtk.CellRendererText()
+		self.treeHistory.append_column(Gtk.TreeViewColumn("Author-ID", Gtk.CellRendererText(), text=0))
+		renderer = Gtk.CellRendererText()
 		#renderer.set_property("wrap-width", -1)
-		#renderer.set_property("wrap-mode", pango.WRAP_WORD)
-		#renderer.ellipsize = pango.ELLIPSIZE_END
-		self.treeHistory.append_column(gtk.TreeViewColumn("Description", renderer, text=1))
+		#renderer.set_property("wrap-mode", Pango.WrapMode.WORD)
+		#renderer.ellipsize = Pango.EllipsizeMode.END
+		self.treeHistory.append_column(Gtk.TreeViewColumn("Description", renderer, text=1))
 		
 		# set up other widget properties
-		self.eventBoxHeader.modify_bg(gtk.STATE_NORMAL, gtk.gdk.color_parse("#ffffff"))
+		self.eventBoxHeader.modify_bg(Gtk.StateType.NORMAL, Gdk.color_parse("#ffffff"))
 		self.spinResults.set_value(self.maxResults)
 		self.entryFind.set_activates_default(True)
 		self.entryFind.grab_focus()
-		self.buttonFind.set_flags(gtk.CAN_DEFAULT)
+		self.buttonFind.set_can_default(True)
 		self.buttonFind.grab_default()
 		self.scrollResults.add_with_viewport(self.vboxResults)
 		self.api.set_window_icon(self.window)
@@ -193,12 +192,12 @@ class FreesoundSearch:
 			# change the icon to a search one
 			self.buttonFind.set_tooltip_text(_("Search the Freesound library"))
 			self.buttonFind.set_label(_("Find"))
-			self.buttonFind.set_image(gtk.image_new_from_stock(gtk.STOCK_FIND, gtk.ICON_SIZE_BUTTON))
+			self.buttonFind.set_image(Gtk.Image.new_from_stock(Gtk.STOCK_FIND, Gtk.IconSize.BUTTON))
 		else:
 			# change the icon to a stop one
 			self.buttonFind.set_tooltip_text(_("Stop the current search"))
 			self.buttonFind.set_label(_("Stop"))
-			self.buttonFind.set_image(gtk.image_new_from_stock(gtk.STOCK_STOP, gtk.ICON_SIZE_BUTTON))
+			self.buttonFind.set_image(Gtk.Image.new_from_stock(Gtk.STOCK_STOP, Gtk.IconSize.BUTTON))
 			
 	#_____________________________________________________________________
 	
@@ -315,7 +314,7 @@ class FreesoundSearch:
 		Changes maximum amount of query results displayed.
 		
 		Parameters:
-			spinbutton -- gtk.SpinButton whose value changed.
+			spinbutton -- Gtk.SpinButton whose value changed.
 		"""
 		self.maxResults = int(spinbutton.get_value())
 		
@@ -349,7 +348,7 @@ class FreesoundSearch:
 			warning -- True if the validation failed and the user must be informed.
 		"""
 		xmlString = pkg_resources.resource_string(__name__, "LoginDialog.ui")
-		gtkBuilder = gtk.Builder()
+		gtkBuilder = Gtk.Builder()
 		gtkBuilder.add_from_string(xmlString)
 		
 		signals = {
@@ -366,7 +365,7 @@ class FreesoundSearch:
 		
 		self.entryUsername.set_activates_default(True)
 		self.entryPassword.set_activates_default(True)
-		self.buttonOK.set_flags(gtk.CAN_DEFAULT)
+		self.buttonOK.set_can_default(True)
 		self.buttonOK.grab_default()
 		self.api.set_window_icon(self.loginWindow)
 	
@@ -421,7 +420,7 @@ class FreesoundSearch:
 		and the password is saved in the user's keyring (if available, or a local
 		file otherwise).
 		
-		The GUI calls are done using gobject.idle_add() to assure they're
+		The GUI calls are done using GObject.idle_add() to assure they're
 		within the main gtk thread.
 		"""
 		self.freeSound.Login(username, password)
@@ -438,16 +437,16 @@ class FreesoundSearch:
 			else:
 				self.api.set_config_value("fsPassword", password)
 
-			gobject.idle_add(self.loginWindow.destroy)
+			GObject.idle_add(self.loginWindow.destroy)
 			
 			if self.showSearch:
 				self.showSearch = False
-				gobject.idle_add(self.OnMenuItemClick)
+				GObject.idle_add(self.OnMenuItemClick)
 		else:
-			gobject.idle_add(self.loginWindow.destroy)
+			GObject.idle_add(self.loginWindow.destroy)
 			
 			if self.retryLogin:
-				gobject.idle_add(self.LoginDetails, _("Login failed!"))
+				GObject.idle_add(self.LoginDetails, _("Login failed!"))
 	
 	#_____________________________________________________________________
 	
@@ -481,12 +480,12 @@ class SearchFreesoundThread(threading.Thread):
 		Parameters:
 			api -- Jokosher extension API.
 			container -- gtk container object to put the results into.
-			statusbar -- gtk.statusbar used for displaying information.
+			statusbar -- Gtk.statusbar used for displaying information.
 			username -- Freesound account username.
 			password -- Freesound account password.
 			queue -- thread queue with the query text.
 			history -- history dictionary.
-			historyModel -- gtk.TreeStore to display the used samples.
+			historyModel -- Gtk.TreeStore to display the used samples.
 			ToggleFindButton -- function used to toggle the find button between Find/Stop.
 		"""
 		super(SearchFreesoundThread, self).__init__()
@@ -513,15 +512,15 @@ class SearchFreesoundThread(threading.Thread):
 		Parameters:
 			sample -- the Sample to add to the results box.
 		"""
-		evBox = gtk.EventBox()
-		hzBox = gtk.HBox()
-		#tooltips = gtk.Tooltips()
+		evBox = Gtk.EventBox()
+		hzBox = Gtk.HBox()
+		#tooltips = Gtk.Tooltips()
 		
 		# create the container
 		hzBox.set_border_width(6)
 		hzBox.set_spacing(6)
 		evBox.add(hzBox)
-		evBox.drag_source_set(gtk.gdk.BUTTON1_MASK, [('text/plain', gtk.TARGET_SAME_APP, 88)], gtk.gdk.ACTION_COPY)
+		evBox.drag_source_set(Gdk.EventMask.BUTTON1_MASK, [('text/plain', Gtk.TargetFlags.SAME_APP, 88)], Gdk.DragAction.COPY)
 		evBox.drag_source_set_icon_pixbuf(sample.image.get_pixbuf())
 		evBox.connect("drag-data-get", self.ReturnData, sample)
 		evBox.connect("drag-end", self.DragEnd, sample)
@@ -530,21 +529,21 @@ class SearchFreesoundThread(threading.Thread):
 		hzBox.add(sample.image)
 		
 		# add the description label
-		sampleDesc = gtk.Label(sample.description)
+		sampleDesc = Gtk.Label(label=sample.description)
 		sampleDesc.set_width_chars(50)
 		sampleDesc.set_line_wrap(True)
 		sampleDesc.set_alignment(0, 0.5)
 		hzBox.add(sampleDesc)
 		
 		# add the play button
-		playButton = gtk.Button(stock=gtk.STOCK_MEDIA_PLAY)
+		playButton = Gtk.Button(stock=Gtk.STOCK_MEDIA_PLAY)
 		playButton.connect("clicked", self.PlayStreamedSample, sample.previewURL)
 		hzBox.add(playButton)
 		
 		# set the correct packaging properties for the hzBox children
 		# (widget, expand, fill, padding, pack_type)
-		hzBox.set_child_packing(sampleDesc, True, True, 0, gtk.PACK_START)
-		hzBox.set_child_packing(playButton, True, False, 0, gtk.PACK_START)
+		hzBox.set_child_packing(sampleDesc, True, True, 0, Gtk.PACK_START)
+		hzBox.set_child_packing(playButton, True, False, 0, Gtk.PACK_START)
 		
 		# set the tooltips
 		#tooltips.set_tip(playButton, _("Play this sample"))
@@ -630,7 +629,7 @@ class SearchFreesoundThread(threading.Thread):
 		It displays a label to inform the user.
 		"""
 		self.EmptyContainer()
-		self.container.add(gtk.Label(_("No results for %s") % self.query[0]["search"]))
+		self.container.add(Gtk.Label(label=_("No results for %s") % self.query[0]["search"]))
 		self.container.show_all()
 	
 	#_____________________________________________________________________
@@ -688,21 +687,21 @@ class SearchFreesoundThread(threading.Thread):
 		"""
 		global isSearching
 		
-		gobject.idle_add(self.EmptyContainer)
-		gobject.idle_add(self.SetIdleStatus)
-		gobject.idle_add(self.SetSearchingStatus)
+		GObject.idle_add(self.EmptyContainer)
+		GObject.idle_add(self.SetIdleStatus)
+		GObject.idle_add(self.SetSearchingStatus)
 		
 		self.query = query
 		samples = self.freeSound.Search(query[0])
 		counter = 0
 		
 		if not samples:
-			gobject.idle_add(self.NoResults)
-			gobject.idle_add(self.SetIdleStatus)
+			GObject.idle_add(self.NoResults)
+			GObject.idle_add(self.SetIdleStatus)
 		else:
-			gobject.idle_add(self.EmptyContainer)
-			gobject.idle_add(self.SetIdleStatus)
-			gobject.idle_add(self.SetFetchingStatus, counter, query[1])
+			GObject.idle_add(self.EmptyContainer)
+			GObject.idle_add(self.SetIdleStatus)
+			GObject.idle_add(self.SetFetchingStatus, counter, query[1])
 			
 			for sample in samples[:query[1]]:
 				# stop the current search operation if the user requested so
@@ -715,11 +714,11 @@ class SearchFreesoundThread(threading.Thread):
 				
 				# add the sample and update the status bar in the gtk thread
 				counter += 1
-				gobject.idle_add(self.AddSample, sample)
-				gobject.idle_add(self.SetFetchingStatus, counter, query[1])
+				GObject.idle_add(self.AddSample, sample)
+				GObject.idle_add(self.SetFetchingStatus, counter, query[1])
 				
-			gobject.idle_add(self.SetIdleStatus)
-			gobject.idle_add(self.ToggleFindButton, True)
+			GObject.idle_add(self.SetIdleStatus)
+			GObject.idle_add(self.ToggleFindButton, True)
 			
 	#_____________________________________________________________________
 
@@ -737,8 +736,8 @@ class SearchFreesoundThread(threading.Thread):
 			# TODO: handle the url problems
 			return
 
-		image = gtk.Image()
-		image.set_from_pixbuf(gtk.gdk.pixbuf_new_from_file_at_size(imgfile, 50, 50))
+		image = Gtk.Image()
+		image.set_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_size(imgfile, 50, 50))
 		sample.image = image
 		os.unlink(imgfile)
 		

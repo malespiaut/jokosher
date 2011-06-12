@@ -7,7 +7,7 @@
 #	AddInstrumentsDialog, but for now we can work with this.
 
 import Jokosher.Extension
-import gtk
+from gi.repository import Gtk
 import os
 import pkg_resources
 
@@ -30,16 +30,16 @@ class InstrumentTypeManager:
 	
 	def OnIconClicked(self, widget = None):
 		response = self.filechooser.run()
-		if response == gtk.RESPONSE_OK:
+		if response == Gtk.ResponseType.OK:
 			self.imagePath = self.filechooser.get_filename()
 			self.image.set_from_file(self.imagePath)
 			self.icon.set_image(self.image)
 		self.filechooser.hide()
 				
 	def OnApply(self, widget = None):
-		name = self.instrument_name.child.get_text()
+		name = self.instrument_name.get_child().get_text()
 		if self.changes_flag == "new":
-			type = self.instrument_name.child.get_text().lower().replace(" ", "")
+			type = self.instrument_name.get_child().get_text().lower().replace(" ", "")
 			
 			# add to the model
 			self.model.append([name, type, self.imagePath])
@@ -55,30 +55,30 @@ class InstrumentTypeManager:
 			else:
 				return
 		
-			dlg = gtk.MessageDialog(None, gtk.DIALOG_MODAL, gtk.MESSAGE_ERROR, 
-								gtk.BUTTONS_CLOSE, message)
+			dlg = Gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.ERROR, 
+								Gtk.ButtonsType.CLOSE, message)
 			dlg.run()
 			dlg.destroy()
 
-			self.instrument_name.child.set_property("editable", False)
+			self.instrument_name.get_child().set_property("editable", False)
 			self.icon_button.set_property("sensitive", False)
 
 			self.changes_flag = None
 	
 	def OnAdd(self, widget = None):
-		self.instrument_name.child.set_text("New Instrument")
+		self.instrument_name.get_child().set_text("New Instrument")
 		self.image.clear()
-		self.instrument_name.child.set_property("editable", True)
+		self.instrument_name.get_child().set_property("editable", True)
 		self.icon_button.set_property("sensitive", True)
 		self.changes_flag = "new"
 		
 	
 	def OnRemove(self, widget = None):
 		confirm_message = "Do you really want to remove this instrument?"
-		confirm_dlg = gtk.MessageDialog(None, gtk.DIALOG_MODAL, gtk.MESSAGE_QUESTION, 
-								gtk.BUTTONS_YES_NO, confirm_message)
+		confirm_dlg = Gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.QUESTION, 
+								Gtk.ButtonsType.YES_NO, confirm_message)
 		response = confirm_dlg.run()
-		if response == gtk.RESPONSE_YES:
+		if response == Gtk.ResponseType.YES:
 			type = self.model.get_value(self.selection, 1)
 			error = self.API.delete_instrument_type(type)
 			if error:
@@ -90,8 +90,8 @@ class InstrumentTypeManager:
 				elif error == 3:
 					error_message = "Instrument could not be removed from cache"
 				
-				error_dlg = gtk.MessageDialog(None, gtk.DIALOG_MODAL, gtk.MESSAGE_ERROR, 
-									gtk.BUTTONS_CLOSE, error_message)
+				error_dlg = Gtk.MessageDialog(None, Gtk.DialogFlags.MODAL, Gtk.MessageType.ERROR, 
+									Gtk.ButtonsType.CLOSE, error_message)
 				error_dlg.run()
 				error_dlg.destroy()
 				return
@@ -104,7 +104,7 @@ class InstrumentTypeManager:
 		
 	def OnMenuItemClick(self, arg):
 		xmlString = pkg_resources.resource_string(__name__,"InstrumentTypeManager.ui")
-		self.gtkBuilder = gtk.Builder()
+		self.gtkBuilder = Gtk.Builder()
 		self.gtkBuilder.add_from_string(xmlString)
 		
 		signals = {
@@ -123,13 +123,13 @@ class InstrumentTypeManager:
 		self.instrument_name = self.gtkBuilder.get_object("comboboxentry1")
 		self.icon_button = self.gtkBuilder.get_object("button3")
 
-		self.instrument_name.child.set_property("editable", False)
+		self.instrument_name.get_child().set_property("editable", False)
 	
-		self.filechooser = gtk.FileChooserDialog((_('Choose an Icon')), None, 
-				gtk.FILE_CHOOSER_ACTION_OPEN, (gtk.STOCK_CANCEL, gtk.RESPONSE_CANCEL, gtk.STOCK_OPEN, gtk.RESPONSE_OK))
-		self.filechooser.set_default_response(gtk.RESPONSE_OK)
+		self.filechooser = Gtk.FileChooserDialog((_('Choose an Icon')), None, 
+				Gtk.FileChooserAction.OPEN, (Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, Gtk.STOCK_OPEN, Gtk.ResponseType.OK))
+		self.filechooser.set_default_response(Gtk.ResponseType.OK)
 		
-		fileFilter = gtk.FileFilter()
+		fileFilter = Gtk.FileFilter()
 		fileFilter.add_pixbuf_formats()
 		fileFilter.set_name("Images")
 		
@@ -137,13 +137,13 @@ class InstrumentTypeManager:
 		
 		self.changes_flag = None
 	
-		self.image = gtk.Image()
+		self.image = Gtk.Image()
 		
 		self.imagePath = None
 		
 		self.window.show_all()
 		
-		self.model = gtk.ListStore(str, str, str)
+		self.model = Gtk.ListStore(str, str, str)
 		for instrument in self.API.list_available_instrument_types():
 			self.model.append([instrument[0], instrument[1], instrument[3]])
 		self.instrument_name.set_model(self.model)

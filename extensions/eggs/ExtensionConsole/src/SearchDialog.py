@@ -5,7 +5,7 @@
 #-------------------------------------------------------------------------------
 
 import inspect
-import gtk
+from gi.repository import Gtk
 import re
 import pkg_resources
 import Jokosher.Project, Jokosher.Instrument, Jokosher.Event
@@ -27,7 +27,7 @@ class SearchDialog:
 		self.writeCallback = writeCallback
 		
 		xmlString = pkg_resources.resource_string(__name__, "SearchDialog.ui")
-		self.gtkBuilder = gtk.Builder()
+		self.gtkBuilder = Gtk.Builder()
 		self.gtkBuilder.add_from_string(xmlString)
 
 		self.signals = {
@@ -49,10 +49,10 @@ class SearchDialog:
 		self.privateCheckbox = self.gtkBuilder.get_object("privateCheckbox")
 		self.documentationLabel = self.gtkBuilder.get_object("documentationLabel")
 		
-		self.model = gtk.ListStore(str, object)
+		self.model = Gtk.ListStore(str, object)
 		self.treeview.set_model(self.model)
-		self.treeview.insert_column_with_attributes(-1, "Function", gtk.CellRendererText(), text=0)
-		self.treeview.get_selection().set_mode(gtk.SELECTION_SINGLE)
+		self.treeview.insert_column_with_attributes(-1, "Function", Gtk.CellRendererText(), text=0)
+		self.treeview.get_selection().set_mode(Gtk.SelectionMode.SINGLE)
 		
 		self.functionCacheDict = {}
 		for name, moduleList in self.SEARCHABLE_MODULES.iteritems():

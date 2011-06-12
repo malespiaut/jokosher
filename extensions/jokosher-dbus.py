@@ -1,5 +1,5 @@
 import Jokosher.Extension
-import gobject
+from gi.repository import GObject
 import dbus
 import dbus.service
 #if we are using the old version of dbus, we need dbus's glib too.

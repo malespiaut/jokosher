@@ -92,7 +92,7 @@ class Minimal:
 		self.currentPosition = (-1, -1, -1, -1)
 		GObject.timeout_add(40, self.UpdateTime)
 		GObject.timeout_add(250, self.SyncButtons)
-		self.window.set_transient_for(self.API.mainapp.window)
+		self.set_transient_for(self.API.mainapp.window)
 		self.API.add_end_of_stream_handler(self.OnEndOfStream)
 		self.eosFlag = False
 		self.window_destroyed = False
