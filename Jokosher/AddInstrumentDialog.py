@@ -121,10 +121,11 @@ class AddInstrumentDialog:
 			button -- reserved for GTK callbacks, don't use it explicity.
 		"""
 		selectedItems = self.tree.get_selected_items()
+		# print selectedItems.to_string()
 		if not self.instr:
 			instrList = []
 			for i in selectedItems:
-				item = self.model[i[0]]
+				item = self.model[int(i.to_string())]
 				#find the actual instrument using index 1 (the instrument type)
 				#because the name has been wrapped in self.model and can't be used
 				name, type, pixbuf, path = [x for x in Globals.getCachedInstruments() if x[1] == item[1]][0]

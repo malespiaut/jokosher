@@ -2051,7 +2051,8 @@ class MainApp:
 			name = nameEntry.get_text()
 			author = authorEntry.get_text()
 			buffer = notesTextView.get_buffer()
-			notes = buffer.get_text(*buffer.get_bounds())
+			bf_bounds = buffer.get_bounds()
+			notes = buffer.get_text(bf_bounds[0], bf_bounds[1], False)
 
 			self.project.SetName(name)
 			self.project.SetAuthor(author)
