@@ -221,10 +221,7 @@ class InstrumentViewer(Gtk.EventBox):
 		# replace label with Gtk.Entry in order to edit it
 		if event.type == Gdk.EventType.BUTTON_PRESS:
 			#save width of label because when its hidden, width == 0
-			# w =  self.labeleventbox.get_preferred_size()
-			# size_request()
 			width = self.labeleventbox.get_preferred_size()[0].width
-			
 			self.editlabel.set_text(self.instrument.name)
 			#set the entry to the same width as the label so that the header doesnt resize
 			self.editlabel.set_size_request(width, -1)
