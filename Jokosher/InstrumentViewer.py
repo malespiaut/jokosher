@@ -320,17 +320,18 @@ class InstrumentViewer(Gtk.EventBox):
 		Parameters:
 			instrument -- the instrument instance that send the signal.
 		"""
+		
 		if self.instrument.isSelected:
-			self.modify_bg(Gtk.StateType.NORMAL, self.SELECTED_COLOUR)
-			self.headerEventBox.modify_bg(Gtk.StateType.NORMAL, self.SELECTED_COLOUR)
-			self.labeleventbox.modify_bg(Gtk.StateType.NORMAL, self.SELECTED_COLOUR)
-			self.eventLane.modify_bg(Gtk.StateType.NORMAL, self.SELECTED_COLOUR)
+			self.override_background_color(Gtk.StateType.NORMAL, self.SELECTED_COLOUR)
+			self.headerEventBox.override_background_color(Gtk.StateType.NORMAL, self.SELECTED_COLOUR)
+			self.labeleventbox.override_background_color(Gtk.StateType.NORMAL, self.SELECTED_COLOUR)
+			self.eventLane.override_background_color(Gtk.StateType.NORMAL, self.SELECTED_COLOUR)
 
 		else:
-			self.modify_bg(Gtk.StateType.NORMAL, self.UNSELECTED_COLOUR)
-			self.headerEventBox.modify_bg(Gtk.StateType.NORMAL, self.UNSELECTED_COLOUR)
-			self.labeleventbox.modify_bg(Gtk.StateType.NORMAL, self.UNSELECTED_COLOUR)
-			self.eventLane.modify_bg(Gtk.StateType.NORMAL, self.UNSELECTED_COLOUR)
+			self.override_background_color(Gtk.StateType.NORMAL, self.UNSELECTED_COLOUR)
+			self.headerEventBox.override_background_color(Gtk.StateType.NORMAL, self.UNSELECTED_COLOUR)
+			self.labeleventbox.override_background_color(Gtk.StateType.NORMAL, self.UNSELECTED_COLOUR)
+			self.eventLane.override_background_color(Gtk.StateType.NORMAL, self.UNSELECTED_COLOUR)
 
 	#______________________________________________________________________
 
