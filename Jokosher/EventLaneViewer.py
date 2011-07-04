@@ -12,6 +12,7 @@
 #-------------------------------------------------------------------------------
 
 from gi.repository import Gtk, Gdk, GObject, GdkPixbuf
+import cairo
 
 from EventViewer import *
 import os.path
@@ -146,18 +147,19 @@ class EventLaneViewer(Gtk.EventBox):
 			widget -- GTK widget to be repainted.
 			event -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-
-		#FIXME: pygobject: use cairo_ctx to draw
-		wnd = widget.get_window()
-		gc = wnd.new_gc()
-
+    
 		transport = self.project.transport
 
 		# Draw play cursor position
-		col = gc.get_colormap().alloc_color("#FF0000")
-		gc.set_foreground(col)
+		# set color
+		cairo_ctx.set_source_rgb(1.0, 0.0, 0.0) # red
 		x = transport.GetPixelPosition()
-		wnd.draw_line(gc, x, 0, x, self.allocation.height)
+		# set line width and cap
+		cairo_ctx.set_line_width(1.0);
+		cairo_ctx.set_line_cap(cairo.LINE_CAP_SQUARE);
+		# draw line
+		cairo_ctx.move_to (x, 0);
+		cairo_ctx.line_to (x, self.get_allocation().height);
 
 	#_____________________________________________________________________
 
