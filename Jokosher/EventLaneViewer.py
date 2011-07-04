@@ -155,11 +155,12 @@ class EventLaneViewer(Gtk.EventBox):
 		cairo_ctx.set_source_rgb(1.0, 0.0, 0.0) # red
 		x = transport.GetPixelPosition()
 		# set line width and cap
-		cairo_ctx.set_line_width(1.0);
-		cairo_ctx.set_line_cap(cairo.LINE_CAP_SQUARE);
+		cairo_ctx.set_line_width(1.0)
+		cairo_ctx.set_line_cap(cairo.LINE_CAP_SQUARE)
 		# draw line
-		cairo_ctx.move_to (x, 0);
-		cairo_ctx.line_to (x, self.get_allocation().height);
+		cairo_ctx.move_to (x, 0)
+		cairo_ctx.line_to (x, self.get_allocation().height)
+		cairo_ctx.stroke()
 
 	#_____________________________________________________________________
 
