@@ -174,12 +174,6 @@
                         <property name="visible">True</property>
                         <property name="model">preferences_recording_format_liststore</property>
                         <signal name="changed" handler="on_Setting_changed"/>
-                        <child>
-                          <object class="GtkCellRendererText" id="cellrenderertext5"/>
-                          <attributes>
-                            <attribute name="text">0</attribute>
-                          </attributes>
-                        </child>
                       </object>
                       <packing>
                         <property name="left_attach">1</property>
@@ -192,12 +186,6 @@
                         <property name="visible">True</property>
                         <property name="model">preferences_sample_rate_liststore</property>
                         <signal name="changed" handler="on_Setting_changed"/>
-                        <child>
-                          <object class="GtkCellRendererText" id="cellrenderertext4"/>
-                          <attributes>
-                            <attribute name="text">0</attribute>
-                          </attributes>
-                        </child>
                       </object>
                       <packing>
                         <property name="left_attach">1</property>
@@ -291,12 +279,6 @@
                         <property name="visible">True</property>
                         <property name="model">preferences_recording_system_liststore</property>
                         <signal name="changed" handler="on_recordingSoundSystem_changed"/>
-                        <child>
-                          <object class="GtkCellRendererText" id="cellrenderertext3"/>
-                          <attributes>
-                            <attribute name="text">0</attribute>
-                          </attributes>
-                        </child>
                       </object>
                       <packing>
                         <property name="left_attach">1</property>
@@ -346,12 +328,6 @@
                         <property name="visible">True</property>
                         <property name="model">preferences_playback_sink_liststore</property>
                         <signal name="changed" handler="on_playbackSink_changed"/>
-                        <child>
-                          <object class="GtkCellRendererText" id="cellrenderertext2"/>
-                          <attributes>
-                            <attribute name="text">0</attribute>
-                          </attributes>
-                        </child>
                       </object>
                       <packing>
                         <property name="left_attach">1</property>
@@ -406,12 +382,6 @@
                         <property name="visible">True</property>
                         <property name="model">preferences_playback_device_liststore</property>
                         <signal name="changed" handler="on_Setting_changed"/>
-                        <child>
-                          <object class="GtkCellRendererText" id="cellrenderertext6"/>
-                          <attributes>
-                            <attribute name="text">0</attribute>
-                          </attributes>
-                        </child>
                       </object>
                       <packing>
                         <property name="left_attach">1</property>
