@@ -170,7 +170,7 @@
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkComboBox" id="recordingFileFormat">
+                      <object class="GtkComboBoxText" id="recordingFileFormat">
                         <property name="visible">True</property>
                         <property name="model">preferences_recording_format_liststore</property>
                         <signal name="changed" handler="on_Setting_changed"/>
@@ -188,7 +188,7 @@
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkComboBox" id="samplingRate">
+                      <object class="GtkComboBoxText" id="samplingRate">
                         <property name="visible">True</property>
                         <property name="model">preferences_sample_rate_liststore</property>
                         <signal name="changed" handler="on_Setting_changed"/>
@@ -287,7 +287,7 @@
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkComboBox" id="recordingSoundSystem">
+                      <object class="GtkComboBoxText" id="recordingSoundSystem">
                         <property name="visible">True</property>
                         <property name="model">preferences_recording_system_liststore</property>
                         <signal name="changed" handler="on_recordingSoundSystem_changed"/>
@@ -342,7 +342,7 @@
                     <property name="column_spacing">5</property>
                     <property name="row_spacing">5</property>
                     <child>
-                      <object class="GtkComboBox" id="playbackSink">
+                      <object class="GtkComboBoxText" id="playbackSink">
                         <property name="visible">True</property>
                         <property name="model">preferences_playback_sink_liststore</property>
                         <signal name="changed" handler="on_playbackSink_changed"/>
@@ -402,7 +402,7 @@
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkComboBox" id="playbackDevice">
+                      <object class="GtkComboBoxText" id="playbackDevice">
                         <property name="visible">True</property>
                         <property name="model">preferences_playback_device_liststore</property>
                         <signal name="changed" handler="on_Setting_changed"/>
