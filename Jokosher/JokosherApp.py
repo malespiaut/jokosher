@@ -407,12 +407,14 @@ class MainApp:
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		Gtk.AboutDialog.set_website(self.AboutLinkActivate)
+		#Gtk.AboutDialog.set_website(self.AboutLinkActivate)
 		gtk_builder = Globals.LoadGtkBuilderFilename("AboutDialog.ui")
 		dlg = gtk_builder.get_object("AboutDialog")
 		dlg.set_transient_for(self.window)
 		dlg.set_icon(self.icon)
 		dlg.set_logo(self.jokosher_logo_pixbuf)
+		dlg.set_website("http://www.jokosher.org")
+		dlg.set_website_label("http://www.jokosher.org")
 		dlg.run()
 		dlg.destroy()
 
