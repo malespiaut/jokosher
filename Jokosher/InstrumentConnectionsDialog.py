@@ -123,7 +123,7 @@ class InstrumentConnectionsDialog:
 				image.set_from_pixbuf(instrument.pixbuf)
 				label = Gtk.Label(instrument.name)
 
-				combobox = Gtk.ComboBox(liststore)
+				combobox = Gtk.ComboBox.new_with_model(liststore)
 				cell = Gtk.CellRendererText()
 				combobox.pack_start(cell, True)
 				combobox.add_attribute(cell, 'text', 0)

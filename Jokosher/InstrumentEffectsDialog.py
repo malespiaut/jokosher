@@ -616,7 +616,7 @@ class InstrumentEffectsDialog:
 		# select another existing active effect for usability,
 		# so users can repeteadly click on delete to delete all effects
 		if len(self.modelActiveEffects) > 0:
-			self.listActiveEffects.set_cursor(0)
+			self.listActiveEffects.set_cursor(None, None, False)
 
 	#_____________________________________________________________________
 
