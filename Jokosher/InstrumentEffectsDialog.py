@@ -556,10 +556,10 @@ class InstrumentEffectsDialog:
 
 		# grab references to the effect position in the table and the
 		# effect element itself, to then move it
-		effectPos = self.modelActiveEffects[selection[1]].path[0]
+		effectPos = self.modelActiveEffects[selection[1]].path.get_indices()[0]
 		effect = self.instrument.effects[effectPos]
 
-		newPosition = self.modelActiveEffects[selection[1]].path[0]-1
+		newPosition = self.modelActiveEffects[selection[1]].path.get_indices()[0]-1
 		self.instrument.ChangeEffectOrder(effect, newPosition)
 
 		# reselect the effect moved in this operation
@@ -582,10 +582,10 @@ class InstrumentEffectsDialog:
 
 		# grab references to the effect position in the table and the
 		# effect element itself, to then move it
-		effectPos = self.modelActiveEffects[selection[1]].path[0]
+		effectPos = self.modelActiveEffects[selection[1]].path.get_indices()[0]
 		effect = self.instrument.effects[effectPos]
 
-		newPosition = self.modelActiveEffects[selection[1]].path[0]+1
+		newPosition = self.modelActiveEffects[selection[1]].path.get_indices()[0]+1
 		self.instrument.ChangeEffectOrder(effect, newPosition)
 
 		# reselect the effect moved in this operation
@@ -608,7 +608,7 @@ class InstrumentEffectsDialog:
 
 		# grab references to the effect position in the table and the
 		# effect element itself, to then delete it
-		effectPos = self.modelActiveEffects[selection[1]].path[0]
+		effectPos = self.modelActiveEffects[selection[1]].path.get_indices()[0]
 		effect = self.instrument.effects[effectPos]
 
 		self.instrument.RemoveEffect(effect)
