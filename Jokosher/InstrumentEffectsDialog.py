@@ -738,7 +738,7 @@ class InstrumentEffectsDialog:
 
 				adj = Gtk.Adjustment(value, minValue, maxValue)
 				adj.connect("value_changed", self.SetSingleEffectSetting, property.name, property)
-				self.sliderdict[property.name] = hscale = Gtk.HScale(adj)
+				self.sliderdict[property.name] = hscale = Gtk.HScale.new(adj)
 				hscale.set_value_pos(Gtk.PositionType.RIGHT)
 
 				# add step increment for mouse-wheel scrolling - proportional
