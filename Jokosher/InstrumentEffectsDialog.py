@@ -636,7 +636,7 @@ class InstrumentEffectsDialog:
 
 		# grab references to the effect position in the table and the
 		# effect element itself
-		self.effectpos = self.modelActiveEffects[selection[1]].path[0]
+		self.effectpos = self.modelActiveEffects[selection[1]].path.get_indices()[0]
 		self.effectelement = self.instrument.effects[self.effectpos]
 
 		# this variable is used to slash the values for the different sliders
