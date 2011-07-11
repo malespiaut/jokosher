@@ -128,7 +128,7 @@ class InstrumentEffectsDialog:
 		self.modelActiveEffects = Gtk.ListStore(GdkPixbuf.Pixbuf, str, str, int) #image, shortname, longname, uniqueID
 
 		# create a model filter for the effects model, and set it's visible column
-		self.filterEffects = self.modelEffects.filter_new()
+		self.filterEffects = self.modelEffects.filter_new(None)
 		self.filterEffects.set_visible_column(4)
 
 		# set the models for each widget accordingly
