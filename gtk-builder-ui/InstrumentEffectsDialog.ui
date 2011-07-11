@@ -55,16 +55,11 @@
               </packing>
             </child>
             <child>
-              <object class="GtkComboBoxEntry" id="comboPresets">
+              <object class="GtkComboBoxText" id="comboPresets">
                 <property name="visible">True</property>
+                <property name="has-entry">True</property>
                 <property name="model">instrument_effects_presets_liststore</property>
                 <signal name="changed" handler="on_comboPresets_changed"/>
-                <child>
-                  <object class="GtkCellRendererText" id="cellrenderertext1"/>
-                  <attributes>
-                    <attribute name="text">0</attribute>
-                  </attributes>
-                </child>
               </object>
               <packing>
                 <property name="position">2</property>
