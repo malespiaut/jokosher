@@ -88,16 +88,11 @@
               </packing>
             </child>
             <child>
-              <object class="GtkComboBoxEntry" id="presetsCombo">
+              <object class="GtkComboBoxText" id="presetsCombo">
                 <property name="visible">True</property>
+                <property name="has-entry">True</property>
                 <property name="model">effects_settings_presets_liststore</property>
                 <signal name="changed" handler="on_presetsCombo_changed"/>
-                <child>
-                  <object class="GtkCellRendererText" id="cellrenderertext7"/>
-                  <attributes>
-                    <attribute name="text">0</attribute>
-                  </attributes>
-                </child>
               </object>
               <packing>
                 <property name="padding">7</property>
