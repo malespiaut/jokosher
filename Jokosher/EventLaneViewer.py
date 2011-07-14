@@ -228,7 +228,7 @@ class EventLaneViewer(Gtk.EventBox):
 
 			self.contextMenu.connect("selection-done", self.OnMenuDone)
 			self.contextMenu.show_all()
-			self.contextMenu.popup(None, None, None, mouse.button, mouse.time)
+			self.contextMenu.popup(None, None, None, None, mouse.button, mouse.time)
 
 		if 'GDK_CONTROL_MASK' in mouse.state.value_names:
 			self.instrument.SetSelected(True)
