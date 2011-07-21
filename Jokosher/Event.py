@@ -187,8 +187,12 @@ class Event(GObject.GObject):
 			caps = gst.caps_from_string("audio/x-raw-int;audio/x-raw-float")
 			f = PlatformUtils.pathname2url(self.GetAbsFile())
 			Globals.debug("file uri is:", f)
-			self.single_decode_bin = SingleDecodeBin(caps=caps, uri=f)
+			self.single_decode_bin = gst.element_factory_make("gnlurisource", "singledecodebin")
+			# self.single_decode_bin = SingleDecodeBin(caps=caps, uri=f)
+			self.single_decode_bin.set_property("uri", f)
+			self.single_decode_bin.set_property("caps", caps)
 			self.gnlsrc.add(self.single_decode_bin)
+			
 			Globals.debug("setting event properties:")
 			propsDict = {
 					"caps" : caps,
