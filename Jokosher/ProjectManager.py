@@ -9,7 +9,7 @@
 #
 #=========================================================================
 
-from gi.repository import Gio
+from gi.repository import Gio, Gst
 
 import urlparse, os, gzip, shutil
 import itertools, datetime, errno
@@ -76,9 +76,9 @@ def InitProjectLocation(projecturi):
 
 	try:
 		project = Project.Project()
-	except Gst.PluginNotFoundError, e:
-		Globals.debug("Missing Gstreamer plugin:", e)
-		raise CreateProjectError(6, str(e))
+	#except Gst.PluginNotFoundError, e:
+	#	Globals.debug("Missing Gstreamer plugin:", e)
+	#	raise CreateProjectError(6, str(e))
 	except Exception, e:
 		Globals.debug("Could not initialize project object:", e)
 		raise CreateProjectError(1)

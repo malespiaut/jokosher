@@ -896,7 +896,7 @@ class MainApp:
 				message = "%s %s" % (_("Unable to load required Gstreamer plugin:"), e.message)
 
 			# show the error dialog with the relavent error message
-			dlg = Gtk.MessageDialog(self.dlg,
+			dlg = Gtk.MessageDialog(self.window,
 				Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
 				Gtk.MessageType.ERROR,
 				Gtk.ButtonsType.OK,
