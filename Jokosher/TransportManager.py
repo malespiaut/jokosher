@@ -11,7 +11,7 @@
 #-------------------------------------------------------------------------------
 
 from gi.repository import GObject
-import gst
+from gi.repository import Gst
 
 #=========================================================================
 
@@ -86,7 +86,7 @@ class TransportManager(GObject.GObject):
 			newAudioState -- new audio state to set the Project to.
 		"""
 		#the state must be set to paused before playing
-		if self.pipeline.get_state(0)[1] != gst.STATE_PAUSED:
+		if self.pipeline.get_state(0)[1] != Gst.STATE_PAUSED:
 			return
 
 		if self.isPaused:
@@ -99,7 +99,7 @@ class TransportManager(GObject.GObject):
 			#clear stopPosition in case it has been set by previous SeekTo()
 			self.stopPosition = 0
 
-		self.pipeline.set_state(gst.STATE_PLAYING)
+		self.pipeline.set_state(Gst.STATE_PLAYING)
 		#for normal playback then we need to start the timeout that will
 		#control the movement of the playhead
 		if not self.project.GetIsExporting():
@@ -114,7 +114,7 @@ class TransportManager(GObject.GObject):
 		self.isPlaying = False
 		self.isPaused = True
 		self.project.SetAudioState(self.project.AUDIO_PAUSED)
-		self.pipeline.set_state(gst.STATE_PAUSED)
+		self.pipeline.set_state(Gst.STATE_PAUSED)
 
 	#_____________________________________________________________________
 
@@ -126,7 +126,7 @@ class TransportManager(GObject.GObject):
 		self.isPaused = False
 		self.project.SetAudioState(self.project.AUDIO_STOPPED)
 		self.SetPosition(0.0, True)
-		self.pipeline.set_state(gst.STATE_READY)
+		self.pipeline.set_state(Gst.STATE_READY)
 
 	#_____________________________________________________________________
 
@@ -147,13 +147,13 @@ class TransportManager(GObject.GObject):
 		if turnOn:
 			if self.isPlaying:
 				#Pause playback while seeking
-				self.pipeline.set_state(gst.STATE_PAUSED)
+				self.pipeline.set_state(Gst.STATE_PAUSED)
 			self.StartUpdateTimeout()
 		else:
 			self.SeekTo(self.GetPosition())
 			if self.isPlaying:
 				#resume playback if it was playing before
-				self.pipeline.set_state(gst.STATE_PLAYING)
+				self.pipeline.set_state(Gst.STATE_PLAYING)
 
 	#_____________________________________________________________________
 
@@ -174,13 +174,13 @@ class TransportManager(GObject.GObject):
 		if turnOn:
 			if self.isPlaying:
 				#Pause playback while seeking
-				self.pipeline.set_state(gst.STATE_PAUSED)
+				self.pipeline.set_state(Gst.STATE_PAUSED)
 			self.StartUpdateTimeout()
 		else:
 			self.SeekTo(self.GetPosition())
 			if self.isPlaying:
 				#resume playback if it was playing before
-				self.pipeline.set_state(gst.STATE_PLAYING)
+				self.pipeline.set_state(Gst.STATE_PLAYING)
 
 	#_____________________________________________________________________
 
@@ -337,10 +337,10 @@ class TransportManager(GObject.GObject):
 			try:
 				#if pipeline should be playing and has not quite
 				#yet started then ignore this time through
-				if self.pipeline.get_state(0)[1] == gst.STATE_PAUSED:
+				if self.pipeline.get_state(0)[1] == Gst.STATE_PAUSED:
 					return True
 				self.QueryPosition()
-			except gst.QueryError:
+			except Gst.QueryError:
 				pass
 		else:
 			self.UpdateTimeout = False
@@ -365,13 +365,13 @@ class TransportManager(GObject.GObject):
 		if self.isPlaying or self.isPaused:
 			#if stopPos is set then pass it to gstreamer here anc clear
 			if stopPos:
-				self.pipeline.seek( 1.0, gst.FORMAT_TIME, gst.SEEK_FLAG_FLUSH,
-						gst.SEEK_TYPE_SET, long(pos * gst.SECOND),
-						gst.SEEK_TYPE_SET, long(stopPos * gst.SECOND))
+				self.pipeline.seek( 1.0, Gst.FORMAT_TIME, Gst.SEEK_FLAG_FLUSH,
+						Gst.SEEK_TYPE_SET, long(pos * Gst.SECOND),
+						Gst.SEEK_TYPE_SET, long(stopPos * Gst.SECOND))
 			else:
-				self.pipeline.seek( 1.0, gst.FORMAT_TIME, gst.SEEK_FLAG_FLUSH,
-						gst.SEEK_TYPE_SET, long(pos * gst.SECOND),
-						gst.SEEK_TYPE_NONE, 0)
+				self.pipeline.seek( 1.0, Gst.FORMAT_TIME, Gst.SEEK_FLAG_FLUSH,
+						Gst.SEEK_TYPE_SET, long(pos * Gst.SECOND),
+						Gst.SEEK_TYPE_NONE, 0)
 		else:
 			#if we haven't done the seek yet (because seek doesn't work while
 			#stopped) then we need to save the stop position until we play again
@@ -384,8 +384,8 @@ class TransportManager(GObject.GObject):
 		"""
 		Reads the current playhead cursor position by querying pipeline.
 		"""
-		pos = self.pipeline.query_position(gst.FORMAT_TIME)[0]
-		self.SetPosition(float(pos) / gst.SECOND)
+		pos = self.pipeline.query_position(Gst.FORMAT_TIME)[0]
+		self.SetPosition(float(pos) / Gst.SECOND)
 
 	#_____________________________________________________________________
 

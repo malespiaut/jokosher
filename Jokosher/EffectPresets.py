@@ -18,7 +18,7 @@
 #-------------------------------------------------------------------------------
 
 from gi.repository import Gtk, GObject
-import gst
+from gi.repository import Gst
 
 import xml.dom.minidom as xml
 import os
@@ -491,16 +491,16 @@ class EffectPresets(GObject.GObject):
 		Globals.LADSPA_FACTORY_REGISTRY = None
 		effects = []
 
-		ladspaFactoryList = gst.registry_get_default().get_feature_list_by_plugin("ladspa")
+		ladspaFactoryList = Gst.Registry.get_default().get_feature_list_by_plugin("ladspa")
 
 		for factory in ladspaFactoryList:
-			if isinstance(factory, gst.ElementFactory):
+			if isinstance(factory, Gst.ElementFactory):
 				# from the list of LADSPA effects we check which ones only
 				# have a single sink and a single src so we know they work
 				if factory.get_num_pad_templates() == 2:
 					pads = factory.get_static_pad_templates()
-					sinkpads = len( [pad for pad in pads if pad.direction == gst.PAD_SINK] )
-					srcpads = len( [pad for pad in pads if pad.direction == gst.PAD_SRC] )
+					sinkpads = len( [pad for pad in pads if pad.direction == Gst.PAD_SINK] )
+					srcpads = len( [pad for pad in pads if pad.direction == Gst.PAD_SRC] )
 
 					if srcpads == 1 and sinkpads == 1:
 						effects.append(factory.get_name())

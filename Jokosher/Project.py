@@ -12,7 +12,7 @@
 #-------------------------------------------------------------------------------
 
 from gi.repository import GObject
-import gst
+from gi.repository import Gst
 
 import os, os.path
 import gzip
@@ -141,20 +141,20 @@ class Project(GObject.GObject):
 
 
 		# CREATE GSTREAMER ELEMENTS AND SET PROPERTIES #
-		self.mainpipeline = gst.Pipeline("timeline")
-		self.playbackbin = gst.Bin("playbackbin")
-		self.adder = gst.element_factory_make("adder")
-		self.postAdderConvert = gst.element_factory_make("audioconvert")
+		self.mainpipeline = Gst.Pipeline("timeline")
+		self.playbackbin = Gst.Bin("playbackbin")
+		self.adder = Gst.element_factory_make("adder")
+		self.postAdderConvert = Gst.element_factory_make("audioconvert")
 		self.masterSink = self.MakeProjectSink()
 
-		self.levelElement = gst.element_factory_make("level", "MasterLevel")
-		self.levelElement.set_property("interval", gst.SECOND / 50)
+		self.levelElement = Gst.element_factory_make("level", "MasterLevel")
+		self.levelElement.set_property("interval", Gst.SECOND / 50)
 		self.levelElement.set_property("message", True)
 
 		#Restrict adder's output caps due to adder bug 341431
-		self.levelElementCaps = gst.element_factory_make("capsfilter", "levelcaps")
+		self.levelElementCaps = Gst.element_factory_make("capsfilter", "levelcaps")
 		capsString = "audio/x-raw-float,rate=44100,channels=2,width=32,endianness=(int)BYTE_ORDER"
-		caps = gst.caps_from_string(capsString)
+		caps = Gst.caps_from_string(capsString)
 		self.levelElementCaps.set_property("caps", caps)
 
 		# ADD ELEMENTS TO THE PIPELINE AND/OR THEIR BINS #
@@ -171,20 +171,20 @@ class Project(GObject.GObject):
 		self.levelElement.link(self.masterSink)
 
 		# CONSTRUCT CLICK TRACK BIN #
-		self.clickTrackBin = gst.Bin("Click_Track_Bin")
-		self.clickTrackAudioSrc = gst.element_factory_make("audiotestsrc", "Click_Track_AudioSource")
+		self.clickTrackBin = Gst.Bin("Click_Track_Bin")
+		self.clickTrackAudioSrc = Gst.element_factory_make("audiotestsrc", "Click_Track_AudioSource")
 		self.clickTrackAudioSrc.set_property("wave", 3)
-		self.clickTrackVolume = gst.element_factory_make("volume", "Click_Track_Volume")
+		self.clickTrackVolume = Gst.element_factory_make("volume", "Click_Track_Volume")
 		self.clickTrackVolume.set_property("mute", True)
-		self.clickTrackConvert = gst.element_factory_make("audioconvert", "Click_Track_Audioconvert")
+		self.clickTrackConvert = Gst.element_factory_make("audioconvert", "Click_Track_Audioconvert")
 
 		self.playbackbin.add(self.clickTrackBin)
 		for element in [self.clickTrackAudioSrc, self.clickTrackVolume, self.clickTrackConvert]:
 			self.clickTrackBin.add(element)
 
-		self.clickTrackSrcGhost = gst.GhostPad("click_track_src_ghostpad", self.clickTrackConvert.get_pad("src"))
+		self.clickTrackSrcGhost = Gst.GhostPad("click_track_src_ghostpad", self.clickTrackConvert.get_pad("src"))
 		self.clickTrackBin.add_pad(self.clickTrackSrcGhost)
-		self.clickTrackController = gst.Controller(self.clickTrackAudioSrc, "volume")
+		self.clickTrackController = Gst.Controller(self.clickTrackAudioSrc, "volume")
 
 		self.clickTrackAudioSrc.link(self.clickTrackVolume)
 		self.clickTrackVolume.link(self.clickTrackConvert)
@@ -232,7 +232,7 @@ class Project(GObject.GObject):
 			self.state_id = self.bus.connect("message::state-changed", self.__PlaybackStateChangedCb, newAudioState)
 			#set to PAUSED so the transport manager can seek first (if needed)
 			#the pipeline will be set to PLAY by self.state_changed()
-			self.mainpipeline.set_state(gst.STATE_PAUSED)
+			self.mainpipeline.set_state(Gst.STATE_PAUSED)
 		else:
 			# we are already paused or playing, so just start the transport manager
 			self.transport.Play(newAudioState)
@@ -284,7 +284,7 @@ class Project(GObject.GObject):
 			except:
 				pass #Already removed from another instrument
 			Globals.debug("set state to NULL")
-			bin.set_state(gst.STATE_NULL)
+			bin.set_state(Gst.STATE_NULL)
 			instr.AddAndLinkPlaybackbin()
 
 		self.recordingEvents = {}
@@ -335,9 +335,9 @@ class Project(GObject.GObject):
 			if channelsNeeded > 1: #We're recording from a multi-input device
 				#Need multiple recording bins with unique names when we're
 				#recording from multiple devices
-				recordingbin = gst.Bin("recordingbin_%d" % recbin)
+				recordingbin = Gst.Bin("recordingbin_%d" % recbin)
 				recordString = Globals.settings.recording["audiosrc"]
-				srcBin = gst.parse_bin_from_description(recordString, True)
+				srcBin = Gst.parse_bin_from_description(recordString, True)
 				try:
 					src_element = srcBin.iterate_sources().next()
 				except StopIteration:
@@ -346,7 +346,7 @@ class Project(GObject.GObject):
 					if hasattr(src_element.props, "device"):
 						src_element.set_property("device", device)
 
-				caps = gst.caps_from_string("audio/x-raw-int;audio/x-raw-float")
+				caps = Gst.caps_from_string("audio/x-raw-int;audio/x-raw-float")
 
 				sampleRate = Globals.settings.recording["samplerate"]
 				try:
@@ -362,11 +362,11 @@ class Project(GObject.GObject):
 					struct.set_value("channels", channelsNeeded)
 
 				Globals.debug("recording with capsfilter:", caps.to_string())
-				capsfilter = gst.element_factory_make("capsfilter")
+				capsfilter = Gst.element_factory_make("capsfilter")
 				capsfilter.set_property("caps", caps)
 
-				split = gst.element_factory_make("deinterleave")
-				convert = gst.element_factory_make("audioconvert")
+				split = Gst.element_factory_make("deinterleave")
+				convert = Gst.element_factory_make("audioconvert")
 
 				recordingbin.add(srcBin, split, convert, capsfilter)
 
@@ -403,13 +403,13 @@ class Project(GObject.GObject):
 
 				Globals.debug("Using pipeline: %s" % pipe)
 
-				recordingbin = gst.parse_bin_from_description(pipe, False)
+				recordingbin = Gst.parse_bin_from_description(pipe, False)
 
 				filesink = recordingbin.get_by_name("sink")
 				level = recordingbin.get_by_name("recordlevel")
 
 				filesink.set_property("location", event.GetAbsFile())
-				level.set_property("interval", int(event.LEVEL_INTERVAL * gst.SECOND))
+				level.set_property("interval", int(event.LEVEL_INTERVAL * Gst.SECOND))
 
 				#update the levels in real time
 				handle = self.bus.connect("message::element", event.recording_bus_level)
@@ -456,9 +456,9 @@ class Project(GObject.GObject):
 			
 		#try to create encoder/muxer first, before modifying the main pipeline.
 		try:
-			self.encodebin = gst.parse_bin_from_description(encodeBin, True)
+			self.encodebin = Gst.parse_bin_from_description(encodeBin, True)
 		except GObject.GError, e:
-			if e.code == gst.PARSE_ERROR_NO_SUCH_ELEMENT:
+			if e.code == Gst.PARSE_ERROR_NO_SUCH_ELEMENT:
 				error_no = ProjectManager.ProjectExportException.MISSING_ELEMENT
 			else:
 				error_no = ProjectManager.ProjectExportException.INVALID_ENCODE_BIN
@@ -473,7 +473,7 @@ class Project(GObject.GObject):
 		self.levelElement.unlink(self.masterSink)
 
 		#create filesink
-		self.outfile = gst.element_factory_make("filesink", "export_file")
+		self.outfile = Gst.element_factory_make("filesink", "export_file")
 		self.outfile.set_property("location", filename)
 		self.playbackbin.add(self.outfile)
 
@@ -519,8 +519,8 @@ class Project(GObject.GObject):
 		self.postAdderConvert.unlink(self.encodebin)
 
 		#dispose of the elements
-		self.outfile.set_state(gst.STATE_NULL)
-		self.encodebin.set_state(gst.STATE_NULL)
+		self.outfile.set_state(Gst.STATE_NULL)
+		self.encodebin.set_state(Gst.STATE_NULL)
 		del self.outfile, self.encodebin
 
 		#re-add all the alsa playback elements
@@ -539,16 +539,16 @@ class Project(GObject.GObject):
 		"""
 		if self.exportPending or self.GetIsExporting():
 			try:
-				#total = self.mainpipeline.query_duration(gst.FORMAT_TIME)[0]
-				total = self.GetProjectLength() * gst.SECOND
-				current = self.mainpipeline.query_position(gst.FORMAT_TIME)[0]
-			except gst.QueryError:
+				#total = self.mainpipeline.query_duration(Gst.FORMAT_TIME)[0]
+				total = self.GetProjectLength() * Gst.SECOND
+				current = self.mainpipeline.query_position(Gst.FORMAT_TIME)[0]
+			except Gst.QueryError:
 				return (-1, -1)
 			else:
 				if current > total:
 					total = current
 					self.TerminateExport()
-				return (float(current)/gst.SECOND, float(total)/gst.SECOND)
+				return (float(current)/Gst.SECOND, float(total)/Gst.SECOND)
 		else:
 			return (100, 100)
 
@@ -630,7 +630,7 @@ class Project(GObject.GObject):
 				pipe = "queue ! audioconvert ! level name=recordlevel ! audioconvert ! %s ! filesink name=sink"
 				pipe %= encodeString
 
-				encodeBin = gst.parse_bin_from_description(pipe, True)
+				encodeBin = Gst.parse_bin_from_description(pipe, True)
 				bin.add(encodeBin)
 				pad.link(encodeBin.get_pad("sink"))
 
@@ -638,12 +638,12 @@ class Project(GObject.GObject):
 				level = bin.get_by_name("recordlevel")
 
 				filesink.set_property("location", event.GetAbsFile())
-				level.set_property("interval", int(event.LEVEL_INTERVAL * gst.SECOND))
+				level.set_property("interval", int(event.LEVEL_INTERVAL * Gst.SECOND))
 
 				handle = self.bus.connect("message::element", event.recording_bus_level)
 
 				# since we are adding the encodebin to an already playing pipeline, sync up there states
-				encodeBin.set_state(gst.STATE_PLAYING)
+				encodeBin.set_state(Gst.STATE_PLAYING)
 
 				self.recordingEvents[instr] = (event, bin, handle)
 				Globals.debug("Linked recording channel: instrument (%s), track %d" % (instr.name, instr.inTrack))
@@ -670,7 +670,7 @@ class Project(GObject.GObject):
 		Globals.debug("-- new:", new.value_name)
 
 		#Move forward to playing when we reach paused (check pending to make sure this is the final destination)
-		if new == gst.STATE_PAUSED and pending == gst.STATE_VOID_PENDING and not self.GetIsPlaying():
+		if new == Gst.STATE_PAUSED and pending == Gst.STATE_VOID_PENDING and not self.GetIsPlaying():
 			bus.disconnect(self.state_id)
 			#The transport manager will seek if necessary, and then set the pipeline to STATE_PLAYING
 			self.transport.Play(newAudioState)
@@ -718,7 +718,7 @@ class Project(GObject.GObject):
 		Globals.debug("Domain: %s, Code: %s" % (error.domain, error.code))
 		Globals.debug("Message:", error.message)
 
-		if error.domain == gst.STREAM_ERROR and Globals.DEBUG_GST:
+		if error.domain == Gst.STREAM_ERROR and Globals.DEBUG_GST:
 			self.DumpDotFile()
 
 		self.emit("gst-bus-error", str(error), str(debug))
@@ -728,7 +728,7 @@ class Project(GObject.GObject):
 	def DumpDotFile(self):
 		basepath, ext = os.path.splitext(self.projectfile)
 		name = "jokosher-pipeline-" + os.path.basename(basepath)
-		gst.DEBUG_BIN_TO_DOT_FILE_WITH_TS(self.mainpipeline, gst.DEBUG_GRAPH_SHOW_ALL, name)
+		Gst.DEBUG_BIN_TO_DOT_FILE_WITH_TS(self.mainpipeline, Gst.DEBUG_GRAPH_SHOW_ALL, name)
 		Globals.debug("Dumped pipeline to DOT file:", name)
 		Globals.debug("Command to render DOT file: dot -Tsvg -o pipeline.svg <file>")
 
@@ -943,7 +943,7 @@ class Project(GObject.GObject):
 				os.remove(file)
 		self.deleteOnCloseAudioFiles = []
 
-		self.mainpipeline.set_state(gst.STATE_NULL)
+		self.mainpipeline.set_state(Gst.STATE_NULL)
 
 	#_____________________________________________________________________
 
@@ -1507,7 +1507,7 @@ class Project(GObject.GObject):
 		length = (600 * second)
 		interval = second / (self.bpm/60)
 
-		self.clickTrackController.set("volume", 0 * gst.SECOND, 0.0)
+		self.clickTrackController.set("volume", 0 * Gst.SECOND, 0.0)
 
 		current = 0 + interval
 
@@ -1560,7 +1560,7 @@ class Project(GObject.GObject):
 
 		self.levelElement.unlink(self.masterSink)
 		self.playbackbin.remove(self.masterSink)
-		self.masterSink.set_state(gst.STATE_NULL)
+		self.masterSink.set_state(Gst.STATE_NULL)
 
 		self.masterSink = self.MakeProjectSink()
 		self.playbackbin.add(self.masterSink)
@@ -1605,11 +1605,11 @@ class Project(GObject.GObject):
 		sinkBin = None
 
 		try:
-			sinkBin = gst.parse_bin_from_description(sinkString, True)
+			sinkBin = Gst.parse_bin_from_description(sinkString, True)
 		except GObject.GError:
 			Globals.debug("Parsing failed: %s" % sinkString)
 			# autoaudiosink is our last resort
-			sinkBin = gst.element_factory_make("autoaudiosink")
+			sinkBin = Gst.element_factory_make("autoaudiosink")
 			Globals.debug("Using autoaudiosink for audio output")
 		else:
 			Globals.debug("Using custom pipeline for audio sink: %s" % sinkString)

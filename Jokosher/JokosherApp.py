@@ -9,8 +9,9 @@
 #-------------------------------------------------------------------------------
 
 
-from gi.repository import Gtk, GObject, Gdk, GdkPixbuf
-import gst
+from gi.repository import Gtk, GObject, Gdk, GdkPixbuf, Gst
+# FIXME Initialise Gst for now, must be at the end of Jokosher
+Gst.init(None)
 
 import sys
 import os.path
@@ -1667,10 +1668,10 @@ class MainApp:
 		"""
 		#Check for CVS versions of Gstreamer and gnonlin
 		message = ""
-		gstVersion = gst.version()
+		gstVersion = Gst.version()
 		if ((gstVersion[1] <= 10 and gstVersion[2] < 9) or gstVersion[1] < 10):
 			message += _("You must have Gstreamer version 0.10.9 or higher.\n")
-		gnl = gst.registry_get_default().find_plugin("gnonlin")
+		gnl = Gst.Registry.get_default().find_plugin("gnonlin")
 		if gnl:
 			ignored, gnlMajor, gnlMinor = gnl.get_version().split(".", 2)
 			#Compare gnlMajor and gnlMinor as a float so later versions of gnonlin will work
@@ -1681,8 +1682,8 @@ class MainApp:
 		elif not gnl:
 			message += _("Gstreamer plugin gnonlin is not installed.") + \
 			_("\nSee http://doc.jokosher.org/Installation for more details.\n")
-
-		if not gst.registry_get_default().find_plugin("level"):
+		
+		if not Gst.Registry.get_default().find_plugin("level"):
 			message += _("You must have the Gstreamer plugin packs gst-plugins-base and gst-plugins-good installed.\n")
 		if message:
 			dlg = Gtk.MessageDialog(self.window,
@@ -1836,10 +1837,10 @@ class MainApp:
 		sysInfoCloseButton.connect("clicked", lambda dialog: self.sysInfoDialog.destroy())
 
 		#set the version strings to the appropriate value
-		gstVersion = "%s.%s.%s.%s" % gst.version()
+		gstVersion = "%s.%s.%s.%s" % Gst.version()
 		self.gstVersionStr.set_text(gstVersion)
 
-		gnlVersion = gst.registry_get_default().find_plugin("gnonlin")
+		gnlVersion = Gst.registry_get_default().find_plugin("gnonlin")
 		if gnlVersion:
 			ignored, gnlMajor, gnlMinor = gnlVersion.get_version().split(".", 2)
 			message = "%s.%s" % (gnlMajor, gnlMinor)

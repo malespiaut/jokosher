@@ -140,12 +140,12 @@ def debug(*listToPrint):
 	"""
 	message = " ".join( [ str(x) for x in listToPrint ] )
 
-	import gst
+	from gi.repository import Gst
 
 	if DEBUG_STDOUT:
 		print(message)
 	if DEBUG_GST:
-		gst.debug(message)
+		Gst.debug(message)
 
 #_____________________________________________________________________
 
@@ -316,12 +316,12 @@ def PopulateEncoders():
 #_____________________________________________________________________
 
 def VerifyAllElements(bin_desc):
-	import gst
+	from gi.repository import Gst
 
 	all_elements_exist = True
 	for element in bin_desc.split("!"):
 		element = element.strip().split(" ")[0] # Disregard any options
-		exists = gst.default_registry_check_feature_version(element.strip(), 0, 10, 0)
+		exists = Gst.default_registry_check_feature_version(element.strip(), 0, 10, 0)
 		if not exists:
 			all_elements_exist = False
 			debug('Cannot find "%s" plugin, disabling: "%s"' % (element.strip(), bin_desc))

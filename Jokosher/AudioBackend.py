@@ -11,7 +11,7 @@
 #-------------------------------------------------------------------------------
 
 from gi.repository import Gtk, GObject
-import gst
+from gi.repository import Gst
 
 import time
 import Globals
@@ -24,8 +24,8 @@ def ListPlaybackDevices(sink=None, probe_name=True):
 		sink = Globals.settings.playback["audiosink"]
 
 	try:
-		bin = gst.parse_bin_from_description(sink, False)
-	except (GObject.GError, gst.ElementNotFoundError):
+		bin = Gst.parse_bin_from_description(sink, False)
+	except (GObject.GError, Gst.ElementNotFoundError):
 		Globals.debug("Cannot list playback devices: cannot parse bin", sink)
 		return list()
 
@@ -43,8 +43,8 @@ def ListCaptureDevices(src=None, probe_name=True):
 		# get preference from Globals
 		src = Globals.settings.recording["audiosrc"]
 	try:
-		bin = gst.parse_bin_from_description(src, False)
-	except (GObject.GError, gst.ElementNotFoundError):
+		bin = Gst.parse_bin_from_description(src, False)
+	except (GObject.GError, Gst.ElementNotFoundError):
 		Globals.debug("Cannot list capture devices: cannot parse bin", src)
 		return list()
 
@@ -63,7 +63,7 @@ def ListDeviceProbe(element, probe_name):
 
 	if hasattr(element.props, "device"):
 		default_device = element.__class__.props.device.default_value
-		if GObject.type_is_a(element, gst.interfaces.PropertyProbe):
+		if GObject.type_is_a(element, Gst.interfaces.PropertyProbe):
 			element.probe_property_name("device")
 			devices = element.probe_get_values_name("device")
 
@@ -75,15 +75,15 @@ def ListDeviceProbe(element, probe_name):
 					element.set_property("device", dev)
 
 					# certain elements like pulsesrc won't load the device-name until STATE_PLAYING
-					state_change_type = element.set_state(gst.STATE_PLAYING)
-					if state_change_type == gst.STATE_CHANGE_ASYNC:
+					state_change_type = element.set_state(Gst.STATE_PLAYING)
+					if state_change_type == Gst.STATE_CHANGE_ASYNC:
 						new_state = None
-						while new_state != gst.STATE_PLAYING and new_state != gst.STATE_READY:
+						while new_state != Gst.STATE_PLAYING and new_state != Gst.STATE_READY:
 							Gtk.main_iteration()
 							state_change_type, new_state, pending = element.get_state(0)
 							time.sleep(0.01)
 					name = element.get_property("device-name")
-					element.set_state(gst.STATE_NULL)
+					element.set_state(Gst.STATE_NULL)
 
 					dev_info_list.append((dev,name))
 			else:
@@ -117,8 +117,8 @@ def GetRecordingSampleRate(device=None):
 
 	src = Globals.settings.recording["audiosrc"]
 	try:
-		bin = gst.parse_bin_from_description(src, False)
-	except (GObject.GError, gst.ElementNotFoundError):
+		bin = Gst.parse_bin_from_description(src, False)
+	except (GObject.GError, Gst.ElementNotFoundError):
 		Globals.debug("Cannot get sample rate: cannot parse bin", src)
 		return list()
 
@@ -132,7 +132,7 @@ def GetRecordingSampleRate(device=None):
 		element.set_property("device", device)
 
 	# open device (so caps are probed)
-	bin.set_state(gst.STATE_PAUSED)
+	bin.set_state(Gst.STATE_PAUSED)
 
 	try:
 		pad = element.src_pads().next()
@@ -142,7 +142,7 @@ def GetRecordingSampleRate(device=None):
 		val = None
 
 	# clean up
-	bin.set_state(gst.STATE_NULL)
+	bin.set_state(Gst.STATE_NULL)
 	del element, bin
 
 	return val
@@ -161,8 +161,8 @@ def GetChannelsOffered(device):
 	"""
 	src_desc = Globals.settings.recording["audiosrc"]
 	try:
-		bin = gst.parse_bin_from_description(src_desc, True)
-	except (GObject.GError, gst.ElementNotFoundError):
+		bin = Gst.parse_bin_from_description(src_desc, True)
+	except (GObject.GError, Gst.ElementNotFoundError):
 		Globals.debug("Cannot get number of channels: cannot parse bin", src_desc)
 		return 0
 
@@ -171,16 +171,16 @@ def GetChannelsOffered(device):
 	except StopIteration:
 		Globals.debug("Cannot list capture devices: no source device in the bin", src_desc)
 
-	fakesink = gst.element_factory_make("fakesink")
-	pipeline = gst.Pipeline()
+	fakesink = Gst.element_factory_make("fakesink")
+	pipeline = Gst.Pipeline()
 	pipeline.add(bin)
 	pipeline.add(fakesink)
 	bin.link(fakesink)
 
 	src.set_property("device", device)
-	pipeline.set_state(gst.STATE_PAUSED)
+	pipeline.set_state(Gst.STATE_PAUSED)
 	# block for *at most* 100ms to wait for state to change
-	pipeline.get_state(gst.SECOND / 100)
+	pipeline.get_state(Gst.SECOND / 100)
 
 	try:
 		#Assume the card only offers one src (we can't handle more anyway)
@@ -192,13 +192,13 @@ def GetChannelsOffered(device):
 				caps = pad.get_caps()
 	except:
 		Globals.debug("Couldn't get source pad for %s"%device)
-		pipeline.set_state(gst.STATE_NULL)
+		pipeline.set_state(Gst.STATE_NULL)
 		return 0
 
 	nums = []
 	for struct in caps:
 		channels = caps[0]["channels"]
-		if isinstance(channels, gst.IntRange):
+		if isinstance(channels, Gst.IntRange):
 			if channels.high > 20000:
 				#Assume we're being given the max number of channels for gstreamer, so take low number
 				nums.append(channels.low)
@@ -219,7 +219,7 @@ def GetChannelsOffered(device):
 		#Assume one stereo input
 	#	numChannels = 1
 
-	pipeline.set_state(gst.STATE_NULL)
+	pipeline.set_state(Gst.STATE_NULL)
 	return numChannels
 
 """

@@ -89,7 +89,7 @@ if thing_that_imported_extension is None and \
 #required API imports
 import ConfigParser
 from gi.repository import GObject, GdkPixbuf, Gtk
-import gst
+from gi.repository import Gst
 
 #_____________________________________________________________________
 
@@ -775,7 +775,7 @@ class ExtensionAPI:
 		Parameters:
 			description -- string for the drop down box. i.e: 'Ogg Vorbis (.ogg)'.
 			extension -- string of the file extension without a '.'. i.e: 'ogg'.
-			encodeBin -- string used by gst.parse_bin_from_description to create
+			encodeBin -- string used by Gst.parse_bin_from_description to create
 						a bin that can encode and mux the audio when added to a
 						pipeline. i.e: 'vorbisenc ! oggmux'.
 			setSampleRate -- If True this encodeBin will allow the user to set their own sample rate.
@@ -794,7 +794,7 @@ class ExtensionAPI:
 
 		if checkIfValid:
 			try:
-				bin = gst.parse_bin_from_description("audioconvert ! %s" % encodeBin, True)
+				bin = Gst.parse_bin_from_description("audioconvert ! %s" % encodeBin, True)
 				del bin
 			except GObject.GError:
 				return 3
@@ -817,7 +817,7 @@ class ExtensionAPI:
 		Parameters:
 			description -- string for the drop down box. i.e: 'Ogg Vorbis (.ogg)'.
 			extension -- string of the file extension without a '.'. i.e: 'ogg'.
-			encodeBin -- string used by gst.parse_bin_from_description to create
+			encodeBin -- string used by Gst.parse_bin_from_description to create
 						a bin that can encode and mux the audio when added to a
 						pipeline. i.e: 'vorbisenc ! oggmux'.
 		Returns:

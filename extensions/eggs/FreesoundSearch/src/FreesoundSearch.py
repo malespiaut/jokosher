@@ -11,8 +11,8 @@ import Jokosher.Extension # required in all Jokosher extensions
 from gi.repository import Gtk
 from gi.repository import GObject
 import pygst
-pygst.require("0.10")
-import gst
+pyGst.require("0.10")
+from gi.repository import Gst
 import urllib, os, Queue, threading
 import freesound
 import pkg_resources
@@ -500,7 +500,7 @@ class SearchFreesoundThread(threading.Thread):
 		self.history = history
 		self.historyModel = historyModel
 		self.ToggleFindButton = ToggleFindButton
-		self.player = gst.element_factory_make("playbin", "player")
+		self.player = Gst.element_factory_make("playbin", "player")
 	
 	#_____________________________________________________________________
 		
@@ -751,15 +751,15 @@ class SearchFreesoundThread(threading.Thread):
 			event -- reserved for GTK callbacks. Don't use it explicitly.
 			url -- url pointing to the sample file.
 		"""
-		if self.player.get_state(0)[1] == gst.STATE_READY:
+		if self.player.get_state(0)[1] == Gst.STATE_READY:
 			self.player.set_property("uri", url)
-			self.player.set_state(gst.STATE_PLAYING)
+			self.player.set_state(Gst.STATE_PLAYING)
 		else:
-			self.player.set_state(gst.STATE_READY)
+			self.player.set_state(Gst.STATE_READY)
 			
 		if self.player.get_property("uri") != url:
 			self.player.set_property("uri", url)
-			self.player.set_state(gst.STATE_PLAYING)
+			self.player.set_state(Gst.STATE_PLAYING)
 
 	#_____________________________________________________________________
 				
@@ -773,7 +773,7 @@ class SearchFreesoundThread(threading.Thread):
 			query = self.queue.get() # blocks until there's an item to search for
 			
 			if query == "quit":
-				self.player.set_state(gst.STATE_NULL) # stop any playback
+				self.player.set_state(Gst.STATE_NULL) # stop any playback
 				break
 			else:
 				self.Search(query)

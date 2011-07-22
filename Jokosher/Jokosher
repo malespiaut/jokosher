@@ -105,5 +105,5 @@ localFileImport("JokosherApp")
 #Launching the program
 JokosherApp.MainApp(openproject, loadExtensions, startupType)
 JokosherApp.GObject.threads_init()
+JokosherApp.Gst.init(None)
 JokosherApp.Gtk.main()
-

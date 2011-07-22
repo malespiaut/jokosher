@@ -13,7 +13,7 @@
 #-------------------------------------------------------------------------------
 
 from gi.repository import Gtk, Gdk, GObject, GdkPixbuf
-import gst
+from gi.repository import Gst
 import cairo
 
 import os

@@ -76,7 +76,7 @@ def InitProjectLocation(projecturi):
 
 	try:
 		project = Project.Project()
-	except gst.PluginNotFoundError, e:
+	except Gst.PluginNotFoundError, e:
 		Globals.debug("Missing Gstreamer plugin:", e)
 		raise CreateProjectError(6, str(e))
 	except Exception, e:

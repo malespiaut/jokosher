@@ -5,7 +5,7 @@ from subprocess import *
 import os
 import glob
 import pygst
-pygst.require('0.10')
+pyGst.require('0.10')
 import py2exe
 
 dist = setup(name='jokosher',

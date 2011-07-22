@@ -9,7 +9,7 @@
 #-------------------------------------------------------------------------------
 
 from gi.repository import Gtk
-import gst
+from gi.repository import Gst
 
 import Globals
 import AudioBackend
@@ -313,12 +313,12 @@ class PreferencesDialog:
 		be useful in the future.
 		"""
 
-		gstfeatures = gst.registry_get_default().get_feature_list(gst.ElementFactory)
+		gstfeatures = Gst.registry_get_default().get_feature_list(Gst.ElementFactory)
 		encoders = []
 		for feature in gstfeatures:
 			if "Codec/Encoder/Audio" in feature.get_klass():
 				encoders.append(feature)
-		gst.log(str(encoders))
+		Gst.log(str(encoders))
 
 		# these encoders are not actually hooked up yet - we will most likely
 		# need to use enc.get_short_name() to return the element to include in

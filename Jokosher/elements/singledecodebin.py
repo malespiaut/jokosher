@@ -27,7 +27,7 @@ Single-stream queue-less decodebin
 """
 
 import gobject
-import gst
+from gi.repository import Gst
 
 def is_raw(caps):
     """ returns True if the caps are RAW """
@@ -38,7 +38,7 @@ def is_raw(caps):
             return True
     return False
 
-class SingleDecodeBin(gst.Bin):
+class SingleDecodeBin(Gst.Bin):
     """
     A variant of decodebin.
 
@@ -47,32 +47,32 @@ class SingleDecodeBin(gst.Bin):
     """
 
     __gsttemplates__ = (
-        gst.PadTemplate ("sinkpadtemplate",
-                         gst.PAD_SINK,
-                         gst.PAD_ALWAYS,
-                         gst.caps_new_any()),
-        gst.PadTemplate ("srcpadtemplate",
-                         gst.PAD_SRC,
-                         gst.PAD_SOMETIMES,
-                         gst.caps_new_any())
+        Gst.PadTemplate ("sinkpadtemplate",
+                         Gst.PAD_SINK,
+                         Gst.PAD_ALWAYS,
+                         Gst.caps_new_any()),
+        Gst.PadTemplate ("srcpadtemplate",
+                         Gst.PAD_SRC,
+                         Gst.PAD_SOMETIMES,
+                         Gst.caps_new_any())
         )
     def __init__(self, caps=None, uri=None, *args, **kwargs):
-        gst.Bin.__init__(self, *args, **kwargs)
+        Gst.Bin.__init__(self, *args, **kwargs)
         if not caps:
-            caps = gst.caps_new_any()
+            caps = Gst.caps_new_any()
         self.caps = caps
-        self.typefind = gst.element_factory_make("typefind", "internal-typefind")
+        self.typefind = Gst.element_factory_make("typefind", "internal-typefind")
         self.add(self.typefind)
 
         self.uri = uri
-        if self.uri and gst.uri_is_valid(self.uri):
-            self.urisrc = gst.element_make_from_uri(gst.URI_SRC, uri, "urisrc")
+        if self.uri and Gst.uri_is_valid(self.uri):
+            self.urisrc = Gst.element_make_from_uri(Gst.URI_SRC, uri, "urisrc")
             self.log("created urisrc %s / %r" % (self.urisrc.get_name(),
                                                  self.urisrc))
             self.add(self.urisrc)
             self.urisrc.link(self.typefind)
         else:
-            self._sinkpad = gst.GhostPad("sink", self.typefind.get_pad("sink"))
+            self._sinkpad = Gst.GhostPad("sink", self.typefind.get_pad("sink"))
             self._sinkpad.set_active(True)
             self.add_pad(self._sinkpad)
 
@@ -107,8 +107,8 @@ class SingleDecodeBin(gst.Bin):
             if not ("Demuxer" in klass or "Decoder" in klass or "Parse" in klass):
                 return False
             return True
-        reg = gst.registry_get_default()
-        res = [x for x in reg.get_feature_list(gst.ElementFactory) if myfilter(x)]
+        reg = Gst.registry_get_default()
+        res = [x for x in reg.get_feature_list(Gst.ElementFactory) if myfilter(x)]
         res.sort(lambda a, b: int(b.get_rank() - a.get_rank()))
         return res
 
@@ -121,7 +121,7 @@ class SingleDecodeBin(gst.Bin):
         res = []
         for factory in self._factories:
             for template in factory.get_static_pad_templates():
-                if template.direction == gst.PAD_SINK:
+                if template.direction == Gst.PAD_SINK:
                     intersect = caps.intersect(template.static_caps.get())
                     if not intersect.is_empty():
                         res.append(factory)
@@ -139,12 +139,12 @@ class SingleDecodeBin(gst.Bin):
         dynamic = False
         templates = element.get_pad_template_list()
         for template in templates:
-            if not template.direction == gst.PAD_SRC:
+            if not template.direction == Gst.PAD_SRC:
                 continue
-            if template.presence == gst.PAD_ALWAYS:
+            if template.presence == Gst.PAD_ALWAYS:
                 pad = element.get_pad(template.name_template)
                 to_connect.append(pad)
-            elif template.presence == gst.PAD_SOMETIMES:
+            elif template.presence == Gst.PAD_SOMETIMES:
                 pad = element.get_pad(template.name_template)
                 if pad:
                     to_connect.append(pad)
@@ -184,12 +184,12 @@ class SingleDecodeBin(gst.Bin):
             try:
                 pad.link(sinkpad)
             except:
-                element.set_state(gst.STATE_NULL)
+                element.set_state(Gst.STATE_NULL)
                 self.remove(element)
                 continue
 
             self._closeLink(element)
-            element.set_state(gst.STATE_PAUSED)
+            element.set_state(Gst.STATE_PAUSED)
 
             result = element
             break
@@ -241,10 +241,10 @@ class SingleDecodeBin(gst.Bin):
         self._markValidElements(element)
         self._removeUnusedElements(self.typefind)
         self.log("ghosting pad %s" % pad.get_name())
-        self._srcpad = gst.GhostPad("src", pad)
+        self._srcpad = Gst.GhostPad("src", pad)
         self._srcpad.set_active(True)
         self.add_pad(self._srcpad)
-        self.post_message(gst.message_new_state_dirty(self))
+        self.post_message(Gst.message_new_state_dirty(self))
 
     def _markValidElements(self, element):
         """
@@ -271,7 +271,7 @@ class SingleDecodeBin(gst.Bin):
                 if not peer in self._validelements:
                     self.log("removing %s" % peer.get_name())
                     pad.unlink(pad.get_peer())
-                    peer.set_state(gst.STATE_NULL)
+                    peer.set_state(Gst.STATE_NULL)
                     self.remove(peer)
 
     def _cleanUp(self):
@@ -280,7 +280,7 @@ class SingleDecodeBin(gst.Bin):
             self.remove_pad(self._srcpad)
         self._srcpad = None
         for element in self._validelements:
-            element.set_state(gst.STATE_NULL)
+            element.set_state(Gst.STATE_NULL)
             self.remove(element)
         self._validelements = []
 
@@ -288,8 +288,8 @@ class SingleDecodeBin(gst.Bin):
 
     def do_change_state(self, transition):
         self.debug("transition:%r" % transition)
-        res = gst.Bin.do_change_state(self, transition)
-        if transition in [gst.STATE_CHANGE_PAUSED_TO_READY, gst.STATE_CHANGE_READY_TO_NULL]:
+        res = Gst.Bin.do_change_state(self, transition)
+        if transition in [Gst.STATE_CHANGE_PAUSED_TO_READY, Gst.STATE_CHANGE_READY_TO_NULL]:
             self._cleanUp()
         return res
 

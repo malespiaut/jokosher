@@ -13,7 +13,7 @@
 #-------------------------------------------------------------------------------
 
 from gi.repository import GObject
-import gst
+from gi.repository import Gst
 
 import xml.dom.minidom as xml
 import os, sys, os.path
@@ -24,7 +24,7 @@ import gettext
 import urllib
 import PlatformUtils
 
-from elements.singledecodebin import SingleDecodeBin
+# from elements.singledecodebin import SingleDecodeBin
 _ = gettext.gettext
 
 #=========================================================================
@@ -157,7 +157,7 @@ class Event(GObject.GObject):
 		"""
 		Globals.debug("create file source")
 		if not self.gnlsrc:
-			self.gnlsrc = gst.element_factory_make("gnlsource", "Event_%d"%self.id)
+			self.gnlsrc = Gst.element_factory_make("gnlsource", "Event_%d"%self.id)
 		if not self.gnlsrc in list(self.instrument.composition.elements()):
 			self.instrument.composition.add(self.gnlsrc)
 
@@ -181,13 +181,13 @@ class Event(GObject.GObject):
 		if self.file:
 			if self.single_decode_bin:
 				self.gnlsrc.remove(self.single_decode_bin)
-				self.single_decode_bin.set_state(gst.STATE_NULL)
+				self.single_decode_bin.set_state(Gst.STATE_NULL)
 
 			Globals.debug("creating SingleDecodeBin")
-			caps = gst.caps_from_string("audio/x-raw-int;audio/x-raw-float")
+			caps = Gst.caps_from_string("audio/x-raw-int;audio/x-raw-float")
 			f = PlatformUtils.pathname2url(self.GetAbsFile())
 			Globals.debug("file uri is:", f)
-			self.single_decode_bin = gst.element_factory_make("gnlurisource", "singledecodebin")
+			self.single_decode_bin = Gst.element_factory_make("gnlurisource", "singledecodebin")
 			# self.single_decode_bin = SingleDecodeBin(caps=caps, uri=f)
 			self.single_decode_bin.set_property("uri", f)
 			self.single_decode_bin.set_property("caps", caps)
@@ -196,10 +196,10 @@ class Event(GObject.GObject):
 			Globals.debug("setting event properties:")
 			propsDict = {
 					"caps" : caps,
-					"start" : long(self.start * gst.SECOND),
-					"duration" : long(self.duration * gst.SECOND),
-					"media-start" : long(self.offset * gst.SECOND),
-					"media-duration" : long(self.duration * gst.SECOND),
+					"start" : long(self.start * Gst.SECOND),
+					"duration" : long(self.duration * Gst.SECOND),
+					"media-start" : long(self.offset * Gst.SECOND),
+					"media-duration" : long(self.duration * Gst.SECOND),
 					"priority" : 2
 					}
 
@@ -615,10 +615,10 @@ class Event(GObject.GObject):
 
 	def install_plugin_cb(self, result):
 		self._installing_plugins = False
-		# hardcode gst.pbutils.INSTALL_PLUGINS_SUCCESS to avoid conditional gst.pbutils import
+		# hardcode Gst.pbutils.INSTALL_PLUGINS_SUCCESS to avoid conditional Gst.pbutils import
 		INSTALL_PLUGINS_SUCCESS = 0
 		if result == INSTALL_PLUGINS_SUCCESS:
-			gst.update_registry()
+			Gst.update_registry()
 			self.GenerateWaveform()
 			return
 
@@ -650,14 +650,14 @@ class Event(GObject.GObject):
 			return False
 
 		if st.get_name().startswith('missing-'):
-			self.loadingPipeline.set_state(gst.STATE_NULL)
+			self.loadingPipeline.set_state(Gst.STATE_NULL)
 			Utils.HandleGstPbutilsMissingMessage(message, self.install_plugin_cb)
 
 		elif st.get_name() == "level":
 			self.__AppendLevelToList(st)
 
 			#Truncate so it updates once per second
-			self.loadingLength = st["endtime"] / gst.SECOND
+			self.loadingLength = st["endtime"] / Gst.SECOND
 
 			# Only send events every second processed to reduce GUI load
 			if self.loadingLength != self.lastEnd:
@@ -681,11 +681,11 @@ class Event(GObject.GObject):
 		Returns:
 			False -- stops the signal propagation. *CHECK*
 		"""
-		if message.type == gst.MESSAGE_EOS:
+		if message.type == Gst.MESSAGE_EOS:
 
 			# Update levels for partial events
-			q = self.loadingPipeline.query_duration(gst.FORMAT_TIME)
-			length = float(q[0] / float(gst.SECOND))
+			q = self.loadingPipeline.query_duration(Gst.FORMAT_TIME)
+			length = float(q[0] / float(Gst.SECOND))
 
 			#we're at EOS, and still have no value for duration
 			if not self.duration:
@@ -727,9 +727,9 @@ class Event(GObject.GObject):
 		"""
 		# state has changed
 		try:
-			time = self.loadingPipeline.query_duration(gst.FORMAT_TIME)
+			time = self.loadingPipeline.query_duration(Gst.FORMAT_TIME)
 			if self.duration == 0 and time[0] > 0:
-				self.duration = float(time[0] / float(gst.SECOND))
+				self.duration = float(time[0] / float(Gst.SECOND))
 
 				#update position with proper duration
 				self.MoveButDoNotOverlap(self.start)
@@ -792,13 +792,13 @@ class Event(GObject.GObject):
 		Renders the level information for the GUI.
 		"""
 		pipe = """filesrc name=src ! decodebin ! audioconvert ! level message=true name=level_element ! fakesink"""
-		self.loadingPipeline = gst.parse_launch(pipe)
+		self.loadingPipeline = Gst.parse_launch(pipe)
 
 		filesrc = self.loadingPipeline.get_by_name("src")
 		level = self.loadingPipeline.get_by_name("level_element")
 
 		filesrc.set_property("location", self.GetAbsFile())
-		level.set_property("interval", int(self.LEVEL_INTERVAL * gst.SECOND))
+		level.set_property("interval", int(self.LEVEL_INTERVAL * Gst.SECOND))
 
 		self.bus = self.loadingPipeline.get_bus()
 		self.bus.add_signal_watch()
@@ -812,7 +812,7 @@ class Event(GObject.GObject):
 		self.isLoading = True
 		self.emit("loading")
 
-		self.loadingPipeline.set_state(gst.STATE_PLAYING)
+		self.loadingPipeline.set_state(Gst.STATE_PLAYING)
 
 	#_____________________________________________________________________
 
@@ -822,14 +822,14 @@ class Event(GObject.GObject):
 		at the same time.
 		"""
 
-		urisrc = gst.element_make_from_uri(gst.URI_SRC, uri)
+		urisrc = Gst.element_make_from_uri(Gst.URI_SRC, uri)
 		if not urisrc:
 			#This means that here is no gstreamer src element on the system that can handle this URI type.
 			return False
 
 		pipe = """tee name=mytee mytee. ! queue ! filesink name=sink """ +\
 		       """mytee. ! queue ! decodebin ! audioconvert ! level name=level_element message=true ! fakesink"""
-		self.loadingPipeline = gst.parse_launch(pipe)
+		self.loadingPipeline = Gst.parse_launch(pipe)
 
 		tee = self.loadingPipeline.get_by_name("mytee")
 		filesink = self.loadingPipeline.get_by_name("sink")
@@ -839,7 +839,7 @@ class Event(GObject.GObject):
 		urisrc.link(tee)
 
 		filesink.set_property("location", self.GetAbsFile())
-		level.set_property("interval", int(self.LEVEL_INTERVAL * gst.SECOND))
+		level.set_property("interval", int(self.LEVEL_INTERVAL * Gst.SECOND))
 
 		self.bus = self.loadingPipeline.get_bus()
 		self.bus.add_signal_watch()
@@ -853,7 +853,7 @@ class Event(GObject.GObject):
 		self.isLoading = True
 		self.emit("loading")
 
-		self.loadingPipeline.set_state(gst.STATE_PLAYING)
+		self.loadingPipeline.set_state(Gst.STATE_PLAYING)
 
 		return True
 
@@ -871,7 +871,7 @@ class Event(GObject.GObject):
 			self.bus.remove_signal_watch()
 			self.bus = None
 		if self.loadingPipeline:
-			self.loadingPipeline.set_state(gst.STATE_NULL)
+			self.loadingPipeline.set_state(Gst.STATE_NULL)
 
 			if finishedLoading and self.levels_list:
 				self.levels_list.tofile(self.GetAbsLevelsFile())
@@ -920,7 +920,7 @@ class Event(GObject.GObject):
 		if st and message.src.get_name() == "recordlevel":
 			self.__AppendLevelToList(st)
 
-			end = st["endtime"] / float(gst.SECOND)  #convert to float representing seconds
+			end = st["endtime"] / float(Gst.SECOND)  #convert to float representing seconds
 			#Round to one decimal place so it updates 10 times per second
 			self.loadingLength = round(end, 1)
 

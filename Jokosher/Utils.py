@@ -10,7 +10,7 @@
 #-------------------------------------------------------------------------------
 
 from gi.repository import Gtk, GObject, Gdk, GdkPixbuf
-import gst
+from gi.repository import Gst
 
 import xml.dom.minidom as xml
 import math, os.path, sys
@@ -18,7 +18,7 @@ import webbrowser
 import Globals
 
 try:
-	import gst.pbutils
+	import Gst.pbutils
 	have_pbutils = True
 except:
 	have_pbutils = False
@@ -26,7 +26,7 @@ except:
 # the highest range in decibels there can be between any two levels
 DECIBEL_RANGE = 80
 
-NANO_TO_MILLI_DIVISOR = gst.SECOND / 1000
+NANO_TO_MILLI_DIVISOR = Gst.SECOND / 1000
 
 #_____________________________________________________________________
 
@@ -144,7 +144,7 @@ def CalculateAudioLevelFromStructure(structure):
 	peakint = int((peaktotal / DECIBEL_RANGE) * sys.maxint)
 
 	endtime = structure["endtime"]
-	#convert number from gst.SECOND (i.e. nanoseconds) to milliseconds
+	#convert number from Gst.SECOND (i.e. nanoseconds) to milliseconds
 	endtime_millis = int(endtime / NANO_TO_MILLI_DIVISOR)
 
 	return (endtime_millis, [peakint])
@@ -388,13 +388,13 @@ def HandleGstPbutilsMissingMessage(message, callback, x_window_id=0):
 
 	#self._installing_plugins = True
 
-	detail = gst.pbutils.missing_plugin_message_get_installer_detail(message)
-	ctx = gst.pbutils.InstallPluginsContext()
+	detail = Gst.pbutils.missing_plugin_message_get_installer_detail(message)
+	ctx = Gst.pbutils.InstallPluginsContext()
 	Globals.debug(detail)
 	if x_window_id:
 		ctx.set_x_id(x_window_id)
 
-	ret = gst.pbutils.install_plugins_async([detail], ctx, callback)
+	ret = Gst.pbutils.install_plugins_async([detail], ctx, callback)
 	return True
 
 #_____________________________________________________________________
