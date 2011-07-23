@@ -74,14 +74,15 @@ def InitProjectLocation(projecturi):
 	folder_name_template = datetime.datetime.now().strftime("%Y-%m-%d-%H-%M")
 	projectdir = os.path.join(folder, folder_name_template)
 
-	try:
-		project = Project.Project()
+	project = Project.Project()
+	#try:
+	#	project = Project.Project()
 	#except Gst.PluginNotFoundError, e:
 	#	Globals.debug("Missing Gstreamer plugin:", e)
 	#	raise CreateProjectError(6, str(e))
-	except Exception, e:
-		Globals.debug("Could not initialize project object:", e)
-		raise CreateProjectError(1)
+	#except Exception, e:
+	#	Globals.debug("Could not initialize project object:", e)
+	#	raise CreateProjectError(1)
 
 	unique_suffix = ""
 	for count in itertools.count(1):
