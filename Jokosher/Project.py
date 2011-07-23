@@ -142,7 +142,7 @@ class Project(GObject.GObject):
 
 		# CREATE GSTREAMER ELEMENTS AND SET PROPERTIES #
 		self.mainpipeline = Gst.Pipeline.new("timeline")
-		self.playbackbin = Gst.Bin("playbackbin")
+		self.playbackbin = Gst.Bin.new("playbackbin")
 		self.adder = Gst.element_factory_make("adder")
 		self.postAdderConvert = Gst.element_factory_make("audioconvert")
 		self.masterSink = self.MakeProjectSink()
