@@ -141,11 +141,10 @@ class Project(GObject.GObject):
 
 
 		# CREATE GSTREAMER ELEMENTS AND SET PROPERTIES #
-		self.elementfactory = Gst.ElementFactory()
 		self.mainpipeline = Gst.Pipeline.new("timeline")
 		self.playbackbin = Gst.Bin.new("playbackbin")
-		self.adder = self.elementfactory.create("adder")
-		self.postAdderConvert = Gst.elementfactory.create("audioconvert")
+		self.adder = Gst.ElementFactory.make("adder", None)
+		self.postAdderConvert = Gst.ElementFactory.make("audioconvert", None)
 		self.masterSink = self.MakeProjectSink()
 
 		self.levelElement = Gst.element_factory_make("level", "MasterLevel")
@@ -1610,12 +1609,12 @@ class Project(GObject.GObject):
 		except GObject.GError:
 			Globals.debug("Parsing failed: %s" % sinkString)
 			# autoaudiosink is our last resort
-			sinkBin = Gst.element_factory_make("autoaudiosink")
+			sinkBin = Gst.ElementFactory.make("autoaudiosink")
 			Globals.debug("Using autoaudiosink for audio output")
 		else:
 			Globals.debug("Using custom pipeline for audio sink: %s" % sinkString)
 
-			sinkElement = sinkBin.sinks().next()
+			sinkElement = sinkBin.iterate_sinks().next()
 			if hasattr(sinkElement.props, "device"):
 				outdevice = Globals.settings.playback["device"]
 				Globals.debug("Output device: %s" % outdevice)
