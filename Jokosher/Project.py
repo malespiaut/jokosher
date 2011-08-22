@@ -147,16 +147,16 @@ class Project(GObject.GObject):
 		self.postAdderConvert = Gst.ElementFactory.make("audioconvert", None)
 		self.masterSink = self.MakeProjectSink()
 
-		self.levelElement = Gst.element_factory_make("level", "MasterLevel")
+		self.levelElement = Gst.ElementFactory.make("level", "MasterLevel")
 		self.levelElement.set_property("interval", Gst.SECOND / 50)
 		self.levelElement.set_property("message", True)
 
 		#Restrict adder's output caps due to adder bug 341431
-		self.levelElementCaps = Gst.element_factory_make("capsfilter", "levelcaps")
+		self.levelElementCaps = Gst.ElementFactory.make("capsfilter", "levelcaps")
 		capsString = "audio/x-raw-float,rate=44100,channels=2,width=32,endianness=(int)BYTE_ORDER"
-		caps = Gst.caps_from_string(capsString)
+		caps = Gst.Caps.from_string(capsString)
 		self.levelElementCaps.set_property("caps", caps)
-
+		
 		# ADD ELEMENTS TO THE PIPELINE AND/OR THEIR BINS #
 		self.mainpipeline.add(self.playbackbin)
 		Globals.debug("added project playback bin to the pipeline")
@@ -172,11 +172,11 @@ class Project(GObject.GObject):
 
 		# CONSTRUCT CLICK TRACK BIN #
 		self.clickTrackBin = Gst.Bin("Click_Track_Bin")
-		self.clickTrackAudioSrc = Gst.element_factory_make("audiotestsrc", "Click_Track_AudioSource")
+		self.clickTrackAudioSrc = Gst.ElementFactory.make("audiotestsrc", "Click_Track_AudioSource")
 		self.clickTrackAudioSrc.set_property("wave", 3)
-		self.clickTrackVolume = Gst.element_factory_make("volume", "Click_Track_Volume")
+		self.clickTrackVolume = Gst.ElementFactory.make("volume", "Click_Track_Volume")
 		self.clickTrackVolume.set_property("mute", True)
-		self.clickTrackConvert = Gst.element_factory_make("audioconvert", "Click_Track_Audioconvert")
+		self.clickTrackConvert = Gst.ElementFactory.make("audioconvert", "Click_Track_Audioconvert")
 
 		self.playbackbin.add(self.clickTrackBin)
 		for element in [self.clickTrackAudioSrc, self.clickTrackVolume, self.clickTrackConvert]:
@@ -1607,14 +1607,18 @@ class Project(GObject.GObject):
 		try:
 			sinkBin = Gst.parse_bin_from_description(sinkString, True)
 		except GObject.GError:
+			print GObject.GError
 			Globals.debug("Parsing failed: %s" % sinkString)
 			# autoaudiosink is our last resort
-			sinkBin = Gst.ElementFactory.make("autoaudiosink")
+			sinkBin = Gst.ElementFactory.make("autoaudiosink", None)
 			Globals.debug("Using autoaudiosink for audio output")
 		else:
 			Globals.debug("Using custom pipeline for audio sink: %s" % sinkString)
 
-			sinkElement = sinkBin.iterate_sinks().next()
+			sinkElements = sinkBin.iterate_sinks()
+			# FIXME must understand what to do with next() answer
+			iteratorAnswer, sinkElement = sinkElements.next()
+			
 			if hasattr(sinkElement.props, "device"):
 				outdevice = Globals.settings.playback["device"]
 				Globals.debug("Output device: %s" % outdevice)
