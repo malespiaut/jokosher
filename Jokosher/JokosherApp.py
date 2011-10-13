@@ -1677,8 +1677,9 @@ class MainApp:
 			#Compare gnlMajor and gnlMinor as a float so later versions of gnonlin will work
 			gnlMajor = float(gnlMajor)
 			gnlMinor = float(gnlMinor)
-			if gnlMajor < 10 or gnlMinor < 4.2:
-				message += _("You must have Gstreamer plugin gnonlin version 0.10.4.2 or later.\n")
+			print gnlMajor
+			if gnlMajor < 11:
+				message += _("You must have Gstreamer plugin gnonlin version 0.11.01 or later.\n")
 		elif not gnl:
 			message += _("Gstreamer plugin gnonlin is not installed.") + \
 			_("\nSee http://doc.jokosher.org/Installation for more details.\n")
