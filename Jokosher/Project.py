@@ -13,6 +13,7 @@
 
 from gi.repository import GObject
 from gi.repository import Gst
+from gi.repository import GstController
 
 import os, os.path
 import gzip
@@ -171,21 +172,27 @@ class Project(GObject.GObject):
 		self.levelElement.link(self.masterSink)
 
 		# CONSTRUCT CLICK TRACK BIN #
-		self.clickTrackBin = Gst.Bin("Click_Track_Bin")
+		self.clickTrackBin = Gst.Bin.new("Click_Track_Bin")
 		self.clickTrackAudioSrc = Gst.ElementFactory.make("audiotestsrc", "Click_Track_AudioSource")
 		self.clickTrackAudioSrc.set_property("wave", 3)
 		self.clickTrackVolume = Gst.ElementFactory.make("volume", "Click_Track_Volume")
 		self.clickTrackVolume.set_property("mute", True)
 		self.clickTrackConvert = Gst.ElementFactory.make("audioconvert", "Click_Track_Audioconvert")
 
+		print self.clickTrackConvert
+		
 		self.playbackbin.add(self.clickTrackBin)
 		for element in [self.clickTrackAudioSrc, self.clickTrackVolume, self.clickTrackConvert]:
 			self.clickTrackBin.add(element)
 
-		self.clickTrackSrcGhost = Gst.GhostPad("click_track_src_ghostpad", self.clickTrackConvert.get_pad("src"))
+		self.clickTrackSrcGhost = Gst.GhostPad.new("click_track_src_ghostpad", self.clickTrackConvert.get_static_pad("src"))
+		print self.clickTrackSrcGhost
+		print self.clickTrackAudioSrc
 		self.clickTrackBin.add_pad(self.clickTrackSrcGhost)
-		self.clickTrackController = Gst.Controller(self.clickTrackAudioSrc, "volume")
+		self.clickTrackController = GstController.Controller.new(self.clickTrackAudioSrc, [ 'volume' ])
 
+		print self.clickTrackController
+		
 		self.clickTrackAudioSrc.link(self.clickTrackVolume)
 		self.clickTrackVolume.link(self.clickTrackConvert)
 		self.clickTrackBin.link(self.adder)
