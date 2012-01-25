@@ -321,7 +321,7 @@ def VerifyAllElements(bin_desc):
 	all_elements_exist = True
 	for element in bin_desc.split("!"):
 		element = element.strip().split(" ")[0] # Disregard any options
-		exists = Gst.default_registry_check_feature_version(element.strip(), 0, 10, 0)
+		exists = Gst.Registry.get().check_feature_version(element.strip(), 0, 10, 0)
 		if not exists:
 			all_elements_exist = False
 			debug('Cannot find "%s" plugin, disabling: "%s"' % (element.strip(), bin_desc))

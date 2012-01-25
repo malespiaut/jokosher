@@ -1671,7 +1671,7 @@ class MainApp:
 		gstVersion = Gst.version()
 		if ((gstVersion[1] <= 10 and gstVersion[2] < 9) or gstVersion[1] < 10):
 			message += _("You must have Gstreamer version 0.10.9 or higher.\n")
-		gnl = Gst.Registry.get_default().find_plugin("gnonlin")
+		gnl = Gst.Registry.get().find_plugin("gnonlin")
 		if gnl:
 			ignored, gnlMajor, gnlMinor = gnl.get_version().split(".", 2)
 			#Compare gnlMajor and gnlMinor as a float so later versions of gnonlin will work
@@ -1684,7 +1684,7 @@ class MainApp:
 			message += _("Gstreamer plugin gnonlin is not installed.") + \
 			_("\nSee http://doc.jokosher.org/Installation for more details.\n")
 		
-		if not Gst.Registry.get_default().find_plugin("level"):
+		if not Gst.Registry.get().find_plugin("level"):
 			message += _("You must have the Gstreamer plugin packs gst-plugins-base and gst-plugins-good installed.\n")
 		if message:
 			dlg = Gtk.MessageDialog(self.window,

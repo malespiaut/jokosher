@@ -491,7 +491,7 @@ class EffectPresets(GObject.GObject):
 		Globals.LADSPA_FACTORY_REGISTRY = None
 		effects = []
 
-		ladspaFactoryList = Gst.Registry.get_default().get_feature_list_by_plugin("ladspa")
+		ladspaFactoryList = Gst.Registry.get().get_feature_list_by_plugin("ladspa")
 
 		for factory in ladspaFactoryList:
 			if isinstance(factory, Gst.ElementFactory):
