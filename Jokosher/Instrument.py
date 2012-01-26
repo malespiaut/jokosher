@@ -14,6 +14,7 @@
 
 from gi.repository import GObject
 from gi.repository import Gst
+from gi.repository import GstController
 
 import PlatformUtils
 import os, time, shutil
@@ -121,42 +122,48 @@ class Instrument(GObject.GObject):
 		self.inTrack = 0	# Input track to record from if device is multichannel.
 
 		# CREATE GSTREAMER ELEMENTS #
-		self.playbackbin = Gst.element_factory_make("bin", "Instrument_%d"%self.id)
-		self.volumeElement = Gst.element_factory_make("volume", "Instrument_Volume_%d"%self.id)
-		self.levelElement = Gst.element_factory_make("level", "Instrument_Level_%d"%self.id)
-		self.panElement = Gst.element_factory_make("audiopanorama", "Instrument_Pan_%d"%self.id)
-		self.resample = Gst.element_factory_make("audioresample")
+		self.playbackbin = Gst.ElementFactory.make("bin", "Instrument_%d"%self.id)
+		self.volumeElement = Gst.ElementFactory.make("volume", "Instrument_Volume_%d"%self.id)
+		self.levelElement = Gst.ElementFactory.make("level", "Instrument_Level_%d"%self.id)
+		self.panElement = Gst.ElementFactory.make("audiopanorama", "Instrument_Pan_%d"%self.id)
+		self.resample = Gst.ElementFactory.make("audioresample", None)
 
-		self.composition = Gst.element_factory_make("gnlcomposition")
-		self.silentGnlSource = Gst.element_factory_make("gnlsource")		# the default source that makes the silence between the tracks
-		self.silenceAudioSource = Gst.element_factory_make("audiotestsrc")
+		self.composition = Gst.ElementFactory.make("gnlcomposition", None)
+		self.silentGnlSource = Gst.ElementFactory.make("gnlsource", None)		# the default source that makes the silence between the tracks
+		self.silenceAudioSource = Gst.ElementFactory.make("audiotestsrc", None)
 
-		self.effectsBin = Gst.element_factory_make("bin", "InstrumentEffects_%d"%self.id)
-		self.effectsBinConvert = Gst.element_factory_make("audioconvert", "Start_Effects_Converter_%d"%self.id)
-		self.effectsBinCaps = Gst.element_factory_make("capsfilter", "Effects_float_caps_%d"%self.id)
-		self.effectsBinCaps.set_property("caps", Gst.Caps(self.LADSPA_ELEMENT_CAPS))
-		self.effectsBinEndConvert = Gst.element_factory_make("audioconvert", "End_Effects_Converter_%d"%self.id)
+		self.effectsBin = Gst.ElementFactory.make("bin", "InstrumentEffects_%d"%self.id)
+		self.effectsBinConvert = Gst.ElementFactory.make("audioconvert", "Start_Effects_Converter_%d"%self.id)
+		self.effectsBinCaps = Gst.ElementFactory.make("capsfilter", "Effects_float_caps_%d"%self.id)
+		self.effectsBinCaps.set_property("caps", Gst.Caps.from_string(self.LADSPA_ELEMENT_CAPS))
+		self.effectsBinEndConvert = Gst.ElementFactory.make("audioconvert", "End_Effects_Converter_%d"%self.id)
 
-		self.volumeFadeBin = Gst.element_factory_make("bin", "Volume_fades_bin")
-		self.volumeFadeElement = Gst.element_factory_make("volume", "Volume_Fade_Element")
-		self.volumeFadeStartConvert = Gst.element_factory_make("audioconvert", "Start_fadebin_converter")
-		self.volumeFadeEndConvert = Gst.element_factory_make("audioconvert", "End_fadebin_converter")
-		self.volumeFadeOperation = Gst.element_factory_make("gnloperation", "gnloperation")
-		self.volumeFadeController = Gst.Controller(self.volumeFadeElement, "volume")
-
+		self.volumeFadeBin = Gst.ElementFactory.make("bin", "Volume_fades_bin")
+		self.volumeFadeElement = Gst.ElementFactory.make("volume", "Volume_Fade_Element")
+		self.volumeFadeStartConvert = Gst.ElementFactory.make("audioconvert", "Start_fadebin_converter")
+		self.volumeFadeEndConvert = Gst.ElementFactory.make("audioconvert", "End_fadebin_converter")
+		self.volumeFadeOperation = Gst.ElementFactory.make("gnloperation", "gnloperation")
+		# REMOVE self.volumeFadeController = Gst.Controller(self.volumeFadeElement, "volume")
+		# Controller for fade out
+		self.volumeFadeController = GstController.InterpolationControlSource.new()
+		self.volumeFadeControlBinding = GstController.ControlBindingDirect.new(self.volumeFadeElement, 'volume', self.volumeFadeController)
+		self.volumeFadeController.set_property("mode", GstController.InterpolationMode.LINEAR)	
+		
 		# CREATE GHOSTPADS FOR BINS #
-		self.effectsBin.add(self.effectsBinConvert, self.effectsBinCaps, self.effectsBinEndConvert)
-		self.effectsBinSink = Gst.GhostPad("sink", self.effectsBinConvert.get_pad("sink"))
+		self.effectsBin.add(self.effectsBinConvert)
+		self.effectsBin.add(self.effectsBinCaps)
+		self.effectsBin.add(self.effectsBinEndConvert)
+		self.effectsBinSink = Gst.GhostPad.new("sink", self.effectsBinConvert.get_static_pad("sink"))
 		self.effectsBin.add_pad(self.effectsBinSink)
-		self.effectsBinSrc = Gst.GhostPad("src", self.effectsBinEndConvert.get_pad("src"))
+		self.effectsBinSrc = Gst.GhostPad.new("src", self.effectsBinEndConvert.get_static_pad("src"))
 		self.effectsBin.add_pad(self.effectsBinSrc)
 
 		self.volumeFadeBin.add(self.volumeFadeElement)
 		self.volumeFadeBin.add(self.volumeFadeStartConvert)
 		self.volumeFadeBin.add(self.volumeFadeEndConvert)
-		volumeFadeBinSink = Gst.GhostPad("sink", self.volumeFadeStartConvert.get_pad("sink"))
+		volumeFadeBinSink = Gst.GhostPad.new("sink", self.volumeFadeStartConvert.get_static_pad("sink"))
 		self.volumeFadeBin.add_pad(volumeFadeBinSink)
-		volumeFadeBinSrc = Gst.GhostPad("src", self.volumeFadeEndConvert.get_pad("src"))
+		volumeFadeBinSrc = Gst.GhostPad.new("src", self.volumeFadeEndConvert.get_static_pad("src"))
 		self.volumeFadeBin.add_pad(volumeFadeBinSrc)
 
 		# SET ELEMENT PROPERTIES #
@@ -179,10 +186,11 @@ class Instrument(GObject.GObject):
 		self.volumeFadeOperation.set_property("duration", long(20) * Gst.SECOND)
 		self.volumeFadeOperation.set_property("priority", 1)
 
-		self.volumeFadeController.set_interpolation_mode("volume", Gst.INTERPOLATE_LINEAR)
-
 		# ADD ELEMENTS TO THE PIPELINE AND/OR THEIR BINS #
-		self.playbackbin.add(self.volumeElement, self.levelElement, self.panElement, self.resample)
+		self.playbackbin.add(self.volumeElement)
+		self.playbackbin.add(self.levelElement)
+		self.playbackbin.add(self.panElement)
+		self.playbackbin.add(self.resample)
 		self.playbackbin.add(self.composition)
 		self.playbackbin.add(self.effectsBin)
 
@@ -200,7 +208,7 @@ class Instrument(GObject.GObject):
 		self.levelElement.link(self.panElement)
 		self.panElement.link(self.resample)
 
-		self.playghostpad = Gst.GhostPad("src", self.resample.get_pad("src"))
+		self.playghostpad = Gst.GhostPad.new("src", self.resample.get_static_pad("src"))
 		self.playbackbin.add_pad(self.playghostpad)
 
 		self.volumeFadeStartConvert.link(self.volumeFadeElement)
@@ -242,7 +250,7 @@ class Instrument(GObject.GObject):
 			pad -- pad to be removed from the Instrument.
 		"""
 		Globals.debug("pad removed on instrument %s" % self.name)
-		self.composition.set_state(Gst.STATE_READY)
+		self.composition.set_state(Gst.State.READY)
 
 	#_____________________________________________________________________
 
@@ -318,7 +326,7 @@ class Instrument(GObject.GObject):
 			the added effect element.
 		"""
 		#make the new effect
-		effectElement = Gst.element_factory_make(effectName)
+		effectElement = Gst.ElementFactory.make(effectName, None)
 		self.effects.append(effectElement)
 		#add the element to effects bin
 		self.effectsBin.add(effectElement)
@@ -327,7 +335,7 @@ class Instrument(GObject.GObject):
 		startSrcPad = self.effectsBinConvert.get_pad("src")
 
 		state = self.playbackbin.get_state(0)[1]
-		if state == Gst.STATE_PAUSED or state == Gst.STATE_PLAYING:
+		if state == Gst.State.PAUSED or state == Gst.State.PLAYING:
 			startSrcPad.set_blocked(True)
 
 		lastEffectElement = self.effectsBinEndConvert.get_pad("sink").get_peer().get_parent()
@@ -372,7 +380,7 @@ class Instrument(GObject.GObject):
 		startSrcPad = self.effectsBinConvert.get_pad("src")
 
 		state = self.playbackbin.get_state(0)[1]
-		if state == Gst.STATE_PAUSED or state == Gst.STATE_PLAYING:
+		if state == Gst.State.PAUSED or state == Gst.State.PLAYING:
 			startSrcPad.set_blocked(True)
 
 		previousElement.unlink(effect)
@@ -381,7 +389,7 @@ class Instrument(GObject.GObject):
 
 		# Remove and dispose of the element
 		self.effectsBin.remove(effect)
-		effect.set_state(Gst.STATE_NULL)
+		effect.set_state(Gst.State.NULL)
 		#remove the effect from our own list
 		self.effects.remove(effect)
 
@@ -438,7 +446,7 @@ class Instrument(GObject.GObject):
 		startSrcPad = self.effectsBinConvert.get_pad("src")
 		# check the state and block if we have to
 		state = self.playbackbin.get_state(0)[1]
-		if state == Gst.STATE_PAUSED or state == Gst.STATE_PLAYING:
+		if state == Gst.State.PAUSED or state == Gst.State.PLAYING:
 			startSrcPad.set_blocked(True)
 
 		#here's where we start unlinking and relinking
@@ -741,6 +749,7 @@ class Instrument(GObject.GObject):
 		self.events.append(event)
 		self.graveyard.remove(event)
 		event.CreateFilesource()
+		
 		if event.isLoading or not event.levels_list:
 			event.GenerateWaveform()
 
@@ -970,18 +979,27 @@ class Instrument(GObject.GObject):
 		"""
 		#make sure our playbackbin is in the same state so the pipeline can continue what it was doing
 		status, state, pending = self.project.playbackbin.get_state(0)
-		if pending != Gst.STATE_VOID_PENDING:
+		if pending != Gst.State.VOID_PENDING:
 			self.playbackbin.set_state(pending)
 		else:
 			self.playbackbin.set_state(state)
-
-		if not self.playbackbin in list(self.project.playbackbin.elements()):
+		
+		playbackbinElements = self.project.playbackbin.iterate_elements()
+		iteratorAnswer, playbackbinElement = playbackbinElements.next()
+		playbackbinElementsList = []
+		while(playbackbinElement != None):
+			playbackbinElementsList.append(playbackbinElement)
+			iteratorAnswer, playbackbinElement = playbackbinElements.next()
+		
+		if not self.playbackbin in playbackbinElementsList:
 			self.project.playbackbin.add(self.playbackbin)
 			Globals.debug("added instrument playbackbin to adder playbackbin", self.id)
 		if not self.playghostpad.get_peer():
 			self.playbackbin.link(self.project.adder)
 			#give it a lambda for a callback that does nothing, so we don't have to wait
-			self.playghostpad.set_blocked_async(False, lambda x,y: False)
+			# REMOVE self.playghostpad.set_blocked_async(False, lambda x,y: False)
+			probe_id = self.playghostpad.add_probe(Gst.PadProbeType.BLOCK, lambda x,y: False, None)
+			self.playghostpad.remove_probe(probe_id)
 			Globals.debug("linked instrument playbackbin to adder (project)")
 
 	#_____________________________________________________________________
@@ -995,8 +1013,8 @@ class Instrument(GObject.GObject):
 
 		if pad:
 			status, state, pending = self.playbackbin.get_state(0)
-			if state == Gst.STATE_PAUSED or state == Gst.STATE_PLAYING or \
-					pending == Gst.STATE_PAUSED or pending == Gst.STATE_PLAYING:
+			if state == Gst.State.PAUSED or state == Gst.State.PLAYING or \
+					pending == Gst.State.PAUSED or pending == Gst.State.PLAYING:
 				self.playghostpad.set_blocked(True)
 			self.playbackbin.unlink(self.project.adder)
 			self.project.adder.release_request_pad(pad)

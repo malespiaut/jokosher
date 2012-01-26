@@ -31,7 +31,7 @@ class AudioPreview(Gtk.ToggleButton):
 		self.connect("toggled", self.OnToggle)
 		self.connect("destroy", self.OnDestroy)
 		# playbin is a gst element which plays a sound and works out everything
-		self.previewbin = Gst.element_factory_make ("playbin", "preview")
+		self.previewbin = Gst.ElementFactory.make("playbin", "preview")
 		self.bus = self.previewbin.get_bus()
 		self.bus.add_signal_watch()
 		# deactivate thyself if the sound finishes or there's an error
@@ -65,9 +65,9 @@ class AudioPreview(Gtk.ToggleButton):
 		"""
 		if self.get_active():
 			self.previewbin.set_property("uri", self.uri)
-			self.previewbin.set_state(Gst.STATE_PLAYING)
+			self.previewbin.set_state(Gst.State.PLAYING)
 		else:
-			self.previewbin.set_state(Gst.STATE_READY)
+			self.previewbin.set_state(Gst.State.READY)
 
 	#_____________________________________________________________________
 
@@ -90,7 +90,7 @@ class AudioPreview(Gtk.ToggleButton):
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
-		self.previewbin.set_state(Gst.STATE_NULL)
+		self.previewbin.set_state(Gst.State.NULL)
 
 	#_____________________________________________________________________
 

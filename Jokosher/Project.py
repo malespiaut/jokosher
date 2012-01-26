@@ -952,7 +952,7 @@ class Project(GObject.GObject):
 				os.remove(file)
 		self.deleteOnCloseAudioFiles = []
 
-		self.mainpipeline.set_state(Gst.STATE_NULL)
+		self.mainpipeline.set_state(Gst.State.NULL)
 
 	#_____________________________________________________________________
 

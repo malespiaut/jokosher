@@ -122,7 +122,7 @@ def CalculateAudioLevelFromStructure(structure):
 		which will be discarded in the average.
 	"""
 	# FIXME: currently everything is being averaged to a single channel
-	channelLevels = structure["rms"]
+	channelLevels = structure.get_value("rms")
 
 	negInf = -1E+5000
 	peaktotal = 0
@@ -143,7 +143,7 @@ def CalculateAudioLevelFromStructure(structure):
 	peaktotal = max(peaktotal, -DECIBEL_RANGE)
 	peakint = int((peaktotal / DECIBEL_RANGE) * sys.maxint)
 
-	endtime = structure["endtime"]
+	endtime = structure.get_value("endtime")
 	#convert number from Gst.SECOND (i.e. nanoseconds) to milliseconds
 	endtime_millis = int(endtime / NANO_TO_MILLI_DIVISOR)
 

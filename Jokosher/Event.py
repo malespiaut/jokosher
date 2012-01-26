@@ -156,12 +156,21 @@ class Event(GObject.GObject):
 		properties.
 		"""
 		Globals.debug("create file source")
+		
+		compositionElements = self.instrument.composition.iterate_elements()
+		iteratorAnswer, compositionElement = compositionElements.next()
+		compositionElementsList = []
+		while(compositionElement != None):
+			compositionElementsList.append(compositionElement)
+			iteratorAnswer, compositionElement = compositionElements.next()
+		
 		if not self.gnlsrc:
-			self.gnlsrc = Gst.element_factory_make("gnlsource", "Event_%d"%self.id)
-		if not self.gnlsrc in list(self.instrument.composition.elements()):
+			self.gnlsrc = Gst.ElementFactory.make("gnlsource", "Event_%d"%self.id)
+		if not self.gnlsrc in compositionElementsList:
 			self.instrument.composition.add(self.gnlsrc)
-
+		
 		self.SetProperties()
+		Globals.debug("finish file source")
 
 	#_____________________________________________________________________
 
@@ -181,13 +190,13 @@ class Event(GObject.GObject):
 		if self.file:
 			if self.single_decode_bin:
 				self.gnlsrc.remove(self.single_decode_bin)
-				self.single_decode_bin.set_state(Gst.STATE_NULL)
+				self.single_decode_bin.set_state(Gst.State.NULL)
 
 			Globals.debug("creating SingleDecodeBin")
 			caps = Gst.caps_from_string("audio/x-raw-int;audio/x-raw-float")
 			f = PlatformUtils.pathname2url(self.GetAbsFile())
 			Globals.debug("file uri is:", f)
-			self.single_decode_bin = Gst.element_factory_make("gnlurisource", "singledecodebin")
+			self.single_decode_bin = Gst.ElementFactory.make("gnlurisource", "singledecodebin")
 			# self.single_decode_bin = SingleDecodeBin(caps=caps, uri=f)
 			self.single_decode_bin.set_property("uri", f)
 			self.single_decode_bin.set_property("caps", caps)
@@ -644,13 +653,14 @@ class Event(GObject.GObject):
 		"""
 		if not self.isLoading:
 			return False
-
-		st = message.structure
+		
+		st = message.get_structure()
+		
 		if not st:
 			return False
 
 		if st.get_name().startswith('missing-'):
-			self.loadingPipeline.set_state(Gst.STATE_NULL)
+			self.loadingPipeline.set_state(Gst.State.NULL)
 			Utils.HandleGstPbutilsMissingMessage(message, self.install_plugin_cb)
 
 		elif st.get_name() == "level":
@@ -793,13 +803,16 @@ class Event(GObject.GObject):
 		"""
 		pipe = """filesrc name=src ! decodebin ! audioconvert ! level message=true name=level_element ! fakesink"""
 		self.loadingPipeline = Gst.parse_launch(pipe)
-
+		#self.loadingPipeline = Gst.parse_launch(pipe)
+		#parse_bin_from_description
+		# print self.loadingPipeline
+		
 		filesrc = self.loadingPipeline.get_by_name("src")
 		level = self.loadingPipeline.get_by_name("level_element")
 
 		filesrc.set_property("location", self.GetAbsFile())
 		level.set_property("interval", int(self.LEVEL_INTERVAL * Gst.SECOND))
-
+		Globals.debug("First level of the pain")
 		self.bus = self.loadingPipeline.get_bus()
 		self.bus.add_signal_watch()
 		self.bus.connect("message::element", self.bus_message)
@@ -807,12 +820,12 @@ class Event(GObject.GObject):
 		self.bus.connect("message::state-changed", self.bus_message_statechange)
 		self.bus.connect("message::eos", self.bus_eos)
 		self.bus.connect("message::error", self.bus_error)
-
+		Globals.debug("Second level of the pain")	
 		self.levels_list = LevelsList.LevelsList()
 		self.isLoading = True
 		self.emit("loading")
 
-		self.loadingPipeline.set_state(Gst.STATE_PLAYING)
+		self.loadingPipeline.set_state(Gst.State.PLAYING)
 
 	#_____________________________________________________________________
 
@@ -853,7 +866,7 @@ class Event(GObject.GObject):
 		self.isLoading = True
 		self.emit("loading")
 
-		self.loadingPipeline.set_state(Gst.STATE_PLAYING)
+		self.loadingPipeline.set_state(Gst.State.PLAYING)
 
 		return True
 
@@ -871,7 +884,7 @@ class Event(GObject.GObject):
 			self.bus.remove_signal_watch()
 			self.bus = None
 		if self.loadingPipeline:
-			self.loadingPipeline.set_state(Gst.STATE_NULL)
+			self.loadingPipeline.set_state(Gst.State.NULL)
 
 			if finishedLoading and self.levels_list:
 				self.levels_list.tofile(self.GetAbsLevelsFile())
@@ -942,7 +955,7 @@ class Event(GObject.GObject):
 		# work around GStreamer bug where stream time will be -1 (indicating error)
 		# and then cast to guint64 which results in the maximum 64-bit integer value.
 		# In this case stream-time and endtime are bogus values, but duration is still correct.
-		stream_time = structure["stream-time"]
+		stream_time = structure.get_value("stream-time")
 		if stream_time == ((2**64) - 1):
 			delta = int(structure["duration"] / Utils.NANO_TO_MILLI_DIVISOR)
 			self.levels_list.append_time_delta(delta, peaks)
