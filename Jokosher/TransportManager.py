@@ -126,7 +126,7 @@ class TransportManager(GObject.GObject):
 		self.isPaused = False
 		self.project.SetAudioState(self.project.AUDIO_STOPPED)
 		self.SetPosition(0.0, True)
-		self.pipeline.set_state(Gst.STATE_READY)
+		self.pipeline.set_state(Gst.State.READY)
 
 	#_____________________________________________________________________
 

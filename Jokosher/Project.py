@@ -157,7 +157,7 @@ class Project(GObject.GObject):
 		capsString = "audio/x-raw-float,rate=44100,channels=2,width=32,endianness=(int)BYTE_ORDER"
 		caps = Gst.Caps.from_string(capsString)
 		self.levelElementCaps.set_property("caps", caps)
-		
+		Globals.debug("Battle flag")
 		# ADD ELEMENTS TO THE PIPELINE AND/OR THEIR BINS #
 		self.mainpipeline.add(self.playbackbin)
 		Globals.debug("added project playback bin to the pipeline")
@@ -189,9 +189,11 @@ class Project(GObject.GObject):
 		print self.clickTrackSrcGhost
 		print self.clickTrackAudioSrc
 		self.clickTrackBin.add_pad(self.clickTrackSrcGhost)
-		self.clickTrackController = GstController.Controller.new(self.clickTrackAudioSrc, [ 'volume' ])
-
-		print self.clickTrackController
+		#self.clickTrackController = GstController.Controller.new(self.clickTrackAudioSrc, [ 'volume' ])
+		# New Controller stuff
+		self.clickTrackController = GstController.InterpolationControlSource.new()
+		self.clickTrackControllerBinding = GstController.ControlBindingDirect.new(self.clickTrackAudioSrc, 'volume', self.clickTrackController)
+		self.clickTrackController.set_property("mode", GstController.InterpolationMode.LINEAR)
 		
 		self.clickTrackAudioSrc.link(self.clickTrackVolume)
 		self.clickTrackVolume.link(self.clickTrackConvert)
@@ -1514,14 +1516,14 @@ class Project(GObject.GObject):
 		length = (600 * second)
 		interval = second / (self.bpm/60)
 
-		self.clickTrackController.set("volume", 0 * Gst.SECOND, 0.0)
+		self.clickTrackController.set(0 * Gst.SECOND, 0.0)
 
 		current = 0 + interval
 
 		while current < length:
-			self.clickTrackController.set("volume", current-(second / 10), 0.0)
-			self.clickTrackController.set("volume", current, 1.0)
-			self.clickTrackController.set("volume", current+(second / 10), 0.0)
+			self.clickTrackController.set(current-(second / 10), 0.0)
+			self.clickTrackController.set(current, 1.0)
+			self.clickTrackController.set(current+(second / 10), 0.0)
 
 			current = current + interval
 
@@ -1547,7 +1549,7 @@ class Project(GObject.GObject):
 		"""
 		Clears the click track controller times.
 		"""
-		self.clickTrackController.unset_all("volume")
+		self.clickTrackController.unset_all()
 
 	#_____________________________________________________________________
 
@@ -1610,7 +1612,7 @@ class Project(GObject.GObject):
 
 		self.currentSinkString = sinkString
 		sinkBin = None
-
+		
 		try:
 			sinkBin = Gst.parse_bin_from_description(sinkString, True)
 		except GObject.GError:
@@ -1621,16 +1623,16 @@ class Project(GObject.GObject):
 			Globals.debug("Using autoaudiosink for audio output")
 		else:
 			Globals.debug("Using custom pipeline for audio sink: %s" % sinkString)
-
+			
 			sinkElements = sinkBin.iterate_sinks()
-			# FIXME must understand what to do with next() answer
+			
 			iteratorAnswer, sinkElement = sinkElements.next()
 			
 			if hasattr(sinkElement.props, "device"):
 				outdevice = Globals.settings.playback["device"]
 				Globals.debug("Output device: %s" % outdevice)
 				sinkElement.set_property("device", outdevice)
-
+			
 		return sinkBin
 
 	#____________________________________________________________________
