@@ -123,7 +123,7 @@ def CalculateAudioLevelFromStructure(structure):
 	"""
 	# FIXME: currently everything is being averaged to a single channel
 	channelLevels = structure.get_value("rms")
-
+	
 	negInf = -1E+5000
 	peaktotal = 0
 	for peak in channelLevels:

@@ -170,7 +170,6 @@ class Event(GObject.GObject):
 			self.instrument.composition.add(self.gnlsrc)
 		
 		self.SetProperties()
-		Globals.debug("finish file source")
 
 	#_____________________________________________________________________
 
@@ -193,7 +192,7 @@ class Event(GObject.GObject):
 				self.single_decode_bin.set_state(Gst.State.NULL)
 
 			Globals.debug("creating SingleDecodeBin")
-			caps = Gst.caps_from_string("audio/x-raw-int;audio/x-raw-float")
+			caps = Gst.Caps.from_string("audio/x-raw-int;audio/x-raw-float")
 			f = PlatformUtils.pathname2url(self.GetAbsFile())
 			Globals.debug("file uri is:", f)
 			self.single_decode_bin = Gst.ElementFactory.make("gnlurisource", "singledecodebin")
@@ -652,20 +651,20 @@ class Event(GObject.GObject):
 			False -- the Event isn't loading.
 		"""
 		if not self.isLoading:
-			return False
-		
+		#	return False
+			return
 		st = message.get_structure()
 		
 		if not st:
-			return False
-
+		#	return False
+			return
 		if st.get_name().startswith('missing-'):
 			self.loadingPipeline.set_state(Gst.State.NULL)
 			Utils.HandleGstPbutilsMissingMessage(message, self.install_plugin_cb)
 
 		elif st.get_name() == "level":
 			self.__AppendLevelToList(st)
-
+			Globals.debug("Got a level")
 			#Truncate so it updates once per second
 			self.loadingLength = st["endtime"] / Gst.SECOND
 
@@ -673,8 +672,8 @@ class Event(GObject.GObject):
 			if self.loadingLength != self.lastEnd:
 				self.lastEnd = self.loadingLength
 				self.emit("length") # tell the GUI
-		return True
-
+		# return True
+		
 	#_____________________________________________________________________
 
 	def bus_eos(self, bus, message):
@@ -691,10 +690,10 @@ class Event(GObject.GObject):
 		Returns:
 			False -- stops the signal propagation. *CHECK*
 		"""
-		if message.type == Gst.MESSAGE_EOS:
-
+		if message.type == Gst.MessageType.EOS:
+			Globals.debug("Victory flag")
 			# Update levels for partial events
-			q = self.loadingPipeline.query_duration(Gst.FORMAT_TIME)
+			q = self.loadingPipeline.query_duration(Gst.Format.TIME)
 			length = float(q[0] / float(Gst.SECOND))
 
 			#we're at EOS, and still have no value for duration
@@ -719,6 +718,7 @@ class Event(GObject.GObject):
 				self.levels_list = self.levels_list.slice_by_endtime(starttime, stoptime)
 
 			# We're done with the bin so release it
+			
 			self.StopGenerateWaveform()
 
 			# Signal to interested objects that we've changed
@@ -803,9 +803,6 @@ class Event(GObject.GObject):
 		"""
 		pipe = """filesrc name=src ! decodebin ! audioconvert ! level message=true name=level_element ! fakesink"""
 		self.loadingPipeline = Gst.parse_launch(pipe)
-		#self.loadingPipeline = Gst.parse_launch(pipe)
-		#parse_bin_from_description
-		# print self.loadingPipeline
 		
 		filesrc = self.loadingPipeline.get_by_name("src")
 		level = self.loadingPipeline.get_by_name("level_element")
@@ -815,17 +812,18 @@ class Event(GObject.GObject):
 		Globals.debug("First level of the pain")
 		self.bus = self.loadingPipeline.get_bus()
 		self.bus.add_signal_watch()
-		self.bus.connect("message::element", self.bus_message)
-		self.bus.connect("message::tag", self.bus_message_tags)
-		self.bus.connect("message::state-changed", self.bus_message_statechange)
+		#self.bus.connect("message::element", self.bus_message)
+		#self.bus.connect("message::tag", self.bus_message_tags)
+		#self.bus.connect("message::state-changed", self.bus_message_statechange)
 		self.bus.connect("message::eos", self.bus_eos)
-		self.bus.connect("message::error", self.bus_error)
+		#self.bus.connect("message::error", self.bus_error)
 		Globals.debug("Second level of the pain")	
 		self.levels_list = LevelsList.LevelsList()
 		self.isLoading = True
 		self.emit("loading")
 
 		self.loadingPipeline.set_state(Gst.State.PLAYING)
+		Globals.debug("Trying to play file for waveform")	
 
 	#_____________________________________________________________________
 
@@ -880,6 +878,10 @@ class Event(GObject.GObject):
 			finishedLoading -- True if the event has finished loading the waveform,
 					False if the loading is being cancelled.
 		"""
+		Globals.debug("Running stop generate wave form")
+		print self.loadingPipeline
+		print self.bus
+		
 		if self.bus:
 			self.bus.remove_signal_watch()
 			self.bus = None
