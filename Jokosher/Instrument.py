@@ -146,7 +146,7 @@ class Instrument(GObject.GObject):
 		# REMOVE self.volumeFadeController = Gst.Controller(self.volumeFadeElement, "volume")
 		# Controller for fade out
 		self.volumeFadeController = GstController.InterpolationControlSource.new()
-		self.volumeFadeControlBinding = GstController.ControlBindingDirect.new(self.volumeFadeElement, 'volume', self.volumeFadeController)
+		self.volumeFadeControlBinding = GstController.DirectControlBinding.new(self.volumeFadeElement, 'volume', self.volumeFadeController)
 		self.volumeFadeController.set_property("mode", GstController.InterpolationMode.LINEAR)	
 		
 		# CREATE GHOSTPADS FOR BINS #

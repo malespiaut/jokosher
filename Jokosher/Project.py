@@ -192,7 +192,7 @@ class Project(GObject.GObject):
 		#self.clickTrackController = GstController.Controller.new(self.clickTrackAudioSrc, [ 'volume' ])
 		# New Controller stuff
 		self.clickTrackController = GstController.InterpolationControlSource.new()
-		self.clickTrackControllerBinding = GstController.ControlBindingDirect.new(self.clickTrackAudioSrc, 'volume', self.clickTrackController)
+		self.clickTrackControllerBinding = GstController.DirectControlBinding.new(self.clickTrackAudioSrc, 'volume', self.clickTrackController)
 		self.clickTrackController.set_property("mode", GstController.InterpolationMode.LINEAR)
 		
 		self.clickTrackAudioSrc.link(self.clickTrackVolume)
