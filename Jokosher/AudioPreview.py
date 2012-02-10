@@ -90,6 +90,7 @@ class AudioPreview(Gtk.ToggleButton):
 		Parameters:
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
+		self.bus.remove_signal_watch()
 		self.previewbin.set_state(Gst.State.NULL)
 
 	#_____________________________________________________________________

@@ -13,7 +13,7 @@
 
 from gi.repository import Gtk, Gdk, GObject, GdkPixbuf
 import cairo
-
+import inspect
 from EventViewer import *
 import os.path
 import gettext
@@ -310,6 +310,8 @@ class EventLaneViewer(Gtk.EventBox):
 
 			uris = [PlatformUtils.pathname2url(filename) for filename in filenames]
 			self.instrument.AddEventsFromList(start, uris)
+		print 'CreateEventFromFile called by:', inspect.stack()[1][3]	
+		Globals.debug("CreateEventFromFile finished")
 
 	#_____________________________________________________________________
 

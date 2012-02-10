@@ -727,7 +727,7 @@ class Project(GObject.GObject):
 		Globals.debug("Domain: %s, Code: %s" % (error.domain, error.code))
 		Globals.debug("Message:", error.message)
 
-		if error.domain == Gst.STREAM_ERROR and Globals.DEBUG_GST:
+		if error.domain == Gst.StreamError and Globals.DEBUG_GST:
 			self.DumpDotFile()
 
 		self.emit("gst-bus-error", str(error), str(debug))

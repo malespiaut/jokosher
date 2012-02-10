@@ -12,7 +12,7 @@
 from gi.repository import Gtk, GObject, Gdk, GdkPixbuf, Gst
 # FIXME Initialise Gst for now, must be at the end of Jokosher
 Gst.init(None)
-
+import inspect
 import sys
 import os.path
 from subprocess import Popen, PIPE
@@ -1924,6 +1924,8 @@ class MainApp:
 			for id, instrViewer in self.workspace.recordingView.views:
 				if instrID == id:
 					instrViewer.eventLane.CreateEventFromFile()
+		print 'OnAddAudio called by:', inspect.stack()[1][3]	
+		Globals.debug("OnAddAudio finished")
 
 	#_____________________________________________________________________
 

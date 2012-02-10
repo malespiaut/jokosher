@@ -22,7 +22,7 @@ import urlparse # To split up URI's
 import Event
 import UndoSystem, IncrementalSave
 import Utils
-
+import inspect
 import Globals
 import gettext
 _ = gettext.gettext
@@ -572,6 +572,8 @@ class Instrument(GObject.GObject):
 				event.MoveButDoNotOverlap(event.start)
 				event.SetProperties()
 				start += event.duration
+		print 'AddEventsFromList called by:', inspect.stack()[1][3]	
+		Globals.debug("AddEventsFromList finished")
 
 	#_____________________________________________________________________
 
@@ -636,7 +638,7 @@ class Instrument(GObject.GObject):
 		self.temp = ev.id
 
 		self.emit("event::added", ev)
-
+		Globals.debug("addEventFromFile event added")
 		return ev
 
 	#_____________________________________________________________________

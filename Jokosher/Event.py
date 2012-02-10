@@ -23,6 +23,7 @@ import Globals
 import gettext
 import urllib
 import PlatformUtils
+import inspect
 
 # from elements.singledecodebin import SingleDecodeBin
 _ = gettext.gettext
@@ -675,7 +676,7 @@ class Event(GObject.GObject):
 		# return True
 		
 	#_____________________________________________________________________
-
+		
 	def bus_eos(self, bus, message):
 		"""
 		Handler for the GStreamer End Of Stream message. Currently
@@ -812,18 +813,19 @@ class Event(GObject.GObject):
 		Globals.debug("First level of the pain")
 		self.bus = self.loadingPipeline.get_bus()
 		self.bus.add_signal_watch()
-		#self.bus.connect("message::element", self.bus_message)
-		#self.bus.connect("message::tag", self.bus_message_tags)
-		#self.bus.connect("message::state-changed", self.bus_message_statechange)
+		self.bus.connect("message::element", self.bus_message)
+		self.bus.connect("message::tag", self.bus_message_tags)
+		self.bus.connect("message::state-changed", self.bus_message_statechange)
 		self.bus.connect("message::eos", self.bus_eos)
-		#self.bus.connect("message::error", self.bus_error)
+		self.bus.connect("message::error", self.bus_error)
 		Globals.debug("Second level of the pain")	
 		self.levels_list = LevelsList.LevelsList()
 		self.isLoading = True
 		self.emit("loading")
 
 		self.loadingPipeline.set_state(Gst.State.PLAYING)
-		Globals.debug("Trying to play file for waveform")	
+		Globals.debug("Trying to play file for waveform")
+		print 'GenerateWaveform called by:', inspect.stack()[1][3]	
 
 	#_____________________________________________________________________
 
@@ -879,8 +881,6 @@ class Event(GObject.GObject):
 					False if the loading is being cancelled.
 		"""
 		Globals.debug("Running stop generate wave form")
-		print self.loadingPipeline
-		print self.bus
 		
 		if self.bus:
 			self.bus.remove_signal_watch()
