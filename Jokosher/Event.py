@@ -884,7 +884,7 @@ class Event(GObject.GObject):
 		
 		if self.bus:
 			self.bus.remove_signal_watch()
-			#self.bus = None
+			self.bus = None
 		if self.loadingPipeline:
 			self.loadingPipeline.set_state(Gst.State.NULL)
 
