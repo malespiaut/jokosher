@@ -12,6 +12,7 @@
 
 from gi.repository import Gtk, GObject
 from gi.repository import Gst
+import Globals
 
 #=========================================================================
 
@@ -63,11 +64,14 @@ class AudioPreview(Gtk.ToggleButton):
 		Parameters:
 			widget -- reserved for GTK callbacks, dont't use it explicitly.
 		"""
+		
 		if self.get_active():
 			self.previewbin.set_property("uri", self.uri)
 			self.previewbin.set_state(Gst.State.PLAYING)
+			Globals.debug("Playback started")
 		else:
 			self.previewbin.set_state(Gst.State.READY)
+			Globals.debug("Playback stopped")
 
 	#_____________________________________________________________________
 

@@ -667,7 +667,7 @@ class Event(GObject.GObject):
 			self.__AppendLevelToList(st)
 			Globals.debug("Got a level")
 			#Truncate so it updates once per second
-			self.loadingLength = st["endtime"] / Gst.SECOND
+			self.loadingLength = st.get_value("endtime") / Gst.SECOND
 
 			# Only send events every second processed to reduce GUI load
 			if self.loadingLength != self.lastEnd:
@@ -782,12 +782,12 @@ class Event(GObject.GObject):
 			message -- GStreamer message.
 		"""
 		Globals.debug("received group of tags")
-		st = message.structure
+		st = message.get_structure()
 
 		title, artist = None, None
-		if st.has_key("title"):
+		if st.has_name("title"):
 			title = st["title"]
-		if st.has_key("artist"):
+		if st.has_name("artist"):
 			artist = st["artist"]
 
 		#check which tags actually contain something
@@ -884,7 +884,7 @@ class Event(GObject.GObject):
 		
 		if self.bus:
 			self.bus.remove_signal_watch()
-			self.bus = None
+			#self.bus = None
 		if self.loadingPipeline:
 			self.loadingPipeline.set_state(Gst.State.NULL)
 
