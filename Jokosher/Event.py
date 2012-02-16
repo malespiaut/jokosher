@@ -12,8 +12,7 @@
 #
 #-------------------------------------------------------------------------------
 
-from gi.repository import GObject
-from gi.repository import Gst
+from gi.repository import GObject, Gst
 
 import xml.dom.minidom as xml
 import os, sys, os.path
@@ -23,7 +22,6 @@ import Globals
 import gettext
 import urllib
 import PlatformUtils
-import inspect
 
 # from elements.singledecodebin import SingleDecodeBin
 _ = gettext.gettext
@@ -197,7 +195,6 @@ class Event(GObject.GObject):
 			f = PlatformUtils.pathname2url(self.GetAbsFile())
 			Globals.debug("file uri is:", f)
 			self.single_decode_bin = Gst.ElementFactory.make("gnlurisource", "singledecodebin")
-			# self.single_decode_bin = SingleDecodeBin(caps=caps, uri=f)
 			self.single_decode_bin.set_property("uri", f)
 			self.single_decode_bin.set_property("caps", caps)
 			self.gnlsrc.add(self.single_decode_bin)
@@ -810,7 +807,7 @@ class Event(GObject.GObject):
 
 		filesrc.set_property("location", self.GetAbsFile())
 		level.set_property("interval", int(self.LEVEL_INTERVAL * Gst.SECOND))
-		Globals.debug("First level of the pain")
+		
 		self.bus = self.loadingPipeline.get_bus()
 		self.bus.add_signal_watch()
 		self.bus.connect("message::element", self.bus_message)
@@ -818,14 +815,12 @@ class Event(GObject.GObject):
 		self.bus.connect("message::state-changed", self.bus_message_statechange)
 		self.bus.connect("message::eos", self.bus_eos)
 		self.bus.connect("message::error", self.bus_error)
-		Globals.debug("Second level of the pain")	
+			
 		self.levels_list = LevelsList.LevelsList()
 		self.isLoading = True
 		self.emit("loading")
 
 		self.loadingPipeline.set_state(Gst.State.PLAYING)
-		Globals.debug("Trying to play file for waveform")
-		print 'GenerateWaveform called by:', inspect.stack()[1][3]	
 
 	#_____________________________________________________________________
 
@@ -884,7 +879,7 @@ class Event(GObject.GObject):
 		
 		if self.bus:
 			self.bus.remove_signal_watch()
-			self.bus = None
+			#self.bus = None
 		if self.loadingPipeline:
 			self.loadingPipeline.set_state(Gst.State.NULL)
 
