@@ -514,9 +514,9 @@ class EventLaneViewer(Gtk.EventBox):
 		else:
 		    yvalue = 75
 
-		if not drawer.parent:
+		if not drawer.get_parent():
 			self.fixed.put(drawer, xvalue, yvalue)
-		elif drawer.parent == self.fixed:
+		elif drawer.get_parent() == self.fixed:
 			self.fixed.move(drawer, xvalue, yvalue)
 
 		drawer.show_all()

@@ -663,12 +663,12 @@ class EventViewer(Gtk.DrawingArea):
 
 				# remove any existing selection in this event
 				self.event.selection = [0,0]
-				if self.drawer.parent == self.lane.fixed:
+				if self.drawer.get_parent() == self.lane.fixed:
 					self.lane.fixed.remove(self.drawer)
-					if self.volmessageID:   #clesr status bar if not already clear
+					if self.volmessageID:   #clear status bar if not already clear
 						self.mainview.ClearStatusBar(self.volmessageID)
 						self.volmessageID = None
-					if self.selmessageID:   #clesr status bar if not already clear
+					if self.selmessageID:   #clear status bar if not already clear
 						self.mainview.ClearStatusBar(self.selmessageID)
 						self.selmessageID = None
 				self.isDragging = True
@@ -1329,7 +1329,7 @@ class EventViewer(Gtk.DrawingArea):
 		x0 = self.project.viewScale * self.event.selection[0]
 		x1 = (self.project.viewScale * self.event.selection[1]) - x0
 
-		if x0 < self.drawer.size_request()[0] and x1< self.drawer.size_request()[0]:
+		if x0 < self.drawer.get_preferred_size()[0].width and x1< self.drawer.get_preferred_size()[0].height:
 			self.drawerAlignToLeft = True
 
 		eventx = int((self.event.start - self.project.viewStart) * self.project.viewScale)
