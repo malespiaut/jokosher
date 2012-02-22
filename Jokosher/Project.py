@@ -241,7 +241,7 @@ class Project(GObject.GObject):
 			self.state_id = self.bus.connect("message::state-changed", self.__PlaybackStateChangedCb, newAudioState)
 			#set to PAUSED so the transport manager can seek first (if needed)
 			#the pipeline will be set to PLAY by self.state_changed()
-			self.mainpipeline.set_state(Gst.STATE_PAUSED)
+			self.mainpipeline.set_state(Gst.State.PAUSED)
 		else:
 			# we are already paused or playing, so just start the transport manager
 			self.transport.Play(newAudioState)

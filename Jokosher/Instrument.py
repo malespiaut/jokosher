@@ -1072,14 +1072,14 @@ class Instrument(GObject.GObject):
 		Globals.debug("Preparing the controller")
 		# set the length of the operation to be the full length of the project
 		self.volumeFadeOperation.set_property("duration", self.project.GetProjectLength() * Gst.SECOND)
-		self.volumeFadeController.unset_all("volume")
+		self.volumeFadeController.unset_all()
 		firstpoint = False
 		for ev in self.events:
 			if not ev.audioFadePoints:
 				#there are no fade points, so just make it 100% all the way through
 				for point, vol in ((ev.start, 0.99), (ev.start+ev.duration, 0.99)):
 					Globals.debug("FADE POINT: time(%.2f) vol(%.2f)" % (point, vol))
-					self.volumeFadeController.set("volume", (point) * Gst.SECOND, vol)
+					self.volumeFadeController.set((point) * Gst.SECOND, vol)
 				continue
 
 			for point in ev.audioFadePoints:
@@ -1091,10 +1091,10 @@ class Instrument(GObject.GObject):
 				else:
 					vol = point[1]
 				Globals.debug("FADE POINT: time(%.2f) vol(%.2f)" % (ev.start + point[0], vol))
-				self.volumeFadeController.set("volume", (ev.start + point[0]) * Gst.SECOND, vol)
+				self.volumeFadeController.set((ev.start + point[0]) * Gst.SECOND, vol)
 		if not firstpoint:
 			Globals.debug("Set extra zero fade point")
-			self.volumeFadeController.set("volume", 0, 0.99)
+			self.volumeFadeController.set(0, 0.99)
 	#_____________________________________________________________________
 
 	def RemoveEventsUnderEvent(self, mainEvent, undoAction=None):
