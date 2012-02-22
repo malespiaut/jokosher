@@ -30,7 +30,8 @@ def ListPlaybackDevices(sink=None, probe_name=True):
 		return list()
 
 	try:
-		element = bin.sinks().next()
+		binSinks = bin.iterate_sinks()
+		iteratorAnswer, element = binSinks.next()
 	except StopIteration:
 		Globals.debug("Cannot list playback devices: no sink device in the bin", sink)
 
@@ -49,15 +50,17 @@ def ListCaptureDevices(src=None, probe_name=True):
 		return list()
 
 	try:
-		element = bin.iterate_sources().next()
+		binSources = bin.iterate_sources()
+		iteratorAnswer, element = binSources.next()
 	except StopIteration:
 		Globals.debug("Cannot list capture devices: no source device in the bin", src)
-
+	
 	return ListDeviceProbe(element, probe_name)
 
 #_____________________________________________________________________
 
 def ListDeviceProbe(element, probe_name):
+
 	element_name = element.get_factory().get_property("name")
 	dev_info_list = []
 
