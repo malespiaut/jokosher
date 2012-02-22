@@ -138,7 +138,7 @@ class EventViewer(Gtk.DrawingArea):
 		self.highlightCursor = None
 		self.fadeMarkersContext = None
 
-		self.splitImg = GdkPixbuf.Pixbuf.new_from_file(os.path.join(Globals.IMAGE_PATH, "icon_split.png"))
+		self.splitImg = cairo.ImageSurface.create_from_png(os.path.join(Globals.IMAGE_PATH, "icon_split.png"))
 		self.cancelImg = cairo.ImageSurface.create_from_png(os.path.join(Globals.IMAGE_PATH, "icon_cancel.png"))
 		self.cancelButtonArea = Utils.GdkRectangle(85, 3, self.cancelImg.get_width(), self.cancelImg.get_height())
 
@@ -261,7 +261,6 @@ class EventViewer(Gtk.DrawingArea):
 			context.set_source_rgb(*self._HIGHLIGHT_POSITION_RGB)
 			context.set_dash([3,1],1)
 			context.stroke()
-			widget.get_window().draw_pixbuf(None, self.splitImg, 0, 0, int(self.highlightCursor) - int(self.splitImg.get_width() / 2) , 0)
 
 		# Overlay an extra rect if there is a selection
 		self.fadeMarkersContext = None
@@ -314,6 +313,12 @@ class EventViewer(Gtk.DrawingArea):
 			context.rectangle(pixxFM_right, pixyFM_right,
 					          self._PIXX_FADEMARKER_WIDTH, self._PIXY_FADEMARKER_HEIGHT)
 			self.fadeMarkersContext = context
+			
+		# Draw our cut icon last so it doesn't get covered by selections
+		if self.highlightCursor and not self.isDraggingFade and not self.event.isLoading:
+			context.set_source_surface(self.splitImg, self.highlightCursor, 0)
+			context.rectangle(self.highlightCursor, 0, self.splitImg.get_width(), self.splitImg.get_height())
+			context.paint()
 
 		return False
 
@@ -1124,7 +1129,6 @@ class EventViewer(Gtk.DrawingArea):
 		Sets up the size of the EventViewer based on the project zoom
 		and length of the event.
 		"""
-		print "Updating size"
 		if self.event.duration > 0:
 			width = self.event.duration * self.project.viewScale
 		elif self.event.loadingLength > 0:
