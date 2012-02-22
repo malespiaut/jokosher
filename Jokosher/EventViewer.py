@@ -97,7 +97,6 @@ class EventViewer(Gtk.DrawingArea):
 		self.connect("key_release_event", self.OnKeyRelease)
 		self.connect("button_release_event", self.OnMouseUp)
 
-		self.height = height			# Height of this object in pixels
 		self.event = event				# The event this widget is representing
 		self.project = project			# A reference to the open project
 		self.isDragging = False			# True if this event is currently being dragged
@@ -178,6 +177,9 @@ class EventViewer(Gtk.DrawingArea):
 		self.volmessageID = None
 		self.selmessageID = None
 
+		# Set out initial size
+		self.UpdateSize()
+
 	#_____________________________________________________________________
 
 	def OnDraw(self, widget, cairo_ctx):
@@ -191,7 +193,7 @@ class EventViewer(Gtk.DrawingArea):
 		Returns:
 			False -- stop propagating the GTK signal. *CHECK*
 		"""
-		
+
 		if self.small:
 			cache = self.cachedDrawAreaSmall
 			source = self.sourceSmall
@@ -1117,30 +1119,26 @@ class EventViewer(Gtk.DrawingArea):
 
 	#_____________________________________________________________________
 
-	def do_size_request(self, requisition):
+	def UpdateSize(self):
 		"""
-		This function has been overrided to avoid getting a 1x1 display size.
-
-		Parameters:
-			requisition -- TODO
+		Sets up the size of the EventViewer based on the project zoom
+		and length of the event.
 		"""
+		print "Updating size"
 		if self.event.duration > 0:
-			requisition.width = self.event.duration * self.project.viewScale
+			width = self.event.duration * self.project.viewScale
 		elif self.event.loadingLength > 0:
-			requisition.width = self.event.loadingLength * self.project.viewScale
+			width = self.event.loadingLength * self.project.viewScale
 		else:
-			requisition.width = 1 * self.project.viewScale
+			width = 1 * self.project.viewScale
 
 		if not (self.small):
-			requisition.height = 77
+			height = 77
 		else:
-			requisition.height = 30
-#			rect = self.get_allocation()
-#
-#			if rect.height < 30:
-#				requisition.height = 30
-#			else:
-#				requisition.height = rect.height
+			height = 30
+
+		self.set_property("width-request", width)
+		self.set_property("height-request", height)
 
 	#_____________________________________________________________________
 
@@ -1178,6 +1176,7 @@ class EventViewer(Gtk.DrawingArea):
 		"""
 		self.redrawWaveform = True
 		self.SetAccessibleName()
+		self.UpdateSize()
 		self.queue_resize()
 		self.queue_draw()
 
