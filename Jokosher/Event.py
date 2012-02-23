@@ -954,7 +954,7 @@ class Event(GObject.GObject):
 		# In this case stream-time and endtime are bogus values, but duration is still correct.
 		stream_time = structure.get_value("stream-time")
 		if stream_time == ((2**64) - 1):
-			delta = int(structure["duration"] / Utils.NANO_TO_MILLI_DIVISOR)
+			delta = int(structure.get_value("duration") / Utils.NANO_TO_MILLI_DIVISOR)
 			self.levels_list.append_time_delta(delta, peaks)
 		else:
 			self.levels_list.append(end, peaks)
