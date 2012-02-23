@@ -366,12 +366,12 @@ class TransportManager(GObject.GObject):
 			#if stopPos is set then pass it to gstreamer here anc clear
 			if stopPos:
 				self.pipeline.seek( 1.0, Gst.FORMAT_TIME, Gst.SEEK_FLAG_FLUSH,
-						Gst.SEEK_TYPE_SET, long(pos * Gst.SECOND),
-						Gst.SEEK_TYPE_SET, long(stopPos * Gst.SECOND))
+						Gst.SeekType.SET, long(pos * Gst.SECOND),
+						Gst.SeekType.SET, long(stopPos * Gst.SECOND))
 			else:
 				self.pipeline.seek( 1.0, Gst.FORMAT_TIME, Gst.SEEK_FLAG_FLUSH,
-						Gst.SEEK_TYPE_SET, long(pos * Gst.SECOND),
-						Gst.SEEK_TYPE_NONE, 0)
+						Gst.SeekType.SET, long(pos * Gst.SECOND),
+						Gst.SeekType.NONE, 0)
 		else:
 			#if we haven't done the seek yet (because seek doesn't work while
 			#stopped) then we need to save the stop position until we play again
