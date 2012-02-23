@@ -121,7 +121,7 @@ def GetRecordingSampleRate(device=None):
 	src = Globals.settings.recording["audiosrc"]
 	try:
 		bin = Gst.parse_bin_from_description(src, False)
-	except (GObject.GError, Gst.ElementNotFoundError):
+	except (GObject.GError, Gst.ParseError.NO_SUCH_ELEMENT):
 		Globals.debug("Cannot get sample rate: cannot parse bin", src)
 		return list()
 
@@ -165,7 +165,7 @@ def GetChannelsOffered(device):
 	src_desc = Globals.settings.recording["audiosrc"]
 	try:
 		bin = Gst.parse_bin_from_description(src_desc, True)
-	except (GObject.GError, Gst.ElementNotFoundError):
+	except (GObject.GError, Gst.ParseError.NO_SUCH_ELEMENT):
 		Globals.debug("Cannot get number of channels: cannot parse bin", src_desc)
 		return 0
 
