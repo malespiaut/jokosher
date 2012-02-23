@@ -284,7 +284,7 @@ class RecordingView(Gtk.Frame):
 		"""
 		for ID, instrViewer in self.views:
 			if ID == instrument.id:
-				if instrViewer.parent:
+				if instrViewer.get_parent():
 					self.instrumentBox.remove(instrViewer)
 				instrViewer.Destroy()
 				self.views.remove((ID, instrViewer))
@@ -302,7 +302,7 @@ class RecordingView(Gtk.Frame):
 		"""
 		for ID, instrViewer in self.views:
 			if ID == instrument.id:
-				if instrViewer.parent:
+				if instrViewer.get_parent():
 					pos = self.project.instruments.index(instrument)
 					self.instrumentBox.reorder_child(instrViewer, pos)
 					instrViewer.show_all()
