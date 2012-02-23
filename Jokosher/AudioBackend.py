@@ -79,7 +79,7 @@ def ListDeviceProbe(element, probe_name):
 
 					# certain elements like pulsesrc won't load the device-name until STATE_PLAYING
 					state_change_type = element.set_state(Gst.State.PLAYING)
-					if state_change_type == Gst.STATE_CHANGE_ASYNC:
+					if state_change_type == Gst.StateChangeReturn.ASYNC:
 						new_state = None
 						while new_state != Gst.State.PLAYING and new_state != Gst.State.READY:
 							Gtk.main_iteration()
