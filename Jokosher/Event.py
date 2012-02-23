@@ -735,7 +735,7 @@ class Event(GObject.GObject):
 		"""
 		# state has changed
 		try:
-			time = self.loadingPipeline.query_duration(Gst.FORMAT_TIME)
+			time = self.loadingPipeline.query_duration(Gst.Format.TIME)
 			if self.duration == 0 and time[0] > 0:
 				self.duration = float(time[0] / float(Gst.SECOND))
 

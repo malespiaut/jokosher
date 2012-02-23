@@ -548,9 +548,9 @@ class Project(GObject.GObject):
 		"""
 		if self.exportPending or self.GetIsExporting():
 			try:
-				#total = self.mainpipeline.query_duration(Gst.FORMAT_TIME)[0]
+				#total = self.mainpipeline.query_duration(Gst.Format.TIME)[0]
 				total = self.GetProjectLength() * Gst.SECOND
-				current = self.mainpipeline.query_position(Gst.FORMAT_TIME)[0]
+				current = self.mainpipeline.query_position(Gst.Format.TIME)[0]
 			except Gst.QueryError:
 				return (-1, -1)
 			else:

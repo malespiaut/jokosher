@@ -365,11 +365,11 @@ class TransportManager(GObject.GObject):
 		if self.isPlaying or self.isPaused:
 			#if stopPos is set then pass it to gstreamer here anc clear
 			if stopPos:
-				self.pipeline.seek( 1.0, Gst.FORMAT_TIME, Gst.SEEK_FLAG_FLUSH,
+				self.pipeline.seek( 1.0, Gst.Format.TIME, Gst.SEEK_FLAG_FLUSH,
 						Gst.SeekType.SET, long(pos * Gst.SECOND),
 						Gst.SeekType.SET, long(stopPos * Gst.SECOND))
 			else:
-				self.pipeline.seek( 1.0, Gst.FORMAT_TIME, Gst.SEEK_FLAG_FLUSH,
+				self.pipeline.seek( 1.0, Gst.Format.TIME, Gst.SEEK_FLAG_FLUSH,
 						Gst.SeekType.SET, long(pos * Gst.SECOND),
 						Gst.SeekType.NONE, 0)
 		else:
@@ -384,7 +384,7 @@ class TransportManager(GObject.GObject):
 		"""
 		Reads the current playhead cursor position by querying pipeline.
 		"""
-		pos = self.pipeline.query_position(Gst.FORMAT_TIME)[0]
+		pos = self.pipeline.query_position(Gst.Format.TIME)[0]
 		self.SetPosition(float(pos) / Gst.SECOND)
 
 	#_____________________________________________________________________
