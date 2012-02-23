@@ -365,11 +365,11 @@ class TransportManager(GObject.GObject):
 		if self.isPlaying or self.isPaused:
 			#if stopPos is set then pass it to gstreamer here anc clear
 			if stopPos:
-				self.pipeline.seek( 1.0, Gst.Format.TIME, Gst.SEEK_FLAG_FLUSH,
+				self.pipeline.seek( 1.0, Gst.Format.TIME, Gst.SeekFlags.FLUSH,
 						Gst.SeekType.SET, long(pos * Gst.SECOND),
 						Gst.SeekType.SET, long(stopPos * Gst.SECOND))
 			else:
-				self.pipeline.seek( 1.0, Gst.Format.TIME, Gst.SEEK_FLAG_FLUSH,
+				self.pipeline.seek( 1.0, Gst.Format.TIME, Gst.SeekFlags.FLUSH,
 						Gst.SeekType.SET, long(pos * Gst.SECOND),
 						Gst.SeekType.NONE, 0)
 		else:
