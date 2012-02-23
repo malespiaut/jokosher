@@ -467,7 +467,7 @@ class Project(GObject.GObject):
 		try:
 			self.encodebin = Gst.parse_bin_from_description(encodeBin, True)
 		except GObject.GError, e:
-			if e.code == Gst.PARSE_ERROR_NO_SUCH_ELEMENT:
+			if e.code == Gst.ParseError.NO_SUCH_ELEMENT:
 				error_no = ProjectManager.ProjectExportException.MISSING_ELEMENT
 			else:
 				error_no = ProjectManager.ProjectExportException.INVALID_ENCODE_BIN
