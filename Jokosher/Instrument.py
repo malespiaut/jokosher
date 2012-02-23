@@ -1022,9 +1022,15 @@ class Instrument(GObject.GObject):
 			self.project.adder.release_request_pad(pad)
 			Globals.debug("unlinked instrument playbackbin from adder")
 
-		if self.playbackbin in list(self.project.playbackbin.elements()):
-			self.project.playbackbin.remove(self.playbackbin)
-			Globals.debug("removed instrument playbackbin from project playbackbin")
+		playbackbinElements = self.project.playbackbin.iterate_elements()
+		iteratorAnswer, playbackbinElement = playbackbinElements.next()
+		while(playbackbinElement != None):
+			if playbackbinElement == self.playbackbin:
+				self.project.playbackbin.remove(self.playbackbin)
+				Globals.debug("removed instrument playbackbin from project playbackbin")
+				return
+			iteratorAnswer, playbackbinElement = playbackbinElements.next()
+
 
 	#_____________________________________________________________________
 
