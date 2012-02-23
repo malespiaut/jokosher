@@ -293,7 +293,7 @@ class Project(GObject.GObject):
 			except:
 				pass #Already removed from another instrument
 			Globals.debug("set state to NULL")
-			bin.set_state(Gst.STATE_NULL)
+			bin.set_state(Gst.State.NULL)
 			instr.AddAndLinkPlaybackbin()
 
 		self.recordingEvents = {}
@@ -528,8 +528,8 @@ class Project(GObject.GObject):
 		self.postAdderConvert.unlink(self.encodebin)
 
 		#dispose of the elements
-		self.outfile.set_state(Gst.STATE_NULL)
-		self.encodebin.set_state(Gst.STATE_NULL)
+		self.outfile.set_state(Gst.State.NULL)
+		self.encodebin.set_state(Gst.State.NULL)
 		del self.outfile, self.encodebin
 
 		#re-add all the alsa playback elements
@@ -652,7 +652,7 @@ class Project(GObject.GObject):
 				handle = self.bus.connect("message::element", event.recording_bus_level)
 
 				# since we are adding the encodebin to an already playing pipeline, sync up there states
-				encodeBin.set_state(Gst.STATE_PLAYING)
+				encodeBin.set_state(Gst.State.PLAYING)
 
 				self.recordingEvents[instr] = (event, bin, handle)
 				Globals.debug("Linked recording channel: instrument (%s), track %d" % (instr.name, instr.inTrack))
@@ -679,7 +679,7 @@ class Project(GObject.GObject):
 		Globals.debug("-- new:", new.value_name)
 
 		#Move forward to playing when we reach paused (check pending to make sure this is the final destination)
-		if new == Gst.STATE_PAUSED and pending == Gst.STATE_VOID_PENDING and not self.GetIsPlaying():
+		if new == Gst.State.PAUSED and pending == Gst.State.VOID_PENDING and not self.GetIsPlaying():
 			bus.disconnect(self.state_id)
 			#The transport manager will seek if necessary, and then set the pipeline to STATE_PLAYING
 			self.transport.Play(newAudioState)
@@ -1569,7 +1569,7 @@ class Project(GObject.GObject):
 
 		self.levelElement.unlink(self.masterSink)
 		self.playbackbin.remove(self.masterSink)
-		self.masterSink.set_state(Gst.STATE_NULL)
+		self.masterSink.set_state(Gst.State.NULL)
 
 		self.masterSink = self.MakeProjectSink()
 		self.playbackbin.add(self.masterSink)

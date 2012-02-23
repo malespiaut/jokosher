@@ -78,15 +78,15 @@ def ListDeviceProbe(element, probe_name):
 					element.set_property("device", dev)
 
 					# certain elements like pulsesrc won't load the device-name until STATE_PLAYING
-					state_change_type = element.set_state(Gst.STATE_PLAYING)
+					state_change_type = element.set_state(Gst.State.PLAYING)
 					if state_change_type == Gst.STATE_CHANGE_ASYNC:
 						new_state = None
-						while new_state != Gst.STATE_PLAYING and new_state != Gst.STATE_READY:
+						while new_state != Gst.State.PLAYING and new_state != Gst.State.READY:
 							Gtk.main_iteration()
 							state_change_type, new_state, pending = element.get_state(0)
 							time.sleep(0.01)
 					name = element.get_property("device-name")
-					element.set_state(Gst.STATE_NULL)
+					element.set_state(Gst.State.NULL)
 
 					dev_info_list.append((dev,name))
 			else:
@@ -135,7 +135,7 @@ def GetRecordingSampleRate(device=None):
 		element.set_property("device", device)
 
 	# open device (so caps are probed)
-	bin.set_state(Gst.STATE_PAUSED)
+	bin.set_state(Gst.State.PAUSED)
 
 	try:
 		pad = element.src_pads().next()
@@ -145,7 +145,7 @@ def GetRecordingSampleRate(device=None):
 		val = None
 
 	# clean up
-	bin.set_state(Gst.STATE_NULL)
+	bin.set_state(Gst.State.NULL)
 	del element, bin
 
 	return val
@@ -181,7 +181,7 @@ def GetChannelsOffered(device):
 	bin.link(fakesink)
 
 	src.set_property("device", device)
-	pipeline.set_state(Gst.STATE_PAUSED)
+	pipeline.set_state(Gst.State.PAUSED)
 	# block for *at most* 100ms to wait for state to change
 	pipeline.get_state(Gst.SECOND / 100)
 
@@ -195,7 +195,7 @@ def GetChannelsOffered(device):
 				caps = pad.get_caps()
 	except:
 		Globals.debug("Couldn't get source pad for %s"%device)
-		pipeline.set_state(Gst.STATE_NULL)
+		pipeline.set_state(Gst.State.NULL)
 		return 0
 
 	nums = []
@@ -222,7 +222,7 @@ def GetChannelsOffered(device):
 		#Assume one stereo input
 	#	numChannels = 1
 
-	pipeline.set_state(Gst.STATE_NULL)
+	pipeline.set_state(Gst.State.NULL)
 	return numChannels
 
 """

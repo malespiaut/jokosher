@@ -86,7 +86,7 @@ class TransportManager(GObject.GObject):
 			newAudioState -- new audio state to set the Project to.
 		"""
 		#the state must be set to paused before playing
-		if self.pipeline.get_state(0)[1] != Gst.STATE_PAUSED:
+		if self.pipeline.get_state(0)[1] != Gst.State.PAUSED:
 			return
 
 		if self.isPaused:
@@ -99,7 +99,7 @@ class TransportManager(GObject.GObject):
 			#clear stopPosition in case it has been set by previous SeekTo()
 			self.stopPosition = 0
 
-		self.pipeline.set_state(Gst.STATE_PLAYING)
+		self.pipeline.set_state(Gst.State.PLAYING)
 		#for normal playback then we need to start the timeout that will
 		#control the movement of the playhead
 		if not self.project.GetIsExporting():
@@ -114,7 +114,7 @@ class TransportManager(GObject.GObject):
 		self.isPlaying = False
 		self.isPaused = True
 		self.project.SetAudioState(self.project.AUDIO_PAUSED)
-		self.pipeline.set_state(Gst.STATE_PAUSED)
+		self.pipeline.set_state(Gst.State.PAUSED)
 
 	#_____________________________________________________________________
 
@@ -147,13 +147,13 @@ class TransportManager(GObject.GObject):
 		if turnOn:
 			if self.isPlaying:
 				#Pause playback while seeking
-				self.pipeline.set_state(Gst.STATE_PAUSED)
+				self.pipeline.set_state(Gst.State.PAUSED)
 			self.StartUpdateTimeout()
 		else:
 			self.SeekTo(self.GetPosition())
 			if self.isPlaying:
 				#resume playback if it was playing before
-				self.pipeline.set_state(Gst.STATE_PLAYING)
+				self.pipeline.set_state(Gst.State.PLAYING)
 
 	#_____________________________________________________________________
 
@@ -174,13 +174,13 @@ class TransportManager(GObject.GObject):
 		if turnOn:
 			if self.isPlaying:
 				#Pause playback while seeking
-				self.pipeline.set_state(Gst.STATE_PAUSED)
+				self.pipeline.set_state(Gst.State.PAUSED)
 			self.StartUpdateTimeout()
 		else:
 			self.SeekTo(self.GetPosition())
 			if self.isPlaying:
 				#resume playback if it was playing before
-				self.pipeline.set_state(Gst.STATE_PLAYING)
+				self.pipeline.set_state(Gst.State.PLAYING)
 
 	#_____________________________________________________________________
 
@@ -337,7 +337,7 @@ class TransportManager(GObject.GObject):
 			try:
 				#if pipeline should be playing and has not quite
 				#yet started then ignore this time through
-				if self.pipeline.get_state(0)[1] == Gst.STATE_PAUSED:
+				if self.pipeline.get_state(0)[1] == Gst.State.PAUSED:
 					return True
 				self.QueryPosition()
 			except Gst.QueryError:
