@@ -66,34 +66,37 @@ def ListDeviceProbe(element, probe_name):
 
 	if hasattr(element.props, "device"):
 		default_device = element.__class__.props.device.default_value
-		if GObject.type_is_a(element, Gst.interfaces.PropertyProbe):
-			element.probe_property_name("device")
-			devices = element.probe_get_values_name("device")
+		#if GObject.type_is_a(element, Gst.interfaces.PropertyProbe):
+		# FIXME
+		#azzzz = None
+		#if azzzz == None:
+			#element.probe_property_name("device")
+			#devices = element.probe_get_values_name("device")
 
-			if (default_device != None) and (default_device not in devices):
-				dev_info_list.append((default_device, ""))
+			#if (default_device != None) and (default_device not in devices):
+				#dev_info_list.append((default_device, ""))
 
-			if probe_name and hasattr(element.props, "device-name"):
-				for dev in devices:
-					element.set_property("device", dev)
+			#if probe_name and hasattr(element.props, "device-name"):
+				#for dev in devices:
+					#element.set_property("device", dev)
 
-					# certain elements like pulsesrc won't load the device-name until STATE_PLAYING
-					state_change_type = element.set_state(Gst.State.PLAYING)
-					if state_change_type == Gst.StateChangeReturn.ASYNC:
-						new_state = None
-						while new_state != Gst.State.PLAYING and new_state != Gst.State.READY:
-							Gtk.main_iteration()
-							state_change_type, new_state, pending = element.get_state(0)
-							time.sleep(0.01)
-					name = element.get_property("device-name")
-					element.set_state(Gst.State.NULL)
+					## certain elements like pulsesrc won't load the device-name until STATE_PLAYING
+					#state_change_type = element.set_state(Gst.State.PLAYING)
+					#if state_change_type == Gst.StateChangeReturn.ASYNC:
+						#new_state = None
+						#while new_state != Gst.State.PLAYING and new_state != Gst.State.READY:
+							#Gtk.main_iteration()
+							#state_change_type, new_state, pending = element.get_state(0)
+							#time.sleep(0.01)
+					#name = element.get_property("device-name")
+					#element.set_state(Gst.State.NULL)
 
-					dev_info_list.append((dev,name))
-			else:
-				for dev in devices:
-					dev_info_list.append((dev,""))
-		else:
-			dev_info_list.append((default_device, ""))
+					#dev_info_list.append((dev,name))
+			#else:
+				#for dev in devices:
+					#dev_info_list.append((dev,""))
+		#else:
+			#dev_info_list.append((default_device, ""))
 	else:
 		Globals.debug("Cannot list devices: property probe not supported on", element_name)
 
