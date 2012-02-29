@@ -157,7 +157,7 @@ class Project(GObject.GObject):
 		capsString = "audio/x-raw-float,rate=44100,channels=2,width=32,endianness=(int)BYTE_ORDER"
 		caps = Gst.Caps.from_string(capsString)
 		self.levelElementCaps.set_property("caps", caps)
-		Globals.debug("Battle flag")
+		
 		# ADD ELEMENTS TO THE PIPELINE AND/OR THEIR BINS #
 		self.mainpipeline.add(self.playbackbin)
 		Globals.debug("added project playback bin to the pipeline")
@@ -355,7 +355,7 @@ class Project(GObject.GObject):
 					if hasattr(src_element.props, "device"):
 						src_element.set_property("device", device)
 
-				caps = Gst.caps_from_string("audio/x-raw-int;audio/x-raw-float")
+				caps = Gst.caps_from_string("audio/x-raw")
 
 				sampleRate = Globals.settings.recording["samplerate"]
 				try:

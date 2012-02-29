@@ -191,7 +191,7 @@ class Event(GObject.GObject):
 				self.single_decode_bin.set_state(Gst.State.NULL)
 
 			Globals.debug("creating SingleDecodeBin")
-			caps = Gst.Caps.from_string("audio/x-raw-int;audio/x-raw-float")
+			caps = Gst.Caps.from_string("audio/x-raw")
 			f = PlatformUtils.pathname2url(self.GetAbsFile())
 			Globals.debug("file uri is:", f)
 			self.single_decode_bin = Gst.ElementFactory.make("gnlurisource", "singledecodebin")

@@ -236,7 +236,8 @@ class Instrument(GObject.GObject):
 			pad -- newly added pad object.
 		"""
 		Globals.debug("NEW PAD on instrument %s" % self.name)
-		convpad = self.effectsBin.get_compatible_pad(pad, pad.get_caps())
+		print pad
+		convpad = self.effectsBin.get_compatible_pad(pad, pad.query_caps(None))
 		pad.link(convpad)
 
 	#_____________________________________________________________________
