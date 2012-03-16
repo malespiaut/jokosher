@@ -154,7 +154,7 @@ class Project(GObject.GObject):
 
 		#Restrict adder's output caps due to adder bug 341431
 		self.levelElementCaps = Gst.ElementFactory.make("capsfilter", "levelcaps")
-		capsString = "audio/x-raw-float,rate=44100,channels=2,width=32,endianness=(int)BYTE_ORDER"
+		capsString = "audio/x-raw,format=F32LE,rate=44100,channels=2"
 		caps = Gst.Caps.from_string(capsString)
 		self.levelElementCaps.set_property("caps", caps)
 		
@@ -406,7 +406,7 @@ class Project(GObject.GObject):
 					pass
 				# 0 means "autodetect", or more technically "don't use any caps".
 				if sampleRate > 0:
-					capsString = "audio/x-raw-int,rate=%s ! audioconvert" % sampleRate
+					capsString = "audio/x-raw,format=S32LE,rate=%s ! audioconvert" % sampleRate
 				else:
 					capsString = "audioconvert"
 
@@ -463,7 +463,7 @@ class Project(GObject.GObject):
 		"""
 		
 		if samplerate:
-			encodeBin = "audioresample ! audio/x-raw-float,rate=%d ! audioconvert ! %s" % (samplerate, encodeBin)
+			encodeBin = "audioresample ! audio/x-raw,F32LE,rate=%d ! audioconvert ! %s" % (samplerate, encodeBin)
 		if bitrate:
 			encodeBin %= {'bitrate' : bitrate}
 			

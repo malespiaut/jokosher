@@ -45,7 +45,7 @@ class Instrument(GObject.GObject):
 	This current must be audio/x-raw-float to prevent static from occuring
 	when adding LADSPA effects while playing.
 	"""
-	LADSPA_ELEMENT_CAPS = "audio/x-raw-float, width=(int)32, rate=(int)[ 1, 2147483647 ], channels=(int)1, endianness=(int)BYTE_ORDER"
+	LADSPA_ELEMENT_CAPS = "audio/x-raw, format=F32LE, rate=(int)[ 1, 2147483647 ], channels=(int)1"
 
 	"""
 	Signals:
@@ -136,6 +136,8 @@ class Instrument(GObject.GObject):
 		self.effectsBinConvert = Gst.ElementFactory.make("audioconvert", "Start_Effects_Converter_%d"%self.id)
 		self.effectsBinCaps = Gst.ElementFactory.make("capsfilter", "Effects_float_caps_%d"%self.id)
 		self.effectsBinCaps.set_property("caps", Gst.Caps.from_string(self.LADSPA_ELEMENT_CAPS))
+		print Gst.Caps.from_string(self.LADSPA_ELEMENT_CAPS).to_string()
+		
 		self.effectsBinEndConvert = Gst.ElementFactory.make("audioconvert", "End_Effects_Converter_%d"%self.id)
 
 		self.volumeFadeBin = Gst.ElementFactory.make("bin", "Volume_fades_bin")
@@ -236,7 +238,8 @@ class Instrument(GObject.GObject):
 			pad -- newly added pad object.
 		"""
 		Globals.debug("NEW PAD on instrument %s" % self.name)
-		print pad
+		print pad.query_caps(None).to_string()
+		print self.effectsBin.get_static_pad('src').query_caps(None).to_string()
 		convpad = self.effectsBin.get_compatible_pad(pad, pad.query_caps(None))
 		pad.link(convpad)
 
