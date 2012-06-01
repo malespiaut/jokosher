@@ -13,9 +13,7 @@
 import ConfigParser
 import os, errno
 import locale, gettext
-import pygtk
-pygtk.require("2.0")
-import gobject, gtk
+import gobject
 import xdg.BaseDirectory
 import shutil
 import PlatformUtils
@@ -45,10 +43,11 @@ class Settings:
 				}
 
 	recording = {
-				"fileformat": "flacenc",
-				"file_extension": "flac",
+				"fileformat": "vorbisenc bitrate=%(bitrate)d ! oggmux",
+				"file_extension": "ogg",
 				"samplerate": "0", # zero means, autodetect sample rate (ie use any available)
-				"audiosrc" : "gconfaudiosrc",
+				"bitrate": "131072",
+				"audiosrc" : "autoaudiosrc",
 				"device" : "default"
 				}
 	# Overwrite with platform specific settings
@@ -225,7 +224,7 @@ def _cacheInstrumentsGenerator(alreadyLoadedTypes=[]):
 				continue
 			name = unicode(name, "UTF-8")
 			pixbufPath = os.path.join(instr_path, "images", icon)
-			pixbuf = gtk.gdk.pixbuf_new_from_file(pixbufPath)
+			pixbuf = pixbufPath
 			
 			# add instrument to defaults list if it's a defaults
 			if instr_path == INSTR_PATHS[0]:
@@ -375,13 +374,6 @@ def CopyAllFiles(src_dir, dest_dir, only_these_files=None):
 
 #_____________________________________________________________________
 
-def LoadGtkBuilderFilename(filename):
-	builder = gtk.Builder()
-	builder.add_from_file(os.path.join(GTK_BUILDER_PATH, filename))
-	return builder
-
-#_____________________________________________________________________
-
 """
 Used for launching the correct help file:
 	True -- Jokosher's running locally by the user. Use the help file from
@@ -399,18 +391,20 @@ use paths relative to the current running directory instead of /usr ones.
 
 XDG_RESOURCE_NAME = "jokosher"
 JOKOSHER_CONFIG_HOME = xdg.BaseDirectory.save_config_path(XDG_RESOURCE_NAME)
-JOKOSHER_DATA_HOME =   xdg.BaseDirectory.save_data_path(XDG_RESOURCE_NAME)
+JOKOSHER_DATA_HOME =   xdg.BaseDirectory.save_data_path(XDG_RESOURCE_NAME)#"/home/user/MyDocs/Jokosher/"
+if not os.path.exists(JOKOSHER_DATA_HOME):
+	os.mkdir(JOKOSHER_DATA_HOME)
 
 data_path = os.getenv("JOKOSHER_DATA_PATH")
 if data_path:
 	INSTR_PATHS = (os.path.join(data_path, "Instruments"), os.path.join(JOKOSHER_DATA_HOME, "instruments"))
 	EXTENSION_PATHS = (os.path.join(data_path, "extensions"), os.path.join(JOKOSHER_DATA_HOME, "extensions"))
-	GTK_BUILDER_PATH = os.path.join(data_path, "gtk-builder-ui")
+	QML_PATH = os.path.join(data_path, "qml-ui")
 else:
 	data_path = os.path.dirname(os.path.abspath(__file__))
 	INSTR_PATHS = (os.path.join(data_path, "..", "Instruments"), os.path.join(JOKOSHER_DATA_HOME, "instruments"))
 	EXTENSION_PATHS = (os.path.join(data_path, "..", "extensions"), os.path.join(JOKOSHER_DATA_HOME, "extensions"))
-	GTK_BUILDER_PATH = os.path.join(data_path, "..", "gtk-builder-ui")
+	QML_PATH = os.path.join(data_path, "..", "qml-ui")
 	LOCALE_PATH = os.path.join(data_path, "..", "locale")
 
 # create a couple dirs to avoid having problems creating a non-existing
@@ -750,7 +744,6 @@ gobject.idle_add(idleCacheInstruments)
 
 gobject.set_application_name(_("Jokosher Audio Editor"))
 gobject.set_prgname(LOCALE_APP)
-gtk.window_set_default_icon_name("jokosher")
 # environment variable for pulseaudio type
 os.environ["PULSE_PROP_media.role"] = "production"
 

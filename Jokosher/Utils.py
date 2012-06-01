@@ -11,7 +11,7 @@
 
 import xml.dom.minidom as xml
 import math, os.path, sys
-import gtk, gobject
+import gobject
 import webbrowser
 import Globals
 
@@ -39,21 +39,7 @@ def OpenExternalURL(url, message, parent, timestamp=0):
 		parent -- parent window of the error message dialog.
 	"""
 		
-	screen = gtk.gdk.screen_get_default()
-	ret = False
-	try:
-		ret = gtk.show_uri(screen, url, timestamp)
-	except:
-		ret = webbrowser.open(url)
-	
-	if not ret and message:
-		dlg = gtk.MessageDialog(parent,
-				gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
-				gtk.MESSAGE_ERROR,
-				gtk.BUTTONS_CLOSE)
-		dlg.set_markup(message % url)
-		dlg.run()
-		dlg.destroy()
+	ret = webbrowser.open(url)
 	
 	return ret
 #_____________________________________________________________________
