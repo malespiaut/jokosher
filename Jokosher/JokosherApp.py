@@ -1669,8 +1669,8 @@ class MainApp:
 		#Check for CVS versions of Gstreamer and gnonlin
 		message = ""
 		gstVersion = Gst.version()
-		if ((gstVersion[1] <= 10 and gstVersion[2] < 9) or gstVersion[1] < 10):
-			message += _("You must have Gstreamer version 0.10.9 or higher.\n")
+		if ((gstVersion[1] <= 1 and gstVersion[2] < 0) or gstVersion[1] < 0):
+			message += _("You must have Gstreamer version 1.0.0 or higher.\n")
 		gnl = Gst.Registry.get().find_plugin("gnonlin")
 		if gnl:
 			ignored, gnlMajor, gnlMinor = gnl.get_version().split(".", 2)
