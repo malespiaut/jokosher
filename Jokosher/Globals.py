@@ -144,8 +144,10 @@ def debug(*listToPrint):
 
 	if DEBUG_STDOUT:
 		print(message)
-	if DEBUG_GST:
-		Gst.debug(message)
+	#if DEBUG_GST:
+		# FIXME get a new way to send debug information to Gstreamer system
+		# Gst.debug(message)
+	#	print(message)
 
 #_____________________________________________________________________
 

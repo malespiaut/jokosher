@@ -166,7 +166,8 @@ class Project(GObject.GObject):
 			Globals.debug("added %s to project playbackbin" % element.get_name())
 
 		# LINK GSTREAMER ELEMENTS #
-		self.adder.link(self.levelElementCaps)
+		patiesi = self.adder.link(self.levelElementCaps)
+		Globals.debug("Linked levelcaps %s" % patiesi)
 		self.levelElementCaps.link(self.postAdderConvert)
 		self.postAdderConvert.link(self.levelElement)
 		self.levelElement.link(self.masterSink)
@@ -735,7 +736,7 @@ class Project(GObject.GObject):
 
 		if error.domain == Gst.StreamError and Globals.DEBUG_GST:
 			self.DumpDotFile()
-
+		
 		self.emit("gst-bus-error", str(error), str(debug))
 
 	#_____________________________________________________________________
@@ -743,7 +744,7 @@ class Project(GObject.GObject):
 	def DumpDotFile(self):
 		basepath, ext = os.path.splitext(self.projectfile)
 		name = "jokosher-pipeline-" + os.path.basename(basepath)
-		Gst.DEBUG_BIN_TO_DOT_FILE_WITH_TS(self.mainpipeline, Gst.DEBUG_GRAPH_SHOW_ALL, name)
+		Gst.debug_bin_to_dot_file_with_ts(self.mainpipeline, Gst.DebugGraphDetails.ALL, name)
 		Globals.debug("Dumped pipeline to DOT file:", name)
 		Globals.debug("Command to render DOT file: dot -Tsvg -o pipeline.svg <file>")
 

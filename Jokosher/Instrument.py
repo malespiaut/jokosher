@@ -128,9 +128,9 @@ class Instrument(GObject.GObject):
 		self.panElement = Gst.ElementFactory.make("audiopanorama", "Instrument_Pan_%d"%self.id)
 		self.resample = Gst.ElementFactory.make("audioresample", None)
 
-		self.composition = Gst.ElementFactory.make("gnlcomposition", None)
-		self.silentGnlSource = Gst.ElementFactory.make("gnlsource", None)		# the default source that makes the silence between the tracks
-		self.silenceAudioSource = Gst.ElementFactory.make("audiotestsrc", None)
+		self.composition = Gst.ElementFactory.make("gnlcomposition", "composition_%d"%self.id)
+		self.silentGnlSource = Gst.ElementFactory.make("gnlsource", "silentGnlSource_%d"%self.id)		# the default source that makes the silence between the tracks
+		self.silenceAudioSource = Gst.ElementFactory.make("audiotestsrc", "silenceAudioSource_%d"%self.id)
 
 		self.effectsBin = Gst.ElementFactory.make("bin", "InstrumentEffects_%d"%self.id)
 		self.effectsBinConvert = Gst.ElementFactory.make("audioconvert", "Start_Effects_Converter_%d"%self.id)
