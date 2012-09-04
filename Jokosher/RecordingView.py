@@ -14,7 +14,7 @@ from gi.repository import Gtk, GObject, Gdk
 import InstrumentViewer
 import TimeLineBar
 import Globals
-import ui.MessageArea as MessageArea
+#import ui.MessageArea as MessageArea
 from gettext import gettext as _
 import urllib
 
@@ -182,10 +182,17 @@ class RecordingView(Gtk.Frame):
 			message = _("Would you like to restore the current project?")
 			details = _("A crash was detected and changes to your project were not saved.\nIf you would like, you can attempt to recover these lost changes.")
 
-			msg_area = MessageArea.MessageArea()
+			#msg_area = MessageArea.MessageArea()
+			msg_area = Gtk.InfoBar.new()
+			
+			msg_area_label = Gtk.Label.new(message)
+			msg_area_label_detailed = Gtk.Label.new(details)
+			msg_area.get_content_area().add(msg_area_label)
+			msg_area.get_content_area().add(msg_area_label_detailed)
+			
 			msg_area.add_button(Gtk.STOCK_CLOSE, Gtk.ResponseType.CLOSE)
-			msg_area.add_stock_button_with_text(_("_Restore Project"), Gtk.STOCK_APPLY, Gtk.ResponseType.OK)
-			msg_area.set_text_and_icon(Gtk.STOCK_DIALOG_QUESTION, message, details)
+			msg_area.add_button(_("_Restore Project"), Gtk.ResponseType.OK)
+			#msg_area.set_text_and_icon(Gtk.STOCK_DIALOG_QUESTION, message, details)
 
 			msg_area.connect("response", self.OnRestoreMessageAreaResponse, msg_area)
 			msg_area.connect("close", self.OnRestoreMessageAreaClose, msg_area)
@@ -338,9 +345,15 @@ class RecordingView(Gtk.Frame):
 
 		details = "\n".join((error, info))
 
-		msg_area = MessageArea.MessageArea()
+		#msg_area = MessageArea.MessageArea()
+		msg_area = Gtk.InfoBar.new()
+		msg_area_label = Gtk.Label.new(message)
+		msg_area_label_detailed = Gtk.Label.new(details)
+		msg_area.get_content_area().add(msg_area_label)
+		msg_area.get_content_area().add(msg_area_label_detailed)
+		
 		msg_area.add_button(Gtk.STOCK_CLOSE, Gtk.ResponseType.CLOSE)
-		msg_area.set_text_and_icon(Gtk.STOCK_DIALOG_ERROR, message, details)
+	    #msg_area.set_text_and_icon(Gtk.STOCK_DIALOG_ERROR, message, details)
 
 		msg_area.connect("response", self.OnMessageAreaReponse, msg_area)
 		msg_area.connect("close", self.OnMessageAreaClose, msg_area)
@@ -605,10 +618,19 @@ class RecordingView(Gtk.Frame):
 		message = _("This project has no name. Would you like to give it one?")
 		details = _("The Properties dialog in the File menu lets you change the name of author of the project.")
 
-		msg_area = MessageArea.MessageArea()
+		#msg_area = MessageArea.MessageArea()
+		msg_area = Gtk.InfoBar.new()
+		
+		msg_area_label = Gtk.Label.new(message)
+		msg_area_label.show()
+		msg_area_label_detailed = Gtk.Label.new(details)
+		msg_area_label_detailed.show()
+		msg_area.get_content_area().add(msg_area_label)
+		msg_area.get_content_area().add(msg_area_label_detailed)
+		
 		msg_area.add_button(Gtk.STOCK_CLOSE, Gtk.ResponseType.CLOSE)
-		msg_area.add_stock_button_with_text(_("_Open Properties"), Gtk.STOCK_APPLY, Gtk.ResponseType.OK)
-		msg_area.set_text_and_icon(Gtk.STOCK_DIALOG_QUESTION, message, details)
+		msg_area.add_button(_("_Open Properties"), Gtk.ResponseType.OK)
+		#msg_area.set_text_and_icon(Gtk.STOCK_DIALOG_QUESTION, message, details)
 
 		msg_area.connect("response", self.OnUnsetNameMessageAreaResponse, msg_area)
 		msg_area.connect("close", self.OnUnsetNameMessageAreaClose, msg_area)

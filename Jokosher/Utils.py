@@ -127,6 +127,7 @@ def CalculateAudioLevelFromStructure(structure):
 	negInf = -1E+5000
 	peaktotal = 0
 	for peak in channelLevels:
+		print(peak)
 		#if peak > 0.001:
 		#	print channelLevels
 		#don't add -inf values cause 500 + -inf is still -inf
