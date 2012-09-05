@@ -182,17 +182,31 @@ class RecordingView(Gtk.Frame):
 			message = _("Would you like to restore the current project?")
 			details = _("A crash was detected and changes to your project were not saved.\nIf you would like, you can attempt to recover these lost changes.")
 
-			#msg_area = MessageArea.MessageArea()
+			# Show GtkInfoBar based overlay dialog
 			msg_area = Gtk.InfoBar.new()
-			
+			# Vertical box to put info text
+			text_info = Gtk.VBox()
+			# Main message TODO enlarge this one
 			msg_area_label = Gtk.Label.new(message)
+			# Details
 			msg_area_label_detailed = Gtk.Label.new(details)
-			msg_area.get_content_area().add(msg_area_label)
-			msg_area.get_content_area().add(msg_area_label_detailed)
-			
+			# Set justification for labels and show them (justify doesn't work FIXME)
+			msg_area_label.set_justify(Gtk.Justification.LEFT)
+			msg_area_label.show()
+			msg_area_label_detailed.set_justify(Gtk.Justification.LEFT)
+			msg_area_label_detailed.show()
+			# Show VBox
+			text_info.show()
+			# Add text labels to box
+			text_info.pack_start(msg_area_label, True, True, 0)
+			text_info.pack_start(msg_area_label_detailed, True, True, 0)
+			# Add box with text to overlay dialog
+			msg_area.get_content_area().add(text_info)
+			# Add buttons
 			msg_area.add_button(Gtk.STOCK_CLOSE, Gtk.ResponseType.CLOSE)
 			msg_area.add_button(_("_Restore Project"), Gtk.ResponseType.OK)
-			#msg_area.set_text_and_icon(Gtk.STOCK_DIALOG_QUESTION, message, details)
+			# Add message type
+			msg_area.set_message_type(Gtk.MessageType.QUESTION)
 
 			msg_area.connect("response", self.OnRestoreMessageAreaResponse, msg_area)
 			msg_area.connect("close", self.OnRestoreMessageAreaClose, msg_area)
@@ -259,6 +273,7 @@ class RecordingView(Gtk.Frame):
 		self.zoomSlider.set_range(minScale, self.ZOOM_MAX_SCALE)
 		if self.zoomSlider.get_value() < minScale:
 			self.zoomSlider.set_value(minScale)
+		print("Finished RecordingView OnDraw")
 
 	#_____________________________________________________________________
 
@@ -345,15 +360,30 @@ class RecordingView(Gtk.Frame):
 
 		details = "\n".join((error, info))
 
-		#msg_area = MessageArea.MessageArea()
+		# Show GtkInfoBar based overlay dialog
 		msg_area = Gtk.InfoBar.new()
+		# Vertical box to put info text
+		text_info = Gtk.VBox()
+		# Main message TODO enlarge this one
 		msg_area_label = Gtk.Label.new(message)
+		# Details
 		msg_area_label_detailed = Gtk.Label.new(details)
-		msg_area.get_content_area().add(msg_area_label)
-		msg_area.get_content_area().add(msg_area_label_detailed)
-		
+		# Set justification for labels and show them (justify doesn't work FIXME)
+		msg_area_label.set_justify(Gtk.Justification.LEFT)
+		msg_area_label.show()
+		msg_area_label_detailed.set_justify(Gtk.Justification.LEFT)
+		msg_area_label_detailed.show()
+		# Show VBox
+		text_info.show()
+		# Add text labels to box
+		text_info.pack_start(msg_area_label, True, True, 0)
+		text_info.pack_start(msg_area_label_detailed, True, True, 0)
+		# Add box with text to overlay dialog
+		msg_area.get_content_area().add(text_info)
+		# Add buttons
 		msg_area.add_button(Gtk.STOCK_CLOSE, Gtk.ResponseType.CLOSE)
-	    #msg_area.set_text_and_icon(Gtk.STOCK_DIALOG_ERROR, message, details)
+		# Add message type
+		msg_area.set_message_type(Gtk.MessageType.ERROR)
 
 		msg_area.connect("response", self.OnMessageAreaReponse, msg_area)
 		msg_area.connect("close", self.OnMessageAreaClose, msg_area)
@@ -618,19 +648,31 @@ class RecordingView(Gtk.Frame):
 		message = _("This project has no name. Would you like to give it one?")
 		details = _("The Properties dialog in the File menu lets you change the name of author of the project.")
 
-		#msg_area = MessageArea.MessageArea()
+		# Show GtkInfoBar based overlay dialog
 		msg_area = Gtk.InfoBar.new()
-		
+		# Vertical box to put info text
+		text_info = Gtk.VBox()
+		# Main message TODO enlarge this one
 		msg_area_label = Gtk.Label.new(message)
-		msg_area_label.show()
+		# Details
 		msg_area_label_detailed = Gtk.Label.new(details)
+		# Set justification for labels and show them (justify doesn't work FIXME)
+		msg_area_label.set_justify(Gtk.Justification.LEFT)
+		msg_area_label.show()
+		msg_area_label_detailed.set_justify(Gtk.Justification.LEFT)
 		msg_area_label_detailed.show()
-		msg_area.get_content_area().add(msg_area_label)
-		msg_area.get_content_area().add(msg_area_label_detailed)
-		
+		# Show VBox
+		text_info.show()
+		# Add text labels to box
+		text_info.pack_start(msg_area_label, True, True, 0)
+		text_info.pack_start(msg_area_label_detailed, True, True, 0)
+		# Add box with text to overlay dialog
+		msg_area.get_content_area().add(text_info)
+		# Add buttons
 		msg_area.add_button(Gtk.STOCK_CLOSE, Gtk.ResponseType.CLOSE)
 		msg_area.add_button(_("_Open Properties"), Gtk.ResponseType.OK)
-		#msg_area.set_text_and_icon(Gtk.STOCK_DIALOG_QUESTION, message, details)
+		# Add message type
+		msg_area.set_message_type(Gtk.MessageType.QUESTION)
 
 		msg_area.connect("response", self.OnUnsetNameMessageAreaResponse, msg_area)
 		msg_area.connect("close", self.OnUnsetNameMessageAreaClose, msg_area)
