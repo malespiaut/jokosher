@@ -1841,12 +1841,12 @@ class MainApp:
 		gstVersion = "%s.%s.%s.%s" % Gst.version()
 		self.gstVersionStr.set_text(gstVersion)
 
-		gnlVersion = Gst.registry_get_default().find_plugin("gnonlin")
+		gnlVersion = Gst.Registry.get().find_plugin("gnonlin")
 		if gnlVersion:
 			ignored, gnlMajor, gnlMinor = gnlVersion.get_version().split(".", 2)
 			message = "%s.%s" % (gnlMajor, gnlMinor)
 		elif not gnlVersion:
-			message += _("Gnonlin is missing!")
+			message = _("Gnonlin is missing!")
 		self.gnonlinVersionStr.set_text(message)
 
 		distroVersion = self.GetDistroVersion()
