@@ -886,6 +886,7 @@ class Project(GObject.GObject):
 		incr_file.close()
 
 		self.SetUnsavedChanges()
+		self.newly_created_project = False
 		self.emit("incremental-save")
 
 	#_____________________________________________________________________
