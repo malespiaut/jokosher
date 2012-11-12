@@ -17,7 +17,8 @@
     <signal name="configure_event" handler="on_MainWindow_configure_event"/>
     <signal name="delete_event" handler="on_MainWindow_destroy"/>
     <child>
-      <object class="GtkVBox" id="main_vbox">
+      <object class="GtkBox" id="main_vbox">
+		<property name="orientation">vertical</property>
         <property name="visible">True</property>
         <child>
           <object class="GtkMenuBar" id="menubar">

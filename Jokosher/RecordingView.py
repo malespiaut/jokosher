@@ -273,7 +273,6 @@ class RecordingView(Gtk.Frame):
 		self.zoomSlider.set_range(minScale, self.ZOOM_MAX_SCALE)
 		if self.zoomSlider.get_value() < minScale:
 			self.zoomSlider.set_value(minScale)
-		print("Finished RecordingView OnDraw")
 
 	#_____________________________________________________________________
 
