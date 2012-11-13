@@ -179,18 +179,13 @@ class Project(GObject.GObject):
 		self.clickTrackVolume = Gst.ElementFactory.make("volume", "Click_Track_Volume")
 		self.clickTrackVolume.set_property("mute", True)
 		self.clickTrackConvert = Gst.ElementFactory.make("audioconvert", "Click_Track_Audioconvert")
-
-		print self.clickTrackConvert
 		
 		self.playbackbin.add(self.clickTrackBin)
 		for element in [self.clickTrackAudioSrc, self.clickTrackVolume, self.clickTrackConvert]:
 			self.clickTrackBin.add(element)
 
 		self.clickTrackSrcGhost = Gst.GhostPad.new("click_track_src_ghostpad", self.clickTrackConvert.get_static_pad("src"))
-		print self.clickTrackSrcGhost
-		print self.clickTrackAudioSrc
 		self.clickTrackBin.add_pad(self.clickTrackSrcGhost)
-		#self.clickTrackController = GstController.Controller.new(self.clickTrackAudioSrc, [ 'volume' ])
 		# New Controller stuff
 		self.clickTrackController = GstController.InterpolationControlSource.new()
 		self.clickTrackControllerBinding = GstController.DirectControlBinding.new(self.clickTrackAudioSrc, 'volume', self.clickTrackController)
@@ -734,8 +729,8 @@ class Project(GObject.GObject):
 		Globals.debug("Domain: %s, Code: %s" % (error.domain, error.code))
 		Globals.debug("Message:", error.message)
 
-		if error.domain == Gst.StreamError and Globals.DEBUG_GST:
-			self.DumpDotFile()
+		#if error.domain == Gst.StreamError and Globals.DEBUG_GST:
+		self.DumpDotFile()
 		
 		self.emit("gst-bus-error", str(error), str(debug))
 
