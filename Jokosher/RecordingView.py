@@ -88,6 +88,14 @@ class RecordingView(Gtk.Frame):
 		self.eventBox.add(self.instrumentBox)
 		self.instrumentWindow.add_with_viewport(self.eventBox)
 		self.instrumentWindow.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
+		
+		# workaround for hiding scrollbar and not expanding GtkScrolledWindow
+		scrollbar = self.instrumentWindow.get_hscrollbar()
+		def scrollbar_show_cb(scrollbar):
+			scrollbar.hide()
+		scrollbar.connect("show", scrollbar_show_cb)
+		scrollbar.hide() 
+		
 		self.vbox.pack_start(self.instrumentWindow, True, True, 0)
 		self.instrumentWindow.get_child().set_shadow_type(Gtk.ShadowType.NONE)
 		self.views = []
