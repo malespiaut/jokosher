@@ -425,7 +425,6 @@ class RecordingView(Gtk.Frame):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		pos = widget.get_value()
-		print("OnScroll" + str(pos))
 		self.project.SetViewStart(pos)
 
 	#_____________________________________________________________________
