@@ -153,11 +153,11 @@ class RecordingView(Gtk.Frame):
 		self.zoom_hb.pack_start( self.inbutton, False, False, 0)
 
 		self.centreViewOnPosition = False
-		self.scrollRange.lower = 0
-		self.scrollRange.upper = 100
-		self.scrollRange.value = 0
-		self.scrollRange.step_increment = 1
-
+		self.scrollRange.set_lower(0)
+		self.scrollRange.set_upper(100)
+		self.scrollRange.set_value(0)
+		self.scrollRange.set_step_increment(1)
+		
 		self.scrollBar.connect("value-changed", self.OnScroll)
 		self.connect("draw", self.OnDraw)
 		self.connect("button_release_event", self.OnMouseUp)
@@ -425,6 +425,7 @@ class RecordingView(Gtk.Frame):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		pos = widget.get_value()
+		print("OnScroll" + str(pos))
 		self.project.SetViewStart(pos)
 
 	#_____________________________________________________________________
