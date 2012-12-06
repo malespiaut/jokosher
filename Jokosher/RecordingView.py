@@ -232,7 +232,7 @@ class RecordingView(Gtk.Frame):
 
 	def OnDraw(self, widget=None, cairo_ctx=None):
 		"""
-		Sets scrollbar properties (i.e. size, scroll increments, etc),
+		Sets scrollbar properties (i.e. self.scrollRangesize, scroll increments, etc),
 		once space for the object has been allocated.
 
 		Parameters:
@@ -259,23 +259,23 @@ class RecordingView(Gtk.Frame):
 		"""
 
 		# calculate scrollable width (scroll bar should always be same width as viewable area)
-		self.scrollRange.page_size = (self.scrollBar.get_allocated_width()) / self.project.viewScale
-		self.scrollRange.page_increment = self.scrollRange.page_size
+		self.scrollRange.set_page_size((self.scrollBar.get_allocated_width()) / self.project.viewScale)
+		self.scrollRange.set_page_increment(self.scrollRange.get_page_size())
 		# add EXTRA_SCROLL_TIME extra seconds
 		length = self.project.GetProjectLength() + self.EXTRA_SCROLL_TIME
-		self.scrollRange.upper = length
+		self.scrollRange.set_upper(length)
 
 		if self.centreViewOnPosition:
 			self.centreViewOnPosition = False
 			#set the view to be centred over the playhead
-			start = self.project.transport.GetPosition() - (self.scrollRange.page_size / 2)
+			start = self.project.transport.GetPosition() - (self.scrollRange.get_page_size() / 2)
 			self.project.SetViewStart(start)
 		# Need to adjust project view start if we are zooming out
 		# and the end of the project is now before the end of the page.
 		# Project end will be at right edge unless the start is also on
 		# screen, in which case the start will be at the left.
-		elif self.project.viewStart + self.scrollRange.page_size > length:
-			self.project.SetViewStart(length - self.scrollRange.page_size)
+		elif self.project.viewStart + self.scrollRange.get_page_size() > length:
+			self.project.SetViewStart(length - self.scrollRange.get_page_size())
 
 		#check the min zoom value (based on project length)
 		# (scroll bar should always be same width as viewable area)
@@ -439,7 +439,7 @@ class RecordingView(Gtk.Frame):
 			widget -- reserved for GTK callbacks, don't use it explicitly.
 		"""
 		# The left and right sides of the viewable area
-		rightPos = self.project.viewStart + self.scrollRange.page_size
+		rightPos = self.project.viewStart + self.scrollRange.get_page_size()
 		leftPos = self.project.viewStart
 		currentPos = self.project.transport.GetPosition()
 		# Check if the playhead is currently viewable (don't force it in view if it isn't already in view)
@@ -513,7 +513,7 @@ class RecordingView(Gtk.Frame):
 		Parameters:
 			project -- The project instance that send the signal.
 		"""
-		self.scrollRange.value = project.viewStart
+		self.scrollRange.set_value(project.viewStart)
 
 	#_____________________________________________________________________
 
