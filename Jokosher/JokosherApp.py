@@ -158,6 +158,7 @@ class MainApp:
 		self.window.connect('configure-event', self.OnResize)
 
 		self.project = None
+		self.lastopenedproject = None
 		self.headerhbox = None
 		self.timeview = None
 		self.tvtoolitem = None #wrapper for putting timeview in toolbar
@@ -287,9 +288,11 @@ class MainApp:
 			self.OpenProjectFromPath(openproject)
 		elif Globals.settings.general["startupaction"] == PreferencesDialog.STARTUP_LAST_PROJECT:
 			if self.lastopenedproject:
-				self.OpenProjectFromPath(self.lastopenedproject[0])
+				self.OpenProjectFromPath(self.lastopenedproject.get_path())
 		elif Globals.settings.general["startupaction"] == PreferencesDialog.STARTUP_NOTHING:
 			return
+		elif Globals.settings.general["startupaction"] == PreferencesDialog.STARTUP_NEW_PROJECT:
+			self.OnNewProject(self.window)
 
 		self.welcome_background = None
 		# Uncomment this next line to draw a nice background on the welcome pane
@@ -1208,6 +1211,7 @@ class MainApp:
 			self.project_database_list = ProjectListDatabase.LoadProjectItems()
 
 		self.project_database_list.PurgeNonExistantPaths()
+		self.lastopenedproject = self.project_database_list.GetLastUsedProject()
 
 	#_____________________________________________________________________
 
@@ -1596,6 +1600,7 @@ class MainApp:
 			False = loading the project failed. A dialog will be
 					displayed to user detailing the error.
 		"""
+		
 		try:
 			uri = PlatformUtils.pathname2url(path)
 			self.SetProject(ProjectManager.LoadProjectFile(uri))

@@ -76,16 +76,18 @@ class RecordingView(Gtk.Frame):
 		self.eventBox = Gtk.EventBox()
 		self.eventBox.connect("button-press-event", self.OnEmptySpaceDoubleClicked)
 
-		self.vbox = Gtk.VBox()
+		self.vbox = Gtk.Box()
+		self.vbox.set_property("orientation", Gtk.Orientation.VERTICAL)
 		self.add(self.vbox)
 		self.vbox.pack_start(self.timelinebar, False, False, 0)
 		self.instrumentWindow = Gtk.ScrolledWindow()
-		self.instrumentBox = Gtk.VBox()
+		self.instrumentBox = Gtk.Box()
+		self.instrumentBox.set_property("orientation", Gtk.Orientation.VERTICAL)
 
 		## pack the instrument box inside the eventbox as you cant modify the color of a Gtk.Box
 		self.eventBox.add(self.instrumentBox)
 		self.instrumentWindow.add_with_viewport(self.eventBox)
-		self.instrumentWindow.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+		self.instrumentWindow.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
 		self.vbox.pack_start(self.instrumentWindow, True, True, 0)
 		self.instrumentWindow.get_child().set_shadow_type(Gtk.ShadowType.NONE)
 		self.views = []
@@ -185,7 +187,8 @@ class RecordingView(Gtk.Frame):
 			# Show GtkInfoBar based overlay dialog
 			msg_area = Gtk.InfoBar.new()
 			# Vertical box to put info text
-			text_info = Gtk.VBox()
+			text_info = Gtk.Box()
+			text_info.set_property("orientation", Gtk.Orientation.VERTICAL)
 			# Main message TODO enlarge this one
 			msg_area_label = Gtk.Label.new(message)
 			# Details
@@ -273,7 +276,6 @@ class RecordingView(Gtk.Frame):
 		self.zoomSlider.set_range(minScale, self.ZOOM_MAX_SCALE)
 		if self.zoomSlider.get_value() < minScale:
 			self.zoomSlider.set_value(minScale)
-		print("Finished RecordingView OnDraw")
 
 	#_____________________________________________________________________
 
@@ -363,7 +365,8 @@ class RecordingView(Gtk.Frame):
 		# Show GtkInfoBar based overlay dialog
 		msg_area = Gtk.InfoBar.new()
 		# Vertical box to put info text
-		text_info = Gtk.VBox()
+		text_info = Gtk.Box()
+		text_info.set_property("orientation", Gtk.Orientation.VERTICAL)
 		# Main message TODO enlarge this one
 		msg_area_label = Gtk.Label.new(message)
 		# Details
@@ -651,7 +654,8 @@ class RecordingView(Gtk.Frame):
 		# Show GtkInfoBar based overlay dialog
 		msg_area = Gtk.InfoBar.new()
 		# Vertical box to put info text
-		text_info = Gtk.VBox()
+		text_info = Gtk.Box()
+		text_info.set_property("orientation", Gtk.Orientation.VERTICAL)
 		# Main message TODO enlarge this one
 		msg_area_label = Gtk.Label.new(message)
 		# Details

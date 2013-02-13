@@ -27,6 +27,9 @@ class ProjectItem:
 	def set_name(self, name):
 		self.name = name
 
+	def get_path(self):
+		return self.path
+
 def LoadProjectItems():
 	settings = Globals.settings.recentprojects
 
@@ -144,6 +147,9 @@ class ProjectItemList:
 
 		for path in non_existant:
 			del self.items[path]
+	def GetLastUsedProject(self):
+		for item in self.GetOrderedItems():
+			return item
 
 
 

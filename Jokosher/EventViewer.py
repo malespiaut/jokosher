@@ -319,9 +319,6 @@ class EventViewer(Gtk.DrawingArea):
 			context.set_source_surface(self.splitImg, self.highlightCursor, 0)
 			context.rectangle(self.highlightCursor, 0, self.splitImg.get_width(), self.splitImg.get_height())
 			context.paint()
-
-		print("Finished EventViewer OnDraw")
-		
 		return False
 
 	#_____________________________________________________________________
@@ -475,7 +472,6 @@ class EventViewer(Gtk.DrawingArea):
 				context.show_text(self.event.name)
 
 		self.redrawWaveform = False
-		print("Finished EventViewer DrawWaveform")
 
 	#_____________________________________________________________________
 
