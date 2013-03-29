@@ -177,6 +177,9 @@ class EventViewer(Gtk.DrawingArea):
 		self.volmessageID = None
 		self.selmessageID = None
 
+		# Setup context menu for events
+		self.menu = Gtk.Menu.new()
+
 		# Set out initial size
 		self.UpdateSize()
 
@@ -626,6 +629,7 @@ class EventViewer(Gtk.DrawingArea):
 		# RMB: context menu
 		if mouse.button == 3:
 			self.ContextMenu(mouse)
+						
 		elif mouse.button == 1:
 			# check to see if the user clicked on the cancel button
 			if self.cancelButtonArea.x <= mouse.x <= self.cancelButtonArea.width+self.cancelButtonArea.x \
@@ -903,43 +907,45 @@ class EventViewer(Gtk.DrawingArea):
 		Parameters:
 			mouse -- GTK mouse event that fired this method call.
 		"""
-		menu = Gtk.Menu()
-
+		self.menu = Gtk.Menu.new()
 		splitImg = Gtk.Image()
 		splitImg.set_from_file(os.path.join(Globals.IMAGE_PATH, "icon_split.png"))
 		items = [	(_("_Split"), self.OnSplit, True, splitImg, mouse.x),
 					("---", None, None, None, None),
 					(_("Cu_t"), self.OnCut, True, Gtk.Image.new_from_stock(Gtk.STOCK_CUT, Gtk.IconSize.MENU), None),
 					(_("_Copy"), self.OnCopy, True, Gtk.Image.new_from_stock(Gtk.STOCK_COPY, Gtk.IconSize.MENU), None),
-					(_("_Delete"), self.OnDelete, False, Gtk.image.new_from_stock(Gtk.STOCK_DELETE, Gtk.IconSize.MENU), None)
+					(_("_Delete"), self.OnDelete, False, Gtk.Image.new_from_stock(Gtk.STOCK_DELETE, Gtk.IconSize.MENU), None)
 					]
-
+		
 		for label, callback, sometimes, image, param in items:
 			if label == "---":
 				menuItem = Gtk.SeparatorMenuItem()
 			elif image:
-				menuItem = Gtk.ImageMenuItem(label=label)
+				menuItem = Gtk.ImageMenuItem.new_with_mnemonic(label=label)
 				menuItem.set_image(image)
 			else:
-				menuItem = Gtk.MenuItem(label=label)
+				menuItem = Gtk.MenuItem.new_with_mnemonic(label=label)
 
 			if self.event.isLoading and sometimes:
 				menuItem.set_sensitive(False)
 			else:
 				menuItem.set_sensitive(True)
 			menuItem.show()
-			menu.append(menuItem)
+			self.menu.append(menuItem)
 			if callback:
 				if param:
 					menuItem.connect("activate", callback, param)
 				else:
 					menuItem.connect("activate", callback)
+
+				
 		self.highlightCursor = mouse.x
 		self.popupIsActive = True
 
-		menu.popup(None, None, None, mouse.button, mouse.time)
-		menu.connect("selection-done",self.OnMenuDone)
-
+		self.menu.show_all()
+		self.menu.connect("selection-done",self.OnMenuDone)
+		self.menu.popup(None, None, None, None, mouse.button, mouse.time)
+		
 		self.mouseAnchor = [mouse.x, mouse.y]
 
 	#_____________________________________________________________________

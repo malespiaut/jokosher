@@ -176,7 +176,7 @@ class Event(GObject.GObject):
 		"""
 		Removes the Gstreamer file source from the instrument's composition.
 		"""
-		if self.gnlsrc in list(self.instrument.composition.elements()):
+		if self.gnlsrc in self.instrument.composition.children:
 			self.instrument.composition.remove(self.gnlsrc)
 
 	#_____________________________________________________________________
@@ -511,8 +511,8 @@ class Event(GObject.GObject):
 
 			old_duration = int(self.duration * 1000)
 			self.duration += joinEvent.duration
-			self.levels_list = LevelsList.add(old_duration, joinEvent.levels_list, self.levels_list)
-
+			#self.levels_list = LevelsList.add(old_duration, joinEvent.levels_list, self.levels_list)
+			self.levels_list = LevelsList.add(joinEvent.levels_list, self.levels_list)
 			newDict = joinEvent.__fadePointsDict.copy()
 			for key, value in self.__fadePointsDict.iteritems():
 				newDict[key + joinEvent.duration] = value

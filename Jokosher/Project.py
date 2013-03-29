@@ -262,7 +262,8 @@ class Project(GObject.GObject):
 
 		Globals.debug("Stop pressed, about to set state to READY")
 		Globals.debug("current state:", self.mainpipeline.get_state(0)[1].value_name)
-
+		self.DumpDotFile()
+		
 		#If we've been recording then add new events to instruments
 		for instr, (event, bin, handle) in self.recordingEvents.iteritems():
 			instr.FinalizeRecording(event)

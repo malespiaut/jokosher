@@ -115,7 +115,7 @@ class EventLaneViewer(Gtk.EventBox):
 			pixbuf = self.mainview.audioFilePixbuf.scale_simple(size[0], size[1], GdkPixbuf.InterpType.BILINEAR)
 			audioimg.set_from_pixbuf(pixbuf)
 
-		menuItem = Gtk.ImageMenuItem(label=_("_Add Audio File..."))
+		menuItem = Gtk.ImageMenuItem.new_with_mnemonic(label=_("_Add Audio File..."))
 		menuItem.set_image(audioimg)
 		menuItem.connect("activate", self.CreateEventFromFile)
 		self.contextMenu.append(menuItem)
@@ -391,7 +391,7 @@ class EventLaneViewer(Gtk.EventBox):
 			if widget.event is event:
 				self.fixed.remove(widget)
 				# remove the event's drawer if it's showing
-				if widget.drawer.parent == self.fixed:
+				if widget.drawer.get_parent() == self.fixed:
 					self.fixed.remove(widget.drawer)
 				#destroy the object
 				widget.Destroy()
@@ -531,7 +531,7 @@ class EventLaneViewer(Gtk.EventBox):
 		Parameters:
 			drawer -- the widget to remove.
 		"""
-		if drawer.parent == self.fixed:
+		if drawer.get_parent() == self.fixed:
 			self.fixed.remove(drawer)
 
 	#____________________________________________________________________
