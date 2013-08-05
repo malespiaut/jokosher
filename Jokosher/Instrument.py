@@ -181,9 +181,8 @@ class Instrument(GObject.GObject):
 		self.silentGnlSource.set_property("priority", 2 ** 32 - 1)
 		self.silentGnlSource.set_property("start", 0)
 		self.silentGnlSource.set_property("duration", 1000 * Gst.SECOND)
-		self.silentGnlSource.set_property("media-start", 0)
-		self.silentGnlSource.set_property("media-duration", 1000 * Gst.SECOND)
-
+		self.silentGnlSource.set_property("inpoint", 0)
+		
 		self.volumeFadeOperation.set_property("start", long(0) * Gst.SECOND)
 		self.volumeFadeOperation.set_property("duration", long(20) * Gst.SECOND)
 		self.volumeFadeOperation.set_property("priority", 1)
