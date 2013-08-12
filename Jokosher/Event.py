@@ -204,8 +204,7 @@ class Event(GObject.GObject):
 					"caps" : caps,
 					"start" : long(self.start * Gst.SECOND),
 					"duration" : long(self.duration * Gst.SECOND),
-					"media-start" : long(self.offset * Gst.SECOND),
-					"media-duration" : long(self.duration * Gst.SECOND),
+					"inpoint" : long(self.offset * Gst.SECOND),
 					"priority" : 2
 					}
 
