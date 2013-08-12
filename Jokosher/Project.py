@@ -701,7 +701,7 @@ class Project(GObject.GObject):
 		Returns:
 			True -- TODO
 		"""
-		struct = message.structure
+		struct = message.get_structure()
 
 		if struct and struct.get_name() == "level":
 			if not message.src is self.levelElement:
