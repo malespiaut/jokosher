@@ -165,10 +165,9 @@ class Event(GObject.GObject):
 		
 		if not self.gnlsrc:
 			self.gnlsrc = Gst.ElementFactory.make("gnlsource", "Event_%d"%self.id)
-			self.gnlsrc.commit()
 		if not self.gnlsrc in compositionElementsList:
 			self.instrument.composition.add(self.gnlsrc)
-			self.instrument.composition.commit()
+			self.instrument.composition.emit("commit", True)
 		self.SetProperties()
 
 	#_____________________________________________________________________
@@ -179,7 +178,7 @@ class Event(GObject.GObject):
 		"""
 		if self.gnlsrc in self.instrument.composition.children:
 			self.instrument.composition.remove(self.gnlsrc)
-			self.instrument.composition.commit()
+			self.instrument.composition.emit("commit", True)
 
 	#_____________________________________________________________________
 
@@ -199,7 +198,6 @@ class Event(GObject.GObject):
 			self.single_decode_bin = Gst.ElementFactory.make("gnlurisource", "singledecodebin")
 			self.single_decode_bin.set_property("uri", f)
 			self.single_decode_bin.set_property("caps", caps)
-			self.single_decode_bin.commit()
 			self.gnlsrc.add(self.single_decode_bin)
 			
 			Globals.debug("setting event properties:")
@@ -214,7 +212,6 @@ class Event(GObject.GObject):
 			for prop, value in propsDict.iteritems():
 				self.gnlsrc.set_property(prop, value)
 				Globals.debug("\t", prop, "=", value)
-			self.gnlsrc.commit()
 
 	#_____________________________________________________________________
 

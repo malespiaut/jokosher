@@ -221,9 +221,7 @@ class Instrument(GObject.GObject):
 		self.composition.connect("pad-removed", self.__PadRemovedCb)
 		
 		# commit all Gnl elements
-		self.composition.commit()
-		self.silentGnlSource.commit()
-		self.volumeFadeOperation.commit()
+		self.composition.emit("commit", True)
 
 		#mute this instrument if another one is solo
 		self.OnMute()
@@ -259,7 +257,7 @@ class Instrument(GObject.GObject):
 		"""
 		Globals.debug("pad removed on instrument %s" % self.name)
 		self.composition.set_state(Gst.State.READY)
-		self.composition.commit()
+		self.composition.emit("commit", True)
 
 	#_____________________________________________________________________
 
@@ -1087,7 +1085,6 @@ class Instrument(GObject.GObject):
 		Globals.debug("Preparing the controller")
 		# set the length of the operation to be the full length of the project
 		self.volumeFadeOperation.set_property("duration", self.project.GetProjectLength() * Gst.SECOND)
-		self.volumeFadeOperation.commit()
 		self.volumeFadeController.unset_all()
 		firstpoint = False
 		for ev in self.events:
